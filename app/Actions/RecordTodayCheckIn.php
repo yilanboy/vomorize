@@ -6,29 +6,34 @@ namespace App\Actions;
 
 use App\Models\User;
 use Carbon\CarbonInterface;
-use Illuminate\Support\Carbon;
 
 readonly class RecordTodayCheckIn
 {
     /**
      * Record daily study check-in and update consecutive streaks.
      */
-    public function handle(User $user, ?CarbonInterface $now = null): void
+    public function handle(User $user, ?CarbonInterface $now = null, string $timezone = 'UTC'): void
     {
-        $now = $now ?? Carbon::now();
+        $nowUtc = ($now ?? now())->toImmutable()->utc();
+        $tz = ResolveRequestTimezone::normalize($timezone);
+        $nowLocal = $nowUtc->setTimezone($tz);
+        $lastStudiedDate = $user->last_studied_date
+            ?->toImmutable()
+            ->setTimezone($tz)
+            ->toDateString();
 
-        if ($user->last_studied_date !== null && $user->last_studied_date->isToday()) {
+        if ($lastStudiedDate === $nowLocal->toDateString()) {
             return;
         }
 
-        $newCurrentStreak = ($user->last_studied_date !== null && $user->last_studied_date->isYesterday())
+        $newCurrentStreak = $lastStudiedDate === $nowLocal->subDay()->toDateString()
             ? $user->current_streak + 1
             : 1;
 
         $user->update([
             'current_streak' => $newCurrentStreak,
             'longest_streak' => max($user->longest_streak, $newCurrentStreak),
-            'last_studied_date' => $now,
+            'last_studied_date' => $nowUtc,
         ]);
     }
 }

@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 
 use App\Actions\GetActionCenterQueue;
 use App\Actions\GetDashboardKpis;
+use App\Actions\ResolveRequestTimezone;
 use App\Models\LearningProgress;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
@@ -22,10 +23,12 @@ class DashboardController extends Controller
         Request $request,
         GetDashboardKpis $getDashboardKpis,
         GetActionCenterQueue $getActionCenterQueue,
+        ResolveRequestTimezone $resolveRequestTimezone,
     ): Response {
         /** @var User $user */
         $user = $request->user();
         $now = now();
+        $timezone = $resolveRequestTimezone->handle($request);
 
         /** @var Collection<int, LearningProgress> $userProgress */
         $userProgress = $user->learningProgress()
@@ -35,7 +38,7 @@ class DashboardController extends Controller
         return Inertia::render('dashboard/Page', [
             'stats' => [
                 'is_empty_state' => $userProgress->isEmpty(),
-                'kpis' => $getDashboardKpis->handle($user, $userProgress),
+                'kpis' => $getDashboardKpis->handle($user, $userProgress, $timezone, $now),
                 'action_center' => $getActionCenterQueue->handle($userProgress, $now),
             ],
         ]);

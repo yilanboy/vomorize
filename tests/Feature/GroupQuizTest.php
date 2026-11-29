@@ -210,3 +210,26 @@ test('saving group progress records study check-in and updates user streak', fun
         ->and($user->longest_streak)->toBe(1)
         ->and($user->last_studied_date?->toDateString())->toBe('2026-10-25');
 });
+
+test('saving group progress uses timezone cookie for midnight check-in boundary', function () {
+    // 2026-10-25 16:30:00 UTC = 2026-10-26 00:30:00 Asia/Taipei
+    $this->travelTo(Carbon::parse('2026-10-25 16:30:00', 'UTC'));
+
+    $user = User::factory()->create([
+        'current_streak' => 2,
+        'longest_streak' => 5,
+        'last_studied_date' => Carbon::parse('2026-10-25 15:00:00', 'UTC'),
+    ]);
+    $level = Level::factory()->create();
+    $group = Group::factory()->create(['level_id' => $level->id]);
+
+    $this->actingAs($user)
+        ->withUnencryptedCookie('timezone', 'Asia/Taipei')
+        ->post(route('groups.progress.save', $group), ['score' => 85])
+        ->assertRedirect();
+
+    $user->refresh();
+    expect($user->current_streak)->toBe(3)
+        ->and($user->longest_streak)->toBe(5)
+        ->and($user->last_studied_date?->utc()->toDateTimeString())->toBe('2026-10-25 16:30:00');
+});

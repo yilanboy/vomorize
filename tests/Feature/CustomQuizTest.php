@@ -241,6 +241,28 @@ test('completing custom quiz updates daily streak for logged in user and redirec
     $guestResponse->assertRedirect(route('quiz.play'));
 });
 
+test('completing custom quiz uses timezone cookie for midnight check-in boundary', function () {
+    // 2026-10-25 16:30:00 UTC = 2026-10-26 00:30:00 Asia/Taipei
+    $this->travelTo(Carbon::parse('2026-10-25 16:30:00', 'UTC'));
+
+    $user = User::factory()->create([
+        'current_streak' => 2,
+        'longest_streak' => 5,
+        'last_studied_date' => Carbon::parse('2026-10-25 15:00:00', 'UTC'),
+    ]);
+
+    $this->actingAs($user)
+        ->withUnencryptedCookie('timezone', 'Asia/Taipei')
+        ->from(route('quiz.play'))
+        ->post(route('quiz.complete'))
+        ->assertRedirect(route('quiz.play'));
+
+    $user->refresh();
+    expect($user->current_streak)->toBe(3)
+        ->and($user->longest_streak)->toBe(5)
+        ->and($user->last_studied_date?->utc()->toDateTimeString())->toBe('2026-10-25 16:30:00');
+});
+
 test('member can start custom quiz in spelling mode with valid slots and sorted tiles', function () {
     $user = User::factory()->create();
     $level = Level::factory()->create();

@@ -6,6 +6,7 @@ import SettingsLayout from '@/layouts/settings/Layout.svelte';
 import { initializeFlashToast } from '@/lib/flashToast';
 import { initializeProgressSync } from '@/lib/progressSync';
 import { initializeTheme } from '@/lib/theme.svelte';
+import { initializeTimezone } from '@/lib/timezone';
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
@@ -46,6 +47,9 @@ void createInertiaApp({
 
 // This will set light / dark mode on page load...
 initializeTheme();
+
+// This will sync the browser IANA timezone cookie for local midnight streak cutoffs...
+initializeTimezone();
 
 // This will listen for flash toast data from the server...
 initializeFlashToast();

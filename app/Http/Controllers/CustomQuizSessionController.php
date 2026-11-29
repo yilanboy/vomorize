@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 
 use App\Actions\RecordTodayCheckIn;
 use App\Actions\ResolveAvailableQuizGroupIds;
+use App\Actions\ResolveRequestTimezone;
 use App\Enums\QuizMode;
 use App\Http\Requests\CustomQuizRequest;
 use App\Models\Group;
@@ -48,13 +49,17 @@ class CustomQuizSessionController extends Controller
     /**
      * Complete custom quiz and update today's streak check-in.
      */
-    public function destroy(Request $request, RecordTodayCheckIn $recordTodayCheckIn): RedirectResponse
-    {
+    public function destroy(
+        Request $request,
+        RecordTodayCheckIn $recordTodayCheckIn,
+        ResolveRequestTimezone $resolveRequestTimezone,
+    ): RedirectResponse {
         /** @var User|null $user */
         $user = $request->user();
 
         if ($user instanceof User) {
-            $recordTodayCheckIn->handle($user);
+            $timezone = $resolveRequestTimezone->handle($request);
+            $recordTodayCheckIn->handle($user, now(), $timezone);
         }
 
         return back();
