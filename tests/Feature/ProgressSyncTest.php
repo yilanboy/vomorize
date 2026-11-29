@@ -294,3 +294,116 @@ test('validates sync payload structure and field bounds', function () {
             'local_progress.0.last_reviewed_at',
         ]);
 });
+
+test('progress sync respects timezone cookie when determining whether synced review counts as today', function () {
+    // 2026-10-25 16:30:00 UTC = 2026-10-26 00:30:00 Asia/Taipei
+    $this->travelTo(now()->parse('2026-10-25 16:30:00', 'UTC'));
+
+    $level = Level::factory()->create();
+    $group = Group::factory()->create(['level_id' => $level->id, 'sequence' => 1]);
+
+    // User studied at 2026-10-25 15:00:00 UTC (2026-10-25 23:00:00 Asia/Taipei = yesterday in Taipei)
+    // Synced review was also performed at 2026-10-25 16:10:00 UTC (2026-10-26 00:10:00 Asia/Taipei = today in Taipei)
+    $user = User::factory()->create([
+        'current_streak' => 3,
+        'longest_streak' => 3,
+        'last_studied_date' => now()->parse('2026-10-25 15:00:00', 'UTC'),
+    ]);
+
+    $this->actingAs($user)
+        ->withUnencryptedCookie('timezone', 'Asia/Taipei')
+        ->from(route('dashboard'))
+        ->post(route('progress.sync'), [
+            'local_progress' => [
+                [
+                    'group_id' => $group->id,
+                    'level_id' => $level->id,
+                    'stage' => 1,
+                    'last_score' => 90,
+                    'last_reviewed_at' => now()->parse('2026-10-25 16:10:00', 'UTC')->toIso8601String(),
+                    'next_review_at' => now()->addHours(12)->toIso8601String(),
+                ],
+            ],
+        ])
+        ->assertRedirect(route('dashboard'));
+
+    $user->refresh();
+    expect($user->current_streak)->toBe(4)
+        ->and($user->longest_streak)->toBe(4)
+        ->and($user->last_studied_date?->utc()->toDateTimeString())->toBe('2026-10-25 16:30:00');
+});
+
+test('progress sync does not count a review from yesterday in user timezone even when it is today in UTC', function () {
+    // 2026-10-25 16:30:00 UTC = 2026-10-26 00:30:00 Asia/Taipei
+    $this->travelTo(now()->parse('2026-10-25 16:30:00', 'UTC'));
+
+    $level = Level::factory()->create();
+    $group = Group::factory()->create(['level_id' => $level->id, 'sequence' => 1]);
+
+    // Synced review at 2026-10-25 15:30:00 UTC = 2026-10-25 23:30:00 Asia/Taipei (yesterday in Taipei, today in UTC)
+    $lastStudied = now()->parse('2026-10-25 15:00:00', 'UTC');
+    $user = User::factory()->create([
+        'current_streak' => 3,
+        'longest_streak' => 5,
+        'last_studied_date' => $lastStudied,
+    ]);
+
+    $this->actingAs($user)
+        ->withUnencryptedCookie('timezone', 'Asia/Taipei')
+        ->from(route('dashboard'))
+        ->post(route('progress.sync'), [
+            'local_progress' => [
+                [
+                    'group_id' => $group->id,
+                    'level_id' => $level->id,
+                    'stage' => 1,
+                    'last_score' => 90,
+                    'last_reviewed_at' => now()->parse('2026-10-25 15:30:00', 'UTC')->toIso8601String(),
+                    'next_review_at' => now()->addHours(12)->toIso8601String(),
+                ],
+            ],
+        ])
+        ->assertRedirect(route('dashboard'));
+
+    $user->refresh();
+    expect($user->current_streak)->toBe(3)
+        ->and($user->longest_streak)->toBe(5)
+        ->and($user->last_studied_date?->utc()->toDateTimeString())->toBe('2026-10-25 15:00:00');
+});
+
+test('progress sync counts today check-in when client clock is slightly ahead across local midnight', function () {
+    // Server now: 2026-10-25 15:58:00 UTC = 2026-10-25 23:58:00 Asia/Taipei
+    $this->travelTo(now()->parse('2026-10-25 15:58:00', 'UTC'));
+
+    $level = Level::factory()->create();
+    $group = Group::factory()->create(['level_id' => $level->id, 'sequence' => 1]);
+
+    $user = User::factory()->create([
+        'current_streak' => 3,
+        'longest_streak' => 5,
+        'last_studied_date' => now()->parse('2026-10-24 14:00:00', 'UTC'), // 2026-10-24 22:00 Asia/Taipei (yesterday)
+    ]);
+
+    // Client clock is 3 minutes fast (within 5-min skew allowance): 2026-10-25 16:01 UTC = 2026-10-26 00:01 Taipei
+    $this->actingAs($user)
+        ->withUnencryptedCookie('timezone', 'Asia/Taipei')
+        ->from(route('dashboard'))
+        ->post(route('progress.sync'), [
+            'local_progress' => [
+                [
+                    'group_id' => $group->id,
+                    'level_id' => $level->id,
+                    'stage' => 1,
+                    'last_score' => 90,
+                    'last_reviewed_at' => now()->parse('2026-10-25 16:01:00', 'UTC')->toIso8601String(),
+                    'next_review_at' => now()->addHours(12)->toIso8601String(),
+                ],
+            ],
+        ])
+        ->assertRedirect(route('dashboard'));
+
+    $user->refresh();
+    expect($user->current_streak)->toBe(4)
+        ->and($user->longest_streak)->toBe(5)
+        ->and($user->last_studied_date?->utc()->toDateTimeString())->toBe('2026-10-25 15:58:00');
+});

@@ -260,3 +260,56 @@ test('action center provides ordered due reviews and next recommendation without
         ->missing('stats.action_center.upcoming_reviews')
     );
 });
+
+test('dashboard resets displayed current streak to zero when user missed a day while preserving longest', function () {
+    $this->travelTo(now()->parse('2026-10-26 10:00:00', 'UTC'));
+
+    $user = User::factory()->create([
+        'current_streak' => 6,
+        'longest_streak' => 12,
+        'last_studied_date' => now()->subDays(2),
+    ]);
+
+    $response = $this->actingAs($user)->get(route('dashboard'));
+
+    $response->assertOk();
+    $response->assertInertia(fn (Assert $page) => $page
+        ->component('dashboard/Page')
+        ->where('stats.kpis.streak.current', 0)
+        ->where('stats.kpis.streak.longest', 12)
+        ->where('stats.kpis.streak.is_checked_in_today', false)
+    );
+});
+
+test('dashboard evaluates daily streak at midnight according to timezone cookie and falls back to UTC on invalid cookie', function (string $cookieTimezone, int $expectedCurrent, bool $expectedCheckedInToday) {
+    // 2026-10-25 15:30:00 UTC:
+    // - UTC: 2026-10-25 15:30 (2026-10-25)
+    // - Asia/Taipei (UTC+8): 2026-10-25 23:30 (2026-10-25)
+    // - Asia/Tokyo (UTC+9): 2026-10-26 00:30 (2026-10-26)
+    $this->travelTo(now()->parse('2026-10-25 15:30:00', 'UTC'));
+
+    // Studied at 2026-10-24 14:30:00 UTC:
+    // - UTC: 2026-10-24 14:30 (yesterday -> alive, not checked in today)
+    // - Asia/Taipei: 2026-10-24 22:30 (yesterday -> alive, not checked in today)
+    // - Asia/Tokyo: 2026-10-24 23:30 (2 days before 2026-10-26 -> expired -> 0)
+    $user = User::factory()->create([
+        'current_streak' => 5,
+        'longest_streak' => 9,
+        'last_studied_date' => now()->parse('2026-10-24 14:30:00', 'UTC'),
+    ]);
+
+    $response = $this->actingAs($user)
+        ->withUnencryptedCookie('timezone', $cookieTimezone)
+        ->get(route('dashboard'));
+
+    $response->assertOk();
+    $response->assertInertia(fn (Assert $page) => $page
+        ->where('stats.kpis.streak.current', $expectedCurrent)
+        ->where('stats.kpis.streak.longest', 9)
+        ->where('stats.kpis.streak.is_checked_in_today', $expectedCheckedInToday)
+    );
+})->with([
+    'Asia/Taipei' => ['Asia/Taipei', 5, false],
+    'Asia/Tokyo' => ['Asia/Tokyo', 0, false],
+    'invalid falls back to UTC' => ['Mars/Olympus_Mons', 5, false],
+]);

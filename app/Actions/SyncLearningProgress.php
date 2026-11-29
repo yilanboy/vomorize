@@ -14,6 +14,10 @@ use Illuminate\Support\Facades\DB;
 
 readonly class SyncLearningProgress
 {
+    public function __construct(
+        private readonly RecordTodayCheckIn $recordTodayCheckIn,
+    ) {}
+
     /**
      * @param  array<int, array{
      *     group_id: int,
@@ -24,9 +28,13 @@ readonly class SyncLearningProgress
      *     next_review_at?: string|null,
      * }>  $localProgress
      */
-    public function handle(User $user, array $localProgress): int
-    {
-        return DB::transaction(function () use ($user, $localProgress): int {
+    public function handle(
+        User $user,
+        array $localProgress,
+        string $timezone = 'UTC',
+        ?CarbonInterface $now = null,
+    ): int {
+        return DB::transaction(function () use ($user, $localProgress, $timezone, $now): int {
             $groupIds = array_column($localProgress, 'group_id');
 
             /** @var array<int, int> $groupLevels */
@@ -43,8 +51,10 @@ readonly class SyncLearningProgress
 
             $syncedCount = 0;
             $hasStudiedToday = false;
-            $now = now();
-            $maxAllowedReviewedAt = $now->copy()->addMinutes(5);
+            $tz = ResolveRequestTimezone::normalize($timezone);
+            $nowUtc = ($now ?? now())->toImmutable()->utc();
+            $todayDate = $nowUtc->setTimezone($tz)->toDateString();
+            $maxAllowedReviewedAt = $nowUtc->addMinutes(5);
 
             foreach ($localProgress as $item) {
                 $groupId = (int) $item['group_id'];
@@ -55,17 +65,17 @@ readonly class SyncLearningProgress
                 $levelId = (int) $groupLevels[$groupId];
                 $localStage = (int) $item['stage'];
                 $lastScore = (int) $item['last_score'];
-                $lastReviewedAt = Carbon::parse($item['last_reviewed_at']);
+                $lastReviewedAt = Carbon::parse($item['last_reviewed_at'])->toImmutable()->utc();
                 if ($lastReviewedAt->greaterThan($maxAllowedReviewedAt)) {
-                    $lastReviewedAt = $now->copy();
+                    $lastReviewedAt = $nowUtc;
                 }
 
-                if ($lastReviewedAt->isToday()) {
+                if ($lastReviewedAt->setTimezone($tz)->toDateString() >= $todayDate) {
                     $hasStudiedToday = true;
                 }
 
                 $nextReviewAt = isset($item['next_review_at'])
-                    ? Carbon::parse($item['next_review_at'])
+                    ? Carbon::parse($item['next_review_at'])->toImmutable()->utc()
                     : null;
 
                 /** @var LearningProgress|null $remote */
@@ -100,27 +110,10 @@ readonly class SyncLearningProgress
             }
 
             if ($hasStudiedToday) {
-                $this->recordTodayCheckIn($user, $now);
+                $this->recordTodayCheckIn->handle($user, $nowUtc, $tz);
             }
 
             return $syncedCount;
         });
-    }
-
-    private function recordTodayCheckIn(User $user, CarbonInterface $now): void
-    {
-        if ($user->last_studied_date !== null && $user->last_studied_date->isToday()) {
-            return;
-        }
-
-        $newCurrentStreak = ($user->last_studied_date !== null && $user->last_studied_date->isYesterday())
-            ? $user->current_streak + 1
-            : 1;
-
-        $user->update([
-            'current_streak' => $newCurrentStreak,
-            'longest_streak' => max($user->longest_streak, $newCurrentStreak),
-            'last_studied_date' => $now,
-        ]);
     }
 }
