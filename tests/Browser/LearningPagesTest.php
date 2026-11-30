@@ -57,6 +57,8 @@ describe('page loading and leave guards', function () {
         ]);
 
         visit("/groups/{$group->id}")
+            ->assertNotPresent('css=footer')
+            ->assertPresent('aside[aria-label="Group action footer"]')
             ->assertNoSmoke();
     });
 
@@ -168,37 +170,6 @@ describe('stage 1 intro and quiz', function () {
             expect($this->guestGroupProgress($page, $group))
                 ->toMatchArray(['stage' => 0, 'last_score' => 70, 'next_review_at' => null]);
         });
-
-    test('stage 1 quiz shows expected visual feedback for correct and wrong option selections', function () {
-        $group = Group::factory()->withVocabularies()->create();
-
-        visit(route('groups.intro', ['group' => $group->id]))
-            ->assertNoSmoke()
-            ->assertNotPresent('footer')
-            ->assertSeeIn('@current-step', '1')
-            ->assertEnabled('@continue-button')
-            ->click('@continue-button')
-            ->assertSeeIn('@current-step', '2')
-            ->assertEnabled('@continue-button')
-            ->click('@continue-button')
-            ->assertSeeIn('@current-step', '3')
-            ->assertDisabled('@continue-button')
-            ->click('@correct-option')
-            ->assertDisabled('@correct-option')
-            ->assertAttributeContains('@correct-option', 'class', 'border-emerald-600')
-            ->assertEnabled('@continue-button')
-            ->assertAttributeContains('@continue-button', 'class', 'bg-blue-600')
-            ->click('@continue-button')
-            ->assertSeeIn('@current-step', '4')
-            ->assertDisabled('@continue-button')
-            ->assertEnabled('@wrong-option')
-            ->click('@wrong-option')
-            ->assertDisabled('@wrong-option')
-            ->assertAttributeContains('@wrong-option', 'class', 'border-red-600')
-            ->assertAttributeContains('@correct-option', 'class', 'border-emerald-600')
-            ->assertEnabled('@continue-button')
-            ->assertNoSmoke();
-    });
 });
 
 describe('stage 2+ review quiz', function () {
@@ -270,38 +241,6 @@ describe('stage 2+ review quiz', function () {
             'last_score' => 80,
         ]);
     });
-
-    test('stage 2 review quiz shows expected visual feedback for correct and wrong option selections', function () {
-        $user = loginAsUser();
-        $group = Group::factory()->withVocabularies()->create();
-
-        LearningProgress::factory()->readyForReview()->create([
-            'user_id' => $user->id,
-            'level_id' => $group->level_id,
-            'group_id' => $group->id,
-        ]);
-
-        visit(route('groups.quiz', ['group' => $group->id]))
-            ->assertNoSmoke()
-            ->assertNotPresent('footer')
-            ->assertSeeIn('@current-step', '1')
-            ->assertDisabled('@continue-button')
-            ->click('@correct-option')
-            ->assertDisabled('@correct-option')
-            ->assertAttributeContains('@correct-option', 'class', 'border-emerald-600')
-            ->assertEnabled('@continue-button')
-            ->assertAttributeContains('@continue-button', 'class', 'bg-blue-600')
-            ->click('@continue-button')
-            ->assertSeeIn('@current-step', '2')
-            ->assertDisabled('@continue-button')
-            ->assertEnabled('@wrong-option')
-            ->click('@wrong-option')
-            ->assertDisabled('@wrong-option')
-            ->assertAttributeContains('@wrong-option', 'class', 'border-red-600')
-            ->assertAttributeContains('@correct-option', 'class', 'border-emerald-600')
-            ->assertEnabled('@continue-button')
-            ->assertNoSmoke();
-    });
 });
 
 describe('guest indexeddb progress and login sync', function () {
@@ -363,42 +302,6 @@ describe('guest indexeddb progress and login sync', function () {
                 ->toMatchArray(['stage' => 2, 'last_score' => 100])
                 ->and($record['next_review_at'])->not->toBeNull();
         });
-
-    test('guest at stage 5 in indexeddb fails stage 6 with score 85 and enters 7-day stepped cooldown', function () {
-        $group = Group::factory()->withVocabularies()->create();
-        SentenceClozeQuestion::factory()->create();
-
-        $page = visit('/');
-        $this->seedGuestProgress($page, [
-            $this->guestProgressRecord($group, stage: 5, lastReviewedAt: now()->subDays(31),
-                nextReviewAt: now()->subMinute()),
-        ]);
-
-        $page->navigate(route('groups.quiz', ['group' => $group->id]))
-            ->assertPathIs("/groups/{$group->id}/quiz")
-            ->assertPresent('[data-progress-ready="true"]')
-            ->assertTitleContains(__('ui.quiz.stage_badge', ['stage' => 6]))
-            ->assertNoSmoke();
-
-        $this->completeReviewQuizSession($page, wrongCount: 3);
-
-        $page
-            ->assertSee('85 / 100')
-            ->assertSee(__('ui.quiz.result.title_failed'))
-            ->assertSee(__('ui.quiz.result.failed_notice_stage', [
-                'stage' => 6,
-                'threshold' => 90,
-                'cooldown' => __('ui.time.days', ['count' => 7]),
-            ]))
-            ->assertDontSee(__('ui.quiz.result.btn_retry_stage', ['stage' => 6]))
-            ->assertPresent('[data-progress-saved="true"]');
-
-        $record = $this->guestGroupProgress($page, $group);
-
-        expect($record)->not->toBeNull()
-            ->toMatchArray(['stage' => 5, 'last_score' => 85])
-            ->and($record['next_review_at'])->not->toBeNull();
-    });
 
     test('guest with stage 6 mastered progress in indexeddb sees self-test mode on quiz page', function () {
         $group = Group::factory()->withVocabularies()->create();

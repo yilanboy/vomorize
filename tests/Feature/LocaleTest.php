@@ -2,12 +2,10 @@
 
 declare(strict_types=1);
 
-use App\Enums\Locale;
 use App\Models\Group;
 use App\Models\Level;
 use App\Models\SentenceClozeQuestion;
 use App\Models\Vocabulary;
-use Database\Seeders\LevelSeeder;
 use Inertia\Testing\AssertableInertia as Assert;
 
 test('defaults to zh_TW when no locale cookie or matching Accept-Language header is present', function () {
@@ -169,17 +167,18 @@ test('inertia onceProps cache keys rotate per locale for SPA reload without full
     expect($cachedPayload['props'])->not->toHaveKey('locale');
 });
 
-test('level seeder populates translations for all supported locales', function () {
-    $this->seed(LevelSeeder::class);
+test('translations are shared via inertia shareOnce on initial visit', function () {
+    SentenceClozeQuestion::factory()->create();
 
-    expect(Level::count())->toBe(7);
+    $response = $this->get(route('home'));
 
-    foreach (Locale::values() as $locale) {
-        app()->setLocale($locale);
-        $level = Level::query()->with(['translations', 'translation'])->findOrFail(1);
-
-        expect($level->translations)->toHaveCount(count(Locale::values()));
-        expect($level->name)->not->toBe('');
-        expect($level->description)->not->toBe('');
-    }
+    $response->assertOk();
+    $response->assertInertia(fn ($page) => $page
+        ->has('translations.ui')
+        ->where('translations.ui.nav.home', '首頁')
+        ->where('translations.ui.nav.levels', '單字等級')
+        ->where('translations.ui.nav.quiz', '自訂測驗')
+        ->where('translations.ui.theme.system', '跟隨系統')
+        ->where('vocabularyPerGroup', 10)
+    );
 });

@@ -11,10 +11,10 @@ trait PlaysCustomQuizzes
 {
     protected function playCustomQuiz(
         AwaitableWebpage|PendingAwaitablePage $page,
-        int $questionCount,
+        int $questionCount = 20,
         int $wrongCount = 0,
     ): void {
-        $correctTarget = 20 - $wrongCount;
+        $correctTarget = $questionCount - $wrongCount;
 
         for ($count = 1; $count <= $questionCount; $count++) {
             $selector = $count <= $correctTarget ? '@correct-option' : '@wrong-option';

@@ -139,38 +139,6 @@ test('group detail page calculates learning status for authenticated user correc
     );
 });
 
-test('group detail page shares ui translation keys for group_detail', function () {
-    $level = Level::factory()->create();
-    $group = Group::factory()->create(['level_id' => $level->id]);
-
-    $response = $this->get(route('groups.show', $group));
-
-    $response->assertOk();
-    $response->assertInertia(fn (Assert $page) => $page
-        ->has('translations.ui.group_detail.title')
-        ->has('translations.ui.group_detail.breadcrumb_levels')
-        ->has('translations.ui.group_detail.breadcrumb_level')
-        ->has('translations.ui.group_detail.breadcrumb_group')
-        ->has('translations.ui.group_detail.status.ready')
-        ->has('translations.ui.group_detail.status.cooldown')
-        ->has('translations.ui.group_detail.status.not_started')
-        ->has('translations.ui.group_detail.status.completed')
-        ->has('translations.ui.group_detail.play_word_audio')
-        ->has('translations.ui.group_detail.play_sentence_audio')
-        ->has('translations.ui.group_detail.sticky_bar.summary')
-        ->has('translations.ui.group_detail.sticky_bar.start_stage_1')
-        ->has('translations.ui.group_detail.sticky_bar.start_review')
-        ->has('translations.ui.group_detail.sticky_bar.cooldown')
-        ->has('translations.ui.group_detail.sticky_bar.mastered')
-        ->has('translations.ui.group_detail.prev_group')
-        ->has('translations.ui.group_detail.next_group')
-        ->has('translations.ui.time.days')
-        ->has('translations.ui.time.hours')
-        ->has('translations.ui.time.minutes')
-        ->has('translations.ui.time.seconds')
-    );
-});
-
 test('group detail page includes prev and next group IDs when adjacent groups exist', function () {
     $level = Level::factory()->create();
     $group1 = Group::factory()->create(['level_id' => $level->id, 'sequence' => 1]);

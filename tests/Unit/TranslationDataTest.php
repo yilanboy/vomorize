@@ -75,3 +75,51 @@ test('all supported locales have complete non-empty vocabulary translations matc
 
     expect($expectedCoreVocabIds)->toHaveCount(7000);
 });
+
+test('all supported locales have identical non-empty ui translation keys', function () {
+    $langDir = dirname(__DIR__, 2).'/lang';
+
+    $flatten = function (array $items, string $prefix = '') use (&$flatten): array {
+        $result = [];
+
+        foreach ($items as $key => $value) {
+            $path = $prefix === '' ? (string) $key : "{$prefix}.{$key}";
+
+            if (is_array($value)) {
+                $result = array_merge($result, $flatten($value, $path));
+            } else {
+                $result[$path] = $value;
+            }
+        }
+
+        return $result;
+    };
+
+    $defaultLocale = Locale::default()->value;
+    $keysByLocale = [];
+
+    foreach (Locale::values() as $locale) {
+        $file = "{$langDir}/{$locale}/ui.php";
+        expect(file_exists($file))->toBeTrue();
+
+        /** @var array<string, mixed> $translations */
+        $translations = require $file;
+        $flattened = $flatten($translations);
+
+        foreach ($flattened as $key => $value) {
+            expect($value)->toBeString("{$locale}: {$key}")
+                ->and(trim($value))->not->toBeEmpty("{$locale}: {$key}");
+        }
+
+        $keys = array_keys($flattened);
+        sort($keys);
+        $keysByLocale[$locale] = $keys;
+    }
+
+    $expectedKeys = $keysByLocale[$defaultLocale];
+    expect($expectedKeys)->not->toBeEmpty();
+
+    foreach (Locale::values() as $locale) {
+        expect($keysByLocale[$locale])->toBe($expectedKeys);
+    }
+});
