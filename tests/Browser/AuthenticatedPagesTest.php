@@ -134,3 +134,35 @@ test('mobile nav sheet hides home link and shows dashboard for authenticated use
         ->assertSeeIn('@mobile-nav-sheet', __('ui.nav.custom_quiz'))
         ->assertDontSeeIn('@mobile-nav-sheet', __('ui.nav.home'));
 });
+
+test('email verification page loads without javascript errors', function () {
+    $user = User::factory()->unverified()->create();
+
+    $this->actingAs($user);
+
+    visit('/email/verify')
+        ->assertNoSmoke();
+});
+
+test('appearance settings switches between dark, light, and system themes', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user);
+
+    $page = visit('/settings/appearance');
+
+    $page
+        ->assertNoSmoke()
+        ->click('[role="radio"]:has-text("深色模式")')
+        ->assertScript("document.documentElement.classList.contains('dark')", true)
+        ->assertScript("localStorage.getItem('appearance')", 'dark')
+        ->assertScript("document.cookie.includes('appearance=dark')", true)
+        ->click('[role="radio"]:has-text("淺色模式")')
+        ->assertScript("document.documentElement.classList.contains('dark')", false)
+        ->assertScript("localStorage.getItem('appearance')", 'light')
+        ->assertScript("document.cookie.includes('appearance=light')", true)
+        ->click('[role="radio"]:has-text("跟隨系統")')
+        ->assertScript("localStorage.getItem('appearance')", 'system')
+        ->assertScript("document.cookie.includes('appearance=system')", true)
+        ->assertNoSmoke();
+});

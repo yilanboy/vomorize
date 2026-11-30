@@ -83,7 +83,7 @@ readonly class SyncLearningProgress
                 $remote = $existingProgress->get($groupId);
 
                 if ($remote === null) {
-                    $user->learningProgress()->create([
+                    $created = $user->learningProgress()->create([
                         'level_id' => $levelId,
                         'group_id' => $groupId,
                         'stage' => $localStage,
@@ -92,6 +92,7 @@ readonly class SyncLearningProgress
                         'next_review_at' => $nextReviewAt,
                     ]);
 
+                    $existingProgress->put($groupId, $created);
                     $syncedCount++;
 
                     continue;

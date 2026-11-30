@@ -407,3 +407,79 @@ test('progress sync counts today check-in when client clock is slightly ahead ac
         ->and($user->longest_streak)->toBe(5)
         ->and($user->last_studied_date?->utc()->toDateTimeString())->toBe('2026-10-25 15:58:00');
 });
+
+test('handles duplicate group_id entries in the same sync payload without unique constraint error', function () {
+    $user = User::factory()->create();
+    $level = Level::factory()->create();
+    $group1 = Group::factory()->create(['level_id' => $level->id, 'sequence' => 1]);
+    $group2 = Group::factory()->create(['level_id' => $level->id, 'sequence' => 2]);
+
+    $reviewedAt = now()->subHour()->startOfSecond();
+
+    $response = $this->actingAs($user)
+        ->from(route('dashboard'))
+        ->post(route('progress.sync'), [
+            'local_progress' => [
+                [
+                    'group_id' => $group1->id,
+                    'level_id' => $level->id,
+                    'stage' => 1,
+                    'last_score' => 80,
+                    'last_reviewed_at' => $reviewedAt->toIso8601String(),
+                    'next_review_at' => $reviewedAt->copy()->addDay()->toIso8601String(),
+                ],
+                [
+                    'group_id' => $group1->id,
+                    'level_id' => $level->id,
+                    'stage' => 3,
+                    'last_score' => 95,
+                    'last_reviewed_at' => $reviewedAt->toIso8601String(),
+                    'next_review_at' => $reviewedAt->copy()->addDays(7)->toIso8601String(),
+                ],
+                [
+                    'group_id' => $group2->id,
+                    'level_id' => $level->id,
+                    'stage' => 3,
+                    'last_score' => 90,
+                    'last_reviewed_at' => $reviewedAt->toIso8601String(),
+                    'next_review_at' => $reviewedAt->copy()->addDays(7)->toIso8601String(),
+                ],
+                [
+                    'group_id' => $group2->id,
+                    'level_id' => $level->id,
+                    'stage' => 1,
+                    'last_score' => 85,
+                    'last_reviewed_at' => $reviewedAt->toIso8601String(),
+                    'next_review_at' => $reviewedAt->copy()->addDay()->toIso8601String(),
+                ],
+            ],
+        ]);
+
+    $response->assertRedirect(route('dashboard'));
+
+    expect($user->learningProgress()->count())->toBe(2)
+        ->and($user->learningProgress()->where('group_id', $group1->id)->first()?->stage)->toBe(3)
+        ->and($user->learningProgress()->where('group_id', $group1->id)->first()?->last_score)->toBe(95)
+        ->and($user->learningProgress()->where('group_id', $group2->id)->first()?->stage)->toBe(3)
+        ->and($user->learningProgress()->where('group_id', $group2->id)->first()?->last_score)->toBe(90);
+});
+
+test('rejects sync payload exceeding maximum of 700 records', function () {
+    $user = User::factory()->create();
+    $level = Level::factory()->create();
+    $group = Group::factory()->create(['level_id' => $level->id, 'sequence' => 1]);
+
+    $payload = array_fill(0, 701, [
+        'group_id' => $group->id,
+        'level_id' => $level->id,
+        'stage' => 1,
+        'last_score' => 90,
+        'last_reviewed_at' => now()->toIso8601String(),
+        'next_review_at' => null,
+    ]);
+
+    $this->actingAs($user)
+        ->postJson(route('progress.sync'), ['local_progress' => $payload])
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['local_progress']);
+});

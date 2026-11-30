@@ -85,3 +85,39 @@ test('correct password must be provided to delete account', function () {
 
     expect($user->fresh())->not->toBeNull();
 });
+
+test('settings root redirects authenticated user to profile settings', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->get('/settings')
+        ->assertRedirect('/settings/profile');
+});
+
+test('guests cannot access or modify profile settings', function () {
+    $this->get('/settings')->assertRedirect(route('login'));
+    $this->get(route('profile.edit'))->assertRedirect(route('login'));
+    $this->patch(route('profile.update'), [
+        'name' => 'Guest',
+        'email' => 'guest@example.com',
+    ])->assertRedirect(route('login'));
+    $this->delete(route('profile.destroy'), [
+        'password' => 'password',
+    ])->assertRedirect(route('login'));
+});
+
+test('appearance middleware shares system by default and dark class when appearance cookie is dark', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->get(route('appearance.edit'))
+        ->assertOk()
+        ->assertViewHas('appearance', 'system');
+
+    $this->actingAs($user)
+        ->withUnencryptedCookie('appearance', 'dark')
+        ->get(route('appearance.edit'))
+        ->assertOk()
+        ->assertViewHas('appearance', 'dark')
+        ->assertSee('class="dark"', false);
+});

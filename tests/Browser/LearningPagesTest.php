@@ -374,3 +374,55 @@ describe('guest indexeddb progress and login sync', function () {
             $this->assertDatabaseCount('learning_progress', 0);
         });
 });
+
+test('disable listening dialog converts audio questions into text fallback questions', function () {
+    $user = loginAsUser();
+    $group = Group::factory()->withVocabularies()->create();
+
+    LearningProgress::factory()->readyForReview()->create([
+        'user_id' => $user->id,
+        'level_id' => $group->level_id,
+        'group_id' => $group->id,
+    ]);
+
+    $page = visit(route('groups.quiz', ['group' => $group->id]));
+    $page->assertNoSmoke();
+
+    $audioLabelJson = json_encode(__('ui.quiz.question_types.audio_to_definition'), JSON_THROW_ON_ERROR);
+    $foundAudio = false;
+
+    for ($step = 1; $step <= 20; $step++) {
+        $page->assertSeeIn('@current-step', (string) $step);
+
+        $hasAudio = (bool) $page->script("document.body.innerText.includes({$audioLabelJson})");
+
+        if ($hasAudio) {
+            $foundAudio = true;
+
+            $page
+                ->click('@disable-listening-button')
+                ->assertSee(__('ui.quiz.disable_listening_dialog.title'))
+                ->click(__('ui.quiz.disable_listening_dialog.cancel'))
+                ->assertDontSee(__('ui.quiz.disable_listening_dialog.title'))
+                ->assertSee(__('ui.quiz.question_types.audio_to_definition'))
+                ->click('@disable-listening-button')
+                ->assertSee(__('ui.quiz.disable_listening_dialog.title'))
+                ->click(__('ui.quiz.disable_listening_dialog.confirm'))
+                ->assertDisabled('@disable-listening-button')
+                ->assertDontSee(__('ui.quiz.question_types.audio_to_definition'))
+                ->click('@correct-option')
+                ->assertEnabled('@continue-button')
+                ->click('@continue-button')
+                ->assertNoSmoke();
+
+            break;
+        }
+
+        $page
+            ->click('@correct-option')
+            ->assertEnabled('@continue-button')
+            ->click('@continue-button');
+    }
+
+    expect($foundAudio)->toBeTrue();
+});

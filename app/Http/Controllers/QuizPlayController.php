@@ -13,6 +13,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
+use InvalidArgumentException;
 
 class QuizPlayController extends Controller
 {
@@ -44,8 +45,14 @@ class QuizPlayController extends Controller
             return to_route('quiz.index');
         }
 
+        try {
+            $session = $generateCustomQuizSession->handle($questionCount, $user, $availableGroupIds, $quizMode);
+        } catch (InvalidArgumentException) {
+            return to_route('quiz.index');
+        }
+
         return Inertia::render('quiz/play/Page', [
-            'session' => fn () => $generateCustomQuizSession->handle($questionCount, $user, $availableGroupIds, $quizMode),
+            'session' => $session,
             'questionCount' => $questionCount,
             'quizMode' => $quizMode,
         ]);

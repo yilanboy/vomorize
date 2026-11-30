@@ -104,3 +104,48 @@ test('correct password must be provided to update password', function () {
         ->assertSessionHasErrors('current_password')
         ->assertRedirect(route('security.edit'));
 });
+
+test('guests cannot access security, password update, or appearance settings', function () {
+    $this->get(route('security.edit'))->assertRedirect(route('login'));
+
+    $this->put(route('user-password.update'), [
+        'current_password' => 'password',
+        'password' => 'new-password',
+        'password_confirmation' => 'new-password',
+    ])->assertRedirect(route('login'));
+
+    $this->get(route('appearance.edit'))->assertRedirect(route('login'));
+});
+
+test('password update endpoint is rate limited after 6 requests per minute', function () {
+    $user = User::factory()->create();
+
+    for ($attempt = 0; $attempt < 6; $attempt++) {
+        $this->actingAs($user)
+            ->from(route('security.edit'))
+            ->put(route('user-password.update'), [
+                'current_password' => 'wrong-password',
+                'password' => 'new-password',
+                'password_confirmation' => 'new-password',
+            ])
+            ->assertRedirect(route('security.edit'));
+    }
+
+    $this->actingAs($user)
+        ->from(route('security.edit'))
+        ->put(route('user-password.update'), [
+            'current_password' => 'wrong-password',
+            'password' => 'new-password',
+            'password_confirmation' => 'new-password',
+        ])
+        ->assertTooManyRequests();
+});
+
+test('passkey well-known endpoint returns enroll and manage security urls', function () {
+    $this->get(route('well-known.passkeys'))
+        ->assertOk()
+        ->assertExactJson([
+            'enroll' => route('security.edit'),
+            'manage' => route('security.edit'),
+        ]);
+});

@@ -5,6 +5,10 @@ declare(strict_types=1);
 use App\Models\Group;
 use App\Models\Level;
 use App\Models\SentenceClozeQuestion;
+use App\Models\User;
+use Tests\Browser\Concerns\InteractsWithGuestProgress;
+
+uses(InteractsWithGuestProgress::class);
 
 test('public pages load without javascript errors', function (string $url) {
     SentenceClozeQuestion::factory()->create();
@@ -72,5 +76,65 @@ test('landing page hero workbench switches across real intro, cloze, and spellin
         ->assertVisible('[data-test="sentence-cloze-reveal"]')
         ->click('[data-test="hero-workbench"] [role="tab"]:has-text("'.__('ui.welcome.hero.modes.spelling').'")')
         ->assertSeeIn('@hero-workbench-card', __('ui.quiz.spelling.badge'))
+        ->assertNoSmoke();
+});
+
+test('level detail page loads guest indexeddb progress and filters groups by status', function () {
+    $level = Level::factory()
+        ->withTranslation('zh_TW', '基礎入門')
+        ->create();
+    $groups = Group::factory()->count(4)->sequence(
+        ['level_id' => $level->id, 'sequence' => 1],
+        ['level_id' => $level->id, 'sequence' => 2],
+        ['level_id' => $level->id, 'sequence' => 3],
+        ['level_id' => $level->id, 'sequence' => 4],
+    )->create();
+    SentenceClozeQuestion::factory()->create();
+
+    $page = visit('/');
+    $this->seedGuestProgress($page, [
+        $this->guestProgressRecord($groups[0], stage: 6),
+        $this->guestProgressRecord($groups[1], stage: 2, nextReviewAt: now()->subHour()),
+        $this->guestProgressRecord($groups[2], stage: 1, nextReviewAt: now()->addHours(6)),
+    ]);
+
+    $allLabel = __('ui.level_detail.filters.all', ['count' => 4]);
+    $readyLabel = __('ui.level_detail.filters.ready', ['count' => 1]);
+    $cooldownLabel = __('ui.level_detail.filters.cooldown', ['count' => 1]);
+    $notStartedLabel = __('ui.level_detail.filters.not_started', ['count' => 1]);
+    $completedLabel = __('ui.level_detail.filters.completed', ['count' => 1]);
+
+    $page->navigate(route('levels.show', $level))
+        ->assertNoSmoke()
+        ->assertSee($allLabel)
+        ->assertSee($readyLabel)
+        ->assertSee($cooldownLabel)
+        ->assertSee($notStartedLabel)
+        ->assertSee($completedLabel)
+        ->assertSee('25%')
+        ->click("[role=\"tab\"]:has-text(\"{$completedLabel}\")")
+        ->assertAriaAttribute("[role=\"tab\"]:has-text(\"{$completedLabel}\")", 'selected', 'true')
+        ->assertPresent("a[href$=\"/groups/{$groups[0]->id}\"]")
+        ->assertMissing("a[href$=\"/groups/{$groups[3]->id}/intro\"]")
+        ->click("[role=\"tab\"]:has-text(\"{$readyLabel}\")")
+        ->assertPresent("a[href$=\"/groups/{$groups[1]->id}\"]")
+        ->assertMissing("a[href$=\"/groups/{$groups[0]->id}\"]")
+        ->click("[role=\"tab\"]:has-text(\"{$allLabel}\")")
+        ->assertPresent("a[href$=\"/groups/{$groups[0]->id}\"]")
+        ->assertPresent("a[href$=\"/groups/{$groups[3]->id}/intro\"]")
+        ->assertNoSmoke();
+});
+
+test('reset password page loads without javascript errors', function () {
+    visit('/reset-password/test-token?email=test@example.com')
+        ->assertNoSmoke();
+});
+
+test('two factor challenge page loads without javascript errors', function () {
+    $user = User::factory()->withTwoFactor()->create();
+
+    $this->withSession(['login.id' => $user->id]);
+
+    visit('/two-factor-challenge')
         ->assertNoSmoke();
 });
