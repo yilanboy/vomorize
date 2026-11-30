@@ -9,6 +9,10 @@ use Carbon\CarbonInterface;
 
 readonly class GetUserStreak
 {
+    public function __construct(
+        private NormalizeTimeZone $normalizeTimeZone,
+    ) {}
+
     /**
      * @return array{
      *     current: int,
@@ -18,7 +22,7 @@ readonly class GetUserStreak
      */
     public function handle(User $user, string $timezone = 'UTC', ?CarbonInterface $now = null): array
     {
-        $tz = ResolveRequestTimezone::normalize($timezone);
+        $tz = $this->normalizeTimeZone->handle($timezone);
         $nowLocal = ($now ?? now())->toImmutable()->setTimezone($tz);
         $lastStudiedDate = $user->last_studied_date
             ?->toImmutable()

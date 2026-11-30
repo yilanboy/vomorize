@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use App\Actions\ResolveRequestTimezone;
+use App\Actions\NormalizeTimeZone;
 use App\Actions\SyncLearningProgress;
 use App\Http\Requests\SyncLearningProgressRequest;
 use App\Models\User;
@@ -19,14 +19,14 @@ class ProgressSyncController extends Controller
     public function store(
         SyncLearningProgressRequest $request,
         SyncLearningProgress $syncLearningProgress,
-        ResolveRequestTimezone $resolveRequestTimezone,
+        NormalizeTimeZone $normalizeTimeZone,
     ): RedirectResponse {
         /** @var User $user */
         $user = $request->user();
 
         /** @var array<int, array{group_id: int, level_id?: int, stage: int, last_score: int, last_reviewed_at: string, next_review_at?: string|null}> $localProgress */
         $localProgress = $request->validated('local_progress');
-        $timezone = $resolveRequestTimezone->handle($request);
+        $timezone = $normalizeTimeZone->handle($request->cookie('timezone'));
 
         $syncedCount = $syncLearningProgress->handle($user, $localProgress, $timezone);
 

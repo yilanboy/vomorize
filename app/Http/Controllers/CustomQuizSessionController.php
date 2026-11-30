@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Actions\NormalizeTimeZone;
 use App\Actions\RecordTodayCheckIn;
 use App\Actions\ResolveAvailableQuizGroupIds;
-use App\Actions\ResolveRequestTimezone;
 use App\Enums\QuizMode;
 use App\Http\Requests\CustomQuizRequest;
 use App\Models\Group;
@@ -52,13 +52,13 @@ class CustomQuizSessionController extends Controller
     public function destroy(
         Request $request,
         RecordTodayCheckIn $recordTodayCheckIn,
-        ResolveRequestTimezone $resolveRequestTimezone,
+        NormalizeTimeZone $normalizeTimeZone,
     ): RedirectResponse {
         /** @var User|null $user */
         $user = $request->user();
 
         if ($user instanceof User) {
-            $timezone = $resolveRequestTimezone->handle($request);
+            $timezone = $normalizeTimeZone->handle($request->cookie('timezone'));
             $recordTodayCheckIn->handle($user, now(), $timezone);
         }
 

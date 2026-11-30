@@ -11,7 +11,7 @@ use Illuminate\Support\Collection;
 /**
  * @phpstan-import-type QuizQuestionPayload from GenerateCustomQuizSession
  */
-readonly class BuildQuizQuestion
+readonly class BuildStandardQuizQuestion
 {
     /**
      * Build a random standard multiple-choice question along with an optional non-audio fallback.
@@ -22,17 +22,17 @@ readonly class BuildQuizQuestion
      *     fallback_quiz: QuizQuestionPayload|null,
      * }
      */
-    public function handleStandard(Vocabulary $target, Collection $groupVocabularies): array
+    public function handle(Vocabulary $target, Collection $groupVocabularies): array
     {
         $standardQuizTypes = QuizType::coreTypes();
         $selectedType = $standardQuizTypes[random_int(0, count($standardQuizTypes) - 1)];
-        $quiz = $this->handle($target, $groupVocabularies, $selectedType);
+        $quiz = $this->buildQuestion($target, $groupVocabularies, $selectedType);
 
         $fallbackQuiz = null;
         if ($selectedType === QuizType::AudioToDefinition) {
             $nonAudioTypes = [QuizType::WordToDefinition, QuizType::DefinitionToWord];
             $fallbackType = $nonAudioTypes[random_int(0, 1)];
-            $fallbackQuiz = $this->handle($target, $groupVocabularies, $fallbackType);
+            $fallbackQuiz = $this->buildQuestion($target, $groupVocabularies, $fallbackType);
         }
 
         return [
@@ -47,7 +47,7 @@ readonly class BuildQuizQuestion
      * @param  Collection<int, Vocabulary>  $groupVocabularies
      * @return QuizQuestionPayload
      */
-    public function handle(Vocabulary $target, Collection $groupVocabularies, QuizType $type): array
+    private function buildQuestion(Vocabulary $target, Collection $groupVocabularies, QuizType $type): array
     {
         $distractors = $groupVocabularies
             ->filter(static fn (Vocabulary $v): bool => $v->id !== $target->id)

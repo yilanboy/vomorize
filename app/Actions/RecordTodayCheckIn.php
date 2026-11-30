@@ -9,13 +9,17 @@ use Carbon\CarbonInterface;
 
 readonly class RecordTodayCheckIn
 {
+    public function __construct(
+        private NormalizeTimeZone $normalizeTimeZone,
+    ) {}
+
     /**
      * Record daily study check-in and update consecutive streaks.
      */
     public function handle(User $user, ?CarbonInterface $now = null, string $timezone = 'UTC'): void
     {
         $nowUtc = ($now ?? now())->toImmutable()->utc();
-        $tz = ResolveRequestTimezone::normalize($timezone);
+        $tz = $this->normalizeTimeZone->handle($timezone);
         $nowLocal = $nowUtc->setTimezone($tz);
         $lastStudiedDate = $user->last_studied_date
             ?->toImmutable()

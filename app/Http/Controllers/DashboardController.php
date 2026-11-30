@@ -6,7 +6,7 @@ namespace App\Http\Controllers;
 
 use App\Actions\GetActionCenterQueue;
 use App\Actions\GetDashboardKpis;
-use App\Actions\ResolveRequestTimezone;
+use App\Actions\NormalizeTimeZone;
 use App\Models\LearningProgress;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
@@ -23,12 +23,12 @@ class DashboardController extends Controller
         Request $request,
         GetDashboardKpis $getDashboardKpis,
         GetActionCenterQueue $getActionCenterQueue,
-        ResolveRequestTimezone $resolveRequestTimezone,
+        NormalizeTimeZone $normalizeTimeZone,
     ): Response {
         /** @var User $user */
         $user = $request->user();
         $now = now();
-        $timezone = $resolveRequestTimezone->handle($request);
+        $timezone = $normalizeTimeZone->handle($request->cookie('timezone'));
 
         /** @var Collection<int, LearningProgress> $userProgress */
         $userProgress = $user->learningProgress()

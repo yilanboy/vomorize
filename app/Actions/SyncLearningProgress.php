@@ -15,7 +15,8 @@ use Illuminate\Support\Facades\DB;
 readonly class SyncLearningProgress
 {
     public function __construct(
-        private readonly RecordTodayCheckIn $recordTodayCheckIn,
+        private RecordTodayCheckIn $recordTodayCheckIn,
+        private NormalizeTimeZone $normalizeTimeZone,
     ) {}
 
     /**
@@ -51,7 +52,7 @@ readonly class SyncLearningProgress
 
             $syncedCount = 0;
             $hasStudiedToday = false;
-            $tz = ResolveRequestTimezone::normalize($timezone);
+            $tz = $this->normalizeTimeZone->handle($timezone);
             $nowUtc = ($now ?? now())->toImmutable()->utc();
             $todayDate = $nowUtc->setTimezone($tz)->toDateString();
             $maxAllowedReviewedAt = $nowUtc->addMinutes(5);

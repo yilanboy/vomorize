@@ -5,18 +5,10 @@ declare(strict_types=1);
 namespace App\Actions;
 
 use DateTimeZone;
-use Illuminate\Http\Request;
 
-readonly class ResolveRequestTimezone
+readonly class NormalizeTimeZone
 {
-    public function handle(Request $request): string
-    {
-        $timezone = $request->cookie('timezone');
-
-        return self::normalize(is_string($timezone) ? $timezone : null);
-    }
-
-    public static function normalize(?string $timezone): string
+    public function handle(mixed $timezone): string
     {
         if (
             is_string($timezone)

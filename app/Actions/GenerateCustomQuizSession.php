@@ -78,7 +78,7 @@ readonly class GenerateCustomQuizSession
 
     public function __construct(
         private ResolveAvailableQuizGroupIds $resolveAvailableQuizGroupIds,
-        private BuildQuizQuestion $buildQuizQuestion,
+        private BuildStandardQuizQuestion $buildStandardQuizQuestion,
         private BuildSentenceClozeQuestion $buildSentenceClozeQuestion,
         private BuildSpellingQuestion $buildSpellingQuestion,
     ) {}
@@ -221,7 +221,7 @@ readonly class GenerateCustomQuizSession
                 ),
                 'fallback_quiz' => null,
             ],
-            QuizMode::Standard => $this->buildQuizQuestion->handleStandard($target, $groupVocabularies),
+            QuizMode::Standard => $this->buildStandardQuizQuestion->handle($target, $groupVocabularies),
         };
 
         return [
