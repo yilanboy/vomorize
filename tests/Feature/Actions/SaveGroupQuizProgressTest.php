@@ -8,10 +8,6 @@ use App\Models\LearningProgress;
 use App\Models\Level;
 use App\Models\User;
 use Carbon\Carbon;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\TestCase;
-
-uses(TestCase::class, RefreshDatabase::class);
 
 test('passing stage 1 with score 80 or above advances stage to 1 with 24 hour cooldown', function () {
     Carbon::setTestNow('2026-10-25 10:00:00');

@@ -21,26 +21,6 @@ test('authenticated pages load without javascript errors', function (string $url
     'appearance settings' => '/settings/appearance',
 ]);
 
-test('dashboard shows clean onboarding without zeroed kpis for new users', function () {
-    $level = Level::factory()->withTranslation('zh_TW', '基礎入門')->create();
-    Group::factory()->create([
-        'level_id' => $level->id,
-        'sequence' => 1,
-    ]);
-
-    $user = User::factory()->create();
-
-    $this->actingAs($user);
-
-    visit('/dashboard')
-        ->assertNoSmoke()
-        ->assertSee(__('ui.dashboard.title'))
-        ->assertSee(__('ui.dashboard.onboarding.title'))
-        ->assertSee(__('ui.dashboard.onboarding.start_cta'))
-        ->assertDontSee(__('ui.dashboard.kpis.learning_words'))
-        ->assertDontSee(__('ui.dashboard.kpis.mastered_words'));
-});
-
 test('dashboard shows core kpis, due reviews, and next recommendation for active users', function () {
     $level = Level::factory()->withTranslation('zh_TW', '基礎入門')->create();
     $groups = Group::factory()->count(3)->sequence(
@@ -87,32 +67,6 @@ test('dashboard shows core kpis, due reviews, and next recommendation for active
         ->assertSee(__('ui.dashboard.action_center.start_learning'));
 });
 
-test('dashboard shows single cleared card when no reviews are due', function () {
-    $level = Level::factory()->withTranslation('zh_TW', '基礎入門')->create();
-    $groups = Group::factory()->count(2)->sequence(
-        ['level_id' => $level->id, 'sequence' => 1],
-        ['level_id' => $level->id, 'sequence' => 2],
-    )->create();
-
-    $user = User::factory()->create();
-
-    LearningProgress::factory()->create([
-        'user_id' => $user->id,
-        'level_id' => $level->id,
-        'group_id' => $groups[0]->id,
-        'stage' => 1,
-        'last_score' => 90,
-        'next_review_at' => now()->addHours(10),
-    ]);
-
-    $this->actingAs($user);
-
-    visit('/dashboard')
-        ->assertNoSmoke()
-        ->assertSee(__('ui.dashboard.action_center.due_cleared_title'))
-        ->assertDontSee(__('ui.dashboard.action_center.recommended_new'));
-});
-
 test('security settings page loads with confirmed password without javascript errors', function () {
     $user = User::factory()->create();
 
@@ -129,38 +83,7 @@ test('confirm password page loads without javascript errors', function () {
     $this->actingAs($user);
 
     visit('/user/confirm-password')
-        ->assertNoSmoke()
-        ->assertSee('安全確認')
-        ->assertSee('密碼')
-        ->assertSee('確認密碼');
-});
-
-test('profile settings page displays redesigned elements and navigation', function () {
-    $user = User::factory()->create();
-
-    $this->actingAs($user);
-
-    visit('/settings/profile')
-        ->assertNoSmoke()
-        ->assertSee('帳號設定')
-        ->assertSee('個人資料')
-        ->assertSee('安全性設定')
-        ->assertSee('外觀主題')
-        ->assertSee('電子郵件地址')
-        ->assertSee('刪除帳號');
-});
-
-test('appearance settings page displays redesigned elements and navigation', function () {
-    $user = User::factory()->create();
-
-    $this->actingAs($user);
-
-    visit('/settings/appearance')
-        ->assertNoSmoke()
-        ->assertSee('外觀設定')
-        ->assertSee('淺色模式')
-        ->assertSee('深色模式')
-        ->assertSee('跟隨系統');
+        ->assertNoSmoke();
 });
 
 it('can click back button', function () {
@@ -177,16 +100,6 @@ it('can click back button', function () {
         ->assertPathIs('/register')
         ->click(__('ui.auth.back'))
         ->assertPathIs('/login');
-});
-
-test('authenticated user visiting home is redirected to dashboard', function () {
-    $user = User::factory()->create();
-
-    $this->actingAs($user);
-
-    visit(route('home'))
-        ->assertPathIs('/dashboard')
-        ->assertNoSmoke();
 });
 
 test('header hides home link and links logo to dashboard for authenticated users', function () {

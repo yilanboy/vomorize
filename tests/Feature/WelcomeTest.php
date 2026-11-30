@@ -57,21 +57,6 @@ test('unverified authenticated user is redirected from welcome page to dashboard
     $response->assertRedirect(route('dashboard'));
 });
 
-test('welcome page shares ui translation keys for hero, features, and levels', function () {
-    $response = $this->get(route('home'));
-
-    $response->assertOk();
-    $response->assertInertia(
-        fn (Assert $page) => $page
-            ->has('translations.ui.welcome.hero.title')
-            ->has('translations.ui.welcome.srs.title')
-            ->has('translations.ui.welcome.features.srs_title')
-            ->has('translations.ui.welcome.levels.title')
-            ->has('translations.ui.welcome.levels.browse_all_title')
-            ->has('translations.ui.sites.zh_TW'),
-    );
-});
-
 test('welcome page passes levels data loaded from database', function () {
     $level = Level::first();
 

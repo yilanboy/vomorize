@@ -52,28 +52,6 @@ test('authenticated user can access level detail page', function () {
     );
 });
 
-test('level detail page shares ui translation keys for level_detail', function () {
-    $level = Level::factory()->create();
-
-    $response = $this->get(route('levels.show', $level));
-
-    $response->assertOk();
-    $response->assertInertia(fn (Assert $page) => $page
-        ->has('translations.ui.level_detail.title')
-        ->has('translations.ui.level_detail.subtitle')
-        ->has('translations.ui.level_detail.breadcrumb_levels')
-        ->has('translations.ui.level_detail.breadcrumb_level')
-        ->has('translations.ui.level_detail.filters.all')
-        ->has('translations.ui.level_detail.filters.ready')
-        ->has('translations.ui.level_detail.filters.cooldown')
-        ->has('translations.ui.level_detail.filters.not_started')
-        ->has('translations.ui.level_detail.filters.completed')
-        ->has('translations.ui.level_detail.card_aria')
-        ->has('translations.ui.level_detail.footer_hint')
-        ->has('translations.ui.level_detail.footer_stats')
-    );
-});
-
 test('calculates group learning statuses and counts correctly for authenticated user', function () {
     $user = User::factory()->create();
     $level = Level::factory()

@@ -8,10 +8,6 @@ use App\Models\Group;
 use App\Models\LearningProgress;
 use App\Models\Level;
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\TestCase;
-
-uses(TestCase::class, RefreshDatabase::class);
 
 test('returns counts and progress map for level groups', function () {
     $user = User::factory()->create();

@@ -5,10 +5,6 @@ declare(strict_types=1);
 use App\Actions\RecordTodayCheckIn;
 use App\Models\User;
 use Carbon\Carbon;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\TestCase;
-
-uses(TestCase::class, RefreshDatabase::class);
 
 afterEach(function () {
     Carbon::setTestNow();

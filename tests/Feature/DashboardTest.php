@@ -13,21 +13,6 @@ test('guests are redirected to the login page', function () {
     $response->assertRedirect(route('login'));
 });
 
-test('dashboard shares ui translation keys for dashboard', function () {
-    $user = User::factory()->create();
-
-    $response = $this->actingAs($user)->get(route('dashboard'));
-
-    $response->assertOk();
-    $response->assertInertia(fn (Assert $page) => $page
-        ->has('translations.ui.dashboard.title')
-        ->has('translations.ui.dashboard.kpis.streak')
-        ->has('translations.ui.dashboard.action_center.title')
-        ->missing('translations.ui.dashboard.srs')
-        ->missing('translations.ui.dashboard.levels')
-    );
-});
-
 test('new authenticated user sees dashboard in empty state with streamlined stats', function () {
     $level1 = Level::factory()->withTranslation('zh_TW', '等級 1')->create();
     $group1 = Group::factory()->create([

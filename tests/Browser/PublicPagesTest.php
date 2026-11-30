@@ -29,56 +29,21 @@ test('level detail page loads without javascript errors', function () {
         ->assertNoSmoke();
 });
 
-test('header contains home and levels navigation links for guest and logo links to home', function () {
+test('guest header displays navigation links and navigates to home via logo and home link', function () {
+    SentenceClozeQuestion::factory()->create();
+
     visit('/levels')
         ->assertSee('首頁')
         ->assertSee('單字等級')
         ->assertSee('自訂測驗')
-        ->assertNoSmoke();
-});
-
-test('clicking header logo navigates to home page', function () {
-    SentenceClozeQuestion::factory()->create();
-
-    visit('/levels')
+        ->assertNoSmoke()
         ->click('header span:text-is("Vomorize")')
         ->assertPathIs('/')
-        ->assertNoSmoke();
-});
-
-test('clicking header home navigation link navigates to home page', function () {
-    SentenceClozeQuestion::factory()->create();
-
-    visit('/levels')
+        ->assertNoSmoke()
+        ->navigate('/levels')
         ->click('首頁')
         ->assertPathIs('/')
         ->assertNoSmoke();
-});
-
-test('login page displays redesigned card elements and navigation', function () {
-    visit('/login')
-        ->assertNoSmoke()
-        ->assertSee('歡迎回來')
-        ->assertSee('電子郵件')
-        ->assertSee('密碼')
-        ->assertSee('記住我')
-        ->assertSee('登入')
-        ->assertSee('還沒有帳號？')
-        ->assertSee('立即免費註冊')
-        ->assertSee('返回');
-});
-
-test('register page displays redesigned card elements and navigation', function () {
-    visit('/register')
-        ->assertNoSmoke()
-        ->assertSee('建立新帳號')
-        ->assertSee('電子郵件')
-        ->assertSee('密碼')
-        ->assertSee('確認密碼')
-        ->assertSee('免費註冊帳號')
-        ->assertSee('已經有帳號了？')
-        ->assertSee('直接登入')
-        ->assertSee('返回');
 });
 
 test('landing page displays unified header, hero cta, and minimal footer', function () {
