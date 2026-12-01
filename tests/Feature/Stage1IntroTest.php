@@ -117,14 +117,40 @@ test('member can save quiz progress via inertia post and stays on intro for resu
         );
 });
 
-test('saving progress requires valid score between 0 and 100', function () {
+test('guests cannot save group quiz progress', function () {
+    $level = Level::factory()->create();
+    $group = Group::factory()->create(['level_id' => $level->id]);
+
+    $this->post(route('groups.progress.save', $group), ['score' => 90])
+        ->assertRedirect(route('login'));
+
+    $this->postJson(route('groups.progress.save', $group), ['score' => 90])
+        ->assertUnauthorized();
+});
+
+test('saving progress requires valid score between 0 and 100', function (mixed $invalidScore) {
     $user = User::factory()->create();
     $level = Level::factory()->create();
     $group = Group::factory()->create(['level_id' => $level->id]);
 
-    $response = $this->actingAs($user)->post(route('groups.progress.save', $group), [
-        'score' => 150,
-    ]);
+    $payload = $invalidScore === null ? [] : ['score' => $invalidScore];
+
+    $response = $this->actingAs($user)->post(route('groups.progress.save', $group), $payload);
 
     $response->assertSessionHasErrors(['score']);
+})->with([
+    'negative' => [-1],
+    'over max' => [101],
+    'missing' => [null],
+    'non-integer' => ['abc'],
+]);
+
+test('non-existent group returns 404 for intro, quiz, and progress save routes', function () {
+    $user = User::factory()->create();
+
+    $this->get('/groups/99999/intro')->assertNotFound();
+    $this->get('/groups/99999/quiz')->assertNotFound();
+    $this->actingAs($user)
+        ->post('/groups/99999/progress', ['score' => 80])
+        ->assertNotFound();
 });

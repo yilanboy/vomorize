@@ -87,7 +87,7 @@ test('member whose group is in cooldown accessing group review quiz is redirecte
 });
 
 test('member can progress through stages 2 to 6 and mark group as completed', function () {
-    Carbon::setTestNow('2026-10-25 08:00:00');
+    $this->travelTo('2026-10-25 08:00:00');
 
     $user = User::factory()->create();
     $level = Level::factory()->create();
@@ -132,7 +132,7 @@ test('member can progress through stages 2 to 6 and mark group as completed', fu
         expect($progress->stage)->toBe($expectedStage);
 
         // Advance time past cooldown
-        Carbon::setTestNow(now()->addHours($hours)->addMinute());
+        $this->travelTo(now()->addHours($hours)->addMinute());
     }
 
     // Now at Stage 5, ready for Stage 6 final review: fail with 85 (< 90) -> 7 day (168h) stepped cooldown
@@ -152,7 +152,7 @@ test('member can progress through stages 2 to 6 and mark group as completed', fu
         ->assertRedirect(route('groups.show', $group));
 
     // Advance past 7-day failure cooldown
-    Carbon::setTestNow(now()->addHours(168)->addMinute());
+    $this->travelTo(now()->addHours(168)->addMinute());
 
     // Pass Stage 6 with 95 (>= 90) -> group is marked completed!
     $this->actingAs($user)
@@ -191,7 +191,7 @@ test('member can progress through stages 2 to 6 and mark group as completed', fu
 });
 
 test('saving group progress records study check-in and updates user streak', function () {
-    Carbon::setTestNow('2026-10-25 10:00:00');
+    $this->travelTo('2026-10-25 10:00:00');
 
     $user = User::factory()->create([
         'current_streak' => 0,

@@ -32,8 +32,9 @@ trait PlaysCustomQuizzes
     protected function playSpellingQuiz(
         AwaitableWebpage|PendingAwaitablePage $page,
         int $questionCount,
+        int $startStep = 1,
     ): void {
-        for ($count = 1; $count <= $questionCount; $count++) {
+        for ($count = $startStep; $count <= $questionCount; $count++) {
             $page
                 ->assertSeeIn('@current-step', (string) $count)
                 ->assertDisabled('@continue-button');

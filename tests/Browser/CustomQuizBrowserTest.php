@@ -8,9 +8,13 @@ use App\Models\Level;
 use App\Models\SentenceClozeQuestion;
 use App\Models\User;
 use App\Models\Vocabulary;
+use Tests\Browser\Concerns\InteractsWithGuestProgress;
 use Tests\Browser\Concerns\PlaysCustomQuizzes;
 
-uses(PlaysCustomQuizzes::class);
+uses(
+    InteractsWithGuestProgress::class,
+    PlaysCustomQuizzes::class,
+);
 
 test('guest sees empty state on custom quiz page and navigates via cta and header link', function () {
     visit('/quiz')
@@ -364,4 +368,92 @@ test('custom quiz result summary matches partial correct count and lists wrong a
     $this->playCustomQuiz($page, 10, 3);
 
     $page->assertSee('70 / 100');
+});
+
+test('guest with passed group in indexeddb unlocks and completes custom quiz', function () {
+    $level = Level::factory()->create();
+    $group = Group::factory()->withVocabularies()->create(['level_id' => $level->id]);
+    SentenceClozeQuestion::factory()->create();
+
+    $page = visit('/');
+    $this->seedGuestProgress($page, [
+        $this->guestProgressRecord($group, stage: 1),
+    ]);
+
+    $page->navigate(route('quiz.index'))
+        ->assertNoSmoke()
+        ->assertSee('10 個單字')
+        ->click('@count-option-10')
+        ->click('@start-quiz-button')
+        ->assertPathIs('/quiz/play')
+        ->assertSee('1 / 10');
+
+    $this->playCustomQuiz($page, 10);
+
+    $page
+        ->assertSee('100 / 100')
+        ->assertNoSmoke();
+});
+
+test('spelling custom quiz supports backspace, clear, and wrong answer feedback', function () {
+    $user = User::factory()->create();
+    $level = Level::factory()->create();
+    $group = Group::factory()->create(['level_id' => $level->id]);
+
+    $words = ['planet', 'market', 'silver', 'garden', 'castle', 'forest', 'bridge', 'candle', 'danger', 'author'];
+    foreach ($words as $word) {
+        Vocabulary::factory()->create([
+            'level_id' => $level->id,
+            'group_id' => $group->id,
+            'word' => $word,
+        ]);
+    }
+
+    LearningProgress::factory()->create([
+        'user_id' => $user->id,
+        'level_id' => $level->id,
+        'group_id' => $group->id,
+        'stage' => 1,
+    ]);
+
+    loginAsUser($user);
+
+    $page = visit(route('quiz.index'));
+
+    $page
+        ->assertNoSmoke()
+        ->click('@count-option-10')
+        ->click('@mode-option-spelling')
+        ->click('@start-quiz-button')
+        ->assertPathIs('/quiz/play')
+        ->assertSeeIn('@current-step', '1')
+        ->assertDisabled('button:has-text("退格")')
+        ->assertDisabled('button:has-text("清除")')
+        ->click('@tile-1')
+        ->assertDisabled('@tile-1')
+        ->assertEnabled('button:has-text("退格")')
+        ->assertEnabled('button:has-text("清除")')
+        ->click('button:has-text("退格")')
+        ->assertEnabled('@tile-1')
+        ->assertDisabled('button:has-text("退格")')
+        ->click('@tile-1')
+        ->click('@tile-2')
+        ->click('button:has-text("清除")')
+        ->assertEnabled('@tile-1')
+        ->assertEnabled('@tile-2')
+        ->assertDisabled('button:has-text("清除")')
+        ->click('@tile-4')
+        ->click('@tile-3')
+        ->click('@tile-2')
+        ->click('@tile-1')
+        ->assertSee(__('ui.quiz.spelling.correct_answer'))
+        ->assertEnabled('@continue-button')
+        ->click('@continue-button');
+
+    $this->playSpellingQuiz($page, 10, startStep: 2);
+
+    $page
+        ->assertSee('90 / 100')
+        ->assertSee('本次錯誤單字回顧')
+        ->assertNoSmoke();
 });

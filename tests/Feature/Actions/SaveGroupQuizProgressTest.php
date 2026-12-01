@@ -10,7 +10,7 @@ use App\Models\User;
 use Carbon\Carbon;
 
 test('passing stage 1 with score 80 or above advances stage to 1 with 24 hour cooldown', function () {
-    Carbon::setTestNow('2026-10-25 10:00:00');
+    $this->travelTo('2026-10-25 10:00:00');
 
     $user = User::factory()->create();
     $level = Level::factory()->create();
@@ -28,7 +28,7 @@ test('passing stage 1 with score 80 or above advances stage to 1 with 24 hour co
 });
 
 test('failing stage 1 with score below 80 keeps stage at 0 with null cooldown', function () {
-    Carbon::setTestNow('2026-10-25 10:00:00');
+    $this->travelTo('2026-10-25 10:00:00');
 
     $user = User::factory()->create();
     $level = Level::factory()->create();
@@ -63,7 +63,7 @@ test('subsequent quiz updates existing learning progress record instead of creat
 });
 
 test('stages 2 through 5 advance with 72h, 168h, 336h, and 720h cooldowns at 80 threshold', function () {
-    Carbon::setTestNow('2026-10-25 10:00:00');
+    $this->travelTo('2026-10-25 10:00:00');
 
     $user = User::factory()->create();
     $level = Level::factory()->create();
@@ -86,26 +86,26 @@ test('stages 2 through 5 advance with 72h, 168h, 336h, and 720h cooldowns at 80 
         ->and($p2->next_review_at?->toDateTimeString())->toBe('2026-10-28 10:00:00');
 
     // Stage 2 -> 3 (168 hours / 7 days)
-    Carbon::setTestNow('2026-10-28 11:00:00');
+    $this->travelTo('2026-10-28 11:00:00');
     $p3 = $action->handle($user, $group, 80);
     expect($p3->stage)->toBe(3)
         ->and($p3->next_review_at?->toDateTimeString())->toBe('2026-11-04 11:00:00');
 
     // Stage 3 -> 4 (336 hours / 14 days)
-    Carbon::setTestNow('2026-11-04 12:00:00');
+    $this->travelTo('2026-11-04 12:00:00');
     $p4 = $action->handle($user, $group, 80);
     expect($p4->stage)->toBe(4)
         ->and($p4->next_review_at?->toDateTimeString())->toBe('2026-11-18 12:00:00');
 
     // Stage 4 -> 5 (720 hours / 30 days)
-    Carbon::setTestNow('2026-11-18 13:00:00');
+    $this->travelTo('2026-11-18 13:00:00');
     $p5 = $action->handle($user, $group, 85);
     expect($p5->stage)->toBe(5)
         ->and($p5->next_review_at?->toDateTimeString())->toBe('2026-12-18 13:00:00');
 });
 
 test('failing review stages 2 through 6 retains stage and applies stepped cooldowns', function (int $currentStage, int $score, int $expectedCooldownHours) {
-    Carbon::setTestNow('2026-10-25 10:00:00');
+    $this->travelTo('2026-10-25 10:00:00');
 
     $user = User::factory()->create();
     $level = Level::factory()->create();
@@ -137,7 +137,7 @@ test('failing review stages 2 through 6 retains stage and applies stepped cooldo
 ]);
 
 test('stage 6 requires 90 points to complete and retains stage 6 permanently on subsequent self-tests', function () {
-    Carbon::setTestNow('2026-11-10 10:00:00');
+    $this->travelTo('2026-11-10 10:00:00');
 
     $user = User::factory()->create();
     $level = Level::factory()->create();
@@ -161,7 +161,7 @@ test('stage 6 requires 90 points to complete and retains stage 6 permanently on 
         ->and($failedFinal->next_review_at?->toDateTimeString())->toBe('2026-11-17 10:00:00');
 
     // 90 points passes Stage 6: reaches stage 6 with null cooldown (permanent completion)
-    Carbon::setTestNow('2026-11-17 10:05:00');
+    $this->travelTo('2026-11-17 10:05:00');
     $passedFinal = $action->handle($user, $group, 90);
     expect($passedFinal->stage)->toBe(6)
         ->and($passedFinal->last_score)->toBe(90)

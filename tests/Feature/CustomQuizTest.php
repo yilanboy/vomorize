@@ -213,7 +213,7 @@ test('guest can start custom quiz by providing passed_group_ids', function () {
 });
 
 test('completing custom quiz updates daily streak for logged in user and redirects back', function () {
-    Carbon::setTestNow('2026-11-09 10:00:00');
+    $this->travelTo('2026-11-09 10:00:00');
 
     $user = User::factory()->create([
         'current_streak' => 0,
@@ -433,7 +433,7 @@ test(
     },
 );
 
-test('sentence_cloze mode throws when cloze questions are missing for the requested count', function () {
+test('custom quiz start redirects to setup when sentence_cloze questions are missing for the requested count', function () {
     $user = User::factory()->create();
     $level = Level::factory()->create();
     $group = Group::factory()->create(['level_id' => $level->id]);
@@ -452,8 +452,24 @@ test('sentence_cloze mode throws when cloze questions are missing for the reques
         'stage' => 1,
     ]);
 
-    app(GenerateCustomQuizSession::class)->handle(10, $user, [], QuizMode::SentenceCloze->value);
-})->throws(InvalidArgumentException::class);
+    $this->actingAs($user)
+        ->post(route('quiz.start'), [
+            'question_count' => 10,
+            'quiz_mode' => QuizMode::SentenceCloze->value,
+        ])
+        ->assertRedirect(route('quiz.index'));
+});
+
+test('custom quiz returns 422 json when vocabulary is insufficient for json request', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->postJson(route('quiz.start'), [
+            'question_count' => 10,
+        ])
+        ->assertUnprocessable()
+        ->assertJsonStructure(['message']);
+});
 
 test('custom quiz generates exact step count for each supported question count option', function () {
     $user = User::factory()->create();
@@ -497,4 +513,100 @@ test('custom quiz generates exact step count for each supported question count o
                     ->has('session.steps', $count),
             );
     }
+});
+
+test('guest starting custom quiz without passed_group_ids fails validation', function () {
+    $this->post(route('quiz.start'), [
+        'question_count' => 10,
+    ])->assertSessionHasErrors('passed_group_ids');
+});
+
+test('custom quiz rejects invalid quiz mode', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->post(route('quiz.start'), [
+            'question_count' => 10,
+            'quiz_mode' => 'invalid_mode',
+        ])
+        ->assertSessionHasErrors('quiz_mode');
+});
+
+test('custom quiz rejects non-existent group ids in passed_group_ids', function () {
+    $this->post(route('quiz.start'), [
+        'question_count' => 10,
+        'passed_group_ids' => [999999],
+    ])->assertSessionHasErrors('passed_group_ids.0');
+});
+
+test('guest with insufficient passed_group_ids is redirected to quiz setup', function () {
+    $level = Level::factory()->create();
+    $group = Group::factory()->create(['level_id' => $level->id]);
+
+    $this->post(route('quiz.start'), [
+        'question_count' => 20,
+        'passed_group_ids' => [$group->id],
+    ])->assertRedirect(route('quiz.index'));
+});
+
+test('authenticated member cannot unlock custom quiz by passing unpassed group ids', function () {
+    $user = User::factory()->create();
+    $level = Level::factory()->create();
+    $group = Group::factory()->create(['level_id' => $level->id]);
+    Vocabulary::factory()->count(10)->create([
+        'level_id' => $level->id,
+        'group_id' => $group->id,
+    ]);
+
+    $this->actingAs($user)
+        ->post(route('quiz.start'), [
+            'question_count' => 10,
+            'passed_group_ids' => [$group->id],
+        ])
+        ->assertRedirect(route('quiz.index'));
+});
+
+test('quiz play redirects to setup when session config exceeds currently available words', function () {
+    $user = User::factory()->create();
+    $level = Level::factory()->create();
+    $group = Group::factory()->create(['level_id' => $level->id]);
+
+    $this->actingAs($user)
+        ->session([
+            'custom_quiz_config' => [
+                'question_count' => 10,
+                'quiz_mode' => QuizMode::Standard->value,
+                'passed_group_ids' => [$group->id],
+            ],
+        ])
+        ->get(route('quiz.play'))
+        ->assertRedirect(route('quiz.index'));
+});
+
+test('quiz play redirects to setup when sentence_cloze questions are missing for requested count', function () {
+    $user = User::factory()->create();
+    $level = Level::factory()->create();
+    $group = Group::factory()->create(['level_id' => $level->id]);
+
+    Vocabulary::factory()->count(10)->create([
+        'level_id' => $level->id,
+        'group_id' => $group->id,
+    ]);
+    LearningProgress::factory()->create([
+        'user_id' => $user->id,
+        'level_id' => $level->id,
+        'group_id' => $group->id,
+        'stage' => 1,
+    ]);
+
+    $this->actingAs($user)
+        ->session([
+            'custom_quiz_config' => [
+                'question_count' => 10,
+                'quiz_mode' => QuizMode::SentenceCloze->value,
+                'passed_group_ids' => [$group->id],
+            ],
+        ])
+        ->get(route('quiz.play'))
+        ->assertRedirect(route('quiz.index'));
 });
