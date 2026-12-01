@@ -4,12 +4,11 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Actions\EnsureSufficientQuizVocabulary;
 use App\Actions\NormalizeTimeZone;
 use App\Actions\RecordTodayCheckIn;
-use App\Actions\ResolveAvailableQuizGroupIds;
 use App\Enums\QuizMode;
 use App\Http\Requests\CustomQuizRequest;
-use App\Models\Group;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -21,25 +20,25 @@ class CustomQuizSessionController extends Controller
      */
     public function store(
         CustomQuizRequest $request,
-        ResolveAvailableQuizGroupIds $resolveAvailableQuizGroupIds,
+        EnsureSufficientQuizVocabulary $ensureSufficientQuizVocabulary,
     ): RedirectResponse {
         /** @var User|null $user */
         $user = $request->user();
         $questionCount = (int) $request->validated('question_count');
+        $quizMode = QuizMode::tryFrom((string) $request->validated('quiz_mode', '')) ?? QuizMode::defaultMode();
         /** @var array<int, int> $passedGroupIds */
         $passedGroupIds = $request->validated('passed_group_ids', []);
 
-        $availableGroupIds = $resolveAvailableQuizGroupIds->handle($user, $passedGroupIds);
-
-        if (count($availableGroupIds) * Group::VOCABULARY_PER_GROUP < $questionCount || $questionCount <= 0) {
-            return to_route('quiz.index');
-        }
-
-        $quizMode = (string) $request->validated('quiz_mode', QuizMode::defaultMode()->value);
+        $availableGroupIds = $ensureSufficientQuizVocabulary->handle(
+            $questionCount,
+            $quizMode,
+            $user,
+            $passedGroupIds,
+        );
 
         $request->session()->put('custom_quiz_config', [
             'question_count' => $questionCount,
-            'quiz_mode' => $quizMode,
+            'quiz_mode' => $quizMode->value,
             'passed_group_ids' => $availableGroupIds,
         ]);
 

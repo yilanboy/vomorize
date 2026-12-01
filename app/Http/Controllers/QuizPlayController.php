@@ -4,16 +4,14 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Actions\EnsureSufficientQuizVocabulary;
 use App\Actions\GenerateCustomQuizSession;
-use App\Actions\ResolveAvailableQuizGroupIds;
 use App\Enums\QuizMode;
-use App\Models\Group;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
-use InvalidArgumentException;
 
 class QuizPlayController extends Controller
 {
@@ -22,7 +20,7 @@ class QuizPlayController extends Controller
      */
     public function show(
         Request $request,
-        ResolveAvailableQuizGroupIds $resolveAvailableQuizGroupIds,
+        EnsureSufficientQuizVocabulary $ensureSufficientQuizVocabulary,
         GenerateCustomQuizSession $generateCustomQuizSession,
     ): Response|RedirectResponse {
         /** @var array{question_count?: int, quiz_mode?: string, passed_group_ids?: array<int, int>}|null $config */
@@ -35,26 +33,23 @@ class QuizPlayController extends Controller
         /** @var User|null $user */
         $user = $request->user();
         $questionCount = (int) $config['question_count'];
-        $quizMode = (string) ($config['quiz_mode'] ?? QuizMode::defaultMode()->value);
+        $quizMode = QuizMode::tryFrom((string) ($config['quiz_mode'] ?? '')) ?? QuizMode::defaultMode();
         /** @var array<int, int> $passedGroupIds */
         $passedGroupIds = array_map('intval', (array) ($config['passed_group_ids'] ?? []));
 
-        $availableGroupIds = $resolveAvailableQuizGroupIds->handle($user, $passedGroupIds);
+        $availableGroupIds = $ensureSufficientQuizVocabulary->handle(
+            $questionCount,
+            $quizMode,
+            $user,
+            $passedGroupIds,
+        );
 
-        if (count($availableGroupIds) * Group::VOCABULARY_PER_GROUP < $questionCount || $questionCount <= 0) {
-            return to_route('quiz.index');
-        }
-
-        try {
-            $session = $generateCustomQuizSession->handle($questionCount, $user, $availableGroupIds, $quizMode);
-        } catch (InvalidArgumentException) {
-            return to_route('quiz.index');
-        }
+        $session = $generateCustomQuizSession->handle($availableGroupIds, $questionCount, $quizMode);
 
         return Inertia::render('quiz/play/Page', [
             'session' => $session,
             'questionCount' => $questionCount,
-            'quizMode' => $quizMode,
+            'quizMode' => $quizMode->value,
         ]);
     }
 }

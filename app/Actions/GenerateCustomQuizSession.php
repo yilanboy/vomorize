@@ -5,12 +5,10 @@ declare(strict_types=1);
 namespace App\Actions;
 
 use App\Enums\QuizMode;
-use App\Models\Group;
 use App\Models\SentenceClozeQuestion;
-use App\Models\User;
 use App\Models\Vocabulary;
 use Illuminate\Support\Collection;
-use InvalidArgumentException;
+use LogicException;
 
 /**
  * @phpstan-type VocabularyPayload array{
@@ -77,17 +75,16 @@ readonly class GenerateCustomQuizSession
     public const int DEFAULT_QUESTION_COUNT = 10;
 
     public function __construct(
-        private ResolveAvailableQuizGroupIds $resolveAvailableQuizGroupIds,
         private BuildStandardQuizQuestion $buildStandardQuizQuestion,
         private BuildSentenceClozeQuestion $buildSentenceClozeQuestion,
         private BuildSpellingQuestion $buildSpellingQuestion,
     ) {}
 
     /**
-     * Generate custom quiz session with questions sampled from passed Stage 1 groups.
+     * Generate custom quiz session with questions sampled from eligible groups.
      * Distractors for each question are randomly chosen from the same group.
      *
-     * @param  array<int, int>  $passedGroupIds
+     * @param  array<int, int>  $availableGroupIds
      * @return array{
      *     steps: array<int, SessionStep>,
      *     correct_audio_url: string,
@@ -96,22 +93,12 @@ readonly class GenerateCustomQuizSession
      * }
      */
     public function handle(
+        array $availableGroupIds,
         int $questionCount,
-        ?User $user = null,
-        array $passedGroupIds = [],
-        string $quizMode = QuizMode::Standard->value,
+        QuizMode $mode = QuizMode::Standard,
     ): array {
         $cdnUrl = rtrim((string) (config('filesystems.disks.r2.url') ?: 'https://assets.vomorize.com'), '/');
-        $availableGroupIds = $this->resolveAvailableQuizGroupIds->handle($user, $passedGroupIds);
 
-        $totalWordsAvailable = count($availableGroupIds) * Group::VOCABULARY_PER_GROUP;
-        if ($totalWordsAvailable < $questionCount || $questionCount <= 0) {
-            throw new InvalidArgumentException(
-                "Insufficient vocabulary pool for the requested {$questionCount} questions.",
-            );
-        }
-
-        $mode = QuizMode::tryFrom($quizMode) ?? QuizMode::Standard;
         $allVocabularies = $this->loadVocabularyPool($availableGroupIds, $mode);
         $vocabulariesByGroup = $allVocabularies->groupBy('group_id');
         $selectedTargets = $this->selectTargetVocabularies($allVocabularies, $questionCount, $mode);
@@ -179,19 +166,11 @@ readonly class GenerateCustomQuizSession
         int $questionCount,
         QuizMode $mode,
     ): array {
-        $targetPool = $allVocabularies;
-
-        if ($mode === QuizMode::SentenceCloze) {
-            $targetPool = $allVocabularies
+        $targetPool = $mode === QuizMode::SentenceCloze
+            ? $allVocabularies
                 ->filter(static fn (Vocabulary $v): bool => $v->sentenceClozeQuestion instanceof SentenceClozeQuestion)
-                ->values();
-
-            if ($targetPool->count() < $questionCount) {
-                throw new InvalidArgumentException(
-                    "Insufficient sentence cloze questions for the requested {$questionCount} questions.",
-                );
-            }
-        }
+                ->values()
+            : $allVocabularies;
 
         return $targetPool
             ->shuffle()
@@ -216,7 +195,7 @@ readonly class GenerateCustomQuizSession
                 'fallback_quiz' => null,
             ],
             QuizMode::SentenceCloze => [
-                'quiz' => $this->buildSentenceClozeQuestion->handle($target) ?? throw new InvalidArgumentException(
+                'quiz' => $this->buildSentenceClozeQuestion->handle($target) ?? throw new LogicException(
                     "Missing sentence cloze question for vocabulary {$target->id}.",
                 ),
                 'fallback_quiz' => null,

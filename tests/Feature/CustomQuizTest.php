@@ -433,7 +433,7 @@ test(
     },
 );
 
-test('sentence_cloze mode throws when cloze questions are missing for the requested count', function () {
+test('custom quiz start redirects to setup when sentence_cloze questions are missing for the requested count', function () {
     $user = User::factory()->create();
     $level = Level::factory()->create();
     $group = Group::factory()->create(['level_id' => $level->id]);
@@ -452,8 +452,24 @@ test('sentence_cloze mode throws when cloze questions are missing for the reques
         'stage' => 1,
     ]);
 
-    app(GenerateCustomQuizSession::class)->handle(10, $user, [], QuizMode::SentenceCloze->value);
-})->throws(InvalidArgumentException::class);
+    $this->actingAs($user)
+        ->post(route('quiz.start'), [
+            'question_count' => 10,
+            'quiz_mode' => QuizMode::SentenceCloze->value,
+        ])
+        ->assertRedirect(route('quiz.index'));
+});
+
+test('custom quiz returns 422 json when vocabulary is insufficient for json request', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->postJson(route('quiz.start'), [
+            'question_count' => 10,
+        ])
+        ->assertUnprocessable()
+        ->assertJsonStructure(['message']);
+});
 
 test('custom quiz generates exact step count for each supported question count option', function () {
     $user = User::factory()->create();
