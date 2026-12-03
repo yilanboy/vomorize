@@ -354,6 +354,7 @@ return [
         'level_badge' => '等级 :id',
         'stats' => ':words 词 · :groups 组',
         'mastery' => '已掌握 :rate%',
+        'overall_mastery' => '全站核心单词掌握度',
     ],
     'level_detail' => [
         'title' => ':name',

@@ -1,12 +1,12 @@
 import { page } from '@inertiajs/svelte';
 
 /**
- * 輕量級多語系翻譯輔助函式
- * 對接 Inertia page.props.translations 字典並支援參數替換
+ * Lightweight i18n translation helper.
+ * Reads from Inertia's `page.props.translations` dictionary and supports parameter interpolation.
  *
  * @example
- * t('ui.nav.levels') -> "等級列表"
- * t('ui.footer.copyright', { year: 2026 }) -> "© 2026 Vomorize..."
+ * t('ui.nav.levels') -> "Vocabulary Levels"
+ * t('ui.footer.copyright', { year: 2026 }) -> "© 2026 Vomorize."
  */
 export function t(
     key: string,

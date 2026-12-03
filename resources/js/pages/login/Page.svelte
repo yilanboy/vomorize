@@ -132,7 +132,7 @@
         {/snippet}
     </Form>
 
-    <!-- Card Footer: 還沒有帳號？立即免費註冊 -->
+    <!-- Card Footer: Sign-up prompt -->
     <div class="border-border/60 mt-6 border-t pt-5 text-center text-sm">
         <span class="text-muted-foreground"
             >{t('ui.auth.login.no_account')}</span

@@ -95,7 +95,7 @@
         <!-- Global Stats & Overall Mastery -->
         <div class="hidden shrink-0 text-right md:block">
             <span class="text-muted-foreground block text-sm font-medium">
-                全站核心單字掌握度
+                {t('ui.levels_page.overall_mastery')}
             </span>
             <span
                 class="text-foreground font-mono text-2xl font-extrabold tabular-nums"

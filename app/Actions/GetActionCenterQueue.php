@@ -63,7 +63,9 @@ readonly class GetActionCenterQueue
             $isFailed = $progress->last_score < 80 || $isStage6Failed;
 
             $levelId = $progress->level_id;
-            $levelName = $progress->group !== null ? $progress->group->level->name : "等級 {$levelId}";
+            $levelName = $progress->group !== null
+                ? $progress->group->level->name
+                : (string) __('ui.levels_page.level_badge', ['id' => $levelId]);
             $sequence = $progress->group !== null ? $progress->group->sequence : $progress->group_id;
             $groupTitle = (string) __('ui.group_detail.title', [
                 'level_name' => $levelName,

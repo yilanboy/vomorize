@@ -354,6 +354,7 @@ return [
         'level_badge' => 'レベル :id',
         'stats' => ':words 語 · :groups グループ',
         'mastery' => '習得率 :rate%',
+        'overall_mastery' => '全体の重要単語習得率',
     ],
     'level_detail' => [
         'title' => ':name',
