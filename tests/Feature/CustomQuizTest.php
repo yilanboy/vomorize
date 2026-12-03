@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Actions\GenerateCustomQuizSession;
 use App\Enums\QuizMode;
+use App\Enums\QuizType;
 use App\Models\Group;
 use App\Models\LearningProgress;
 use App\Models\Level;
@@ -261,6 +262,81 @@ test('completing custom quiz uses timezone cookie for midnight check-in boundary
     expect($user->current_streak)->toBe(3)
         ->and($user->longest_streak)->toBe(5)
         ->and($user->last_studied_date?->utc()->toDateTimeString())->toBe('2026-10-25 16:30:00');
+});
+
+test('member can start custom quiz in listening mode with only audio_to_definition questions', function () {
+    $user = User::factory()->create();
+    $level = Level::factory()->create();
+    $groups = Group::factory()->count(2)->create(['level_id' => $level->id]);
+
+    foreach ($groups as $group) {
+        Vocabulary::factory()
+            ->count(10)
+            ->withTranslation('zh_TW')
+            ->create([
+                'level_id' => $level->id,
+                'group_id' => $group->id,
+            ]);
+
+        LearningProgress::factory()->create([
+            'user_id' => $user->id,
+            'level_id' => $level->id,
+            'group_id' => $group->id,
+            'stage' => 1,
+        ]);
+    }
+
+    $this->actingAs($user)
+        ->post(route('quiz.start'), [
+            'question_count' => 10,
+            'quiz_mode' => QuizMode::Listening->value,
+        ])
+        ->assertRedirect(route('quiz.play'));
+
+    $response = $this->actingAs($user)->get(route('quiz.play'));
+
+    $response->assertOk();
+    $response->assertInertia(
+        fn (Assert $page) => $page
+            ->component('quiz/play/Page')
+            ->where('questionCount', 10)
+            ->where('quizMode', QuizMode::Listening->value)
+            ->has('session.steps', 10),
+    );
+
+    $steps = $response->viewData('page')['props']['session']['steps'];
+    expect($steps)->toHaveCount(10);
+
+    $testedWordIds = [];
+    foreach ($steps as $step) {
+        $quiz = $step['quiz'];
+        $targetWordId = $step['vocabulary']['id'];
+        $targetGroupId = $step['vocabulary']['group_id'];
+
+        expect($testedWordIds)->not->toContain($targetWordId);
+        $testedWordIds[] = $targetWordId;
+
+        expect($quiz['quiz_type'])->toBe(QuizType::AudioToDefinition->value)
+            ->and($quiz['stem'])->toBe('')
+            ->and($quiz['audio_url'])->not->toBeEmpty()
+            ->and($quiz['correct_option_id'])->toBe($targetWordId)
+            ->and($step['fallback_quiz'])->toBeNull()
+            ->and($quiz['options'])->toHaveCount(4);
+
+        $optionVocabularies = Vocabulary::query()
+            ->with('translation')
+            ->whereIn('id', array_column($quiz['options'], 'id'))
+            ->get()
+            ->keyBy('id');
+
+        expect($optionVocabularies)->toHaveCount(4);
+        foreach ($quiz['options'] as $option) {
+            $optionVocab = $optionVocabularies->get($option['id']);
+            expect($optionVocab)->not->toBeNull()
+                ->and($optionVocab->group_id)->toBe($targetGroupId)
+                ->and($option['text'])->toBe($optionVocab->definition);
+        }
+    }
 });
 
 test('member can start custom quiz in spelling mode with valid slots and sorted tiles', function () {

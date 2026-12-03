@@ -574,6 +574,8 @@ return [
                 'standard' => '一般',
                 'standard_tag' => '現行三大題型',
                 'standard_desc' => '看字選義、看義選字、聽音選義隨機混合，快速反應秒答。',
+                'listening' => '聽力',
+                'listening_desc' => '只出聽發音選釋義題型，專注強化聽覺辨識與即時反應。',
                 'sentence_cloze' => '看例句選出正確的單字',
                 'sentence_cloze_tag' => '語境填空',
                 'sentence_cloze_badge' => '例句填空',
@@ -588,6 +590,7 @@ return [
             'top_bar' => [
                 'leave' => '離開測驗',
                 'session_badge' => '自訂測驗 · 一般模式',
+                'session_badge_listening' => '自訂測驗 · 聽力模式',
                 'session_badge_sentence_cloze' => '自訂測驗 · 例句填空模式',
                 'session_badge_spelling' => '自訂測驗 · 拼音模式',
                 'leave_dialog' => [

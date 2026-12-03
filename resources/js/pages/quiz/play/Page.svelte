@@ -89,6 +89,13 @@
     const hasAnswered = $derived(selectedOptionId !== null || spellingAnswered);
     const isLastStep = $derived(currentIndex + 1 >= totalSteps);
 
+    const sessionBadgeKeys: Record<QuizMode, string> = {
+        standard: 'ui.quiz.custom.top_bar.session_badge',
+        listening: 'ui.quiz.custom.top_bar.session_badge_listening',
+        sentence_cloze: 'ui.quiz.custom.top_bar.session_badge_sentence_cloze',
+        spelling: 'ui.quiz.custom.top_bar.session_badge_spelling',
+    };
+
     $effect.pre(() => {
         setLayoutProps<QuizLayoutProps>({
             currentStep: currentIndex + 1,
@@ -96,7 +103,9 @@
             leaveTitle: t('ui.quiz.custom.top_bar.leave'),
             onLeave: handleLeaveClick,
             listening:
-                quizMode !== 'sentence_cloze' && !quizCompleted
+                quizMode !== 'sentence_cloze' &&
+                quizMode !== 'listening' &&
+                !quizCompleted
                     ? {
                           disabled: listeningDisabled,
                           onDisable: handleConfirmDisableListening,
@@ -282,11 +291,7 @@
 </script>
 
 <AppHead
-    title="{quizMode === 'spelling'
-        ? t('ui.quiz.custom.top_bar.session_badge_spelling')
-        : quizMode === 'sentence_cloze'
-          ? t('ui.quiz.custom.top_bar.session_badge_sentence_cloze')
-          : t('ui.quiz.custom.top_bar.session_badge')} ({t(
+    title="{t(sessionBadgeKeys[quizMode])} ({t(
         `ui.quiz.custom.count_options.${questionCount}`,
     )})"
 />

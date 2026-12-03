@@ -61,6 +61,40 @@ test('member completes standard custom quiz with perfect score and sees 100/100 
         ->assertNoSmoke();
 });
 
+test('member completes listening custom quiz with only audio questions and hidden disable-listening button', function () {
+    $user = User::factory()->create();
+    $level = Level::factory()->create();
+    $group = Group::factory()->withVocabularies()->create(['level_id' => $level->id]);
+
+    LearningProgress::factory()->create([
+        'user_id' => $user->id,
+        'level_id' => $level->id,
+        'group_id' => $group->id,
+        'stage' => 1,
+    ]);
+
+    loginAsUser($user);
+
+    $page = visit(route('quiz.index'));
+
+    $page
+        ->assertNoSmoke()
+        ->click('@count-option-10')
+        ->click('@mode-option-listening')
+        ->assertAriaAttribute('@mode-option-listening', 'pressed', 'true')
+        ->click('@start-quiz-button')
+        ->assertPathIs('/quiz/play')
+        ->assertSee('1 / 10')
+        ->assertSee('聽發音選釋義')
+        ->assertMissing('@disable-listening-button');
+
+    $this->playCustomQuiz($page, 10);
+
+    $page
+        ->assertSee('100 / 100')
+        ->assertNoSmoke();
+});
+
 it("can remember user's choices", function () {
     app()->setLocale('zh_TW');
 
@@ -219,6 +253,7 @@ it('falls back to backend defaults when stored preferences are outside allowed r
         ->assertNoSmoke()
         ->assertAriaAttribute('@count-option-10', 'pressed', 'true')
         ->assertAriaAttribute('@mode-option-standard', 'pressed', 'true')
+        ->assertAriaAttribute('@mode-option-listening', 'pressed', 'false')
         ->assertAriaAttribute('@mode-option-sentence-cloze', 'pressed', 'false')
         ->assertAriaAttribute('@mode-option-spelling', 'pressed', 'false');
 });

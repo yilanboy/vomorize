@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Actions;
 
 use App\Enums\QuizMode;
+use App\Enums\QuizType;
 use App\Models\SentenceClozeQuestion;
 use App\Models\Vocabulary;
 use Illuminate\Support\Collection;
@@ -201,6 +202,11 @@ readonly class GenerateCustomQuizSession
                 'fallback_quiz' => null,
             ],
             QuizMode::Standard => $this->buildStandardQuizQuestion->handle($target, $groupVocabularies),
+            QuizMode::Listening => $this->buildStandardQuizQuestion->handle(
+                $target,
+                $groupVocabularies,
+                QuizType::AudioToDefinition,
+            ),
         };
 
         return [

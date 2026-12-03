@@ -7,6 +7,7 @@ namespace App\Enums;
 enum QuizMode: string
 {
     case Standard = 'standard';
+    case Listening = 'listening';
     case SentenceCloze = 'sentence_cloze';
     case Spelling = 'spelling';
 
@@ -19,6 +20,7 @@ enum QuizMode: string
     {
         return [
             self::Standard,
+            self::Listening,
             self::SentenceCloze,
             self::Spelling,
         ];

@@ -574,6 +574,8 @@ return [
                 'standard' => '一般',
                 'standard_tag' => '现行三大题型',
                 'standard_desc' => '看词选义、看义选词、听音选义随机混合，快速反应秒答。',
+                'listening' => '听力',
+                'listening_desc' => '仅出听发音选释义题型，专注强化听觉辨识与即时反应。',
                 'sentence_cloze' => '看例句选出正确的单词',
                 'sentence_cloze_tag' => '语境填空',
                 'sentence_cloze_badge' => '例句填空',
@@ -588,6 +590,7 @@ return [
             'top_bar' => [
                 'leave' => '离开测验',
                 'session_badge' => '自定义测验 · 一般模式',
+                'session_badge_listening' => '自定义测验 · 听力模式',
                 'session_badge_sentence_cloze' => '自定义测验 · 例句填空模式',
                 'session_badge_spelling' => '自定义测验 · 拼写模式',
                 'leave_dialog' => [

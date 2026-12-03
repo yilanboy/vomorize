@@ -574,6 +574,8 @@ return [
                 'standard' => 'スタンダード',
                 'standard_tag' => '基本3形式',
                 'standard_desc' => '英→日・日→英・リスニングをランダム出題。瞬発力と反応速度を鍛えます。',
+                'listening' => 'リスニング',
+                'listening_desc' => '音声から意味を選ぶ問題のみを出題し、聞き取り力と瞬発力を集中的に鍛えます。',
                 'sentence_cloze' => '例文に合う単語を選ぶ',
                 'sentence_cloze_tag' => '文脈穴埋め',
                 'sentence_cloze_badge' => '例文穴埋め',
@@ -588,6 +590,7 @@ return [
             'top_bar' => [
                 'leave' => 'クイズを終了',
                 'session_badge' => 'カスタムクイズ · スタンダード',
+                'session_badge_listening' => 'カスタムクイズ · リスニング',
                 'session_badge_sentence_cloze' => 'カスタムクイズ · 例文穴埋め',
                 'session_badge_spelling' => 'カスタムクイズ · スペリング',
                 'leave_dialog' => [

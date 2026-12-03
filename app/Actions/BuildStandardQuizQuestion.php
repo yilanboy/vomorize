@@ -14,7 +14,8 @@ use Illuminate\Support\Collection;
 readonly class BuildStandardQuizQuestion
 {
     /**
-     * Build a random standard multiple-choice question along with an optional non-audio fallback.
+     * Build a standard multiple-choice question (random core type with optional non-audio fallback,
+     * or a fixed quiz type without fallback).
      *
      * @param  Collection<int, Vocabulary>  $groupVocabularies
      * @return array{
@@ -22,14 +23,14 @@ readonly class BuildStandardQuizQuestion
      *     fallback_quiz: QuizQuestionPayload|null,
      * }
      */
-    public function handle(Vocabulary $target, Collection $groupVocabularies): array
+    public function handle(Vocabulary $target, Collection $groupVocabularies, ?QuizType $fixedType = null): array
     {
         $standardQuizTypes = QuizType::coreTypes();
-        $selectedType = $standardQuizTypes[random_int(0, count($standardQuizTypes) - 1)];
+        $selectedType = $fixedType ?? $standardQuizTypes[random_int(0, count($standardQuizTypes) - 1)];
         $quiz = $this->buildQuestion($target, $groupVocabularies, $selectedType);
 
         $fallbackQuiz = null;
-        if ($selectedType === QuizType::AudioToDefinition) {
+        if ($fixedType === null && $selectedType === QuizType::AudioToDefinition) {
             $nonAudioTypes = [QuizType::WordToDefinition, QuizType::DefinitionToWord];
             $fallbackType = $nonAudioTypes[random_int(0, 1)];
             $fallbackQuiz = $this->buildQuestion($target, $groupVocabularies, $fallbackType);

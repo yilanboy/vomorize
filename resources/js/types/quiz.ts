@@ -25,7 +25,7 @@ export type QuizType =
     | 'sentence_cloze'
     | 'spelling';
 
-export type QuizMode = 'standard' | 'sentence_cloze' | 'spelling';
+export type QuizMode = 'standard' | 'listening' | 'sentence_cloze' | 'spelling';
 
 export interface SentenceSegment {
     type: 'text' | 'blank';

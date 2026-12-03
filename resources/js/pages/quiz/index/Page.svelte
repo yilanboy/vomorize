@@ -58,6 +58,7 @@
 
     const modeTestIds: Record<QuizMode, string> = {
         standard: 'mode-option-standard',
+        listening: 'mode-option-listening',
         sentence_cloze: 'mode-option-sentence-cloze',
         spelling: 'mode-option-spelling',
     };
@@ -298,7 +299,7 @@
                 {t('ui.quiz.custom.select_mode_label')}
             </h2>
 
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {#each availableQuizModes as mode (mode)}
                     {@const isSelected = form.quiz_mode === mode}
 
