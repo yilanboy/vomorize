@@ -22,10 +22,6 @@
         VocabularyPayload,
     } from '@/types/quiz';
 
-    setLayoutProps({
-        headerOverlay: true,
-    });
-
     interface LevelData {
         id: number;
         name: string;
@@ -34,60 +30,7 @@
         groups_count?: number;
     }
 
-    let {
-        levels = [],
-        vocabulary,
-        cloze_question,
-        spelling_question,
-    }: {
-        levels?: LevelData[];
-        vocabulary: VocabularyPayload;
-        cloze_question: QuizQuestionPayload;
-        spelling_question: SpellingQuestionPayload;
-    } = $props();
-
     type WorkbenchMode = 'intro' | 'cloze' | 'spelling';
-    let workbenchMode = $state<WorkbenchMode>('intro');
-    let selectedClozeOptionId = $state<number | null>(null);
-    let spellingAnswered = $state(false);
-    let spellingKey = $state(0);
-
-    function switchWorkbenchMode(mode: WorkbenchMode): void {
-        audioPlayer.stop();
-        workbenchMode = mode;
-        selectedClozeOptionId = null;
-        spellingAnswered = false;
-        if (mode === 'spelling') {
-            spellingKey += 1;
-        }
-    }
-
-    function retryWorkbenchQuiz(): void {
-        audioPlayer.stop();
-        if (workbenchMode === 'cloze') {
-            selectedClozeOptionId = null;
-        } else if (workbenchMode === 'spelling') {
-            spellingAnswered = false;
-            spellingKey += 1;
-        }
-    }
-
-    onMount(() => {
-        if (
-            vocabulary.word_audio_url &&
-            vocabulary.sentence_audio_url &&
-            window.location.hostname.endsWith('vomorize.com')
-        ) {
-            void audioPlayer.preload([
-                vocabulary.word_audio_url,
-                vocabulary.sentence_audio_url,
-            ]);
-        }
-
-        return () => {
-            audioPlayer.stop();
-        };
-    });
 
     // Band 2: SRS Interactive Curve & 6 Stages
     // Plot coordinate system: x in [56..660], y in [28..270] (0% -> y=270, 100% -> y=28)
@@ -106,12 +49,6 @@
         { stage: 5, cx: 526, cy: 35, dayLabel: '30d' },
         { stage: 6, cx: 644, cy: 33, dayLabel: '55d+' },
     ];
-
-    let activeSrsStage = $state<number>(4);
-
-    const activeSrsNode = $derived(
-        srsNodes.find((n) => n.stage === activeSrsStage) ?? srsNodes[3],
-    );
 
     // Sawtooth SRS retention curve: slight dip right before each scheduled review, then snapped back up
     const srsCurvePath =
@@ -145,6 +82,52 @@
         },
     ];
 
+    let {
+        levels = [],
+        vocabulary,
+        cloze_question,
+        spelling_question,
+    }: {
+        levels?: LevelData[];
+        vocabulary: VocabularyPayload;
+        cloze_question: QuizQuestionPayload;
+        spelling_question: SpellingQuestionPayload;
+    } = $props();
+
+    let workbenchMode = $state<WorkbenchMode>('intro');
+    let selectedClozeOptionId = $state<number | null>(null);
+    let spellingAnswered = $state(false);
+    let spellingKey = $state(0);
+    let activeSrsStage = $state<number>(4);
+
+    const activeSrsNode = $derived(
+        srsNodes.find((n) => n.stage === activeSrsStage) ?? srsNodes[3],
+    );
+
+    const primaryCtaHref = $derived(
+        levels.length > 0 ? levelsShow.url(levels[0].id) : levelsIndex.url(),
+    );
+
+    function switchWorkbenchMode(mode: WorkbenchMode): void {
+        audioPlayer.stop();
+        workbenchMode = mode;
+        selectedClozeOptionId = null;
+        spellingAnswered = false;
+        if (mode === 'spelling') {
+            spellingKey += 1;
+        }
+    }
+
+    function retryWorkbenchQuiz(): void {
+        audioPlayer.stop();
+        if (workbenchMode === 'cloze') {
+            selectedClozeOptionId = null;
+        } else if (workbenchMode === 'spelling') {
+            spellingAnswered = false;
+            spellingKey += 1;
+        }
+    }
+
     // Band 4: Level helper
     function parseLevelInfo(item: LevelData) {
         if (item.description?.includes('：')) {
@@ -160,9 +143,26 @@
         };
     }
 
-    const primaryCtaHref = $derived(
-        levels.length > 0 ? levelsShow.url(levels[0].id) : levelsIndex.url(),
-    );
+    setLayoutProps({
+        headerOverlay: true,
+    });
+
+    onMount(() => {
+        if (
+            vocabulary.word_audio_url &&
+            vocabulary.sentence_audio_url &&
+            window.location.hostname.endsWith('vomorize.com')
+        ) {
+            void audioPlayer.preload([
+                vocabulary.word_audio_url,
+                vocabulary.sentence_audio_url,
+            ]);
+        }
+
+        return () => {
+            audioPlayer.stop();
+        };
+    });
 </script>
 
 <AppHead title={t('ui.welcome.hero.title')} />

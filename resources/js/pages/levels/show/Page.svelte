@@ -36,6 +36,18 @@
         vocabularies_count: number;
     }
 
+    type FilterKey = 'all' | 'ready' | 'cooldown' | 'not_started' | 'completed';
+
+    const statusVariants: Record<
+        GroupProgressSummary['status'],
+        TactileTileVariant
+    > = {
+        completed: 'emerald',
+        ready: 'primary',
+        cooldown: 'amber',
+        not_started: 'muted',
+    };
+
     let {
         level,
         groups = [],
@@ -46,16 +58,9 @@
         progress?: LevelGroupsProgressData | null;
     } = $props();
 
-    type FilterKey = 'all' | 'ready' | 'cooldown' | 'not_started' | 'completed';
     let activeFilter = $state<FilterKey>('all');
     let localProgress = $state<LevelGroupsProgressData | null>(null);
     const activeProgress = $derived(progress ?? localProgress);
-
-    function getGroupStatus(
-        groupId: number,
-    ): 'ready' | 'cooldown' | 'not_started' | 'completed' {
-        return activeProgress?.groups?.[groupId]?.status ?? 'not_started';
-    }
 
     const counts = $derived(
         activeProgress?.counts ?? {
@@ -77,17 +82,6 @@
             : groups.filter((g) => getGroupStatus(g.id) === activeFilter),
     );
 
-    onMount(async () => {
-        if (progress !== null) {
-            return;
-        }
-
-        const records = await learningProgressDb.getLevelProgressList(level.id);
-        if (records.length > 0) {
-            localProgress = computeLevelProgressData(records, groups.length);
-        }
-    });
-
     const breadcrumbs: BreadcrumbItem[] = $derived([
         {
             title: t('ui.level_detail.breadcrumb_levels'),
@@ -99,21 +93,11 @@
         },
     ]);
 
-    $effect.pre(() => {
-        setLayoutProps({
-            breadcrumbs,
-        });
-    });
-
-    const statusVariants: Record<
-        GroupProgressSummary['status'],
-        TactileTileVariant
-    > = {
-        completed: 'emerald',
-        ready: 'primary',
-        cooldown: 'amber',
-        not_started: 'muted',
-    };
+    function getGroupStatus(
+        groupId: number,
+    ): 'ready' | 'cooldown' | 'not_started' | 'completed' {
+        return activeProgress?.groups?.[groupId]?.status ?? 'not_started';
+    }
 
     function getStatusLabel(status: GroupProgressSummary['status']): string {
         switch (status) {
@@ -128,6 +112,23 @@
                 return t('ui.level_detail.not_started_label');
         }
     }
+
+    $effect.pre(() => {
+        setLayoutProps({
+            breadcrumbs,
+        });
+    });
+
+    onMount(async () => {
+        if (progress !== null) {
+            return;
+        }
+
+        const records = await learningProgressDb.getLevelProgressList(level.id);
+        if (records.length > 0) {
+            localProgress = computeLevelProgressData(records, groups.length);
+        }
+    });
 </script>
 
 <AppHead title={t('ui.level_detail.title', { name: level.name })} />

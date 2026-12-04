@@ -88,16 +88,6 @@
         mode === 'custom' || (!isPassed && failureCooldownHours === null),
     );
 
-    function formatCooldownHours(hours: number | null): string {
-        if (hours === null || hours <= 0) {
-            return '';
-        }
-        if (hours % 24 === 0) {
-            return t('ui.time.days', { count: hours / 24 });
-        }
-        return t('ui.time.hours', { count: hours });
-    }
-
     const resultTitle = $derived.by(() => {
         if (mode === 'custom') {
             return t('ui.quiz.custom.result.title');
@@ -196,6 +186,16 @@
               })
             : t('ui.quiz.result.mistakes_title', { count: mistakes.length }),
     );
+
+    function formatCooldownHours(hours: number | null): string {
+        if (hours === null || hours <= 0) {
+            return '';
+        }
+        if (hours % 24 === 0) {
+            return t('ui.time.days', { count: hours / 24 });
+        }
+        return t('ui.time.hours', { count: hours });
+    }
 </script>
 
 <div class="mx-auto flex w-full max-w-xl flex-col gap-6 pb-12">

@@ -13,6 +13,8 @@
     import { Spinner } from '@/components/ui/spinner';
     import { t } from '@/lib/i18n';
 
+    let { passwordRules }: { passwordRules: string } = $props();
+
     const canManageTwoFactor = $derived(Boolean(page.props.canManageTwoFactor));
     const requiresConfirmation = $derived(
         Boolean(page.props.requiresConfirmation),
@@ -24,8 +26,6 @@
             ? page.props.passkeys
             : []) as ManagePasskeysProps['passkeys'],
     );
-
-    let { passwordRules }: { passwordRules: string } = $props();
 </script>
 
 <AppHead title={t('ui.settings.security.breadcrumbs')} />

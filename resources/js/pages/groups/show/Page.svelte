@@ -53,6 +53,8 @@
     } = $props();
 
     let localProgress = $state<GroupProgressSummary | null>(null);
+    // svelte-ignore state_referenced_locally
+    let cooldownSeconds = $state(progress?.cooldown_remaining_seconds ?? 0);
 
     const currentProgress = $derived(
         progress ??
@@ -63,9 +65,6 @@
                 cooldown_remaining_seconds: null,
             },
     );
-
-    // svelte-ignore state_referenced_locally
-    let cooldownSeconds = $state(progress?.cooldown_remaining_seconds ?? 0);
 
     const breadcrumbs: BreadcrumbItem[] = $derived([
         {
@@ -83,13 +82,6 @@
             href: showGroup.url(group.id),
         },
     ]);
-
-    $effect.pre(() => {
-        setLayoutProps({
-            breadcrumbs,
-            showFooter: false,
-        });
-    });
 
     function formatCooldownTime(totalSeconds: number): string {
         if (totalSeconds <= 0) {
@@ -155,6 +147,13 @@
 
         return () => clearInterval(timer);
     }
+
+    $effect.pre(() => {
+        setLayoutProps({
+            breadcrumbs,
+            showFooter: false,
+        });
+    });
 
     onMount(() => {
         preloadVocabulariesAudio();

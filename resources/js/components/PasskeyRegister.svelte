@@ -14,7 +14,17 @@
         onSuccess?: () => void;
     } = $props();
 
-    const getDefaultPasskeyName = () => {
+    let name = $state(getDefaultPasskeyName());
+    let showForm = $state(false);
+    const passkeyRegister = usePasskeyRegister({
+        onSuccess: () => {
+            name = '';
+            showForm = false;
+            onSuccess?.();
+        },
+    });
+
+    function getDefaultPasskeyName(): string {
         const ua = navigator.userAgent;
 
         const browser = [
@@ -34,19 +44,9 @@
         ].find(({ pattern }) => pattern.test(ua))?.name;
 
         return [browser, os].filter(Boolean).join(' on ') || '';
-    };
+    }
 
-    let name = $state(getDefaultPasskeyName());
-    let showForm = $state(false);
-    const passkeyRegister = usePasskeyRegister({
-        onSuccess: () => {
-            name = '';
-            showForm = false;
-            onSuccess?.();
-        },
-    });
-
-    const handleSubmit = async (event: SubmitEvent) => {
+    async function handleSubmit(event: SubmitEvent): Promise<void> {
         event.preventDefault();
 
         if (!name.trim()) {
@@ -54,12 +54,12 @@
         }
 
         await passkeyRegister.register(name.trim());
-    };
+    }
 
-    const handleCancel = () => {
+    function handleCancel(): void {
         showForm = false;
         name = '';
-    };
+    }
 </script>
 
 {#if !passkeyRegister.isSupported}
@@ -68,6 +68,7 @@
     </div>
 {:else if !showForm}
     <Button
+        type="button"
         variant="outline"
         onclick={() => (showForm = true)}
         class="h-11 gap-2 rounded-xl px-4 text-sm font-semibold shadow-xs transition-all"

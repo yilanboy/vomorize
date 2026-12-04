@@ -31,6 +31,13 @@
         null,
     );
     const activeProgress = $derived(progress ?? localProgress);
+    const overallMastery = $derived.by(() => {
+        if (!activeProgress || levels.length === 0) {
+            return 0;
+        }
+        const total = levels.reduce((acc, lvl) => acc + getMastery(lvl.id), 0);
+        return Math.round((total / levels.length) * 10) / 10;
+    });
 
     function getMastery(levelId: number): number {
         return activeProgress?.[levelId]?.mastery_percentage ?? 0;
@@ -49,14 +56,6 @@
             description: item.description,
         };
     }
-
-    const overallMastery = $derived.by(() => {
-        if (!activeProgress || levels.length === 0) {
-            return 0;
-        }
-        const total = levels.reduce((acc, lvl) => acc + getMastery(lvl.id), 0);
-        return Math.round((total / levels.length) * 10) / 10;
-    });
 
     onMount(async () => {
         if (progress !== null) {

@@ -32,18 +32,18 @@
         };
     });
 
+    function toggleRecoveryMode(clearErrors: () => void) {
+        showRecoveryInput = !showRecoveryInput;
+        clearErrors();
+        code = '';
+    }
+
     $effect(() => {
         setLayoutProps({
             title: authConfigContent.title,
             description: authConfigContent.description,
         });
     });
-
-    function toggleRecoveryMode(clearErrors: () => void) {
-        showRecoveryInput = !showRecoveryInput;
-        clearErrors();
-        code = '';
-    }
 </script>
 
 <AppHead title={t('ui.auth.two_factor.title')} />

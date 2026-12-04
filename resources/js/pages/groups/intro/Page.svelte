@@ -60,6 +60,28 @@
         },
     });
 
+    const totalSteps = $derived(session?.steps?.length ?? 30);
+    const currentStep = $derived(session?.steps?.[currentIndex] ?? null);
+    const activeQuiz = $derived(
+        listeningDisabled && currentStep?.fallback_quiz
+            ? currentStep.fallback_quiz
+            : (currentStep?.quiz ?? null),
+    );
+    const isPassed = $derived(finalScore >= 80);
+    const hasAnswered = $derived(selectedOptionId !== null);
+    const isIntroStep = $derived(currentStep?.kind === 'intro');
+    const canAdvance = $derived(isIntroStep || hasAnswered);
+    const isLastStep = $derived(currentIndex + 1 >= totalSteps);
+    const footerLabel = $derived.by(() => {
+        if (isIntroStep) {
+            return t('ui.intro.card.continue');
+        }
+        if (isLastStep) {
+            return t('ui.quiz.footer.view_results');
+        }
+        return t('ui.quiz.footer.next');
+    });
+
     function handleLeaveClick() {
         if (!navigationGuard.isActive()) {
             router.visit(`/levels/${group.level_id}`);
@@ -83,50 +105,6 @@
         audioPlayer.stop();
         listeningDisabled = true;
     }
-
-    const totalSteps = $derived(session?.steps?.length ?? 30);
-    const currentStep = $derived(session?.steps?.[currentIndex] ?? null);
-    const activeQuiz = $derived(
-        listeningDisabled && currentStep?.fallback_quiz
-            ? currentStep.fallback_quiz
-            : (currentStep?.quiz ?? null),
-    );
-    const isPassed = $derived(finalScore >= 80);
-    const hasAnswered = $derived(selectedOptionId !== null);
-    const isIntroStep = $derived(currentStep?.kind === 'intro');
-    const canAdvance = $derived(isIntroStep || hasAnswered);
-    const isLastStep = $derived(currentIndex + 1 >= totalSteps);
-    const footerLabel = $derived.by(() => {
-        if (isIntroStep) {
-            return t('ui.intro.card.continue');
-        }
-        if (isLastStep) {
-            return t('ui.quiz.footer.view_results');
-        }
-        return t('ui.quiz.footer.next');
-    });
-
-    $effect.pre(() => {
-        setLayoutProps<QuizLayoutProps>({
-            currentStep: currentIndex + 1,
-            totalSteps,
-            onLeave: handleLeaveClick,
-            listening: quizCompleted
-                ? null
-                : {
-                      disabled: listeningDisabled,
-                      onDisable: handleConfirmDisableListening,
-                  },
-            footer:
-                !quizCompleted && currentStep
-                    ? {
-                          canAdvance,
-                          label: footerLabel,
-                          onAdvance: advanceToNextStep,
-                      }
-                    : null,
-        });
-    });
 
     function advanceToNextStep() {
         audioPlayer.stop();
@@ -237,6 +215,28 @@
         audioPlayer.stop();
         router.visit(`/groups/${group.id}`);
     }
+
+    $effect.pre(() => {
+        setLayoutProps<QuizLayoutProps>({
+            currentStep: currentIndex + 1,
+            totalSteps,
+            onLeave: handleLeaveClick,
+            listening: quizCompleted
+                ? null
+                : {
+                      disabled: listeningDisabled,
+                      onDisable: handleConfirmDisableListening,
+                  },
+            footer:
+                !quizCompleted && currentStep
+                    ? {
+                          canAdvance,
+                          label: footerLabel,
+                          onAdvance: advanceToNextStep,
+                      }
+                    : null,
+        });
+    });
 
     onMount(() => {
         // Guest check: if stage >= 1 in local IndexedDB, redirect to groups.show

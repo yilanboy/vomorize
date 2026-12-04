@@ -65,6 +65,24 @@
         },
     });
 
+    const activeStage = $derived((progress ?? localProgress)?.stage ?? 1);
+    const activeIsMasteredRetake = $derived(activeStage >= 6);
+    const activeTargetStage = $derived(Math.min(6, activeStage + 1));
+
+    const totalSteps = $derived(session?.steps?.length ?? 20);
+    const currentStep = $derived(session?.steps?.[currentIndex] ?? null);
+    const activeQuiz = $derived(
+        listeningDisabled && currentStep?.fallback_quiz
+            ? currentStep.fallback_quiz
+            : (currentStep?.quiz ?? null),
+    );
+    const passThreshold = $derived(completedTargetStage >= 6 ? 90 : 80);
+    const isPassed = $derived(
+        completedIsMasteredRetake || finalScore >= passThreshold,
+    );
+    const hasAnswered = $derived(selectedOptionId !== null);
+    const isLastStep = $derived(currentIndex + 1 >= totalSteps);
+
     function handleLeaveClick() {
         if (!navigationGuard.isActive()) {
             router.visit(showGroup.url(group.id));
@@ -88,48 +106,6 @@
         audioPlayer.stop();
         listeningDisabled = true;
     }
-
-    const activeStage = $derived((progress ?? localProgress)?.stage ?? 1);
-    const activeIsMasteredRetake = $derived(activeStage >= 6);
-    const activeTargetStage = $derived(Math.min(6, activeStage + 1));
-
-    const totalSteps = $derived(session?.steps?.length ?? 20);
-    const currentStep = $derived(session?.steps?.[currentIndex] ?? null);
-    const activeQuiz = $derived(
-        listeningDisabled && currentStep?.fallback_quiz
-            ? currentStep.fallback_quiz
-            : (currentStep?.quiz ?? null),
-    );
-    const passThreshold = $derived(completedTargetStage >= 6 ? 90 : 80);
-    const isPassed = $derived(
-        completedIsMasteredRetake || finalScore >= passThreshold,
-    );
-    const hasAnswered = $derived(selectedOptionId !== null);
-    const isLastStep = $derived(currentIndex + 1 >= totalSteps);
-
-    $effect.pre(() => {
-        setLayoutProps<QuizLayoutProps>({
-            currentStep: currentIndex + 1,
-            totalSteps,
-            onLeave: handleLeaveClick,
-            listening: quizCompleted
-                ? null
-                : {
-                      disabled: listeningDisabled,
-                      onDisable: handleConfirmDisableListening,
-                  },
-            footer:
-                !quizCompleted && currentStep
-                    ? {
-                          canAdvance: hasAnswered,
-                          label: isLastStep
-                              ? t('ui.quiz.footer.view_results')
-                              : t('ui.quiz.footer.next'),
-                          onAdvance: advanceToNextStep,
-                      }
-                    : null,
-        });
-    });
 
     function advanceToNextStep() {
         audioPlayer.stop();
@@ -245,6 +221,30 @@
         audioPlayer.stop();
         router.visit(showGroup.url(group.id));
     }
+
+    $effect.pre(() => {
+        setLayoutProps<QuizLayoutProps>({
+            currentStep: currentIndex + 1,
+            totalSteps,
+            onLeave: handleLeaveClick,
+            listening: quizCompleted
+                ? null
+                : {
+                      disabled: listeningDisabled,
+                      onDisable: handleConfirmDisableListening,
+                  },
+            footer:
+                !quizCompleted && currentStep
+                    ? {
+                          canAdvance: hasAnswered,
+                          label: isLastStep
+                              ? t('ui.quiz.footer.view_results')
+                              : t('ui.quiz.footer.next'),
+                          onAdvance: advanceToNextStep,
+                      }
+                    : null,
+        });
+    });
 
     onMount(() => {
         if (!progress) {

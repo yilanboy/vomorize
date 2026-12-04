@@ -25,6 +25,13 @@
         SpellingQuestionPayload,
     } from '@/types/quiz';
 
+    const sessionBadgeKeys: Record<QuizMode, string> = {
+        standard: 'ui.quiz.custom.top_bar.session_badge',
+        listening: 'ui.quiz.custom.top_bar.session_badge_listening',
+        sentence_cloze: 'ui.quiz.custom.top_bar.session_badge_sentence_cloze',
+        spelling: 'ui.quiz.custom.top_bar.session_badge_spelling',
+    };
+
     let {
         session,
         questionCount,
@@ -55,6 +62,16 @@
         },
     });
 
+    const totalSteps = $derived(session?.steps?.length ?? questionCount);
+    const currentStep = $derived(session?.steps?.[currentIndex] ?? null);
+    const activeQuiz = $derived(
+        listeningDisabled && currentStep?.fallback_quiz
+            ? currentStep.fallback_quiz
+            : (currentStep?.quiz ?? null),
+    );
+    const hasAnswered = $derived(selectedOptionId !== null || spellingAnswered);
+    const isLastStep = $derived(currentIndex + 1 >= totalSteps);
+
     function handleLeaveClick() {
         if (!navigationGuard.isActive()) {
             router.visit(quizIndex.url());
@@ -78,51 +95,6 @@
         audioPlayer.stop();
         listeningDisabled = true;
     }
-
-    const totalSteps = $derived(session?.steps?.length ?? questionCount);
-    const currentStep = $derived(session?.steps?.[currentIndex] ?? null);
-    const activeQuiz = $derived(
-        listeningDisabled && currentStep?.fallback_quiz
-            ? currentStep.fallback_quiz
-            : (currentStep?.quiz ?? null),
-    );
-    const hasAnswered = $derived(selectedOptionId !== null || spellingAnswered);
-    const isLastStep = $derived(currentIndex + 1 >= totalSteps);
-
-    const sessionBadgeKeys: Record<QuizMode, string> = {
-        standard: 'ui.quiz.custom.top_bar.session_badge',
-        listening: 'ui.quiz.custom.top_bar.session_badge_listening',
-        sentence_cloze: 'ui.quiz.custom.top_bar.session_badge_sentence_cloze',
-        spelling: 'ui.quiz.custom.top_bar.session_badge_spelling',
-    };
-
-    $effect.pre(() => {
-        setLayoutProps<QuizLayoutProps>({
-            currentStep: currentIndex + 1,
-            totalSteps,
-            leaveTitle: t('ui.quiz.custom.top_bar.leave'),
-            onLeave: handleLeaveClick,
-            listening:
-                quizMode !== 'sentence_cloze' &&
-                quizMode !== 'listening' &&
-                !quizCompleted
-                    ? {
-                          disabled: listeningDisabled,
-                          onDisable: handleConfirmDisableListening,
-                      }
-                    : null,
-            footer:
-                !quizCompleted && currentStep
-                    ? {
-                          canAdvance: hasAnswered,
-                          label: isLastStep
-                              ? t('ui.quiz.footer.view_results')
-                              : t('ui.quiz.footer.next'),
-                          onAdvance: advanceToNextStep,
-                      }
-                    : null,
-        });
-    });
 
     function advanceToNextStep() {
         audioPlayer.stop();
@@ -261,6 +233,34 @@
         navigationGuard.bypass();
         router.visit(levelsIndex.url());
     }
+
+    $effect.pre(() => {
+        setLayoutProps<QuizLayoutProps>({
+            currentStep: currentIndex + 1,
+            totalSteps,
+            leaveTitle: t('ui.quiz.custom.top_bar.leave'),
+            onLeave: handleLeaveClick,
+            listening:
+                quizMode !== 'sentence_cloze' &&
+                quizMode !== 'listening' &&
+                !quizCompleted
+                    ? {
+                          disabled: listeningDisabled,
+                          onDisable: handleConfirmDisableListening,
+                      }
+                    : null,
+            footer:
+                !quizCompleted && currentStep
+                    ? {
+                          canAdvance: hasAnswered,
+                          label: isLastStep
+                              ? t('ui.quiz.footer.view_results')
+                              : t('ui.quiz.footer.next'),
+                          onAdvance: advanceToNextStep,
+                      }
+                    : null,
+        });
+    });
 
     onMount(() => {
         startTime = Date.now();
