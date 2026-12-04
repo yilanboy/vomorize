@@ -1,6 +1,7 @@
 # Svelte 5 Best Practices & Guidelines
 
 - **Follow Official Svelte MCP Best Practices**: Always follow `svelte/best-practices` from the `svelte` MCP server (via `svelte://svelte/best-practices.md` or `get-documentation`) for core Svelte 5 patterns (`$state`, `$derived`, `$effect`, `$props`, `#each`, `#key`, snippets, events, styling, context, and avoiding legacy features). Run `svelte-autofixer` when writing or modifying Svelte components.
+- **Script Block Ordering**: Order top-level `<script>` sections consistently: imports → types & constants → `$props()` → `$state` & `$derived` → functions & handlers → `$effect` / `$effect.pre` / top-level layout calls → `onMount` / `onDestroy` (always last).
 - **Dynamic Class Attributes (Objects Over Ternaries)**: Strictly avoid ternary operators inside `class` attributes or string templates:
     - Native HTML elements: use Svelte's native object syntax (`class={{ 'base-classes': true, 'conditional-class': isActive, [computedClass]: hasValue }}`).
     - Custom Svelte components (e.g., shadcn-svelte `<Button>`): pass an object to `cn(...)` (`class={cn('w-full', { 'bg-muted': isActive })}`).
