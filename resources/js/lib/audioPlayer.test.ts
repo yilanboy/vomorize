@@ -60,7 +60,7 @@ function createEventTargetMock() {
         (
             type: string,
             handler: EventListenerOrEventListenerObject,
-            options?: boolean | EventListenerOptions,
+            options?: boolean | AddEventListenerOptions,
         ) => {
             const capture = normalizeCapture(options);
             const list = listeners.get(type) ?? [];
@@ -297,5 +297,27 @@ describe('audioPlayer idle AudioContext lifecycle', () => {
         await vi.advanceTimersByTimeAsync(5_000);
         expect(context.suspend).toHaveBeenCalledTimes(1);
         expect(context.state).toBe('suspended');
+    });
+
+    it('does not clear currentPlayingId when a stale source onended fires after replaying the same id', async () => {
+        const env = setupEnvironment('running');
+        const { audioPlayer } = await import('@/lib/audioPlayer.svelte');
+
+        await audioPlayer.play('https://example.com/word-1.mp3', 'word-1');
+        const firstSource = env.createdSources[0];
+        const staleOnEnded = firstSource.onended;
+        expect(audioPlayer.currentPlayingId).toBe('word-1');
+
+        await audioPlayer.play('https://example.com/word-1.mp3', 'word-1');
+        const secondSource = env.createdSources[1];
+        expect(firstSource.onended).toBeNull();
+        expect(audioPlayer.currentPlayingId).toBe('word-1');
+
+        staleOnEnded?.();
+        expect(audioPlayer.currentPlayingId).toBe('word-1');
+        expect(audioPlayer.isPlaying('word-1')).toBe(true);
+
+        secondSource.onended?.();
+        expect(audioPlayer.currentPlayingId).toBeNull();
     });
 });

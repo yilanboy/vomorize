@@ -6,6 +6,8 @@ import { on } from 'svelte/events';
  */
 
 const IDLE_SUSPEND_DELAY_MS = 5_000;
+// Default volume: 0.8 = 80% volume, 1 = original volume
+const DEFAULT_VOLUME = 0.8;
 
 let audioContext: AudioContext | null = null;
 let activeSource: AudioBufferSourceNode | null = null;
@@ -18,9 +20,6 @@ const bufferCache = new Map<string, AudioBuffer>();
 const inFlightFetches = new Map<string, Promise<AudioBuffer | null>>();
 
 let currentPlayingId = $state<string | null>(null);
-
-// Default volume: 0.8 = 80% volume, 1 = original volume
-const DEFAULT_VOLUME = 0.8;
 let volume = $state(DEFAULT_VOLUME);
 
 function isAudioActive(): boolean {
@@ -78,61 +77,6 @@ function getAudioContext(): AudioContext | null {
     }
 
     return audioContext;
-}
-
-// One-time gesture unlock for browsers starting AudioContext suspended
-if (typeof window !== 'undefined') {
-    let unlocking = false;
-
-    const unlockAudio = () => {
-        if (!audioContext || unlocking) {
-            return;
-        }
-
-        if (audioContext.state === 'running') {
-            removeUnlockListeners();
-            return;
-        }
-
-        if (audioContext.state === 'suspended') {
-            unlocking = true;
-            audioContext
-                .resume()
-                .then(() => {
-                    removeUnlockListeners();
-                    if (!isAudioActive()) {
-                        scheduleIdleSuspend();
-                    }
-                })
-                .catch(() => {})
-                .finally(() => {
-                    unlocking = false;
-                });
-        }
-    };
-
-    const removePointerUnlock = on(window, 'pointerdown', unlockAudio, {
-        passive: true,
-        capture: true,
-    });
-    const removeKeyUnlock = on(window, 'keydown', unlockAudio, {
-        passive: true,
-        capture: true,
-    });
-
-    removeUnlockListeners = (): void => {
-        removePointerUnlock();
-        removeKeyUnlock();
-        removeUnlockListeners = (): void => {};
-    };
-}
-
-if (typeof document !== 'undefined') {
-    on(document, 'visibilitychange', () => {
-        if (document.hidden) {
-            suspendIfIdle();
-        }
-    });
 }
 
 async function ensureResumed(context: AudioContext): Promise<void> {
@@ -239,7 +183,7 @@ export const audioPlayer = {
         clearIdleSuspend();
 
         try {
-            this.stop();
+            audioPlayer.stop();
             const generation = ++playGeneration;
 
             const context = getAudioContext();
@@ -270,11 +214,9 @@ export const audioPlayer = {
                 } catch {
                     // Ignore disconnect errors
                 }
-                if (currentPlayingId === id) {
-                    currentPlayingId = null;
-                }
                 if (activeSource === source) {
                     activeSource = null;
+                    currentPlayingId = null;
                     scheduleIdleSuspend();
                 }
             };
@@ -282,10 +224,10 @@ export const audioPlayer = {
             try {
                 source.start(0);
             } catch {
-                if (currentPlayingId === id) {
+                if (activeSource === source) {
+                    activeSource = null;
                     currentPlayingId = null;
                 }
-                activeSource = null;
             }
         } finally {
             pendingPlays -= 1;
@@ -301,6 +243,7 @@ export const audioPlayer = {
     stop(): void {
         playGeneration += 1;
         if (activeSource) {
+            activeSource.onended = null;
             try {
                 activeSource.stop();
             } catch {
@@ -320,3 +263,59 @@ export const audioPlayer = {
         }
     },
 };
+
+// One-time gesture unlock for browsers starting AudioContext suspended
+if (typeof window !== 'undefined') {
+    let unlocking = false;
+
+    const unlockAudio = () => {
+        if (!audioContext || unlocking) {
+            return;
+        }
+
+        if (audioContext.state === 'running') {
+            removeUnlockListeners();
+            return;
+        }
+
+        if (audioContext.state === 'suspended') {
+            unlocking = true;
+            audioContext
+                .resume()
+                .then(() => {
+                    removeUnlockListeners();
+                    if (!isAudioActive()) {
+                        scheduleIdleSuspend();
+                    }
+                })
+                .catch(() => {})
+                .finally(() => {
+                    unlocking = false;
+                });
+        }
+    };
+
+    const removePointerUnlock = on(window, 'pointerdown', unlockAudio, {
+        passive: true,
+        capture: true,
+    });
+    const removeKeyUnlock = on(window, 'keydown', unlockAudio, {
+        passive: true,
+        capture: true,
+    });
+
+    removeUnlockListeners = (): void => {
+        removePointerUnlock();
+        removeKeyUnlock();
+        removeUnlockListeners = (): void => {};
+    };
+}
+
+// When user changes tab or minimizes window, suspend audio if idle
+if (typeof document !== 'undefined') {
+    on(document, 'visibilitychange', () => {
+        if (document.hidden) {
+            suspendIfIdle();
+        }
+    });
+}
