@@ -22,12 +22,4 @@ return new class extends Migration
             $table->unique(['level_id', 'sequence']);
         });
     }
-
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
-    {
-        Schema::dropIfExists('groups');
-    }
 };

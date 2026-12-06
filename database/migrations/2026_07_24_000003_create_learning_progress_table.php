@@ -27,12 +27,4 @@ return new class extends Migration
             $table->unique(['user_id', 'group_id']);
         });
     }
-
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
-    {
-        Schema::dropIfExists('learning_progress');
-    }
 };

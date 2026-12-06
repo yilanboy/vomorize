@@ -17,14 +17,4 @@ return new class extends Migration
             $table->dropColumn('translation');
         });
     }
-
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
-    {
-        Schema::table('sentence_cloze_questions', function (Blueprint $table): void {
-            $table->text('translation')->after('blank_word')->default('');
-        });
-    }
 };

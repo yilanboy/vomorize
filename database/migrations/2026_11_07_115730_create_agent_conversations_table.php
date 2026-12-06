@@ -41,17 +41,13 @@ return new class extends AiMigration
             $table->string('status', 25);
             $table->timestamps();
 
-            $table->index(['conversation_id', 'participant_type', 'participant_id', 'updated_at'], 'conversation_index');
+            $table->index([
+                'conversation_id',
+                'participant_type',
+                'participant_id',
+                'updated_at',
+            ], 'conversation_index');
             $table->index(['participant_type', 'participant_id', 'agent'], 'participant_index');
         });
-    }
-
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
-    {
-        Schema::dropIfExists(config('ai.conversations.tables.messages', 'agent_conversation_messages'));
-        Schema::dropIfExists(config('ai.conversations.tables.conversations', 'agent_conversations'));
     }
 };

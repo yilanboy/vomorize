@@ -28,12 +28,4 @@ return new class extends Migration
             $table->unique(['group_id', 'word']);
         });
     }
-
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
-    {
-        Schema::dropIfExists('vocabularies');
-    }
 };
