@@ -9,6 +9,7 @@
     import { Separator } from '@/components/ui/separator';
     import { Spinner } from '@/components/ui/spinner';
     import { t } from '@/lib/i18n';
+    import { resolvePasskeyErrorMessage } from '@/lib/passkeyError';
     import { cn } from '@/lib/utils';
 
     type Props = {
@@ -41,6 +42,12 @@
             router.visit(redirect ?? '/dashboard');
         },
     });
+    const errorMessage = $derived(
+        resolvePasskeyErrorMessage(
+            passkeyVerify.errorInstance,
+            passkeyVerify.error,
+        ),
+    );
 </script>
 
 {#if passkeyVerify.isSupported}
@@ -53,7 +60,7 @@
                 <span
                     class="bg-card text-muted-foreground px-3 text-sm font-medium"
                 >
-                    {props.separator ?? t('ui.auth.login.or_alternative')}
+                    {props.separator ?? t('auth.login.or_alternative')}
                 </span>
             </div>
         </div>
@@ -74,14 +81,14 @@
             {/if}
             <span>
                 {passkeyVerify.isLoading
-                    ? (props.loadingLabel ?? t('ui.auth.login.passkey_loading'))
-                    : (props.label ?? t('ui.auth.login.passkey_button'))}
+                    ? (props.loadingLabel ?? t('auth.login.passkey_loading'))
+                    : (props.label ?? t('auth.login.passkey_button'))}
             </span>
         </Button>
 
-        {#if passkeyVerify.error}
+        {#if errorMessage}
             <div class="text-center">
-                <InputError message={passkeyVerify.error} />
+                <InputError message={errorMessage} />
             </div>
         {/if}
     </div>
@@ -95,7 +102,7 @@
                 <span
                     class="bg-card text-muted-foreground px-3 text-sm font-medium"
                 >
-                    {props.separator ?? t('ui.auth.or_email')}
+                    {props.separator ?? t('auth.or_email')}
                 </span>
             </div>
         </div>

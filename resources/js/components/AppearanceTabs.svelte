@@ -20,17 +20,17 @@
         {
             value: 'light',
             icon: Sun,
-            labelKey: 'ui.settings.appearance.tabs.light',
+            labelKey: 'settings.appearance.tabs.light',
         },
         {
             value: 'dark',
             icon: Moon,
-            labelKey: 'ui.settings.appearance.tabs.dark',
+            labelKey: 'settings.appearance.tabs.dark',
         },
         {
             value: 'system',
             icon: Monitor,
-            labelKey: 'ui.settings.appearance.tabs.system',
+            labelKey: 'settings.appearance.tabs.system',
         },
     ];
 
@@ -42,7 +42,7 @@
 <div
     class="grid grid-cols-1 gap-4 sm:grid-cols-3"
     role="radiogroup"
-    aria-label={t('ui.settings.appearance.title')}
+    aria-label={t('settings.appearance.title')}
 >
     {#each tabs as { value, icon: Icon, labelKey } (value)}
         {@const isSelected = appearance.value === value}

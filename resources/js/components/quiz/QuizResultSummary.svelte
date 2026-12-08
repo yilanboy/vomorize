@@ -90,34 +90,34 @@
 
     const resultTitle = $derived.by(() => {
         if (mode === 'custom') {
-            return t('ui.quiz.custom.result.title');
+            return t('custom_quiz.result.title');
         }
         if (isMasteredRetake) {
-            return t('ui.quiz.result.title_self_test');
+            return t('quiz.result.title_self_test');
         }
         if (!isPassed) {
-            return t('ui.quiz.result.title_failed');
+            return t('quiz.result.title_failed');
         }
         if (stage >= 6) {
-            return t('ui.quiz.result.title_mastered');
+            return t('quiz.result.title_mastered');
         }
         if (stage === 1) {
-            return t('ui.quiz.result.title_passed');
+            return t('quiz.result.title_passed');
         }
-        return t('ui.quiz.result.title_passed_stage', { stage });
+        return t('quiz.result.title_passed_stage', { stage });
     });
 
     const thresholdLabel = $derived.by(() => {
         if (mode === 'custom') {
-            return t('ui.quiz.custom.result.subtitle');
+            return t('custom_quiz.result.subtitle');
         }
         if (isMasteredRetake) {
-            return t('ui.quiz.result.self_test_subtitle');
+            return t('quiz.result.self_test_subtitle');
         }
         if (stage === 1) {
-            return t('ui.quiz.result.pass_threshold');
+            return t('quiz.result.pass_threshold');
         }
-        return t('ui.quiz.result.pass_threshold_score', {
+        return t('quiz.result.pass_threshold_score', {
             score: passThresholdScore,
         });
     });
@@ -125,28 +125,28 @@
     const noticeBannerText = $derived.by(() => {
         if (mode === 'custom') {
             if (mistakes.length === 0) {
-                return t('ui.quiz.custom.result.all_correct');
+                return t('custom_quiz.result.all_correct');
             }
             if (isPassed) {
-                return t('ui.quiz.custom.result.subtitle');
+                return t('custom_quiz.result.subtitle');
             }
-            return t('ui.quiz.custom.result.mistakes_subtitle');
+            return t('custom_quiz.result.mistakes_subtitle');
         }
         if (isMasteredRetake) {
-            return t('ui.quiz.result.self_test_notice');
+            return t('quiz.result.self_test_notice');
         }
         if (isPassed) {
             if (stage >= 6) {
-                return t('ui.quiz.result.mastered_notice');
+                return t('quiz.result.mastered_notice');
             }
             if (stage === 1) {
-                return t('ui.quiz.result.cooldown_notice', {
+                return t('quiz.result.cooldown_notice', {
                     cooldown: formatCooldownHours(
                         STAGE_COOLDOWN_HOURS[1] ?? null,
                     ),
                 });
             }
-            return t('ui.quiz.result.cooldown_notice_stage', {
+            return t('quiz.result.cooldown_notice_stage', {
                 stage,
                 cooldown: formatCooldownHours(
                     STAGE_COOLDOWN_HOURS[stage] ?? null,
@@ -155,9 +155,9 @@
             });
         }
         if (stage === 1) {
-            return t('ui.quiz.result.failed_notice');
+            return t('quiz.result.failed_notice');
         }
-        return t('ui.quiz.result.failed_notice_stage', {
+        return t('quiz.result.failed_notice_stage', {
             stage,
             threshold: passThresholdScore,
             cooldown: formatCooldownHours(failureCooldownHours),
@@ -166,25 +166,25 @@
 
     const retryButtonLabel = $derived.by(() => {
         if (mode === 'custom') {
-            return t('ui.quiz.custom.result.btn_retry');
+            return t('custom_quiz.result.btn_retry');
         }
         return stage === 1
-            ? t('ui.quiz.result.btn_retry')
-            : t('ui.quiz.result.btn_retry_stage', { stage });
+            ? t('quiz.result.btn_retry')
+            : t('quiz.result.btn_retry_stage', { stage });
     });
 
     const allCorrectMessage = $derived(
         mode === 'custom'
-            ? t('ui.quiz.custom.result.all_correct')
-            : t('ui.quiz.result.all_correct'),
+            ? t('custom_quiz.result.all_correct')
+            : t('quiz.result.all_correct'),
     );
 
     const mistakesTitle = $derived(
         mode === 'custom'
-            ? t('ui.quiz.custom.result.mistakes_title', {
+            ? t('custom_quiz.result.mistakes_title', {
                   count: mistakes.length,
               })
-            : t('ui.quiz.result.mistakes_title', { count: mistakes.length }),
+            : t('quiz.result.mistakes_title', { count: mistakes.length }),
     );
 
     function formatCooldownHours(hours: number | null): string {
@@ -192,9 +192,9 @@
             return '';
         }
         if (hours % 24 === 0) {
-            return t('ui.time.days', { count: hours / 24 });
+            return t('common.time.days', { count: hours / 24 });
         }
-        return t('ui.time.hours', { count: hours });
+        return t('common.time.hours', { count: hours });
     }
 </script>
 
@@ -255,7 +255,7 @@
             >
                 {#if correctCount !== undefined && totalCount !== undefined}
                     <span>
-                        {t('ui.quiz.custom.result.score_stat', {
+                        {t('custom_quiz.result.score_stat', {
                             correct: correctCount,
                             total: totalCount,
                         })}
@@ -268,7 +268,7 @@
                     <span class="inline-flex items-center gap-1.5">
                         <Clock class="size-4 shrink-0" />
                         <span>
-                            {t('ui.quiz.custom.result.time_spent')}: {formattedTime}
+                            {t('custom_quiz.result.time_spent')}: {formattedTime}
                         </span>
                     </span>
                 {/if}
@@ -341,7 +341,7 @@
                     onclick={onSettings}
                 >
                     <Settings class="size-4" />
-                    <span>{t('ui.quiz.custom.result.btn_settings')}</span>
+                    <span>{t('custom_quiz.result.btn_settings')}</span>
                 </button>
             {/if}
 
@@ -351,7 +351,7 @@
                     class="hover:bg-muted text-foreground border-border/80 flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-xl border text-sm font-semibold transition-colors"
                     onclick={onLevels ?? onDone}
                 >
-                    {t('ui.quiz.custom.result.btn_levels')}
+                    {t('custom_quiz.result.btn_levels')}
                 </button>
             {/if}
         {:else if canRetryImmediately}
@@ -369,7 +369,7 @@
                 class="hover:bg-muted text-foreground border-border/80 flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-xl border text-sm font-semibold transition-colors"
                 onclick={onDone}
             >
-                {t('ui.quiz.result.btn_done')}
+                {t('quiz.result.btn_done')}
             </button>
         {:else}
             <button
@@ -377,7 +377,7 @@
                 class="bg-primary hover:bg-primary/90 text-primary-foreground flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl text-base font-semibold shadow-sm transition-all active:scale-[0.99]"
                 onclick={onDone}
             >
-                {t('ui.quiz.result.btn_done')}
+                {t('quiz.result.btn_done')}
             </button>
 
             {#if isAuthenticated || !levelId}
@@ -385,14 +385,14 @@
                     href="/dashboard"
                     class="hover:bg-muted text-foreground border-border/80 flex min-h-[46px] w-full items-center justify-center rounded-xl border text-sm font-semibold transition-colors"
                 >
-                    {t('ui.quiz.result.btn_dashboard')}
+                    {t('quiz.result.btn_dashboard')}
                 </Link>
             {:else}
                 <Link
                     href={`/levels/${levelId}`}
                     class="hover:bg-muted text-foreground border-border/80 flex min-h-[46px] w-full items-center justify-center rounded-xl border text-sm font-semibold transition-colors"
                 >
-                    {t('ui.quiz.result.btn_back_level')}
+                    {t('quiz.result.btn_back_level')}
                 </Link>
             {/if}
         {/if}

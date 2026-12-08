@@ -68,7 +68,7 @@
 
     const breadcrumbs: BreadcrumbItem[] = $derived([
         {
-            title: t('ui.group_detail.breadcrumb_levels'),
+            title: t('learning.group.breadcrumb_levels'),
             href: levelsIndex.url(),
         },
         {
@@ -76,7 +76,7 @@
             href: showLevel.url(group.level_id),
         },
         {
-            title: t('ui.group_detail.breadcrumb_group', {
+            title: t('learning.group.breadcrumb_group', {
                 sequence: group.sequence,
             }),
             href: showGroup.url(group.id),
@@ -85,25 +85,25 @@
 
     function formatCooldownTime(totalSeconds: number): string {
         if (totalSeconds <= 0) {
-            return t('ui.time.seconds', { count: 0 });
+            return t('common.time.seconds', { count: 0 });
         }
 
         const days = Math.floor(totalSeconds / 86400);
         if (days > 0) {
-            return t('ui.time.days', { count: days });
+            return t('common.time.days', { count: days });
         }
 
         const hours = Math.floor(totalSeconds / 3600);
         if (hours > 0) {
-            return t('ui.time.hours', { count: hours });
+            return t('common.time.hours', { count: hours });
         }
 
         const minutes = Math.floor(totalSeconds / 60);
         if (minutes > 0) {
-            return t('ui.time.minutes', { count: minutes });
+            return t('common.time.minutes', { count: minutes });
         }
 
-        return t('ui.time.seconds', { count: totalSeconds });
+        return t('common.time.seconds', { count: totalSeconds });
     }
 
     function preloadVocabulariesAudio(): void {
@@ -192,7 +192,7 @@
 </script>
 
 <AppHead
-    title={t('ui.group_detail.title', {
+    title={t('learning.group.title', {
         level_name: group.level_name,
         sequence: group.sequence,
     })}
@@ -208,7 +208,7 @@
             <h1
                 class="text-foreground text-2xl font-extrabold tracking-tight sm:text-3xl"
             >
-                {t('ui.group_detail.title', {
+                {t('learning.group.title', {
                     level_name: group.level_name,
                     sequence: group.sequence,
                 })}
@@ -225,7 +225,7 @@
                         class="border-border bg-card hover:bg-muted/80 text-foreground inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-sm font-semibold shadow-2xs transition-all active:scale-[0.98]"
                     >
                         <ChevronLeft class="size-4" />
-                        <span>{t('ui.group_detail.prev_group')}</span>
+                        <span>{t('learning.group.prev_group')}</span>
                     </Link>
                 {:else}
                     <button
@@ -234,7 +234,7 @@
                         class="border-border/50 bg-muted/30 text-muted-foreground/40 inline-flex cursor-not-allowed items-center gap-1.5 rounded-xl border px-3.5 py-2 text-sm font-semibold"
                     >
                         <ChevronLeft class="size-4" />
-                        <span>{t('ui.group_detail.prev_group')}</span>
+                        <span>{t('learning.group.prev_group')}</span>
                     </button>
                 {/if}
 
@@ -243,7 +243,7 @@
                         href={showGroup.url(group.next_group_id)}
                         class="border-border bg-card hover:bg-muted/80 text-foreground inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-sm font-semibold shadow-2xs transition-all active:scale-[0.98]"
                     >
-                        <span>{t('ui.group_detail.next_group')}</span>
+                        <span>{t('learning.group.next_group')}</span>
                         <ChevronRight class="size-4" />
                     </Link>
                 {:else}
@@ -252,7 +252,7 @@
                         disabled
                         class="border-border/50 bg-muted/30 text-muted-foreground/40 inline-flex cursor-not-allowed items-center gap-1.5 rounded-xl border px-3.5 py-2 text-sm font-semibold"
                     >
-                        <span>{t('ui.group_detail.next_group')}</span>
+                        <span>{t('learning.group.next_group')}</span>
                         <ChevronRight class="size-4" />
                     </button>
                 {/if}
@@ -264,8 +264,8 @@
             <div
                 class="mt-3 flex flex-wrap items-center gap-3"
                 title={currentProgress.stage >= 6
-                    ? t('ui.group_detail.stage_completed')
-                    : t('ui.group_detail.stage_indicator', {
+                    ? t('learning.group.stage_completed')
+                    : t('learning.group.stage_indicator', {
                           stage: currentProgress.stage,
                       })}
             >
@@ -288,8 +288,8 @@
                 </div>
                 <span class="text-muted-foreground text-sm font-medium">
                     {currentProgress.stage >= 6
-                        ? t('ui.group_detail.stage_completed')
-                        : t('ui.group_detail.stage_indicator', {
+                        ? t('learning.group.stage_completed')
+                        : t('learning.group.stage_indicator', {
                               stage: currentProgress.stage,
                           })}
                 </span>
@@ -314,7 +314,7 @@
         <!-- Summary -->
         <div class="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-4">
             <span class="text-foreground text-sm font-semibold">
-                {t('ui.group_detail.sticky_bar.summary', {
+                {t('learning.group.sticky_bar.summary', {
                     sequence: group.sequence,
                     count: vocabularies.length,
                 })}
@@ -327,7 +327,7 @@
                 href={introGroup.url(group.id)}
                 class="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white shadow-xs transition-all hover:bg-blue-700 active:scale-[0.98] sm:px-8 sm:py-3 sm:text-base dark:bg-blue-600 dark:hover:bg-blue-500"
             >
-                <span>{t('ui.group_detail.sticky_bar.start_stage_1')}</span>
+                <span>{t('learning.group.sticky_bar.start_stage_1')}</span>
                 <ArrowRight class="size-4" />
             </Link>
         {:else if currentProgress.status === 'cooldown' && cooldownSeconds > 0}
@@ -343,7 +343,7 @@
                     }}
                 />
                 <span class={{ 'font-mono': cooldownSeconds <= 60 }}>
-                    {t('ui.group_detail.sticky_bar.cooldown', {
+                    {t('learning.group.sticky_bar.cooldown', {
                         time: formatCooldownTime(cooldownSeconds),
                     })}
                 </span>
@@ -353,7 +353,7 @@
                 href={quizGroup.url(group.id)}
                 class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-6 py-2.5 text-sm font-semibold text-white shadow-xs transition-all hover:bg-emerald-700 active:scale-[0.98] sm:px-8 sm:py-3 sm:text-base dark:bg-emerald-600 dark:hover:bg-emerald-500"
             >
-                <span>{t('ui.group_detail.sticky_bar.mastered')}</span>
+                <span>{t('learning.group.sticky_bar.mastered')}</span>
                 <ArrowRight class="size-4" />
             </Link>
         {:else}
@@ -361,7 +361,7 @@
                 href={quizGroup.url(group.id)}
                 class="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white shadow-xs transition-all hover:bg-blue-700 active:scale-[0.98] sm:px-8 sm:py-3 sm:text-base dark:bg-blue-600 dark:hover:bg-blue-500"
             >
-                <span>{t('ui.group_detail.sticky_bar.start_review')}</span>
+                <span>{t('learning.group.sticky_bar.start_review')}</span>
                 <ArrowRight class="size-4" />
             </Link>
         {/if}

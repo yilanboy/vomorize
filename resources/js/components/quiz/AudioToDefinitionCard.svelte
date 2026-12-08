@@ -59,7 +59,7 @@
             >
                 <span class="size-2 animate-pulse rounded-full bg-blue-600"
                 ></span>
-                <span>{t('ui.quiz.question_types.audio_to_definition')}</span>
+                <span>{t('quiz.question_types.audio_to_definition')}</span>
             </span>
         </div>
 
@@ -80,10 +80,10 @@
                 }}
                 onclick={playAudio}
                 aria-label={audioPlaying
-                    ? t('ui.quiz.audio_prompt.playing')
-                    : t('ui.quiz.audio_prompt.play_hint')}
+                    ? t('quiz.audio_prompt.playing')
+                    : t('quiz.audio_prompt.play_hint')}
                 aria-pressed={audioPlaying}
-                title={t('ui.quiz.audio_prompt.play_hint')}
+                title={t('quiz.audio_prompt.play_hint')}
             >
                 <Volume2
                     class={{

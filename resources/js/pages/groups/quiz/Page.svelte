@@ -238,8 +238,8 @@
                     ? {
                           canAdvance: hasAnswered,
                           label: isLastStep
-                              ? t('ui.quiz.footer.view_results')
-                              : t('ui.quiz.footer.next'),
+                              ? t('quiz.footer.view_results')
+                              : t('quiz.footer.next'),
                           onAdvance: advanceToNextStep,
                       }
                     : null,
@@ -296,12 +296,12 @@
 </script>
 
 <AppHead
-    title="{t('ui.group_detail.title', {
+    title="{t('learning.group.title', {
         level_name: group.level_name,
         sequence: group.sequence,
     })} - {activeIsMasteredRetake
-        ? t('ui.quiz.self_test_badge')
-        : t('ui.quiz.stage_badge', { stage: activeTargetStage })}"
+        ? t('quiz.self_test_badge')
+        : t('quiz.stage_badge', { stage: activeTargetStage })}"
 />
 
 <div

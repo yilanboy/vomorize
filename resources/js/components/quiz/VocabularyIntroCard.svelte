@@ -57,7 +57,7 @@
                 >
                     <span class="size-2 animate-pulse rounded-full bg-blue-600"
                     ></span>
-                    <span>{t('ui.intro.card.badge')}</span>
+                    <span>{t('learning.intro.card.badge')}</span>
                 </span>
 
                 <span
@@ -95,7 +95,7 @@
                     onclick={playWordAudio}
                 >
                     <Volume2 class="size-4.5" />
-                    <span>{t('ui.intro.card.play_word')}</span>
+                    <span>{t('learning.intro.card.play_word')}</span>
                 </button>
 
                 {#if vocabulary.sentence_audio_url}
@@ -111,7 +111,7 @@
                         onclick={playSentenceAudio}
                     >
                         <Volume2 class="size-4.5" />
-                        <span>{t('ui.intro.card.play_sentence')}</span>
+                        <span>{t('learning.intro.card.play_sentence')}</span>
                     </button>
                 {/if}
             </div>
@@ -121,7 +121,7 @@
                 class="border-border/60 bg-muted/30 flex flex-col gap-1 rounded-xl border p-3.5"
             >
                 <span class="text-muted-foreground text-sm font-semibold">
-                    {t('ui.intro.card.definition_label')}
+                    {t('learning.intro.card.definition_label')}
                 </span>
                 <p class="text-foreground text-base font-bold sm:text-lg">
                     {vocabulary.definition}
@@ -136,7 +136,7 @@
                     <span
                         class="text-sm font-semibold text-blue-600 dark:text-blue-400"
                     >
-                        {t('ui.intro.card.example_label')}
+                        {t('learning.intro.card.example_label')}
                     </span>
                     <p
                         class="text-foreground text-sm leading-relaxed font-medium sm:text-base"

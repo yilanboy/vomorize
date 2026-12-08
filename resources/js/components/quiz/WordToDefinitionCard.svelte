@@ -50,7 +50,7 @@
             >
                 <span class="size-2 animate-pulse rounded-full bg-blue-600"
                 ></span>
-                <span>{t('ui.quiz.question_types.word_to_definition')}</span>
+                <span>{t('quiz.question_types.word_to_definition')}</span>
             </span>
         </div>
 
@@ -94,9 +94,9 @@
                             !isPlaying,
                     }}
                     onclick={playAudio}
-                    aria-label={t('ui.intro.card.play_word')}
+                    aria-label={t('learning.intro.card.play_word')}
                     aria-pressed={isPlaying}
-                    title={t('ui.intro.card.play_word')}
+                    title={t('learning.intro.card.play_word')}
                 >
                     <Volume2
                         class={{

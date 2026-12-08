@@ -26,17 +26,17 @@
 
     const sidebarNavItems: SettingsNavItem[] = $derived([
         {
-            title: t('ui.settings.layout.nav.profile'),
+            title: t('settings.layout.nav.profile'),
             href: toUrl(editProfile()),
             icon: User,
         },
         {
-            title: t('ui.settings.layout.nav.security'),
+            title: t('settings.layout.nav.security'),
             href: toUrl(editSecurity()),
             icon: Shield,
         },
         {
-            title: t('ui.settings.layout.nav.appearance'),
+            title: t('settings.layout.nav.appearance'),
             href: toUrl(editAppearance()),
             icon: Palette,
         },
@@ -51,10 +51,10 @@
         <h1
             class="text-foreground text-2xl font-bold tracking-tight sm:text-3xl"
         >
-            {t('ui.settings.layout.title')}
+            {t('settings.layout.title')}
         </h1>
         <p class="text-muted-foreground text-sm leading-relaxed">
-            {t('ui.settings.layout.subtitle')}
+            {t('settings.layout.subtitle')}
         </p>
     </header>
 
@@ -63,7 +63,7 @@
         <aside class="w-full shrink-0 lg:w-56">
             <nav
                 class="flex gap-1.5 overflow-x-auto pb-4 lg:flex-col lg:overflow-x-visible lg:pb-0"
-                aria-label={t('ui.settings.layout.title')}
+                aria-label={t('settings.layout.title')}
             >
                 {#each sidebarNavItems as item (item.href)}
                     {@const isActive = url.isCurrentUrl(

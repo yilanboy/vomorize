@@ -74,12 +74,12 @@
     const isLastStep = $derived(currentIndex + 1 >= totalSteps);
     const footerLabel = $derived.by(() => {
         if (isIntroStep) {
-            return t('ui.intro.card.continue');
+            return t('learning.intro.card.continue');
         }
         if (isLastStep) {
-            return t('ui.quiz.footer.view_results');
+            return t('quiz.footer.view_results');
         }
-        return t('ui.quiz.footer.next');
+        return t('quiz.footer.next');
     });
 
     function handleLeaveClick() {
@@ -280,10 +280,10 @@
 </script>
 
 <AppHead
-    title="{t('ui.group_detail.title', {
+    title="{t('learning.group.title', {
         level_name: group.level_name,
         sequence: group.sequence,
-    })} - {t('ui.intro.card.badge')}"
+    })} - {t('learning.intro.card.badge')}"
 />
 
 <div

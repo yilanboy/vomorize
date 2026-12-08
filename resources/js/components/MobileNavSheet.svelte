@@ -31,7 +31,8 @@
 <Sheet bind:open>
     <SheetContent side="left" class="w-70 p-6">
         <div data-test="mobile-nav-sheet">
-            <SheetTitle class="sr-only">{t('ui.nav.menu_title')}</SheetTitle>
+            <SheetTitle class="sr-only">{t('common.nav.menu_title')}</SheetTitle
+            >
             <SheetHeader class="flex flex-row items-center gap-2 text-left">
                 <Link
                     href={brandHref}
@@ -70,7 +71,7 @@
                             onclick={close}
                         >
                             <LayoutGrid class="size-4.5" />
-                            <span>{t('ui.nav.dashboard')}</span>
+                            <span>{t('common.nav.dashboard')}</span>
                         </Link>
                     {:else}
                         <Link
@@ -87,7 +88,7 @@
                             onclick={close}
                         >
                             <House class="size-4.5" />
-                            <span>{t('ui.nav.home')}</span>
+                            <span>{t('common.nav.home')}</span>
                         </Link>
                     {/if}
 
@@ -108,7 +109,7 @@
                         onclick={close}
                     >
                         <BookOpen class="size-4.5" />
-                        <span>{t('ui.nav.levels')}</span>
+                        <span>{t('common.nav.levels')}</span>
                     </Link>
 
                     <Link
@@ -128,7 +129,7 @@
                         onclick={close}
                     >
                         <Sparkles class="size-4.5" />
-                        <span>{t('ui.nav.custom_quiz')}</span>
+                        <span>{t('common.nav.custom_quiz')}</span>
                     </Link>
                 </nav>
             </div>

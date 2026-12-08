@@ -80,8 +80,8 @@
                     'border-border/70 bg-muted/40 text-muted-foreground dark:bg-muted/30 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 dark:hover:border-blue-800/60 dark:hover:bg-blue-950/60 dark:hover:text-blue-300':
                         !isWordPlaying,
                 }}
-                title={t('ui.group_detail.play_word_audio')}
-                aria-label={t('ui.group_detail.play_word_audio')}
+                title={t('learning.group.play_word_audio')}
+                aria-label={t('learning.group.play_word_audio')}
             >
                 <Volume2 class="size-4.5" />
             </button>
@@ -127,8 +127,8 @@
                             'border-border/70 bg-muted/40 text-muted-foreground dark:bg-muted/30 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 dark:hover:border-blue-800/60 dark:hover:bg-blue-950/60 dark:hover:text-blue-300':
                                 !isSentencePlaying,
                         }}
-                        title={t('ui.group_detail.play_sentence_audio')}
-                        aria-label={t('ui.group_detail.play_sentence_audio')}
+                        title={t('learning.group.play_sentence_audio')}
+                        aria-label={t('learning.group.play_sentence_audio')}
                     >
                         <Volume2 class="size-4.5" />
                     </button>

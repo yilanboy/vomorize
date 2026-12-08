@@ -7,6 +7,7 @@
     import { Label } from '@/components/ui/label';
     import { Spinner } from '@/components/ui/spinner';
     import { t } from '@/lib/i18n';
+    import { resolvePasskeyErrorMessage } from '@/lib/passkeyError';
 
     let {
         onSuccess,
@@ -23,6 +24,12 @@
             onSuccess?.();
         },
     });
+    const errorMessage = $derived(
+        resolvePasskeyErrorMessage(
+            passkeyRegister.errorInstance,
+            passkeyRegister.error,
+        ),
+    );
 
     function getDefaultPasskeyName(): string {
         const ua = navigator.userAgent;
@@ -64,7 +71,7 @@
 
 {#if !passkeyRegister.isSupported}
     <div class="text-muted-foreground text-sm">
-        {t('ui.settings.security.passkeys.not_supported')}
+        {t('settings.security.passkeys.not_supported')}
     </div>
 {:else if !showForm}
     <Button
@@ -74,7 +81,7 @@
         class="h-11 gap-2 rounded-xl px-4 text-sm font-semibold shadow-xs transition-all"
     >
         <Plus class="size-4" />
-        <span>{t('ui.settings.security.passkeys.add_button')}</span>
+        <span>{t('settings.security.passkeys.add_button')}</span>
     </Button>
 {:else}
     <form
@@ -86,25 +93,25 @@
                 for="passkey-name"
                 class="text-foreground text-sm font-semibold"
             >
-                {t('ui.settings.security.passkeys.form.name')}
+                {t('settings.security.passkeys.form.name')}
             </Label>
             <Input
                 id="passkey-name"
                 type="text"
                 bind:value={name}
                 placeholder={t(
-                    'ui.settings.security.passkeys.form.name_placeholder',
+                    'settings.security.passkeys.form.name_placeholder',
                 )}
                 class="h-12 w-full rounded-xl text-sm"
                 autofocus
             />
             <p class="text-muted-foreground text-sm leading-relaxed">
-                {t('ui.settings.security.passkeys.form.name_hint')}
+                {t('settings.security.passkeys.form.name_hint')}
             </p>
         </div>
 
-        {#if passkeyRegister.error}
-            <InputError message={passkeyRegister.error} />
+        {#if errorMessage}
+            <InputError message={errorMessage} />
         {/if}
 
         <div class="flex gap-2.5 pt-1">
@@ -118,8 +125,8 @@
                 {/if}
                 <span>
                     {passkeyRegister.isLoading
-                        ? t('ui.settings.security.passkeys.form.loading')
-                        : t('ui.settings.security.passkeys.form.submit')}
+                        ? t('settings.security.passkeys.form.loading')
+                        : t('settings.security.passkeys.form.submit')}
                 </span>
             </Button>
             <Button
@@ -128,7 +135,7 @@
                 class="h-11 rounded-xl px-4 text-sm font-medium"
                 onclick={handleCancel}
             >
-                {t('ui.settings.security.passkeys.form.cancel')}
+                {t('settings.security.passkeys.form.cancel')}
             </Button>
         </div>
     </form>

@@ -26,7 +26,13 @@ test('profile information can be updated', function () {
 
     $response
         ->assertSessionHasNoErrors()
+        ->assertInertiaFlash('toast', [
+            'type' => 'success',
+            'message' => __('ui/settings.profile.updated'),
+        ])
         ->assertRedirect(route('profile.edit'));
+
+    expect(__('ui/settings.profile.updated'))->toBe('個人資料已更新。');
 
     $user->refresh();
 
@@ -47,7 +53,13 @@ test('email verification status is unchanged when the email address is unchanged
 
     $response
         ->assertSessionHasNoErrors()
+        ->assertInertiaFlash('toast', [
+            'type' => 'success',
+            'message' => __('ui/settings.profile.updated'),
+        ])
         ->assertRedirect(route('profile.edit'));
+
+    expect(__('ui/settings.profile.updated'))->toBe('個人資料已更新。');
 
     expect($user->refresh()->email_verified_at)->not->toBeNull();
 });

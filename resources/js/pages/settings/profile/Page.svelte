@@ -16,9 +16,9 @@
     const user = $derived(page.props.auth.user);
 </script>
 
-<AppHead title={t('ui.settings.profile.breadcrumbs')} />
+<AppHead title={t('settings.profile.breadcrumbs')} />
 
-<h1 class="sr-only">{t('ui.settings.profile.breadcrumbs')}</h1>
+<h1 class="sr-only">{t('settings.profile.breadcrumbs')}</h1>
 
 <div class="space-y-8">
     <!-- Profile Information Card -->
@@ -35,10 +35,10 @@
                 <h2
                     class="text-foreground text-lg font-semibold tracking-tight"
                 >
-                    {t('ui.settings.profile.title')}
+                    {t('settings.profile.title')}
                 </h2>
                 <p class="text-muted-foreground mt-0.5 text-sm">
-                    {t('ui.settings.profile.subtitle')}
+                    {t('settings.profile.subtitle')}
                 </p>
             </div>
         </header>
@@ -54,7 +54,7 @@
                         for="name"
                         class="text-foreground text-sm font-semibold"
                     >
-                        {t('ui.settings.profile.name')}
+                        {t('settings.profile.name')}
                     </Label>
                     <Input
                         id="name"
@@ -63,7 +63,7 @@
                         value={user.name}
                         required
                         autocomplete="name"
-                        placeholder={t('ui.settings.profile.name_placeholder')}
+                        placeholder={t('settings.profile.name_placeholder')}
                     />
                     <InputError message={errors.name} />
                 </div>
@@ -73,7 +73,7 @@
                         for="email"
                         class="text-foreground text-sm font-semibold"
                     >
-                        {t('ui.settings.profile.email')}
+                        {t('settings.profile.email')}
                     </Label>
                     <Input
                         id="email"
@@ -83,7 +83,7 @@
                         value={user.email}
                         required
                         autocomplete="username"
-                        placeholder={t('ui.settings.profile.email_placeholder')}
+                        placeholder={t('settings.profile.email_placeholder')}
                     />
                     <InputError message={errors.email} />
                 </div>
@@ -93,13 +93,13 @@
                         class="rounded-xl border border-amber-500/20 bg-amber-50/70 p-3.5 text-sm text-amber-800 dark:border-amber-500/30 dark:bg-amber-950/40 dark:text-amber-300"
                     >
                         <p>
-                            {t('ui.settings.profile.email_unverified')}
+                            {t('settings.profile.email_unverified')}
                             <TextLink
                                 href={send()}
                                 as="button"
                                 class="ml-1 font-semibold underline hover:text-amber-950 dark:hover:text-amber-200"
                             >
-                                {t('ui.settings.profile.resend_verification')}
+                                {t('settings.profile.resend_verification')}
                             </TextLink>
                         </p>
 
@@ -107,7 +107,7 @@
                             <div
                                 class="mt-2 font-medium text-emerald-600 dark:text-emerald-400"
                             >
-                                {t('ui.settings.profile.verification_sent')}
+                                {t('settings.profile.verification_sent')}
                             </div>
                         {/if}
                     </div>
@@ -123,7 +123,7 @@
                         {#if processing}
                             <Spinner class="size-4" />
                         {/if}
-                        {t('ui.settings.profile.save')}
+                        {t('settings.profile.save')}
                     </Button>
                 </div>
             {/snippet}

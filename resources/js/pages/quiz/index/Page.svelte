@@ -125,7 +125,7 @@
     });
 </script>
 
-<AppHead title={t('ui.quiz.custom.title')} />
+<AppHead title={t('custom_quiz.title')} />
 
 <main
     class="mx-auto max-w-5xl space-y-6 px-4 py-6 selection:bg-blue-600 selection:text-white sm:space-y-8 sm:px-6 sm:py-8 lg:px-8"
@@ -171,13 +171,13 @@
                     id="custom-quiz-empty-title"
                     class="text-foreground mt-6 text-xl font-bold tracking-tight sm:text-2xl"
                 >
-                    {t('ui.quiz.custom.empty_state.title')}
+                    {t('custom_quiz.empty_state.title')}
                 </h1>
 
                 <p
                     class="text-muted-foreground mt-3 text-sm leading-relaxed sm:text-base"
                 >
-                    {t('ui.quiz.custom.empty_state.description')}
+                    {t('custom_quiz.empty_state.description')}
                 </p>
 
                 <div class="mt-8 flex flex-col items-center gap-3.5">
@@ -189,7 +189,7 @@
                         {#snippet children(props)}
                             <Link href={levelsIndex.url()} class={props.class}>
                                 <span>
-                                    {t('ui.quiz.custom.empty_state.action')}
+                                    {t('custom_quiz.empty_state.action')}
                                 </span>
                                 <ArrowRight class="size-4" />
                             </Link>
@@ -197,7 +197,7 @@
                     </Button>
 
                     <p class="text-muted-foreground text-sm">
-                        {t('ui.quiz.custom.empty_state.guest_hint')}
+                        {t('custom_quiz.empty_state.guest_hint')}
                     </p>
                 </div>
             </div>
@@ -211,12 +211,12 @@
                 <h1
                     class="text-foreground text-2xl font-extrabold tracking-tight sm:text-3xl"
                 >
-                    {t('ui.quiz.custom.title')}
+                    {t('custom_quiz.title')}
                 </h1>
                 <p
                     class="text-muted-foreground mt-2 hidden text-sm leading-relaxed sm:text-base md:block"
                 >
-                    {t('ui.quiz.custom.subtitle')}
+                    {t('custom_quiz.subtitle')}
                 </p>
             </div>
 
@@ -225,7 +225,7 @@
             >
                 <CheckCircle2 class="size-4 shrink-0" />
                 <span>
-                    {t('ui.quiz.custom.unlocked_stat', {
+                    {t('custom_quiz.unlocked_stat', {
                         words: effectiveWordCount,
                         groups: effectiveGroupCount,
                     })}
@@ -238,7 +238,7 @@
             <h2
                 class="text-foreground text-base font-bold tracking-tight sm:text-lg"
             >
-                {t('ui.quiz.custom.select_count_label')}
+                {t('custom_quiz.select_count_label')}
             </h2>
 
             <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
@@ -271,7 +271,7 @@
                                 'text-muted-foreground': !isAvailable,
                             }}
                         >
-                            {t(`ui.quiz.custom.count_options.${count}`)}
+                            {t(`custom_quiz.count_options.${count}`)}
                         </span>
 
                         {#if !isAvailable}
@@ -280,7 +280,7 @@
                             >
                                 <Lock class="size-3.5 shrink-0" />
                                 <span>
-                                    {t('ui.quiz.custom.requires_unlock', {
+                                    {t('custom_quiz.requires_unlock', {
                                         diff,
                                     })}
                                 </span>
@@ -296,7 +296,7 @@
             <h2
                 class="text-foreground text-base font-bold tracking-tight sm:text-lg"
             >
-                {t('ui.quiz.custom.select_mode_label')}
+                {t('custom_quiz.select_mode_label')}
             </h2>
 
             <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -317,7 +317,7 @@
                                 'text-foreground': !isSelected,
                             }}
                         >
-                            {t(`ui.quiz.custom.modes.${mode}`)}
+                            {t(`custom_quiz.modes.${mode}`)}
                         </span>
 
                         <p
@@ -328,7 +328,7 @@
                                 'text-muted-foreground': !isSelected,
                             }}
                         >
-                            {t(`ui.quiz.custom.modes.${mode}_desc`)}
+                            {t(`custom_quiz.modes.${mode}_desc`)}
                         </p>
                     </TactileTile>
                 {/each}
@@ -345,7 +345,7 @@
                 onclick={startQuiz}
             >
                 <span>
-                    {t('ui.quiz.custom.start_button')}
+                    {t('custom_quiz.start_button')}
                 </span>
                 <ArrowRight class="size-4.5 shrink-0" />
             </Button>

@@ -177,7 +177,7 @@
             >
                 <span class="size-2 animate-pulse rounded-full bg-blue-600"
                 ></span>
-                <span>{t('ui.quiz.spelling.badge')}</span>
+                <span>{t('quiz.spelling.badge')}</span>
             </span>
 
             {#if vocabulary.part_of_speech}
@@ -215,7 +215,7 @@
                         !isAudioPlaying,
                 }}
                 onclick={playAudio}
-                title={t('ui.quiz.spelling.play_audio_hint')}
+                title={t('quiz.spelling.play_audio_hint')}
             >
                 <Volume2
                     class={{ 'size-5': true, 'animate-pulse': isAudioPlaying }}
@@ -286,7 +286,7 @@
                         onclick={() => handleSlotClick(index)}
                         disabled={isAnswered || disabled || !assignedTile}
                         title={assignedTile && !isAnswered
-                            ? t('ui.quiz.spelling.touch_hint')
+                            ? t('quiz.spelling.touch_hint')
                             : undefined}
                     >
                         {#if assignedTile}
@@ -312,7 +312,7 @@
                     class="flex items-center gap-2 text-sm font-bold text-emerald-600 select-none dark:text-emerald-400"
                 >
                     <CheckCircle2 class="size-5" />
-                    <span>{t('ui.quiz.spelling.correct_banner')}</span>
+                    <span>{t('quiz.spelling.correct_banner')}</span>
                 </div>
             {:else if isAnswered && !isCorrect}
                 <!-- Wrong submission reveal (Pure visual answer contrast, no mid-card button) -->
@@ -322,7 +322,7 @@
                     <span
                         class="text-sm font-medium text-red-600/90 select-none dark:text-red-400/90"
                     >
-                        {t('ui.quiz.spelling.correct_answer')}:
+                        {t('quiz.spelling.correct_answer')}:
                     </span>
                     <span
                         class="font-mono text-base font-extrabold tracking-wider text-red-700 sm:text-lg dark:text-red-300"
@@ -376,7 +376,7 @@
                         disabled}
                 >
                     <Delete class="size-4" />
-                    <span>{t('ui.quiz.spelling.backspace')}</span>
+                    <span>{t('quiz.spelling.backspace')}</span>
                 </button>
 
                 <button
@@ -398,7 +398,7 @@
                         disabled}
                 >
                     <RotateCcw class="size-4" />
-                    <span>{t('ui.quiz.spelling.clear')}</span>
+                    <span>{t('quiz.spelling.clear')}</span>
                 </button>
             </div>
         </div>

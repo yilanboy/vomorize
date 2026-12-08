@@ -26,10 +26,10 @@
     } from '@/types/quiz';
 
     const sessionBadgeKeys: Record<QuizMode, string> = {
-        standard: 'ui.quiz.custom.top_bar.session_badge',
-        listening: 'ui.quiz.custom.top_bar.session_badge_listening',
-        sentence_cloze: 'ui.quiz.custom.top_bar.session_badge_sentence_cloze',
-        spelling: 'ui.quiz.custom.top_bar.session_badge_spelling',
+        standard: 'custom_quiz.top_bar.session_badge',
+        listening: 'custom_quiz.top_bar.session_badge_listening',
+        sentence_cloze: 'custom_quiz.top_bar.session_badge_sentence_cloze',
+        spelling: 'custom_quiz.top_bar.session_badge_spelling',
     };
 
     let {
@@ -238,7 +238,7 @@
         setLayoutProps<QuizLayoutProps>({
             currentStep: currentIndex + 1,
             totalSteps,
-            leaveTitle: t('ui.quiz.custom.top_bar.leave'),
+            leaveTitle: t('custom_quiz.top_bar.leave'),
             onLeave: handleLeaveClick,
             listening:
                 quizMode !== 'sentence_cloze' &&
@@ -254,8 +254,8 @@
                     ? {
                           canAdvance: hasAnswered,
                           label: isLastStep
-                              ? t('ui.quiz.footer.view_results')
-                              : t('ui.quiz.footer.next'),
+                              ? t('quiz.footer.view_results')
+                              : t('quiz.footer.next'),
                           onAdvance: advanceToNextStep,
                       }
                     : null,
@@ -292,7 +292,7 @@
 
 <AppHead
     title="{t(sessionBadgeKeys[quizMode])} ({t(
-        `ui.quiz.custom.count_options.${questionCount}`,
+        `custom_quiz.count_options.${questionCount}`,
     )})"
 />
 
@@ -359,9 +359,9 @@
 <!-- Leave Confirmation Dialog -->
 <LeaveConfirmationDialog
     bind:open={isLeaveDialogOpen}
-    title={t('ui.quiz.custom.top_bar.leave_dialog.title')}
-    description={t('ui.quiz.custom.top_bar.leave_dialog.description')}
-    cancelText={t('ui.quiz.custom.top_bar.leave_dialog.cancel')}
-    confirmText={t('ui.quiz.custom.top_bar.leave_dialog.confirm')}
+    title={t('custom_quiz.top_bar.leave_dialog.title')}
+    description={t('custom_quiz.top_bar.leave_dialog.description')}
+    cancelText={t('custom_quiz.top_bar.leave_dialog.cancel')}
+    confirmText={t('custom_quiz.top_bar.leave_dialog.confirm')}
     onConfirm={handleConfirmLeave}
 />

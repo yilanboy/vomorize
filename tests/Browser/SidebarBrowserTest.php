@@ -24,7 +24,7 @@ test('Mobile nav sidebar only shows on mobile', function () {
         ->assertNoSmoke()
         ->assertVisible('@mobile-menu-button')
         ->click('@mobile-menu-button')
-        ->assertSeeIn('@mobile-nav-sheet', __('ui.nav.home'))
-        ->assertSeeIn('@mobile-nav-sheet', __('ui.nav.levels'))
-        ->assertSeeIn('@mobile-nav-sheet', __('ui.nav.quiz'));
+        ->assertSeeIn('@mobile-nav-sheet', __('ui/common.nav.home'))
+        ->assertSeeIn('@mobile-nav-sheet', __('ui/common.nav.levels'))
+        ->assertSeeIn('@mobile-nav-sheet', __('ui/common.nav.custom_quiz'));
 });

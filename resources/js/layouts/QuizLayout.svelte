@@ -69,7 +69,7 @@
                 type="button"
                 class="hover:bg-muted text-muted-foreground hover:text-foreground flex size-10 cursor-pointer items-center justify-center rounded-xl transition-colors"
                 onclick={onLeave}
-                title={leaveTitle || t('ui.intro.top_bar.leave')}
+                title={leaveTitle || t('learning.intro.top_bar.leave')}
             >
                 <X class="size-5" />
             </button>
@@ -116,8 +116,8 @@
                         isDisableListeningDialogOpen = true;
                     }}
                     title={listening.disabled
-                        ? t('ui.quiz.top_bar.listening_disabled')
-                        : t('ui.quiz.top_bar.cant_listen')}
+                        ? t('quiz.top_bar.listening_disabled')
+                        : t('quiz.top_bar.cant_listen')}
                 >
                     <EarOff class="size-5" />
                 </button>

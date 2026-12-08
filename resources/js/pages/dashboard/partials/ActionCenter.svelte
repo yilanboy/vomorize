@@ -23,7 +23,7 @@
 
 <section
     id="action-center"
-    aria-label={t('ui.dashboard.action_center.title')}
+    aria-label={t('dashboard.action_center.title')}
     class="scroll-mt-6"
 >
     {#if isEmptyState}
@@ -55,15 +55,15 @@
                 />
                 <div class="space-y-1">
                     <h2 class="text-foreground text-base font-bold">
-                        {t('ui.dashboard.action_center.due_cleared_title')}
+                        {t('dashboard.action_center.due_cleared_title')}
                     </h2>
                     <p
                         class="text-muted-foreground max-w-[65ch] text-sm leading-relaxed"
                     >
                         {recommendedGroup
-                            ? t('ui.dashboard.action_center.due_cleared_desc')
+                            ? t('dashboard.action_center.due_cleared_desc')
                             : t(
-                                  'ui.dashboard.action_center.due_cleared_all_started',
+                                  'dashboard.action_center.due_cleared_all_started',
                               )}
                     </p>
                 </div>
@@ -75,7 +75,7 @@
                     class="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 text-sm font-semibold text-white shadow-2xs transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-blue-700 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none active:scale-[0.98] motion-reduce:transition-none dark:bg-blue-600 dark:hover:bg-blue-500"
                 >
                     <span>
-                        {t('ui.dashboard.action_center.start_group', {
+                        {t('dashboard.action_center.start_group', {
                             group: recommendedGroup.group_title,
                         })}
                     </span>
@@ -86,7 +86,7 @@
                     href={levelsIndex.url()}
                     class="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 text-sm font-semibold text-white shadow-2xs transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-blue-700 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none active:scale-[0.98] motion-reduce:transition-none dark:bg-blue-600 dark:hover:bg-blue-500"
                 >
-                    <span>{t('ui.dashboard.browse_levels')}</span>
+                    <span>{t('dashboard.browse_levels')}</span>
                     <ArrowRight class="size-4 shrink-0" />
                 </Link>
             {/if}

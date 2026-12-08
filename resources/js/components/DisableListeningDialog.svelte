@@ -39,12 +39,12 @@
                 <EarOff class="size-6" />
             </div>
             <DialogTitle class="text-lg font-bold">
-                {t('ui.quiz.disable_listening_dialog.title')}
+                {t('quiz.disable_listening_dialog.title')}
             </DialogTitle>
             <DialogDescription
                 class="text-muted-foreground mt-2 text-sm leading-relaxed"
             >
-                {t('ui.quiz.disable_listening_dialog.desc')}
+                {t('quiz.disable_listening_dialog.desc')}
             </DialogDescription>
         </div>
 
@@ -54,14 +54,14 @@
                 class="hover:bg-muted text-foreground border-border/80 flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-xl border text-sm font-semibold transition-colors"
                 onclick={handleCancel}
             >
-                {t('ui.quiz.disable_listening_dialog.cancel')}
+                {t('quiz.disable_listening_dialog.cancel')}
             </button>
             <button
                 type="button"
                 class="bg-primary hover:bg-primary/90 flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-xl text-sm font-semibold text-white transition-colors"
                 onclick={handleConfirm}
             >
-                {t('ui.quiz.disable_listening_dialog.confirm')}
+                {t('quiz.disable_listening_dialog.confirm')}
             </button>
         </DialogFooter>
     </DialogContent>

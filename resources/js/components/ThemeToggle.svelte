@@ -23,9 +23,9 @@
     const { appearance, updateAppearance } = themeState();
 
     const options: { value: Appearance; key: string; icon: typeof Sun }[] = [
-        { value: 'light', key: 'ui.theme.light', icon: Sun },
-        { value: 'dark', key: 'ui.theme.dark', icon: Moon },
-        { value: 'system', key: 'ui.theme.system', icon: Monitor },
+        { value: 'light', key: 'common.theme.light', icon: Sun },
+        { value: 'dark', key: 'common.theme.dark', icon: Moon },
+        { value: 'system', key: 'common.theme.system', icon: Monitor },
     ];
 </script>
 
@@ -40,9 +40,9 @@
                 }}
                 onclick={props.onclick}
                 aria-expanded={props['aria-expanded']}
-                aria-label={t('ui.theme.toggle')}
+                aria-label={t('common.theme.toggle')}
             >
-                <span class="sr-only">{t('ui.theme.toggle')}</span>
+                <span class="sr-only">{t('common.theme.toggle')}</span>
                 {#if appearance.value === 'light'}
                     <Sun
                         class="size-5 rotate-0 text-amber-500 transition-transform duration-300 hover:rotate-12 motion-reduce:transition-none"

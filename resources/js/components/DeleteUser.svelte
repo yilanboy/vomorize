@@ -30,10 +30,10 @@
         </div>
         <div>
             <h2 class="text-foreground text-lg font-semibold tracking-tight">
-                {t('ui.settings.profile.delete_account.title')}
+                {t('settings.profile.delete_account.title')}
             </h2>
             <p class="text-muted-foreground mt-0.5 text-sm">
-                {t('ui.settings.profile.delete_account.subtitle')}
+                {t('settings.profile.delete_account.subtitle')}
             </p>
         </div>
     </header>
@@ -42,7 +42,7 @@
         <p
             class="text-destructive/90 dark:text-destructive text-sm leading-relaxed"
         >
-            {t('ui.settings.profile.delete_account.warning_desc')}
+            {t('settings.profile.delete_account.warning_desc')}
         </p>
 
         <Dialog>
@@ -54,7 +54,7 @@
                         data-test="delete-user-button"
                         {...props}
                     >
-                        {t('ui.settings.profile.delete_account.button')}
+                        {t('settings.profile.delete_account.button')}
                     </Button>
                 {/snippet}
             </DialogTrigger>
@@ -70,29 +70,27 @@
                                 class="text-foreground text-xl font-bold tracking-tight"
                             >
                                 {t(
-                                    'ui.settings.profile.delete_account.dialog_title',
+                                    'settings.profile.delete_account.dialog_title',
                                 )}
                             </DialogTitle>
                             <DialogDescription
                                 class="text-muted-foreground text-sm leading-relaxed"
                             >
                                 {t(
-                                    'ui.settings.profile.delete_account.dialog_desc',
+                                    'settings.profile.delete_account.dialog_desc',
                                 )}
                             </DialogDescription>
                         </div>
 
                         <div class="grid gap-1.5">
                             <Label for="password" class="sr-only">
-                                {t(
-                                    'ui.settings.profile.delete_account.password',
-                                )}
+                                {t('settings.profile.delete_account.password')}
                             </Label>
                             <PasswordInput
                                 id="password"
                                 name="password"
                                 placeholder={t(
-                                    'ui.settings.profile.delete_account.password_placeholder',
+                                    'settings.profile.delete_account.password_placeholder',
                                 )}
                                 class="h-12 rounded-xl text-sm"
                             />
@@ -110,7 +108,7 @@
                                         {...props}
                                     >
                                         {t(
-                                            'ui.settings.profile.delete_account.cancel',
+                                            'settings.profile.delete_account.cancel',
                                         )}
                                     </Button>
                                 {/snippet}
@@ -126,9 +124,7 @@
                                 {#if processing}
                                     <Spinner class="size-4" />
                                 {/if}
-                                {t(
-                                    'ui.settings.profile.delete_account.confirm',
-                                )}
+                                {t('settings.profile.delete_account.confirm')}
                             </Button>
                         </DialogFooter>
                     {/snippet}

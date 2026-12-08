@@ -12,14 +12,14 @@
     } = $props();
 </script>
 
-<section aria-label={t('ui.dashboard.kpis.streak')}>
+<section aria-label={t('dashboard.kpis.streak')}>
     <div
         class="bg-card text-card-foreground border-border divide-border/80 grid grid-cols-1 divide-y rounded-xl border shadow-2xs sm:grid-cols-3 sm:divide-x sm:divide-y-0"
     >
         <!-- Metric 1: Streak -->
         <div class="flex flex-col justify-between gap-3 p-5 sm:p-6">
             <span class="text-muted-foreground text-sm font-medium">
-                {t('ui.dashboard.kpis.streak')}
+                {t('dashboard.kpis.streak')}
             </span>
 
             <div class="flex items-baseline gap-2">
@@ -38,7 +38,7 @@
                     {kpis.streak.current}
                 </span>
                 <span class="text-muted-foreground text-sm font-medium">
-                    {t('ui.dashboard.kpis.unit_day')}
+                    {t('dashboard.kpis.unit_day')}
                 </span>
             </div>
 
@@ -50,17 +50,17 @@
                         class="inline-flex items-center gap-1 font-medium text-emerald-600 dark:text-emerald-400"
                     >
                         <Check class="size-4 shrink-0" />
-                        <span>{t('ui.dashboard.kpis.streak_checked_in')}</span>
+                        <span>{t('dashboard.kpis.streak_checked_in')}</span>
                     </span>
                 {:else}
                     <span class="inline-flex items-center gap-1">
                         <Clock class="size-4 shrink-0" />
-                        <span>{t('ui.dashboard.kpis.streak_pending')}</span>
+                        <span>{t('dashboard.kpis.streak_pending')}</span>
                     </span>
                 {/if}
                 <span aria-hidden="true">·</span>
                 <span class="tabular-nums">
-                    {t('ui.dashboard.kpis.streak_longest', {
+                    {t('dashboard.kpis.streak_longest', {
                         days: kpis.streak.longest,
                     })}
                 </span>
@@ -70,7 +70,7 @@
         <!-- Metric 2: Learning Words -->
         <div class="flex flex-col justify-between gap-3 p-5 sm:p-6">
             <span class="text-muted-foreground text-sm font-medium">
-                {t('ui.dashboard.kpis.learning_words')}
+                {t('dashboard.kpis.learning_words')}
             </span>
 
             <div class="flex items-baseline gap-1.5">
@@ -80,12 +80,12 @@
                     {kpis.learning_words.words_count}
                 </span>
                 <span class="text-muted-foreground text-sm font-medium">
-                    {t('ui.dashboard.kpis.unit_word')}
+                    {t('dashboard.kpis.unit_word')}
                 </span>
             </div>
 
             <p class="text-muted-foreground text-sm tabular-nums">
-                {t('ui.dashboard.kpis.learning_groups', {
+                {t('dashboard.kpis.learning_groups', {
                     count: kpis.learning_words.groups_count,
                 })}
             </p>
@@ -94,7 +94,7 @@
         <!-- Metric 3: Mastered Words -->
         <div class="flex flex-col justify-between gap-3 p-5 sm:p-6">
             <span class="text-muted-foreground text-sm font-medium">
-                {t('ui.dashboard.kpis.mastered_words')}
+                {t('dashboard.kpis.mastered_words')}
             </span>
 
             <div class="flex items-baseline gap-1.5">
@@ -104,17 +104,17 @@
                     {kpis.mastered_words.words_count}
                 </span>
                 <span class="text-muted-foreground text-sm font-medium">
-                    {t('ui.dashboard.kpis.unit_word')}
+                    {t('dashboard.kpis.unit_word')}
                 </span>
             </div>
 
             <p class="text-muted-foreground text-sm tabular-nums">
                 {#if kpis.mastered_words.groups_count > 0}
-                    {t('ui.dashboard.kpis.mastered_groups', {
+                    {t('dashboard.kpis.mastered_groups', {
                         count: kpis.mastered_words.groups_count,
                     })}
                 {:else}
-                    {t('ui.dashboard.kpis.mastered_words_zero')}
+                    {t('dashboard.kpis.mastered_words_zero')}
                 {/if}
             </p>
         </div>

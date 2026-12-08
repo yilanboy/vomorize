@@ -40,10 +40,10 @@
                 <h2
                     class="text-foreground text-lg font-semibold tracking-tight"
                 >
-                    {t('ui.settings.security.passkeys.title')}
+                    {t('settings.security.passkeys.title')}
                 </h2>
                 <p class="text-muted-foreground mt-0.5 text-sm">
-                    {t('ui.settings.security.passkeys.subtitle')}
+                    {t('settings.security.passkeys.subtitle')}
                 </p>
             </div>
         </header>
@@ -63,12 +63,12 @@
                         <Fingerprint class="size-6" />
                     </div>
                     <p class="text-foreground text-base font-semibold">
-                        {t('ui.settings.security.passkeys.empty_title')}
+                        {t('settings.security.passkeys.empty_title')}
                     </p>
                     <p
                         class="text-muted-foreground mx-auto mt-1 max-w-sm text-sm leading-relaxed"
                     >
-                        {t('ui.settings.security.passkeys.empty_desc')}
+                        {t('settings.security.passkeys.empty_desc')}
                     </p>
                 </div>
             {/if}

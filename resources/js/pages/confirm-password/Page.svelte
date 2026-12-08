@@ -17,13 +17,13 @@
 
     $effect(() => {
         setLayoutProps({
-            title: t('ui.auth.confirm_password.title'),
-            description: t('ui.auth.confirm_password.subtitle'),
+            title: t('auth.confirm_password.title'),
+            description: t('auth.confirm_password.subtitle'),
         });
     });
 </script>
 
-<AppHead title={t('ui.auth.confirm_password.title')} />
+<AppHead title={t('auth.confirm_password.title')} />
 
 <div class="space-y-6">
     <!-- Passkey Quick Confirmation (placed at top when supported) -->
@@ -32,9 +32,9 @@
             options: confirmOptions(),
             submit: confirmStore(),
         }}
-        label={t('ui.auth.confirm_password.passkey_button')}
-        loadingLabel={t('ui.auth.confirm_password.passkey_loading')}
-        separator={t('ui.auth.confirm_password.or_password')}
+        label={t('auth.confirm_password.passkey_button')}
+        loadingLabel={t('auth.confirm_password.passkey_loading')}
+        separator={t('auth.confirm_password.or_password')}
         showSeparator={true}
         separatorPosition="after"
         class="border-border/80 hover:bg-accent/60 h-12 w-full rounded-xl text-sm font-medium transition-all active:scale-[0.99]"
@@ -48,7 +48,7 @@
                     for="password"
                     class="text-foreground text-sm font-semibold"
                 >
-                    {t('ui.auth.confirm_password.password')}
+                    {t('auth.confirm_password.password')}
                 </Label>
                 <PasswordInput
                     id="password"
@@ -56,7 +56,7 @@
                     required
                     autocomplete="current-password"
                     placeholder={t(
-                        'ui.auth.confirm_password.password_placeholder',
+                        'auth.confirm_password.password_placeholder',
                     )}
                     class="h-12 rounded-xl text-sm"
                 />
@@ -72,7 +72,7 @@
                 {#if processing}
                     <Spinner class="size-4" />
                 {/if}
-                <span>{t('ui.auth.confirm_password.submit')}</span>
+                <span>{t('auth.confirm_password.submit')}</span>
                 <ArrowRight class="size-4" />
             </Button>
         {/snippet}

@@ -19,16 +19,16 @@
     const authConfigContent: TwoFactorConfigContent = $derived.by(() => {
         if (showRecoveryInput) {
             return {
-                title: t('ui.auth.two_factor.recovery_code_title'),
-                description: t('ui.auth.two_factor.recovery_code_subtitle'),
-                buttonText: t('ui.auth.two_factor.switch_to_auth_code'),
+                title: t('auth.two_factor.recovery_code_title'),
+                description: t('auth.two_factor.recovery_code_subtitle'),
+                buttonText: t('auth.two_factor.switch_to_auth_code'),
             };
         }
 
         return {
-            title: t('ui.auth.two_factor.auth_code_title'),
-            description: t('ui.auth.two_factor.auth_code_subtitle'),
-            buttonText: t('ui.auth.two_factor.switch_to_recovery'),
+            title: t('auth.two_factor.auth_code_title'),
+            description: t('auth.two_factor.auth_code_subtitle'),
+            buttonText: t('auth.two_factor.switch_to_recovery'),
         };
     });
 
@@ -46,7 +46,7 @@
     });
 </script>
 
-<AppHead title={t('ui.auth.two_factor.title')} />
+<AppHead title={t('auth.two_factor.title')} />
 
 <div class="space-y-6">
     {#if !showRecoveryInput}
@@ -83,10 +83,10 @@
                     class="h-11 w-full rounded-xl font-semibold shadow-xs"
                     disabled={processing}
                 >
-                    {t('ui.auth.two_factor.submit')}
+                    {t('auth.two_factor.submit')}
                 </Button>
                 <div class="text-muted-foreground text-center text-sm">
-                    <span>{t('ui.auth.two_factor.or_you_can')} </span>
+                    <span>{t('auth.two_factor.or_you_can')} </span>
                     <button
                         type="button"
                         class="text-foreground underline decoration-zinc-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current! dark:decoration-zinc-500"
@@ -103,7 +103,7 @@
                 <Input
                     name="recovery_code"
                     type="text"
-                    placeholder={t('ui.auth.two_factor.recovery_placeholder')}
+                    placeholder={t('auth.two_factor.recovery_placeholder')}
                     required
                     class="h-11 rounded-xl"
                 />
@@ -113,11 +113,11 @@
                     class="h-11 w-full rounded-xl font-semibold shadow-xs"
                     disabled={processing}
                 >
-                    {t('ui.auth.two_factor.submit')}
+                    {t('auth.two_factor.submit')}
                 </Button>
 
                 <div class="text-muted-foreground text-center text-sm">
-                    <span>{t('ui.auth.two_factor.or_you_can')} </span>
+                    <span>{t('auth.two_factor.or_you_can')} </span>
                     <button
                         type="button"
                         class="text-foreground underline decoration-zinc-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current! dark:decoration-zinc-500"

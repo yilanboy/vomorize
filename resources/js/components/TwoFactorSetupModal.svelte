@@ -46,28 +46,28 @@
     const modalConfig: TwoFactorConfigContent = $derived.by(() => {
         if (twoFactorEnabled) {
             return {
-                title: t('ui.settings.security.two_factor.modal.enabled_title'),
+                title: t('settings.security.two_factor.modal.enabled_title'),
                 description: t(
-                    'ui.settings.security.two_factor.modal.enabled_desc',
+                    'settings.security.two_factor.modal.enabled_desc',
                 ),
-                buttonText: t('ui.settings.security.two_factor.modal.close'),
+                buttonText: t('settings.security.two_factor.modal.close'),
             };
         }
 
         if (showVerificationStep) {
             return {
-                title: t('ui.settings.security.two_factor.modal.verify_title'),
+                title: t('settings.security.two_factor.modal.verify_title'),
                 description: t(
-                    'ui.settings.security.two_factor.modal.verify_desc',
+                    'settings.security.two_factor.modal.verify_desc',
                 ),
-                buttonText: t('ui.settings.security.two_factor.modal.continue'),
+                buttonText: t('settings.security.two_factor.modal.continue'),
             };
         }
 
         return {
-            title: t('ui.settings.security.two_factor.modal.setup_title'),
-            description: t('ui.settings.security.two_factor.modal.setup_desc'),
-            buttonText: t('ui.settings.security.two_factor.modal.continue'),
+            title: t('settings.security.two_factor.modal.setup_title'),
+            description: t('settings.security.two_factor.modal.setup_desc'),
+            buttonText: t('settings.security.two_factor.modal.continue'),
         };
     });
 
@@ -190,7 +190,7 @@
                                     <img
                                         src={qrCodeDataUrl}
                                         alt={t(
-                                            'ui.settings.security.two_factor.modal.qr_alt',
+                                            'settings.security.two_factor.modal.qr_alt',
                                         )}
                                         class="size-full"
                                     />
@@ -217,9 +217,7 @@
                         <span
                             class="bg-card text-muted-foreground relative px-3 py-1 text-sm font-medium"
                         >
-                            {t(
-                                'ui.settings.security.two_factor.modal.or_manual',
-                            )}
+                            {t('settings.security.two_factor.modal.or_manual')}
                         </span>
                     </div>
 
@@ -310,7 +308,7 @@
                                     disabled={processing}
                                 >
                                     {t(
-                                        'ui.settings.security.two_factor.modal.back',
+                                        'settings.security.two_factor.modal.back',
                                     )}
                                 </Button>
                                 <Button
@@ -322,7 +320,7 @@
                                         <Spinner class="size-4" />
                                     {/if}
                                     {t(
-                                        'ui.settings.security.two_factor.modal.confirm',
+                                        'settings.security.two_factor.modal.confirm',
                                     )}
                                 </Button>
                             </div>

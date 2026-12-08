@@ -34,15 +34,15 @@
     const sites: SiteOption[] = [
         {
             id: 'zh_TW',
-            labelKey: 'ui.sites.zh_TW',
+            labelKey: 'common.sites.zh_TW',
         },
         {
             id: 'ja',
-            labelKey: 'ui.sites.ja',
+            labelKey: 'common.sites.ja',
         },
         {
             id: 'zh_CN',
-            labelKey: 'ui.sites.zh_CN',
+            labelKey: 'common.sites.zh_CN',
         },
     ];
 
@@ -64,9 +64,9 @@
                 }}
                 onclick={props.onclick}
                 aria-expanded={props['aria-expanded']}
-                aria-label={t('ui.sites.switch_site')}
+                aria-label={t('common.sites.switch_site')}
             >
-                <span class="sr-only">{t('ui.sites.switch_site')}</span>
+                <span class="sr-only">{t('common.sites.switch_site')}</span>
                 <Languages
                     class="size-5 transition-transform duration-300 hover:scale-105 motion-reduce:transition-none"
                 />

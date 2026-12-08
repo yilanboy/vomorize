@@ -45,10 +45,10 @@
                     <h2
                         class="text-foreground text-lg font-semibold tracking-tight"
                     >
-                        {t('ui.settings.security.two_factor.title')}
+                        {t('settings.security.two_factor.title')}
                     </h2>
                     <p class="text-muted-foreground mt-0.5 text-sm">
-                        {t('ui.settings.security.two_factor.subtitle')}
+                        {t('settings.security.two_factor.subtitle')}
                     </p>
                 </div>
             </div>
@@ -61,7 +61,7 @@
                         <span
                             class="size-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400"
                         ></span>
-                        {t('ui.settings.security.two_factor.status_enabled')}
+                        {t('settings.security.two_factor.status_enabled')}
                     </span>
                 {:else}
                     <span
@@ -70,7 +70,7 @@
                         <span
                             class="bg-muted-foreground/50 size-1.5 rounded-full"
                         ></span>
-                        {t('ui.settings.security.two_factor.status_disabled')}
+                        {t('settings.security.two_factor.status_disabled')}
                     </span>
                 {/if}
             </div>
@@ -79,7 +79,7 @@
         {#if !twoFactorEnabled}
             <div class="space-y-4">
                 <p class="text-muted-foreground text-sm leading-relaxed">
-                    {t('ui.settings.security.two_factor.description')}
+                    {t('settings.security.two_factor.description')}
                 </p>
 
                 <div>
@@ -89,9 +89,7 @@
                             onclick={() => (showSetupModal = true)}
                         >
                             <ShieldCheck class="size-4" />
-                            {t(
-                                'ui.settings.security.two_factor.continue_setup',
-                            )}
+                            {t('settings.security.two_factor.continue_setup')}
                         </Button>
                     {:else}
                         <Form
@@ -108,7 +106,7 @@
                                         <Spinner class="size-4" />
                                     {/if}
                                     {t(
-                                        'ui.settings.security.two_factor.enable_button',
+                                        'settings.security.two_factor.enable_button',
                                     )}
                                 </Button>
                             {/snippet}
@@ -119,7 +117,7 @@
         {:else}
             <div class="space-y-6">
                 <p class="text-muted-foreground text-sm leading-relaxed">
-                    {t('ui.settings.security.two_factor.enabled_description')}
+                    {t('settings.security.two_factor.enabled_description')}
                 </p>
 
                 <div>
@@ -135,7 +133,7 @@
                                     <Spinner class="size-4" />
                                 {/if}
                                 {t(
-                                    'ui.settings.security.two_factor.disable_button',
+                                    'settings.security.two_factor.disable_button',
                                 )}
                             </Button>
                         {/snippet}

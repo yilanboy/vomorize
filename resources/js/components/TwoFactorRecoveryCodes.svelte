@@ -47,14 +47,11 @@
             class="text-foreground flex items-center gap-2 text-base font-semibold"
         >
             <LockKeyhole class="text-primary size-4" />
-            <span
-                >{t(
-                    'ui.settings.security.two_factor.recovery_codes.title',
-                )}</span
+            <span>{t('settings.security.two_factor.recovery_codes.title')}</span
             >
         </h3>
         <p class="text-muted-foreground text-sm leading-relaxed">
-            {t('ui.settings.security.two_factor.recovery_codes.description')}
+            {t('settings.security.two_factor.recovery_codes.description')}
         </p>
     </div>
 
@@ -68,14 +65,14 @@
                 <EyeOff class="size-4" />
                 <span
                     >{t(
-                        'ui.settings.security.two_factor.recovery_codes.hide',
+                        'settings.security.two_factor.recovery_codes.hide',
                     )}</span
                 >
             {:else}
                 <Eye class="size-4" />
                 <span
                     >{t(
-                        'ui.settings.security.two_factor.recovery_codes.view',
+                        'settings.security.two_factor.recovery_codes.view',
                     )}</span
                 >
             {/if}
@@ -101,7 +98,7 @@
                         {/if}
                         <span
                             >{t(
-                                'ui.settings.security.two_factor.recovery_codes.regenerate',
+                                'settings.security.two_factor.recovery_codes.regenerate',
                             )}</span
                         >
                     </Button>
@@ -148,7 +145,7 @@
                 <p
                     class="text-muted-foreground text-sm leading-relaxed select-none"
                 >
-                    {t('ui.settings.security.two_factor.recovery_codes.notice')}
+                    {t('settings.security.two_factor.recovery_codes.notice')}
                 </p>
             </div>
         {/if}

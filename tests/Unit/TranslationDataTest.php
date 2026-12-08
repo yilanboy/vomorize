@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Enums\Locale;
+use App\Http\Middleware\HandleInertiaRequests;
 
 test('all supported locales have complete non-empty level translations matching root levels', function () {
     $dataDir = dirname(__DIR__, 2).'/database/data';
@@ -76,7 +77,7 @@ test('all supported locales have complete non-empty vocabulary translations matc
     expect($expectedCoreVocabIds)->toHaveCount(7000);
 });
 
-test('all supported locales have identical non-empty ui translation keys', function () {
+test('all supported locales have identical non-empty ui translation domains and keys', function () {
     $langDir = dirname(__DIR__, 2).'/lang';
 
     $flatten = function (array $items, string $prefix = '') use (&$flatten): array {
@@ -95,23 +96,45 @@ test('all supported locales have identical non-empty ui translation keys', funct
         return $result;
     };
 
+    $expectedDomains = HandleInertiaRequests::UI_TRANSLATION_DOMAINS;
+    sort($expectedDomains);
+
     $defaultLocale = Locale::default()->value;
     $keysByLocale = [];
 
     foreach (Locale::values() as $locale) {
-        $file = "{$langDir}/{$locale}/ui.php";
-        expect(file_exists($file))->toBeTrue();
+        expect(file_exists("{$langDir}/{$locale}/ui.php"))->toBeFalse("{$locale}: legacy ui.php should not exist");
 
-        /** @var array<string, mixed> $translations */
-        $translations = require $file;
-        $flattened = $flatten($translations);
+        $uiDir = "{$langDir}/{$locale}/ui";
+        expect(is_dir($uiDir))->toBeTrue("{$locale}: ui directory should exist");
 
-        foreach ($flattened as $key => $value) {
-            expect($value)->toBeString("{$locale}: {$key}")
-                ->and(trim($value))->not->toBeEmpty("{$locale}: {$key}");
+        $domainFiles = glob("{$uiDir}/*.php");
+        expect($domainFiles)->toBeArray();
+
+        $actualDomains = array_map(
+            static fn (string $file): string => pathinfo($file, PATHINFO_FILENAME),
+            $domainFiles,
+        );
+        sort($actualDomains);
+
+        expect($actualDomains)->toBe($expectedDomains, "{$locale}: domain file list mismatch");
+
+        $localeFlattened = [];
+
+        foreach ($expectedDomains as $domain) {
+            /** @var array<string, mixed> $translations */
+            $translations = require "{$uiDir}/{$domain}.php";
+            $flattened = $flatten($translations, $domain);
+
+            foreach ($flattened as $key => $value) {
+                expect($value)->toBeString("{$locale}: {$key}")
+                    ->and(trim($value))->not->toBeEmpty("{$locale}: {$key}");
+            }
+
+            $localeFlattened = array_merge($localeFlattened, $flattened);
         }
 
-        $keys = array_keys($flattened);
+        $keys = array_keys($localeFlattened);
         sort($keys);
         $keysByLocale[$locale] = $keys;
     }

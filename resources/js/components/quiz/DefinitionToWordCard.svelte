@@ -36,7 +36,7 @@
             >
                 <span class="size-2 animate-pulse rounded-full bg-blue-600"
                 ></span>
-                <span>{t('ui.quiz.question_types.definition_to_word')}</span>
+                <span>{t('quiz.question_types.definition_to_word')}</span>
             </span>
         </div>
 

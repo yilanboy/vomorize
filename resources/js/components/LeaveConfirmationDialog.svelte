@@ -47,12 +47,12 @@
                 <AlertTriangle class="size-6" />
             </div>
             <DialogTitle class="text-lg font-bold">
-                {title ?? t('ui.intro.top_bar.leave_dialog_title')}
+                {title ?? t('learning.intro.top_bar.leave_dialog_title')}
             </DialogTitle>
             <DialogDescription
                 class="text-muted-foreground mt-2 text-sm leading-relaxed"
             >
-                {description ?? t('ui.intro.top_bar.leave_dialog_desc')}
+                {description ?? t('learning.intro.top_bar.leave_dialog_desc')}
             </DialogDescription>
         </div>
 
@@ -62,14 +62,15 @@
                 class="hover:bg-muted text-foreground border-border/80 flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-xl border text-sm font-semibold transition-colors"
                 onclick={handleCancel}
             >
-                {cancelText ?? t('ui.intro.top_bar.leave_dialog_cancel')}
+                {cancelText ?? t('learning.intro.top_bar.leave_dialog_cancel')}
             </button>
             <button
                 type="button"
                 class="flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-xl bg-red-600 text-sm font-semibold text-white transition-colors hover:bg-red-700"
                 onclick={handleConfirm}
             >
-                {confirmText ?? t('ui.intro.top_bar.leave_dialog_confirm')}
+                {confirmText ??
+                    t('learning.intro.top_bar.leave_dialog_confirm')}
             </button>
         </DialogFooter>
     </DialogContent>

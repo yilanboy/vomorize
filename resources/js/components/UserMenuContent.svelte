@@ -46,7 +46,7 @@
                 onclick={props.onClick}
             >
                 <LayoutGrid class="mr-2 h-4 w-4" />
-                {t('ui.nav.dashboard')}
+                {t('common.nav.dashboard')}
             </Link>
         {/snippet}
     </DropdownMenuItem>
@@ -59,7 +59,7 @@
                 onclick={props.onClick}
             >
                 <Settings class="mr-2 h-4 w-4" />
-                {t('ui.nav.settings')}
+                {t('common.nav.settings')}
             </Link>
         {/snippet}
     </DropdownMenuItem>
@@ -75,7 +75,7 @@
             data-test="logout-button"
         >
             <LogOut class="mr-2 h-4 w-4" />
-            {t('ui.nav.logout')}
+            {t('common.nav.logout')}
         </Link>
     {/snippet}
 </DropdownMenuItem>

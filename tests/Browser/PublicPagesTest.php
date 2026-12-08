@@ -55,10 +55,10 @@ test('landing page displays unified header, hero cta, and minimal footer', funct
 
     visit('/')
         ->assertNoSmoke()
-        ->assertSeeIn('@app-header', __('ui.nav.levels'))
-        ->assertSeeIn('@app-header', __('ui.nav.login'))
-        ->assertSeeIn('@app-footer', __('ui.footer.github'))
-        ->click('a:has-text("'.__('ui.welcome.hero.start_learning').'")')
+        ->assertSeeIn('@app-header', __('ui/common.nav.levels'))
+        ->assertSeeIn('@app-header', __('ui/common.nav.login'))
+        ->assertSeeIn('@app-footer', __('ui/common.footer.github'))
+        ->click('a:has-text("'.__('ui/welcome.hero.start_learning').'")')
         ->assertPathIs('/levels')
         ->assertNoSmoke();
 });
@@ -69,13 +69,13 @@ test('landing page hero workbench switches across real intro, cloze, and spellin
 
     visit('/')
         ->assertNoSmoke()
-        ->assertSeeIn('@hero-workbench-card', __('ui.intro.card.badge'))
-        ->click('[data-test="hero-workbench"] [role="tab"]:has-text("'.__('ui.welcome.hero.modes.cloze').'")')
+        ->assertSeeIn('@hero-workbench-card', __('ui/learning.intro.card.badge'))
+        ->click('[data-test="hero-workbench"] [role="tab"]:has-text("'.__('ui/welcome.hero.modes.cloze').'")')
         ->assertVisible('[data-test="sentence-cloze-stem"]')
         ->click('[data-test="hero-workbench-card"] [data-test="correct-option"]')
         ->assertVisible('[data-test="sentence-cloze-reveal"]')
-        ->click('[data-test="hero-workbench"] [role="tab"]:has-text("'.__('ui.welcome.hero.modes.spelling').'")')
-        ->assertSeeIn('@hero-workbench-card', __('ui.quiz.spelling.badge'))
+        ->click('[data-test="hero-workbench"] [role="tab"]:has-text("'.__('ui/welcome.hero.modes.spelling').'")')
+        ->assertSeeIn('@hero-workbench-card', __('ui/quiz.spelling.badge'))
         ->assertNoSmoke();
 });
 
@@ -98,11 +98,11 @@ test('level detail page loads guest indexeddb progress and filters groups by sta
         $this->guestProgressRecord($groups[2], stage: 1, nextReviewAt: now()->addHours(6)),
     ]);
 
-    $allLabel = __('ui.level_detail.filters.all', ['count' => 4]);
-    $readyLabel = __('ui.level_detail.filters.ready', ['count' => 1]);
-    $cooldownLabel = __('ui.level_detail.filters.cooldown', ['count' => 1]);
-    $notStartedLabel = __('ui.level_detail.filters.not_started', ['count' => 1]);
-    $completedLabel = __('ui.level_detail.filters.completed', ['count' => 1]);
+    $allLabel = __('ui/learning.level.filters.all', ['count' => 4]);
+    $readyLabel = __('ui/learning.level.filters.ready', ['count' => 1]);
+    $cooldownLabel = __('ui/learning.level.filters.cooldown', ['count' => 1]);
+    $notStartedLabel = __('ui/learning.level.filters.not_started', ['count' => 1]);
+    $completedLabel = __('ui/learning.level.filters.completed', ['count' => 1]);
 
     $page->navigate(route('levels.show', $level))
         ->assertNoSmoke()

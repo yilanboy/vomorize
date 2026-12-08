@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Middleware\HandleInertiaRequests;
 use App\Models\Group;
 use App\Models\Level;
 use App\Models\SentenceClozeQuestion;
@@ -25,7 +26,7 @@ test('defaults to zh_TW when no locale cookie or matching Accept-Language header
     $response->assertInertia(fn (Assert $page) => $page
         ->component('Page')
         ->where('locale', 'zh_TW')
-        ->where('translations.ui.nav.levels', '單字等級')
+        ->where('translations.common.nav.levels', '單字等級')
         ->where('levels.0.id', $level->id)
         ->where('levels.0.name', '基礎入門')
         ->where('levels.0.description', '核心常用 1,000 單字')
@@ -46,7 +47,7 @@ test('detects initial locale from Accept-Language header when cookie is absent',
     $response->assertOk();
     $response->assertInertia(fn (Assert $page) => $page
         ->where('locale', $expectedLocale)
-        ->where('translations.ui.nav.levels', $expectedNavLevels)
+        ->where('translations.common.nav.levels', $expectedNavLevels)
     );
 })->with([
     'japanese' => ['ja,en-US;q=0.9', 'ja', '単語レベル'],
@@ -87,7 +88,7 @@ test('locale cookie overrides Accept-Language and loads localized level and voca
     $response->assertInertia(fn (Assert $page) => $page
         ->component('groups/show/Page')
         ->where('locale', $locale)
-        ->where('translations.ui.nav.levels', $expectedNavLevels)
+        ->where('translations.common.nav.levels', $expectedNavLevels)
         ->where('group.level_name', $expectedLevelName)
         ->where('vocabularies.0.word', 'sheep')
         ->where('vocabularies.0.definition', $expectedDefinition)
@@ -129,7 +130,7 @@ test('inertia onceProps cache keys rotate per locale for SPA reload without full
     $initial->assertOk();
     $initial->assertInertia(fn (Assert $page) => $page
         ->where('locale', 'zh_TW')
-        ->where('translations.ui.nav.levels', '單字等級')
+        ->where('translations.common.nav.levels', '單字等級')
     );
 
     $version = $initial->viewData('page')['version'] ?? '';
@@ -147,7 +148,7 @@ test('inertia onceProps cache keys rotate per locale for SPA reload without full
     $payload = $switched->json();
 
     expect($payload['props']['locale'])->toBe('ja');
-    expect($payload['props']['translations']['ui']['nav']['levels'])->toBe('単語レベル');
+    expect($payload['props']['translations']['common']['nav']['levels'])->toBe('単語レベル');
     expect($payload['props']['levels'][0]['name'])->toBe('基礎入門 (日本語)');
     expect($payload['onceProps'])->toHaveKeys(['locale:ja', 'translations:ja']);
 
@@ -173,12 +174,16 @@ test('translations are shared via inertia shareOnce on initial visit', function 
     $response = $this->get(route('home'));
 
     $response->assertOk();
-    $response->assertInertia(fn ($page) => $page
-        ->has('translations.ui')
-        ->where('translations.ui.nav.home', '首頁')
-        ->where('translations.ui.nav.levels', '單字等級')
-        ->where('translations.ui.nav.quiz', '自訂測驗')
-        ->where('translations.ui.theme.system', '跟隨系統')
-        ->where('vocabularyPerGroup', 10)
-    );
+    $response->assertInertia(function (Assert $page): void {
+        foreach (HandleInertiaRequests::UI_TRANSLATION_DOMAINS as $domain) {
+            $page->has("translations.{$domain}");
+        }
+
+        $page
+            ->where('translations.common.nav.home', '首頁')
+            ->where('translations.common.nav.levels', '單字等級')
+            ->where('translations.common.nav.custom_quiz', '自訂測驗')
+            ->where('translations.common.theme.system', '跟隨系統')
+            ->where('vocabularyPerGroup', 10);
+    });
 });

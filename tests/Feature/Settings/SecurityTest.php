@@ -83,7 +83,13 @@ test('password can be updated', function () {
 
     $response
         ->assertSessionHasNoErrors()
+        ->assertInertiaFlash('toast', [
+            'type' => 'success',
+            'message' => __('ui/settings.security.password.updated'),
+        ])
         ->assertRedirect(route('security.edit'));
+
+    expect(__('ui/settings.security.password.updated'))->toBe('密碼已更新。');
 
     expect(Hash::check('new-password', $user->refresh()->password))->toBeTrue();
 });

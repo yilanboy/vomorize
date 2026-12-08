@@ -15,7 +15,7 @@ return [
     'array' => ':attributeには、配列を指定してください。',
     'array_keys' => ':attributeには、次のキーのみを含める必要があります: :values。',
     'ascii' => ':attributeには、英数字と記号のみ使用可能です。',
-    'base64' => ':attributeは、有効なBase64文字列である必要があります。',
+    'base64' => ':attributeには、有効なBase64文字列を指定してください。',
     'before' => ':attributeには、:dateより前の日付を指定してください。',
     'before_or_equal' => ':attributeには、:date以前の日付を指定してください。',
     'between' => [

@@ -57,14 +57,14 @@ test('dashboard shows core kpis, due reviews, and next recommendation for active
 
     visit('/dashboard')
         ->assertNoSmoke()
-        ->assertSee(__('ui.dashboard.kpis.streak'))
-        ->assertSee(__('ui.dashboard.kpis.streak_checked_in'))
-        ->assertSee(__('ui.dashboard.kpis.learning_words'))
-        ->assertSee(__('ui.dashboard.kpis.mastered_words'))
-        ->assertSee(__('ui.dashboard.action_center.due_title'))
-        ->assertSee(__('ui.dashboard.action_center.start_quiz'))
-        ->assertSee(__('ui.dashboard.action_center.recommended_new'))
-        ->assertSee(__('ui.dashboard.action_center.start_learning'));
+        ->assertSee(__('ui/dashboard.kpis.streak'))
+        ->assertSee(__('ui/dashboard.kpis.streak_checked_in'))
+        ->assertSee(__('ui/dashboard.kpis.learning_words'))
+        ->assertSee(__('ui/dashboard.kpis.mastered_words'))
+        ->assertSee(__('ui/dashboard.action_center.due_title'))
+        ->assertSee(__('ui/dashboard.action_center.start_quiz'))
+        ->assertSee(__('ui/dashboard.action_center.recommended_new'))
+        ->assertSee(__('ui/dashboard.action_center.start_learning'));
 });
 
 test('security settings page loads with confirmed password without javascript errors', function () {
@@ -91,14 +91,14 @@ it('can click back button', function () {
     SentenceClozeQuestion::factory()->create();
 
     visit(route('home'))
-        ->click(__('ui.nav.login'))
+        ->click(__('ui/common.nav.login'))
         ->assertPathIs('/login')
-        ->click(__('ui.auth.back'))
+        ->click(__('ui/auth.back'))
         ->assertPathIs('/')
-        ->click(__('ui.nav.login'))
-        ->click(__('ui.auth.login.sign_up'))
+        ->click(__('ui/common.nav.login'))
+        ->click(__('ui/auth.login.sign_up'))
         ->assertPathIs('/register')
-        ->click(__('ui.auth.back'))
+        ->click(__('ui/auth.back'))
         ->assertPathIs('/login');
 });
 
@@ -109,10 +109,10 @@ test('header hides home link and links logo to dashboard for authenticated users
 
     visit('/levels')
         ->assertNoSmoke()
-        ->assertSeeIn('@app-header', __('ui.nav.dashboard'))
-        ->assertSeeIn('@app-header', __('ui.nav.levels'))
-        ->assertSeeIn('@app-header', __('ui.nav.custom_quiz'))
-        ->assertDontSeeIn('@app-header', __('ui.nav.home'))
+        ->assertSeeIn('@app-header', __('ui/common.nav.dashboard'))
+        ->assertSeeIn('@app-header', __('ui/common.nav.levels'))
+        ->assertSeeIn('@app-header', __('ui/common.nav.custom_quiz'))
+        ->assertDontSeeIn('@app-header', __('ui/common.nav.home'))
         ->click('header span:text-is("Vomorize")')
         ->assertPathIs('/dashboard')
         ->assertNoSmoke();
@@ -129,10 +129,10 @@ test('mobile nav sheet hides home link and shows dashboard for authenticated use
         ->assertNoSmoke()
         ->assertVisible('@mobile-menu-button')
         ->click('@mobile-menu-button')
-        ->assertSeeIn('@mobile-nav-sheet', __('ui.nav.dashboard'))
-        ->assertSeeIn('@mobile-nav-sheet', __('ui.nav.levels'))
-        ->assertSeeIn('@mobile-nav-sheet', __('ui.nav.custom_quiz'))
-        ->assertDontSeeIn('@mobile-nav-sheet', __('ui.nav.home'));
+        ->assertSeeIn('@mobile-nav-sheet', __('ui/common.nav.dashboard'))
+        ->assertSeeIn('@mobile-nav-sheet', __('ui/common.nav.levels'))
+        ->assertSeeIn('@mobile-nav-sheet', __('ui/common.nav.custom_quiz'))
+        ->assertDontSeeIn('@mobile-nav-sheet', __('ui/common.nav.home'));
 });
 
 test('email verification page loads without javascript errors', function () {

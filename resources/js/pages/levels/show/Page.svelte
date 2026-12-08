@@ -84,11 +84,11 @@
 
     const breadcrumbs: BreadcrumbItem[] = $derived([
         {
-            title: t('ui.level_detail.breadcrumb_levels'),
+            title: t('learning.level.breadcrumb_levels'),
             href: levelsIndex.url(),
         },
         {
-            title: t('ui.level_detail.title', { name: level.name }),
+            title: t('learning.level.title', { name: level.name }),
             href: showLevel.url(level.id),
         },
     ]);
@@ -102,14 +102,14 @@
     function getStatusLabel(status: GroupProgressSummary['status']): string {
         switch (status) {
             case 'completed':
-                return t('ui.level_detail.completed_label');
+                return t('learning.level.completed_label');
             case 'ready':
-                return t('ui.level_detail.ready_label');
+                return t('learning.level.ready_label');
             case 'cooldown':
-                return t('ui.level_detail.status.cooldown');
+                return t('learning.status.cooldown');
             case 'not_started':
             default:
-                return t('ui.level_detail.not_started_label');
+                return t('learning.level.not_started_label');
         }
     }
 
@@ -131,7 +131,7 @@
     });
 </script>
 
-<AppHead title={t('ui.level_detail.title', { name: level.name })} />
+<AppHead title={t('learning.level.title', { name: level.name })} />
 
 <main
     class="mx-auto max-w-7xl space-y-6 px-4 py-6 selection:bg-blue-600 selection:text-white sm:space-y-8 sm:px-6 sm:py-8 lg:px-8"
@@ -144,12 +144,12 @@
             <h1
                 class="text-foreground text-2xl font-extrabold tracking-tight sm:text-3xl"
             >
-                {t('ui.level_detail.title', { name: level.name })}
+                {t('learning.level.title', { name: level.name })}
             </h1>
             <p
                 class="text-muted-foreground mt-2 hidden text-sm leading-relaxed sm:text-base md:block"
             >
-                {t('ui.level_detail.subtitle', {
+                {t('learning.level.subtitle', {
                     words: (
                         level.vocabularies_count ??
                         level.groups_count * page.props.vocabularyPerGroup
@@ -162,7 +162,7 @@
         <!-- Summary Progress Stats -->
         <div class="hidden shrink-0 text-right md:block">
             <span class="text-muted-foreground block text-sm font-medium">
-                {t('ui.level_detail.filters.completed', {
+                {t('learning.level.filters.completed', {
                     count: counts.completed,
                 })}
             </span>
@@ -194,8 +194,7 @@
                     activeFilter !== 'all',
             }}
         >
-            <span
-                >{t('ui.level_detail.filters.all', { count: counts.all })}</span
+            <span>{t('learning.level.filters.all', { count: counts.all })}</span
             >
         </button>
 
@@ -216,7 +215,7 @@
             >
                 <Zap class="size-4" />
                 <span
-                    >{t('ui.level_detail.filters.ready', {
+                    >{t('learning.level.filters.ready', {
                         count: counts.ready,
                     })}</span
                 >
@@ -240,7 +239,7 @@
             >
                 <Clock class="size-4" />
                 <span
-                    >{t('ui.level_detail.filters.cooldown', {
+                    >{t('learning.level.filters.cooldown', {
                         count: counts.cooldown,
                     })}</span
                 >
@@ -264,7 +263,7 @@
             >
                 <Circle class="size-4 stroke-[1.5]" />
                 <span
-                    >{t('ui.level_detail.filters.not_started', {
+                    >{t('learning.level.filters.not_started', {
                         count: counts.not_started,
                     })}</span
                 >
@@ -288,7 +287,7 @@
             >
                 <CheckCircle2 class="size-4" />
                 <span
-                    >{t('ui.level_detail.filters.completed', {
+                    >{t('learning.level.filters.completed', {
                         count: counts.completed,
                     })}</span
                 >
@@ -303,8 +302,8 @@
                 class="border-border/80 flex flex-col items-center justify-center rounded-2xl border border-dashed py-16 text-center"
             >
                 <p class="text-foreground text-base font-semibold">
-                    {t('ui.level_detail.empty_filter', {
-                        filter: t(`ui.level_detail.status.${activeFilter}`),
+                    {t('learning.level.empty_filter', {
+                        filter: t(`learning.status.${activeFilter}`),
                     })}
                 </p>
                 <button
@@ -313,7 +312,7 @@
                     class="mt-4 inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-slate-800 focus-visible:ring-2 focus-visible:ring-blue-500 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200"
                 >
                     <RotateCcw class="size-4" />
-                    <span>{t('ui.level_detail.show_all')}</span>
+                    <span>{t('learning.level.show_all')}</span>
                 </button>
             </div>
         {:else}
@@ -327,11 +326,11 @@
                             ? introGroup.url(group.id)
                             : showGroup.url(group.id)}
                         variant={statusVariants[groupStatus]}
-                        title={t('ui.level_detail.card_aria', {
+                        title={t('learning.level.card_aria', {
                             number: group.sequence,
                             status: getStatusLabel(groupStatus),
                         })}
-                        aria-label={t('ui.level_detail.card_aria', {
+                        aria-label={t('learning.level.card_aria', {
                             number: group.sequence,
                             status: getStatusLabel(groupStatus),
                         })}

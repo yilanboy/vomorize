@@ -62,23 +62,23 @@
     const featureRows = [
         {
             icon: Brain,
-            titleKey: 'ui.welcome.features.srs_title',
-            descKey: 'ui.welcome.features.srs_desc',
+            titleKey: 'welcome.features.srs_title',
+            descKey: 'welcome.features.srs_desc',
         },
         {
             icon: Cloud,
-            titleKey: 'ui.welcome.features.guest_title',
-            descKey: 'ui.welcome.features.guest_desc',
+            titleKey: 'welcome.features.guest_title',
+            descKey: 'welcome.features.guest_desc',
         },
         {
             icon: Layers,
-            titleKey: 'ui.welcome.features.quiz_title',
-            descKey: 'ui.welcome.features.quiz_desc',
+            titleKey: 'welcome.features.quiz_title',
+            descKey: 'welcome.features.quiz_desc',
         },
         {
             icon: Smartphone,
-            titleKey: 'ui.welcome.features.mobile_title',
-            descKey: 'ui.welcome.features.mobile_desc',
+            titleKey: 'welcome.features.mobile_title',
+            descKey: 'welcome.features.mobile_desc',
         },
     ];
 
@@ -165,7 +165,7 @@
     });
 </script>
 
-<AppHead title={t('ui.welcome.hero.title')} />
+<AppHead title={t('welcome.hero.title')} />
 
 <div class="selection:bg-blue-600 selection:text-white">
     <!-- Band 1: Hero & Real Interactive Learning Card Showcase -->
@@ -186,13 +186,13 @@
             <h1
                 class="text-foreground mx-auto text-[clamp(2.15rem,4.6vw,4rem)] leading-[1.12] font-extrabold tracking-[-0.03em]"
             >
-                {t('ui.welcome.hero.title')}
+                {t('welcome.hero.title')}
             </h1>
 
             <p
                 class="text-muted-foreground mx-auto mt-6 max-w-2xl text-base leading-relaxed text-balance"
             >
-                {t('ui.welcome.hero.subtitle')}
+                {t('welcome.hero.subtitle')}
             </p>
 
             <div class="mt-8 flex justify-center">
@@ -203,7 +203,7 @@
                 >
                     {#snippet children(props)}
                         <Link href={levelsIndex.url()} class={props.class}>
-                            <span>{t('ui.welcome.hero.start_learning')}</span>
+                            <span>{t('welcome.hero.start_learning')}</span>
                             <ArrowRight class="size-4.5" />
                         </Link>
                     {/snippet}
@@ -219,7 +219,7 @@
             <div class="flex justify-center">
                 <div
                     role="tablist"
-                    aria-label={t('ui.welcome.hero.workbench_label')}
+                    aria-label={t('welcome.hero.workbench_label')}
                     class="border-border/80 bg-muted/75 inline-flex rounded-xl border p-1 backdrop-blur-xs"
                 >
                     {#each ['intro', 'cloze', 'spelling'] as const as mode (mode)}
@@ -237,7 +237,7 @@
                                     !isActive,
                             }}
                         >
-                            {t(`ui.welcome.hero.modes.${mode}`)}
+                            {t(`welcome.hero.modes.${mode}`)}
                         </button>
                     {/each}
                 </div>
@@ -277,7 +277,7 @@
                         class="text-muted-foreground hover:text-foreground inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none motion-reduce:transition-none"
                     >
                         <RotateCcw class="size-4" />
-                        <span>{t('ui.welcome.hero.retry')}</span>
+                        <span>{t('welcome.hero.retry')}</span>
                     </button>
                 {/if}
             </div>
@@ -298,12 +298,12 @@
                     <h2
                         class="text-foreground text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl"
                     >
-                        {t('ui.welcome.srs.title')}
+                        {t('welcome.srs.title')}
                     </h2>
                     <p
                         class="text-muted-foreground mt-4 max-w-[54ch] text-base leading-relaxed"
                     >
-                        {t('ui.welcome.srs.subtitle')}
+                        {t('welcome.srs.subtitle')}
                     </p>
 
                     <!-- Clean Typographic Legend & Outcome Comparison -->
@@ -319,13 +319,13 @@
                                 <span
                                     class="text-foreground text-sm font-semibold"
                                 >
-                                    {t('ui.welcome.srs.legend_srs')}
+                                    {t('welcome.srs.legend_srs')}
                                 </span>
                             </div>
                             <p
                                 class="mt-1.5 text-sm font-medium text-emerald-700 tabular-nums dark:text-emerald-400"
                             >
-                                {t('ui.welcome.srs.srs_summary')}
+                                {t('welcome.srs.srs_summary')}
                             </p>
                         </div>
 
@@ -338,13 +338,13 @@
                                 <span
                                     class="text-foreground text-sm font-semibold"
                                 >
-                                    {t('ui.welcome.srs.legend_cramming')}
+                                    {t('welcome.srs.legend_cramming')}
                                 </span>
                             </div>
                             <p
                                 class="mt-1.5 text-sm font-medium text-red-600 tabular-nums dark:text-red-400"
                             >
-                                {t('ui.welcome.srs.cramming_summary')}
+                                {t('welcome.srs.cramming_summary')}
                             </p>
                         </div>
                     </div>
@@ -352,7 +352,7 @@
                     <!-- Interactive 6-Stage Rail -->
                     <div
                         role="tablist"
-                        aria-label={t('ui.welcome.srs.title')}
+                        aria-label={t('welcome.srs.title')}
                         class="border-border divide-border mt-8 divide-y border-y"
                     >
                         {#each srsNodes as node (node.stage)}
@@ -380,7 +380,7 @@
                                         }}
                                     >
                                         {t(
-                                            `ui.welcome.srs.stages.${node.stage}.time`,
+                                            `welcome.srs.stages.${node.stage}.time`,
                                         )}
                                     </span>
                                     <span
@@ -391,7 +391,7 @@
                                         }}
                                     >
                                         {t(
-                                            `ui.welcome.srs.stages.${node.stage}.title`,
+                                            `welcome.srs.stages.${node.stage}.title`,
                                         )}
                                     </span>
                                 </div>
@@ -405,7 +405,7 @@
                                     }}
                                 >
                                     {t(
-                                        `ui.welcome.srs.stages.${node.stage}.retention`,
+                                        `welcome.srs.stages.${node.stage}.retention`,
                                     )}
                                 </span>
                             </button>
@@ -419,7 +419,7 @@
                         <svg
                             viewBox="0 0 680 315"
                             role="img"
-                            aria-label={t('ui.welcome.srs.chart_aria')}
+                            aria-label={t('welcome.srs.chart_aria')}
                             class="h-auto w-full overflow-visible select-none"
                         >
                             <!-- Horizontal Reference Gridlines -->
@@ -550,12 +550,9 @@
                                     }}
                                     role="button"
                                     tabindex="0"
-                                    aria-label={t(
-                                        'ui.welcome.srs.stage_label',
-                                        {
-                                            stage: node.stage,
-                                        },
-                                    )}
+                                    aria-label={t('welcome.srs.stage_label', {
+                                        stage: node.stage,
+                                    })}
                                 >
                                     <circle
                                         cx={node.cx}
@@ -606,18 +603,18 @@
                         >
                             <div class="space-y-1">
                                 <h3 class="text-foreground text-base font-bold">
-                                    {t('ui.welcome.srs.stage_label', {
+                                    {t('welcome.srs.stage_label', {
                                         stage: activeSrsStage,
                                     })}
                                     {t(
-                                        `ui.welcome.srs.stages.${activeSrsStage}.title`,
+                                        `welcome.srs.stages.${activeSrsStage}.title`,
                                     )}
                                 </h3>
                                 <p
                                     class="text-muted-foreground max-w-[54ch] text-base leading-relaxed"
                                 >
                                     {t(
-                                        `ui.welcome.srs.stages.${activeSrsStage}.desc`,
+                                        `welcome.srs.stages.${activeSrsStage}.desc`,
                                     )}
                                 </p>
                             </div>
@@ -626,13 +623,13 @@
                                 <span
                                     class="text-muted-foreground block text-sm"
                                 >
-                                    {t('ui.welcome.srs.retention_label')}
+                                    {t('welcome.srs.retention_label')}
                                 </span>
                                 <span
                                     class="text-3xl font-extrabold text-emerald-600 tabular-nums dark:text-emerald-400"
                                 >
                                     {t(
-                                        `ui.welcome.srs.stages.${activeSrsStage}.retention`,
+                                        `welcome.srs.stages.${activeSrsStage}.retention`,
                                     )}
                                 </span>
                             </div>
@@ -654,12 +651,12 @@
                     <h2
                         class="text-foreground text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl"
                     >
-                        {t('ui.welcome.features.title')}
+                        {t('welcome.features.title')}
                     </h2>
                     <p
                         class="text-muted-foreground mt-4 max-w-[48ch] text-base leading-relaxed"
                     >
-                        {t('ui.welcome.features.subtitle')}
+                        {t('welcome.features.subtitle')}
                     </p>
                 </div>
 
@@ -705,12 +702,12 @@
                 <h2
                     class="text-foreground text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl"
                 >
-                    {t('ui.welcome.levels.title')}
+                    {t('welcome.levels.title')}
                 </h2>
                 <p
                     class="text-muted-foreground mt-4 max-w-[54ch] text-base leading-relaxed"
                 >
-                    {t('ui.welcome.levels.subtitle')}
+                    {t('welcome.levels.subtitle')}
                 </p>
             </div>
 
@@ -730,7 +727,7 @@
                                 <span
                                     class="shrink-0 text-sm font-semibold text-blue-600 tabular-nums dark:text-blue-400"
                                 >
-                                    {t('ui.welcome.levels.level_label', {
+                                    {t('welcome.levels.level_label', {
                                         id: level.id,
                                     })}
                                 </span>
@@ -753,11 +750,11 @@
                                 <span
                                     class="text-muted-foreground text-sm tabular-nums"
                                 >
-                                    {t('ui.welcome.levels.words_count', {
+                                    {t('welcome.levels.words_count', {
                                         count: (
                                             level.vocabularies_count ?? 1000
                                         ).toLocaleString(),
-                                    })} · {t('ui.welcome.levels.groups_count', {
+                                    })} · {t('welcome.levels.groups_count', {
                                         count: level.groups_count ?? 100,
                                     })}
                                 </span>
@@ -766,7 +763,7 @@
                                     class="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 dark:text-blue-400"
                                 >
                                     <span>
-                                        {t('ui.welcome.levels.explore_level')}
+                                        {t('welcome.levels.explore_level')}
                                     </span>
                                     <ArrowRight
                                         class="size-4 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 motion-reduce:transition-none"
@@ -782,7 +779,7 @@
                 class="mt-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center"
             >
                 <p class="text-muted-foreground text-base">
-                    {t('ui.welcome.levels.browse_all_title')}
+                    {t('welcome.levels.browse_all_title')}
                 </p>
 
                 <Button
@@ -794,7 +791,7 @@
                     {#snippet children(props)}
                         <Link href={levelsIndex.url()} class={props.class}>
                             <span>
-                                {t('ui.welcome.levels.browse_all_action')}
+                                {t('welcome.levels.browse_all_action')}
                             </span>
                             <ArrowRight class="size-4" />
                         </Link>
@@ -813,12 +810,12 @@
             <h2
                 class="text-3xl leading-tight font-extrabold tracking-tight text-white sm:text-4xl"
             >
-                {t('ui.welcome.cta.title')}
+                {t('welcome.cta.title')}
             </h2>
             <p
                 class="mx-auto mt-4 max-w-[48ch] text-base leading-relaxed text-blue-50/90"
             >
-                {t('ui.welcome.cta.subtitle')}
+                {t('welcome.cta.subtitle')}
             </p>
 
             <div class="mt-8 flex justify-center">
@@ -829,7 +826,7 @@
                 >
                     {#snippet children(props)}
                         <Link href={primaryCtaHref} class={props.class}>
-                            <span>{t('ui.welcome.cta.start_now')}</span>
+                            <span>{t('welcome.cta.start_now')}</span>
                             <ArrowRight class="size-4.5" />
                         </Link>
                     {/snippet}

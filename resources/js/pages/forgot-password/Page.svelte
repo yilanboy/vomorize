@@ -20,13 +20,13 @@
 
     $effect(() => {
         setLayoutProps({
-            title: t('ui.auth.forgot_password.title'),
-            description: t('ui.auth.forgot_password.subtitle'),
+            title: t('auth.forgot_password.title'),
+            description: t('auth.forgot_password.subtitle'),
         });
     });
 </script>
 
-<AppHead title={t('ui.auth.forgot_password.title')} />
+<AppHead title={t('auth.forgot_password.title')} />
 
 <div class="space-y-6">
     {#if status}
@@ -44,7 +44,7 @@
                     for="email"
                     class="text-foreground text-sm font-semibold"
                 >
-                    {t('ui.auth.forgot_password.email')}
+                    {t('auth.forgot_password.email')}
                 </Label>
                 <Input
                     id="email"
@@ -52,7 +52,7 @@
                     name="email"
                     required
                     autocomplete="email"
-                    placeholder={t('ui.auth.forgot_password.email_placeholder')}
+                    placeholder={t('auth.forgot_password.email_placeholder')}
                     class="h-12 rounded-xl text-sm"
                 />
                 <InputError message={errors.email} />
@@ -65,7 +65,7 @@
                 data-test="email-password-reset-link-button"
             >
                 {#if processing}<Spinner class="size-4" />{/if}
-                <span>{t('ui.auth.forgot_password.submit')}</span>
+                <span>{t('auth.forgot_password.submit')}</span>
                 <ArrowRight class="size-4" />
             </Button>
 
@@ -73,13 +73,13 @@
                 class="border-border/60 mt-6 border-t pt-5 text-center text-sm"
             >
                 <span class="text-muted-foreground"
-                    >{t('ui.auth.forgot_password.or_return_to')}</span
+                    >{t('auth.forgot_password.or_return_to')}</span
                 >
                 <TextLink
                     href={login()}
                     class="text-primary ml-1 font-semibold transition-colors hover:underline"
                 >
-                    {t('ui.auth.forgot_password.back_to_login')}
+                    {t('auth.forgot_password.back_to_login')}
                 </TextLink>
             </div>
         {/snippet}

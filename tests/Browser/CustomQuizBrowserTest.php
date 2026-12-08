@@ -481,7 +481,7 @@ test('spelling custom quiz supports backspace, clear, and wrong answer feedback'
         ->click('@tile-3')
         ->click('@tile-2')
         ->click('@tile-1')
-        ->assertSee(__('ui.quiz.spelling.correct_answer'))
+        ->assertSee(__('ui/quiz.spelling.correct_answer'))
         ->assertEnabled('@continue-button')
         ->click('@continue-button');
 

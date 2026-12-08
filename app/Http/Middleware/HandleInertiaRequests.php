@@ -12,6 +12,22 @@ use Inertia\Middleware;
 class HandleInertiaRequests extends Middleware
 {
     /**
+     * Translation domain files under `lang/{locale}/ui/`.
+     *
+     * @var list<string>
+     */
+    public const array UI_TRANSLATION_DOMAINS = [
+        'common',
+        'welcome',
+        'auth',
+        'settings',
+        'dashboard',
+        'learning',
+        'quiz',
+        'custom_quiz',
+    ];
+
+    /**
      * The root template that's loaded on the first page visit.
      *
      * @see https://inertiajs.com/server-side-setup#root-template
@@ -63,10 +79,25 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::shareOnce($request),
             'locale' => Inertia::once(fn (): string => $locale)->as("locale:{$locale}"),
-            'translations' => Inertia::once(fn (): array => [
-                'ui' => trans('ui'),
-            ])->as("translations:{$locale}"),
+            'translations' => Inertia::once(fn (): array => $this->loadUiTranslations())
+                ->as("translations:{$locale}"),
             'vocabularyPerGroup' => fn (): int => Group::VOCABULARY_PER_GROUP,
         ];
+    }
+
+    /**
+     * Load all UI translation domains for the current locale.
+     *
+     * @return array<string, mixed>
+     */
+    private function loadUiTranslations(): array
+    {
+        $translations = [];
+
+        foreach (self::UI_TRANSLATION_DOMAINS as $domain) {
+            $translations[$domain] = trans("ui/{$domain}");
+        }
+
+        return $translations;
     }
 }

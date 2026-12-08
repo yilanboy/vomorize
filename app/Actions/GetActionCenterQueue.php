@@ -65,9 +65,9 @@ readonly class GetActionCenterQueue
             $levelId = $progress->level_id;
             $levelName = $progress->group !== null
                 ? $progress->group->level->name
-                : (string) __('ui.levels_page.level_badge', ['id' => $levelId]);
+                : (string) __('ui/learning.levels.level_badge', ['id' => $levelId]);
             $sequence = $progress->group !== null ? $progress->group->sequence : $progress->group_id;
-            $groupTitle = (string) __('ui.group_detail.title', [
+            $groupTitle = (string) __('ui/learning.group.title', [
                 'level_name' => $levelName,
                 'level_id' => $levelId,
                 'sequence' => $sequence,
@@ -76,13 +76,13 @@ readonly class GetActionCenterQueue
             $targetStage = min(LearningProgress::STAGE_MASTERED, $stage + 1);
 
             if ($isFailed) {
-                $badgeText = (string) __('ui.dashboard.action_center.badge_retake', ['stage' => $targetStage]);
+                $badgeText = (string) __('ui/dashboard.action_center.badge_retake', ['stage' => $targetStage]);
                 $badgeVariant = 'warning';
             } elseif ($targetStage >= LearningProgress::STAGE_MASTERED) {
-                $badgeText = (string) __('ui.dashboard.action_center.badge_final', ['stage' => LearningProgress::STAGE_MASTERED]);
+                $badgeText = (string) __('ui/dashboard.action_center.badge_final', ['stage' => LearningProgress::STAGE_MASTERED]);
                 $badgeVariant = 'success';
             } else {
-                $badgeText = (string) __('ui.dashboard.action_center.badge_challenge', ['stage' => $targetStage]);
+                $badgeText = (string) __('ui/dashboard.action_center.badge_challenge', ['stage' => $targetStage]);
                 $badgeVariant = 'primary';
             }
 
@@ -143,7 +143,7 @@ readonly class GetActionCenterQueue
                 'group_id' => $nextGroup->id,
                 'level_id' => $nextGroup->level_id,
                 'group_sequence' => $nextGroup->sequence,
-                'group_title' => (string) __('ui.group_detail.title', [
+                'group_title' => (string) __('ui/learning.group.title', [
                     'level_name' => $nextGroupLevelName,
                     'level_id' => $nextGroup->level_id,
                     'sequence' => $nextGroup->sequence,

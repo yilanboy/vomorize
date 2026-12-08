@@ -33,15 +33,15 @@ describe('page loading and leave guards', function () {
 
         $page
             ->assertSee('30')
-            ->click('button[title="'.__('ui.intro.top_bar.leave').'"]')
-            ->assertSee(__('ui.intro.top_bar.leave_dialog_title'))
-            ->click(__('ui.intro.top_bar.leave_dialog_cancel'))
-            ->assertDontSee(__('ui.intro.top_bar.leave_dialog_title'));
+            ->click('button[title="'.__('ui/learning.intro.top_bar.leave').'"]')
+            ->assertSee(__('ui/learning.intro.top_bar.leave_dialog_title'))
+            ->click(__('ui/learning.intro.top_bar.leave_dialog_cancel'))
+            ->assertDontSee(__('ui/learning.intro.top_bar.leave_dialog_title'));
 
         $page->script('window.history.back()');
 
         $page
-            ->assertSee(__('ui.intro.top_bar.leave_dialog_title'))
+            ->assertSee(__('ui/learning.intro.top_bar.leave_dialog_title'))
             ->assertNoSmoke();
     });
 
@@ -75,10 +75,10 @@ describe('page loading and leave guards', function () {
 
         visit("/groups/{$group->id}/quiz")
             ->assertSee('20')
-            ->click('button[title="'.__('ui.intro.top_bar.leave').'"]')
-            ->assertSee(__('ui.intro.top_bar.leave_dialog_title'))
-            ->click(__('ui.intro.top_bar.leave_dialog_cancel'))
-            ->assertDontSee(__('ui.intro.top_bar.leave_dialog_title'))
+            ->click('button[title="'.__('ui/learning.intro.top_bar.leave').'"]')
+            ->assertSee(__('ui/learning.intro.top_bar.leave_dialog_title'))
+            ->click(__('ui/learning.intro.top_bar.leave_dialog_cancel'))
+            ->assertDontSee(__('ui/learning.intro.top_bar.leave_dialog_title'))
             ->assertNoSmoke();
     });
 });
@@ -94,9 +94,9 @@ describe('stage 1 intro and quiz', function () {
 
         $page
             ->assertSee('100 / 100')
-            ->assertSee(__('ui.quiz.result.all_correct'))
-            ->assertSee(__('ui.quiz.result.btn_back_level'))
-            ->assertDontSee(__('ui.quiz.result.btn_dashboard'))
+            ->assertSee(__('ui/quiz.result.all_correct'))
+            ->assertSee(__('ui/quiz.result.btn_back_level'))
+            ->assertDontSee(__('ui/quiz.result.btn_dashboard'))
             ->assertPresent('[data-progress-saved="true"]');
 
         $record = $this->guestGroupProgress($page, $group);
@@ -108,10 +108,10 @@ describe('stage 1 intro and quiz', function () {
         $this->assertDatabaseCount('learning_progress', 0);
 
         $page
-            ->click(__('ui.quiz.result.btn_done'))
+            ->click(__('ui/quiz.result.btn_done'))
             ->assertPathIs("/groups/{$group->id}")
-            ->assertSee(__('ui.group_detail.status.cooldown'))
-            ->assertSee(__('ui.group_detail.stage_indicator', ['stage' => 1]))
+            ->assertSee(__('ui/learning.status.cooldown'))
+            ->assertSee(__('ui/learning.group.stage_indicator', ['stage' => 1]))
             ->assertNoSmoke();
     });
 
@@ -126,9 +126,9 @@ describe('stage 1 intro and quiz', function () {
 
         $page
             ->assertSee('100 / 100')
-            ->assertSee(__('ui.quiz.result.all_correct'))
-            ->assertSee(__('ui.quiz.result.btn_dashboard'))
-            ->assertDontSee(__('ui.quiz.result.btn_back_level'))
+            ->assertSee(__('ui/quiz.result.all_correct'))
+            ->assertSee(__('ui/quiz.result.btn_dashboard'))
+            ->assertDontSee(__('ui/quiz.result.btn_back_level'))
             ->assertPresent('[data-progress-saved="true"]');
 
         $this->assertDatabaseHas('learning_progress', [
@@ -158,13 +158,13 @@ describe('stage 1 intro and quiz', function () {
 
             $page
                 ->assertSee('70 / 100')
-                ->assertSee(__('ui.quiz.result.title_failed'))
-                ->assertSee(__('ui.quiz.result.failed_notice'))
+                ->assertSee(__('ui/quiz.result.title_failed'))
+                ->assertSee(__('ui/quiz.result.failed_notice'))
                 ->assertSee('本次錯誤單字回顧')
                 ->assertSee('01')
                 ->assertPresent('section[aria-label]')
-                ->assertPresent('button[aria-label="'.__('ui.group_detail.play_word_audio').'"]')
-                ->assertPresent('button[aria-label="'.__('ui.group_detail.play_sentence_audio').'"]')
+                ->assertPresent('button[aria-label="'.__('ui/learning.group.play_word_audio').'"]')
+                ->assertPresent('button[aria-label="'.__('ui/learning.group.play_sentence_audio').'"]')
                 ->assertPresent('[data-progress-saved="true"]');
 
             expect($this->guestGroupProgress($page, $group))
@@ -190,8 +190,8 @@ describe('stage 2+ review quiz', function () {
 
         $page
             ->assertSee('100 / 100')
-            ->assertSee(__('ui.quiz.result.all_correct'))
-            ->assertSee(__('ui.quiz.result.btn_dashboard'))
+            ->assertSee(__('ui/quiz.result.all_correct'))
+            ->assertSee(__('ui/quiz.result.btn_dashboard'))
             ->assertPresent('[data-progress-saved="true"]');
 
         $this->assertDatabaseHas('learning_progress', [
@@ -226,12 +226,12 @@ describe('stage 2+ review quiz', function () {
 
         $page
             ->assertSee('80 / 100')
-            ->assertSee(__('ui.quiz.result.title_passed_stage', ['stage' => 2]))
+            ->assertSee(__('ui/quiz.result.title_passed_stage', ['stage' => 2]))
             ->assertSee('本次錯誤單字回顧')
             ->assertSee('01')
             ->assertPresent('section[aria-label]')
-            ->assertPresent('button[aria-label="'.__('ui.group_detail.play_word_audio').'"]')
-            ->assertPresent('button[aria-label="'.__('ui.group_detail.play_sentence_audio').'"]')
+            ->assertPresent('button[aria-label="'.__('ui/learning.group.play_word_audio').'"]')
+            ->assertPresent('button[aria-label="'.__('ui/learning.group.play_sentence_audio').'"]')
             ->assertPresent('[data-progress-saved="true"]');
 
         $this->assertDatabaseHas('learning_progress', [
@@ -268,7 +268,7 @@ describe('guest indexeddb progress and login sync', function () {
 
         $page->navigate(route('groups.quiz', ['group' => $group->id]))
             ->assertPathIs("/groups/{$group->id}")
-            ->assertSee(__('ui.group_detail.status.cooldown'))
+            ->assertSee(__('ui/learning.status.cooldown'))
             ->assertNoSmoke();
     });
 
@@ -285,15 +285,15 @@ describe('guest indexeddb progress and login sync', function () {
             $page->navigate(route('groups.quiz', ['group' => $group->id]))
                 ->assertPathIs("/groups/{$group->id}/quiz")
                 ->assertPresent('[data-progress-ready="true"]')
-                ->assertTitleContains(__('ui.quiz.stage_badge', ['stage' => 2]))
+                ->assertTitleContains(__('ui/quiz.stage_badge', ['stage' => 2]))
                 ->assertNoSmoke();
 
             $this->completeReviewQuizSession($page);
 
             $page
                 ->assertSee('100 / 100')
-                ->assertSee(__('ui.quiz.result.all_correct'))
-                ->assertSee(__('ui.quiz.result.btn_back_level'))
+                ->assertSee(__('ui/quiz.result.all_correct'))
+                ->assertSee(__('ui/quiz.result.btn_back_level'))
                 ->assertPresent('[data-progress-saved="true"]');
 
             $record = $this->guestGroupProgress($page, $group);
@@ -315,7 +315,7 @@ describe('guest indexeddb progress and login sync', function () {
         $page->navigate(route('groups.quiz', ['group' => $group->id]))
             ->assertPathIs("/groups/{$group->id}/quiz")
             ->assertPresent('[data-progress-ready="true"]')
-            ->assertTitleContains(__('ui.quiz.self_test_badge'))
+            ->assertTitleContains(__('ui/quiz.self_test_badge'))
             ->assertNoSmoke();
     });
 
@@ -388,7 +388,7 @@ test('disable listening dialog converts audio questions into text fallback quest
     $page = visit(route('groups.quiz', ['group' => $group->id]));
     $page->assertNoSmoke();
 
-    $audioLabelJson = json_encode(__('ui.quiz.question_types.audio_to_definition'), JSON_THROW_ON_ERROR);
+    $audioLabelJson = json_encode(__('ui/quiz.question_types.audio_to_definition'), JSON_THROW_ON_ERROR);
     $foundAudio = false;
 
     for ($step = 1; $step <= 20; $step++) {
@@ -401,15 +401,15 @@ test('disable listening dialog converts audio questions into text fallback quest
 
             $page
                 ->click('@disable-listening-button')
-                ->assertSee(__('ui.quiz.disable_listening_dialog.title'))
-                ->click(__('ui.quiz.disable_listening_dialog.cancel'))
-                ->assertDontSee(__('ui.quiz.disable_listening_dialog.title'))
-                ->assertSee(__('ui.quiz.question_types.audio_to_definition'))
+                ->assertSee(__('ui/quiz.disable_listening_dialog.title'))
+                ->click(__('ui/quiz.disable_listening_dialog.cancel'))
+                ->assertDontSee(__('ui/quiz.disable_listening_dialog.title'))
+                ->assertSee(__('ui/quiz.question_types.audio_to_definition'))
                 ->click('@disable-listening-button')
-                ->assertSee(__('ui.quiz.disable_listening_dialog.title'))
-                ->click(__('ui.quiz.disable_listening_dialog.confirm'))
+                ->assertSee(__('ui/quiz.disable_listening_dialog.title'))
+                ->click(__('ui/quiz.disable_listening_dialog.confirm'))
                 ->assertDisabled('@disable-listening-button')
-                ->assertDontSee(__('ui.quiz.question_types.audio_to_definition'))
+                ->assertDontSee(__('ui/quiz.question_types.audio_to_definition'))
                 ->click('@correct-option')
                 ->assertEnabled('@continue-button')
                 ->click('@continue-button')

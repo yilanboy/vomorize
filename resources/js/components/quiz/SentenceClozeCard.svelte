@@ -42,7 +42,7 @@
             >
                 <span class="size-2 animate-pulse rounded-full bg-blue-600"
                 ></span>
-                <span>{t('ui.quiz.question_types.sentence_cloze')}</span>
+                <span>{t('quiz.question_types.sentence_cloze')}</span>
             </span>
 
             <span

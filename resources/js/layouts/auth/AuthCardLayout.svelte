@@ -52,7 +52,7 @@
             <ArrowLeft
                 class="size-4 transition-transform duration-150 group-hover:-translate-x-0.5"
             />
-            <span>{t('ui.auth.back')}</span>
+            <span>{t('auth.back')}</span>
         </button>
         <div class="flex items-center gap-1.5 sm:gap-2">
             <SiteLanguageSwitcher />
@@ -98,11 +98,11 @@
         class="text-muted-foreground/80 relative z-10 w-full py-6 text-center text-sm"
     >
         <span
-            >{t('ui.footer.copyright', {
+            >{t('common.footer.copyright', {
                 year: new Date().getFullYear(),
             })}</span
         >
         <span class="mx-2">·</span>
-        <span>{t('ui.auth.tagline')}</span>
+        <span>{t('auth.tagline')}</span>
     </footer>
 </div>

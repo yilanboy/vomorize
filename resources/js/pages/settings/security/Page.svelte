@@ -28,9 +28,9 @@
     );
 </script>
 
-<AppHead title={t('ui.settings.security.breadcrumbs')} />
+<AppHead title={t('settings.security.breadcrumbs')} />
 
-<h1 class="sr-only">{t('ui.settings.security.breadcrumbs')}</h1>
+<h1 class="sr-only">{t('settings.security.breadcrumbs')}</h1>
 
 <div class="space-y-8">
     <!-- Password Update Card -->
@@ -47,10 +47,10 @@
                 <h2
                     class="text-foreground text-lg font-semibold tracking-tight"
                 >
-                    {t('ui.settings.security.password.title')}
+                    {t('settings.security.password.title')}
                 </h2>
                 <p class="text-muted-foreground mt-0.5 text-sm">
-                    {t('ui.settings.security.password.subtitle')}
+                    {t('settings.security.password.subtitle')}
                 </p>
             </div>
         </header>
@@ -72,7 +72,7 @@
                         for="current_password"
                         class="text-foreground text-sm font-semibold"
                     >
-                        {t('ui.settings.security.password.current_password')}
+                        {t('settings.security.password.current_password')}
                     </Label>
                     <PasswordInput
                         id="current_password"
@@ -80,7 +80,7 @@
                         class="h-12 w-full rounded-xl text-sm"
                         autocomplete="current-password"
                         placeholder={t(
-                            'ui.settings.security.password.current_password_placeholder',
+                            'settings.security.password.current_password_placeholder',
                         )}
                     />
                     <InputError message={errors.current_password} />
@@ -91,7 +91,7 @@
                         for="password"
                         class="text-foreground text-sm font-semibold"
                     >
-                        {t('ui.settings.security.password.new_password')}
+                        {t('settings.security.password.new_password')}
                     </Label>
                     <PasswordInput
                         id="password"
@@ -99,7 +99,7 @@
                         class="h-12 w-full rounded-xl text-sm"
                         autocomplete="new-password"
                         placeholder={t(
-                            'ui.settings.security.password.new_password_placeholder',
+                            'settings.security.password.new_password_placeholder',
                         )}
                         passwordrules={passwordRules}
                     />
@@ -111,7 +111,7 @@
                         for="password_confirmation"
                         class="text-foreground text-sm font-semibold"
                     >
-                        {t('ui.settings.security.password.confirm_password')}
+                        {t('settings.security.password.confirm_password')}
                     </Label>
                     <PasswordInput
                         id="password_confirmation"
@@ -119,7 +119,7 @@
                         class="h-12 w-full rounded-xl text-sm"
                         autocomplete="new-password"
                         placeholder={t(
-                            'ui.settings.security.password.confirm_password_placeholder',
+                            'settings.security.password.confirm_password_placeholder',
                         )}
                         passwordrules={passwordRules}
                     />
@@ -136,7 +136,7 @@
                         {#if processing}
                             <Spinner class="size-4" />
                         {/if}
-                        {t('ui.settings.security.password.save')}
+                        {t('settings.security.password.save')}
                     </Button>
                 </div>
             {/snippet}

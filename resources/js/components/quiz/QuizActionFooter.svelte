@@ -15,7 +15,7 @@
 
 <aside
     class="border-border/80 bg-background/95 sticky bottom-0 z-30 border-t px-4 py-3.5 backdrop-blur-md sm:px-6"
-    aria-label={t('ui.quiz.footer.aria_label')}
+    aria-label={t('quiz.footer.aria_label')}
 >
     <div class="mx-auto flex w-full max-w-xl justify-center">
         <button

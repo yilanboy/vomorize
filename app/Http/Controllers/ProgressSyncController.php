@@ -33,7 +33,7 @@ class ProgressSyncController extends Controller
         if ($syncedCount > 0) {
             Inertia::flash('toast', [
                 'type' => 'success',
-                'message' => (string) __('ui.sync.success', ['count' => $syncedCount]),
+                'message' => (string) __('ui/common.sync.success', ['count' => $syncedCount]),
             ]);
         }
 

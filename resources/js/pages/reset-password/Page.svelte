@@ -24,13 +24,13 @@
 
     $effect(() => {
         setLayoutProps({
-            title: t('ui.auth.reset_password.title'),
-            description: t('ui.auth.reset_password.subtitle'),
+            title: t('auth.reset_password.title'),
+            description: t('auth.reset_password.subtitle'),
         });
     });
 </script>
 
-<AppHead title={t('ui.auth.reset_password.title')} />
+<AppHead title={t('auth.reset_password.title')} />
 
 <Form
     {...update.form()}
@@ -45,7 +45,7 @@
                     for="email"
                     class="text-foreground text-sm font-semibold"
                 >
-                    {t('ui.auth.reset_password.email')}
+                    {t('auth.reset_password.email')}
                 </Label>
                 <Input
                     id="email"
@@ -64,16 +64,14 @@
                     for="password"
                     class="text-foreground text-sm font-semibold"
                 >
-                    {t('ui.auth.reset_password.password')}
+                    {t('auth.reset_password.password')}
                 </Label>
                 <PasswordInput
                     id="password"
                     name="password"
                     required
                     autocomplete="new-password"
-                    placeholder={t(
-                        'ui.auth.reset_password.password_placeholder',
-                    )}
+                    placeholder={t('auth.reset_password.password_placeholder')}
                     passwordrules={passwordRules}
                     class="h-12 rounded-xl text-sm"
                 />
@@ -85,7 +83,7 @@
                     for="password_confirmation"
                     class="text-foreground text-sm font-semibold"
                 >
-                    {t('ui.auth.reset_password.password_confirmation')}
+                    {t('auth.reset_password.password_confirmation')}
                 </Label>
                 <PasswordInput
                     id="password_confirmation"
@@ -93,7 +91,7 @@
                     required
                     autocomplete="new-password"
                     placeholder={t(
-                        'ui.auth.reset_password.password_confirmation_placeholder',
+                        'auth.reset_password.password_confirmation_placeholder',
                     )}
                     passwordrules={passwordRules}
                     class="h-12 rounded-xl text-sm"
@@ -108,17 +106,17 @@
                 data-test="reset-password-button"
             >
                 {#if processing}<Spinner class="mr-2" />{/if}
-                {t('ui.auth.reset_password.submit')}
+                {t('auth.reset_password.submit')}
             </Button>
         </div>
 
         <div class="text-muted-foreground pt-3 text-center text-sm">
-            <span>{t('ui.auth.forgot_password.or_return_to')}</span>
+            <span>{t('auth.forgot_password.or_return_to')}</span>
             <TextLink
                 href={login()}
                 class="text-primary ml-1 font-semibold hover:underline"
             >
-                {t('ui.auth.forgot_password.back_to_login')}
+                {t('auth.forgot_password.back_to_login')}
             </TextLink>
         </div>
     {/snippet}

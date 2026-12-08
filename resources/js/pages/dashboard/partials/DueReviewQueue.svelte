@@ -19,10 +19,10 @@
         class="border-border/80 flex items-baseline justify-between gap-3 border-b px-5 py-4 sm:px-6"
     >
         <h2 class="text-foreground text-base font-bold">
-            {t('ui.dashboard.action_center.due_title')}
+            {t('dashboard.action_center.due_title')}
         </h2>
         <span class="text-muted-foreground text-sm font-medium tabular-nums">
-            {t('ui.dashboard.action_center.due_count', {
+            {t('dashboard.action_center.due_count', {
                 count: dueReviews.length,
             })}
         </span>
@@ -66,7 +66,7 @@
                                 class="text-red-600 tabular-nums dark:text-red-400"
                             >
                                 {t(
-                                    'ui.dashboard.action_center.last_score_failed',
+                                    'dashboard.action_center.last_score_failed',
                                     { score: review.last_score },
                                 )}
                             </span>
@@ -79,7 +79,7 @@
                                 class="text-emerald-600 dark:text-emerald-400"
                             >
                                 {t(
-                                    'ui.dashboard.action_center.hint_permanent_memory',
+                                    'dashboard.action_center.hint_permanent_memory',
                                 )}
                             </span>
                         {:else if review.last_score !== null}
@@ -88,10 +88,9 @@
                                 aria-hidden="true">·</span
                             >
                             <span class="text-muted-foreground tabular-nums">
-                                {t(
-                                    'ui.dashboard.action_center.last_score_short',
-                                    { score: review.last_score },
-                                )}
+                                {t('dashboard.action_center.last_score_short', {
+                                    score: review.last_score,
+                                })}
                             </span>
                         {/if}
                     </div>
@@ -103,7 +102,7 @@
                         class="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 self-start rounded-lg bg-red-600 px-4 text-sm font-semibold text-white shadow-2xs transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-red-700 focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:outline-none active:scale-[0.98] motion-reduce:transition-none sm:self-center dark:bg-red-600 dark:hover:bg-red-500"
                     >
                         <span>
-                            {t('ui.dashboard.action_center.retake_quiz')}
+                            {t('dashboard.action_center.retake_quiz')}
                         </span>
                         <RotateCcw class="size-4 shrink-0" />
                     </Link>
@@ -113,7 +112,7 @@
                         class="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 self-start rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white shadow-2xs transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-blue-700 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none active:scale-[0.98] motion-reduce:transition-none sm:self-center dark:bg-blue-600 dark:hover:bg-blue-500"
                     >
                         <span>
-                            {t('ui.dashboard.action_center.start_quiz')}
+                            {t('dashboard.action_center.start_quiz')}
                         </span>
                         <ArrowRight class="size-4 shrink-0" />
                     </Link>

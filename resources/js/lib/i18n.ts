@@ -5,8 +5,8 @@ import { page } from '@inertiajs/svelte';
  * Reads from Inertia's `page.props.translations` dictionary and supports parameter interpolation.
  *
  * @example
- * t('ui.nav.levels') -> "Vocabulary Levels"
- * t('ui.footer.copyright', { year: 2026 }) -> "© 2026 Vomorize."
+ * t('common.nav.levels') -> "Vocabulary Levels"
+ * t('common.footer.copyright', { year: 2026 }) -> "© 2026 Vomorize."
  */
 export function t(
     key: string,

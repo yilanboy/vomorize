@@ -26,13 +26,13 @@
 
     $effect(() => {
         setLayoutProps({
-            title: t('ui.auth.login.title'),
-            description: t('ui.auth.login.subtitle'),
+            title: t('auth.login.title'),
+            description: t('auth.login.subtitle'),
         });
     });
 </script>
 
-<AppHead title={t('ui.auth.login.title')} />
+<AppHead title={t('auth.login.title')} />
 
 <div class="space-y-6">
     {#if status}
@@ -45,11 +45,11 @@
 
     <!-- Passkey Quick Login (prominently placed at top when supported) -->
     <PasskeyVerify
-        label={t('ui.auth.login.passkey_button')}
-        loadingLabel={t('ui.auth.login.passkey_loading')}
+        label={t('auth.login.passkey_button')}
+        loadingLabel={t('auth.login.passkey_loading')}
         showSeparator={true}
         separatorPosition="after"
-        separator={t('ui.auth.or_email')}
+        separator={t('auth.or_email')}
         class="border-border/80 hover:bg-accent/60 h-12 rounded-xl text-sm font-medium transition-all active:scale-[0.99]"
     />
 
@@ -65,7 +65,7 @@
                     for="email"
                     class="text-foreground text-sm font-semibold"
                 >
-                    {t('ui.auth.login.email')}
+                    {t('auth.login.email')}
                 </Label>
                 <Input
                     id="email"
@@ -73,7 +73,7 @@
                     name="email"
                     required
                     autocomplete="email"
-                    placeholder={t('ui.auth.login.email_placeholder')}
+                    placeholder={t('auth.login.email_placeholder')}
                     class="h-12 rounded-xl text-sm"
                 />
                 <InputError message={errors.email} />
@@ -85,14 +85,14 @@
                         for="password"
                         class="text-foreground text-sm font-semibold"
                     >
-                        {t('ui.auth.login.password')}
+                        {t('auth.login.password')}
                     </Label>
                     {#if canResetPassword}
                         <TextLink
                             href={request()}
                             class="text-primary text-sm font-medium transition-colors hover:underline"
                         >
-                            {t('ui.auth.login.forgot_password')}
+                            {t('auth.login.forgot_password')}
                         </TextLink>
                     {/if}
                 </div>
@@ -101,7 +101,7 @@
                     name="password"
                     required
                     autocomplete="current-password"
-                    placeholder={t('ui.auth.login.password_placeholder')}
+                    placeholder={t('auth.login.password_placeholder')}
                     class="h-12 rounded-xl text-sm"
                 />
                 <InputError message={errors.password} />
@@ -113,7 +113,7 @@
                     for="remember"
                     class="text-muted-foreground hover:text-foreground cursor-pointer text-sm font-normal select-none"
                 >
-                    {t('ui.auth.login.remember_me')}
+                    {t('auth.login.remember_me')}
                 </Label>
             </div>
 
@@ -126,7 +126,7 @@
                 {#if processing}
                     <Spinner class="size-4" />
                 {/if}
-                <span>{t('ui.auth.login.submit')}</span>
+                <span>{t('auth.login.submit')}</span>
                 <ArrowRight class="size-4" />
             </Button>
         {/snippet}
@@ -134,14 +134,12 @@
 
     <!-- Card Footer: Sign-up prompt -->
     <div class="border-border/60 mt-6 border-t pt-5 text-center text-sm">
-        <span class="text-muted-foreground"
-            >{t('ui.auth.login.no_account')}</span
-        >
+        <span class="text-muted-foreground">{t('auth.login.no_account')}</span>
         <TextLink
             href={register()}
             class="text-primary ml-1.5 font-semibold transition-colors hover:underline"
         >
-            {t('ui.auth.login.sign_up')}
+            {t('auth.login.sign_up')}
         </TextLink>
     </div>
 </div>

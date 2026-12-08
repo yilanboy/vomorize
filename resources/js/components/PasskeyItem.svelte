@@ -56,12 +56,12 @@
                 {/if}
             </div>
             <p class="text-muted-foreground text-sm">
-                {t('ui.settings.security.passkeys.item.added', {
+                {t('settings.security.passkeys.item.added', {
                     time: passkey.created_at_diff,
                 })}
                 {#if passkey.last_used_at_diff}
                     <span class="text-muted-foreground/50 mx-1">·</span>
-                    {t('ui.settings.security.passkeys.item.last_used', {
+                    {t('settings.security.passkeys.item.last_used', {
                         time: passkey.last_used_at_diff,
                     })}
                 {/if}
@@ -80,7 +80,7 @@
                 >
                     <Trash2 class="size-4" />
                     <span class="sr-only">
-                        {t('ui.settings.security.passkeys.item.remove_sr')}
+                        {t('settings.security.passkeys.item.remove_sr')}
                     </span>
                 </Button>
             {/snippet}
@@ -91,17 +91,14 @@
                 <DialogTitle
                     class="text-foreground text-xl font-bold tracking-tight"
                 >
-                    {t('ui.settings.security.passkeys.delete_dialog.title')}
+                    {t('settings.security.passkeys.delete_dialog.title')}
                 </DialogTitle>
                 <DialogDescription
                     class="text-muted-foreground text-sm leading-relaxed"
                 >
-                    {t(
-                        'ui.settings.security.passkeys.delete_dialog.description',
-                        {
-                            name: passkey.name,
-                        },
-                    )}
+                    {t('settings.security.passkeys.delete_dialog.description', {
+                        name: passkey.name,
+                    })}
                 </DialogDescription>
             </div>
             <DialogFooter
@@ -115,7 +112,7 @@
                             {...props}
                         >
                             {t(
-                                'ui.settings.security.passkeys.delete_dialog.cancel',
+                                'settings.security.passkeys.delete_dialog.cancel',
                             )}
                         </Button>
                     {/snippet}
@@ -130,13 +127,13 @@
                         <Spinner class="size-4" />
                         <span
                             >{t(
-                                'ui.settings.security.passkeys.delete_dialog.loading',
+                                'settings.security.passkeys.delete_dialog.loading',
                             )}</span
                         >
                     {:else}
                         <span
                             >{t(
-                                'ui.settings.security.passkeys.delete_dialog.confirm',
+                                'settings.security.passkeys.delete_dialog.confirm',
                             )}</span
                         >
                     {/if}

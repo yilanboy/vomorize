@@ -43,14 +43,14 @@
             ? [
                   {
                       href: toUrl(dashboard()),
-                      label: t('ui.nav.dashboard'),
+                      label: t('common.nav.dashboard'),
                       active: url.isCurrentUrl(dashboard(), url.currentUrl),
                   },
               ]
             : [
                   {
                       href: toUrl(home()),
-                      label: t('ui.nav.home'),
+                      label: t('common.nav.home'),
                       active: url.isCurrentUrl(home(), url.currentUrl),
                   },
               ];
@@ -58,12 +58,12 @@
         items.push(
             {
                 href: levelsIndex.url(),
-                label: t('ui.nav.levels'),
+                label: t('common.nav.levels'),
                 active: url.isCurrentOrParentUrl('/levels', url.currentUrl),
             },
             {
                 href: quizIndex.url(),
-                label: t('ui.nav.custom_quiz'),
+                label: t('common.nav.custom_quiz'),
                 active: url.isCurrentOrParentUrl('/quiz', url.currentUrl),
             },
         );
@@ -100,7 +100,7 @@
                 type="button"
                 class="text-foreground/75 inline-flex size-9 cursor-pointer items-center justify-center rounded-full transition-[background-color,color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-blue-600/8 hover:text-blue-600 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none motion-reduce:transition-none lg:hidden dark:hover:bg-blue-400/12 dark:hover:text-blue-400"
                 onclick={() => (mobileNavOpen = true)}
-                aria-label={t('ui.nav.open_menu')}
+                aria-label={t('common.nav.open_menu')}
                 data-test="mobile-menu-button"
             >
                 <Menu class="size-5" />
@@ -187,7 +187,7 @@
                     href={toUrl(login())}
                     class="border-border/90 bg-background/70 text-foreground dark:bg-background/50 inline-flex h-9 items-center justify-center rounded-lg border px-4 text-sm font-medium whitespace-nowrap backdrop-blur-xs transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-blue-500/60 hover:bg-blue-600/8 hover:text-blue-600 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none active:scale-[0.98] motion-reduce:transition-none dark:hover:border-blue-400/60 dark:hover:bg-blue-400/12 dark:hover:text-blue-400"
                 >
-                    {t('ui.nav.login')}
+                    {t('common.nav.login')}
                 </Link>
             {/if}
         </div>

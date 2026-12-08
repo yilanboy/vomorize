@@ -69,7 +69,7 @@
     });
 </script>
 
-<AppHead title={t('ui.levels_page.title')} />
+<AppHead title={t('learning.levels.title')} />
 
 <main
     class="mx-auto max-w-7xl space-y-6 px-4 py-6 selection:bg-blue-600 selection:text-white sm:space-y-8 sm:px-6 sm:py-8 lg:px-8"
@@ -82,19 +82,19 @@
             <h1
                 class="text-foreground text-2xl font-extrabold tracking-tight sm:text-3xl"
             >
-                {t('ui.levels_page.title')}
+                {t('learning.levels.title')}
             </h1>
             <p
                 class="text-muted-foreground mt-2 hidden text-sm leading-relaxed sm:text-base md:block"
             >
-                {t('ui.levels_page.subtitle')}
+                {t('learning.levels.subtitle')}
             </p>
         </div>
 
         <!-- Global Stats & Overall Mastery -->
         <div class="hidden shrink-0 text-right md:block">
             <span class="text-muted-foreground block text-sm font-medium">
-                {t('ui.levels_page.overall_mastery')}
+                {t('learning.levels.overall_mastery')}
             </span>
             <span
                 class="text-foreground font-mono text-2xl font-extrabold tabular-nums"
@@ -136,7 +136,7 @@
                         class="text-muted-foreground mb-2 flex items-center justify-between text-sm font-medium"
                     >
                         <span>
-                            {t('ui.levels_page.stats', {
+                            {t('learning.levels.stats', {
                                 words: (
                                     level.vocabularies_count ?? 1000
                                 ).toLocaleString(),
@@ -149,7 +149,7 @@
                         >
                             <CheckCircle2 class="size-4" />
                             <span>
-                                {t('ui.levels_page.mastery', {
+                                {t('learning.levels.mastery', {
                                     rate: masteryRate,
                                 })}
                             </span>
