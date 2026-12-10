@@ -1,5 +1,6 @@
 domains:
     - vomorize
+php_version: '8.6'
 services:
     - mailpit
 workers:
