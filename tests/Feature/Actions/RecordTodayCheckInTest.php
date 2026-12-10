@@ -5,6 +5,8 @@ declare(strict_types=1);
 use App\Actions\RecordTodayCheckIn;
 use App\Models\User;
 use Carbon\Carbon;
+use Random\Engine\Mt19937;
+use Random\Randomizer;
 
 afterEach(function () {
     Carbon::setTestNow();
@@ -23,9 +25,12 @@ test('first study session sets current and longest streak to 1', function () {
     $action->handle($user);
 
     $user->refresh();
-    expect($user->current_streak)->toBe(1)
-        ->and($user->longest_streak)->toBe(1)
-        ->and($user->last_studied_date?->toDateString())->toBe('2026-10-25');
+    expect($user->current_streak)
+        ->toBe(1)
+        ->and($user->longest_streak)
+        ->toBe(1)
+        ->and($user->last_studied_date?->toDateString())
+        ->toBe('2026-10-25');
 });
 
 test('studying on consecutive day increments streak and updates longest streak', function () {
@@ -41,9 +46,12 @@ test('studying on consecutive day increments streak and updates longest streak',
     $action->handle($user);
 
     $user->refresh();
-    expect($user->current_streak)->toBe(4)
-        ->and($user->longest_streak)->toBe(4)
-        ->and($user->last_studied_date?->toDateString())->toBe('2026-10-25');
+    expect($user->current_streak)
+        ->toBe(4)
+        ->and($user->longest_streak)
+        ->toBe(4)
+        ->and($user->last_studied_date?->toDateString())
+        ->toBe('2026-10-25');
 });
 
 test('studying again on the same day does not change streak', function () {
@@ -59,9 +67,12 @@ test('studying again on the same day does not change streak', function () {
     $action->handle($user);
 
     $user->refresh();
-    expect($user->current_streak)->toBe(5)
-        ->and($user->longest_streak)->toBe(10)
-        ->and($user->last_studied_date?->toDateTimeString())->toBe('2026-10-25 09:00:00');
+    expect($user->current_streak)
+        ->toBe(5)
+        ->and($user->longest_streak)
+        ->toBe(10)
+        ->and($user->last_studied_date?->toDateTimeString())
+        ->toBe('2026-10-25 09:00:00');
 });
 
 test('studying after missing a day resets current streak to 1 while preserving longest streak', function () {
@@ -77,9 +88,12 @@ test('studying after missing a day resets current streak to 1 while preserving l
     $action->handle($user);
 
     $user->refresh();
-    expect($user->current_streak)->toBe(1)
-        ->and($user->longest_streak)->toBe(14)
-        ->and($user->last_studied_date?->toDateString())->toBe('2026-10-25');
+    expect($user->current_streak)
+        ->toBe(1)
+        ->and($user->longest_streak)
+        ->toBe(14)
+        ->and($user->last_studied_date?->toDateString())
+        ->toBe('2026-10-25');
 });
 
 test('studying across local midnight increments streak in user timezone while keeping last_studied_date in UTC', function () {
@@ -106,11 +120,16 @@ test('studying across local midnight increments streak in user timezone while ke
     $userTaipei->refresh();
     $userUtc->refresh();
 
-    expect($userTaipei->current_streak)->toBe(4)
-        ->and($userTaipei->longest_streak)->toBe(5)
-        ->and($userTaipei->last_studied_date?->utc()->toDateTimeString())->toBe('2026-10-25 16:30:00')
-        ->and($userUtc->current_streak)->toBe(3)
-        ->and($userUtc->last_studied_date?->utc()->toDateTimeString())->toBe('2026-10-25 15:30:00');
+    expect($userTaipei->current_streak)
+        ->toBe(4)
+        ->and($userTaipei->longest_streak)
+        ->toBe(5)
+        ->and($userTaipei->last_studied_date?->utc()->toDateTimeString())
+        ->toBe('2026-10-25 16:30:00')
+        ->and($userUtc->current_streak)
+        ->toBe(3)
+        ->and($userUtc->last_studied_date?->utc()->toDateTimeString())
+        ->toBe('2026-10-25 15:30:00');
 });
 
 test('explicit now parameter controls day comparison independently of global test time', function () {
@@ -126,8 +145,10 @@ test('explicit now parameter controls day comparison independently of global tes
     $action->handle($user, Carbon::parse('2026-10-25 08:00:00', 'UTC'));
 
     $user->refresh();
-    expect($user->current_streak)->toBe(3)
-        ->and($user->last_studied_date?->toDateTimeString())->toBe('2026-10-25 08:00:00');
+    expect($user->current_streak)
+        ->toBe(3)
+        ->and($user->last_studied_date?->toDateTimeString())
+        ->toBe('2026-10-25 08:00:00');
 });
 
 test('invalid timezone falls back to UTC', function () {
@@ -168,6 +189,57 @@ test('increments streak across midnight DST spring-forward and accepts legacy IA
     $dstUser->refresh();
     $aliasUser->refresh();
 
-    expect($dstUser->current_streak)->toBe(4)
-        ->and($aliasUser->current_streak)->toBe(4);
+    expect($dstUser->current_streak)->toBe(4)->and($aliasUser->current_streak)->toBe(4);
+});
+
+test('satisfies local calendar day check-in transition invariants across randomized UTC timestamps and timezones', function () {
+    $timezones = [
+        'UTC',
+        'Asia/Taipei',
+        'America/New_York',
+        'America/Havana',
+        'Asia/Kolkata',
+        'Pacific/Kiritimati',
+        'Pacific/Honolulu',
+        'Europe/London',
+    ];
+
+    $action = app(RecordTodayCheckIn::class);
+    $user = User::factory()->create();
+    $baseUtc = Carbon::parse('2026-03-01 00:00:00', 'UTC');
+    $rng = new Randomizer(new Mt19937(20261211));
+
+    for ($trial = 0; $trial < 80; $trial++) {
+        $timezone = $timezones[$rng->getInt(0, count($timezones) - 1)];
+        $storedCurrent = $rng->getInt(1, 30);
+        $storedLongest = $storedCurrent + $rng->getInt(0, 10);
+        $lastStudiedUtc = $baseUtc->copy()->addMinutes($rng->getInt(0, 60 * 24 * 250));
+        $nowUtc = $lastStudiedUtc->copy()->addMinutes($rng->getInt(0, 60 * 24 * 4));
+
+        $user->update([
+            'current_streak' => $storedCurrent,
+            'longest_streak' => $storedLongest,
+            'last_studied_date' => $lastStudiedUtc,
+        ]);
+
+        $action->handle($user, $nowUtc, $timezone);
+        $user->refresh();
+
+        $localLastDate = $lastStudiedUtc->copy()->setTimezone($timezone)->toDateString();
+        $localNowDate = $nowUtc->copy()->setTimezone($timezone)->toDateString();
+        $dayDiff = (int) Carbon::createFromFormat('Y-m-d', $localLastDate, 'UTC')
+            ->startOfDay()
+            ->diffInDays(Carbon::createFromFormat('Y-m-d', $localNowDate, 'UTC')->startOfDay(), false);
+
+        if ($dayDiff === 0) {
+            expect($user->current_streak)->toBe($storedCurrent)->and($user->longest_streak)->toBe($storedLongest);
+        } elseif ($dayDiff === 1) {
+            expect($user->current_streak)
+                ->toBe($storedCurrent + 1)
+                ->and($user->longest_streak)
+                ->toBe(max($storedLongest, $storedCurrent + 1));
+        } else {
+            expect($user->current_streak)->toBe(1)->and($user->longest_streak)->toBe($storedLongest);
+        }
+    }
 });
