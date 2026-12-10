@@ -84,14 +84,4 @@ export interface CustomQuizSessionData {
     question_count: number;
 }
 
-export interface MistakeReviewItem {
-    id: number;
-    word: string;
-    part_of_speech: string;
-    pronunciation: string;
-    definition: string;
-    word_audio_url: string;
-    sentence_audio_url: string;
-    example_sentence: string;
-    example_translation: string;
-}
+export type MistakeReviewItem = VocabularyPayload;
