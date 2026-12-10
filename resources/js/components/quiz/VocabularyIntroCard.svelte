@@ -8,9 +8,11 @@
     let {
         vocabulary,
         autoPlay = true,
+        onAutoPlayComplete,
     }: {
         vocabulary?: VocabularyPayload;
         autoPlay?: boolean;
+        onAutoPlayComplete?: () => void;
     } = $props();
 
     const isWordPlaying = $derived(
@@ -40,7 +42,15 @@
 
     onMount(() => {
         if (autoPlay && vocabulary?.word_audio_url) {
-            playWordAudio();
+            void audioPlayer
+                .play(vocabulary.word_audio_url, `word-${vocabulary.id}`, {
+                    autoPlay: true,
+                })
+                .finally(() => {
+                    onAutoPlayComplete?.();
+                });
+        } else {
+            onAutoPlayComplete?.();
         }
     });
 </script>
