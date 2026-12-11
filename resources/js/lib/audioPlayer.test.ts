@@ -166,10 +166,12 @@ function setupEnvironment(initialState: AudioContextState = 'running') {
         removeEventListener: documentTarget.removeEventListener,
     };
 
-    const fetchMock = vi.fn(async () => ({
-        ok: true,
-        arrayBuffer: async () => new ArrayBuffer(8),
-    }));
+    const fetchMock = vi.fn(
+        async (_input?: RequestInfo | URL, _init?: RequestInit) => ({
+            ok: true,
+            arrayBuffer: async () => new ArrayBuffer(8),
+        }),
+    );
 
     vi.stubGlobal('window', mockWindow);
     vi.stubGlobal('document', mockDocument);
@@ -661,6 +663,608 @@ describe('audioPlayer property tests (randomized command sequences)', () => {
                 expect(entry.settledCount).toBe(1);
                 expect(['ended', 'stopped', 'failed']).toContain(entry.result);
             }
+        }
+    });
+});
+
+describe('audioPlayer counterexamples, sync fast path & bounded preload', () => {
+    beforeEach(() => {
+        vi.useFakeTimers();
+        vi.resetModules();
+    });
+
+    afterEach(() => {
+        vi.useRealTimers();
+        vi.clearAllMocks();
+        vi.restoreAllMocks();
+        vi.unstubAllGlobals();
+    });
+
+    it('CE-1: settles failed on closed AudioContext and creates a fresh context on next play', async () => {
+        const env = setupEnvironment('running');
+        const { audioPlayer } = await import('@/lib/audioPlayer.svelte');
+
+        const firstPlay = audioPlayer.play(
+            'https://example.com/word-1.mp3',
+            'word-1',
+        );
+        await flushMicrotasks();
+
+        const firstContext = env.createdContexts[0];
+        const firstSource = env.createdSources[0];
+        expect(audioPlayer.isPlaying('word-1')).toBe(true);
+
+        firstContext.state = 'closed';
+        firstContext.onstatechange?.();
+
+        expect(await firstPlay).toBe('failed');
+        expect(audioPlayer.currentPlayingId).toBeNull();
+        expect(firstSource.disconnect).toHaveBeenCalledTimes(1);
+
+        const secondPlay = audioPlayer.play(
+            'https://example.com/word-1.mp3',
+            'word-1',
+        );
+        await flushMicrotasks();
+
+        expect(env.createdContexts).toHaveLength(2);
+        expect(audioPlayer.isPlaying('word-1')).toBe(true);
+
+        env.createdSources[1].onended?.();
+        expect(await secondPlay).toBe('ended');
+    });
+
+    it('CE-2: evicts and aborts hung autoPlay fetch at 3s so manual retry succeeds and idle suspend fires', async () => {
+        const env = setupEnvironment('running');
+        let capturedSignal: AbortSignal | null | undefined;
+        env.fetchMock.mockImplementationOnce(
+            (_url?: RequestInfo | URL, init?: RequestInit) => {
+                capturedSignal = init?.signal;
+                return new Promise(() => {});
+            },
+        );
+
+        const { audioPlayer } = await import('@/lib/audioPlayer.svelte');
+
+        const autoPlayPromise = audioPlayer.play(
+            'https://example.com/hung-retry.mp3',
+            'word-hung',
+            { autoPlay: true },
+        );
+
+        await vi.advanceTimersByTimeAsync(3_000);
+        expect(await autoPlayPromise).toBe('failed');
+        expect(capturedSignal?.aborted).toBe(true);
+
+        // Manual retry of the exact same URL must not join the dead hung promise
+        const retryPromise = audioPlayer.play(
+            'https://example.com/hung-retry.mp3',
+            'word-hung',
+        );
+        await flushMicrotasks();
+
+        expect(env.fetchMock).toHaveBeenCalledTimes(2);
+        expect(audioPlayer.isPlaying('word-hung')).toBe(true);
+
+        env.createdSources[0].onended?.();
+        expect(await retryPromise).toBe('ended');
+
+        await vi.advanceTimersByTimeAsync(5_000);
+        expect(env.createdContexts[0].suspend).toHaveBeenCalledTimes(1);
+    });
+
+    it('CE-2b: times out hung preload fetch at 10s, aborts, and cleans up in-flight state', async () => {
+        const env = setupEnvironment('running');
+        let capturedSignal: AbortSignal | null | undefined;
+        env.fetchMock.mockImplementationOnce(
+            (_url?: RequestInfo | URL, init?: RequestInit) => {
+                capturedSignal = init?.signal;
+                return new Promise(() => {});
+            },
+        );
+
+        const { audioPlayer } = await import('@/lib/audioPlayer.svelte');
+
+        const preloadPromise = audioPlayer.preload([
+            'https://example.com/slow-preload.mp3',
+        ]);
+        await vi.advanceTimersByTimeAsync(10_000);
+        await preloadPromise;
+
+        expect(capturedSignal?.aborted).toBe(true);
+        expect(audioPlayer.cacheSize).toBe(0);
+
+        // Subsequent preload of the same URL retries cleanly
+        await audioPlayer.preload(['https://example.com/slow-preload.mp3']);
+        expect(env.fetchMock).toHaveBeenCalledTimes(2);
+        expect(audioPlayer.cacheSize).toBe(1);
+    });
+
+    it('CE-3: keeps gesture unlock listeners until resume actually reaches running state', async () => {
+        const env = setupEnvironment('suspended');
+        const { audioPlayer } = await import('@/lib/audioPlayer.svelte');
+
+        await audioPlayer.preload(['https://example.com/word-1.mp3']);
+        const context = env.createdContexts[0];
+
+        // First gesture: resume() resolves without reaching 'running'
+        context.resume.mockImplementationOnce(async () => {
+            context.state = 'suspended';
+        });
+
+        env.windowTarget.dispatch('pointerdown');
+        await flushMicrotasks();
+
+        expect(context.resume).toHaveBeenCalledTimes(1);
+        expect(env.windowTarget.count('pointerdown')).toBe(1);
+        expect(env.windowTarget.count('keydown')).toBe(1);
+
+        // Second gesture: resume() succeeds and transitions to 'running'
+        env.windowTarget.dispatch('keydown');
+        await vi.waitFor(() => {
+            expect(context.resume).toHaveBeenCalledTimes(2);
+        });
+
+        expect(env.windowTarget.count('pointerdown')).toBe(0);
+        expect(env.windowTarget.count('keydown')).toBe(0);
+    });
+
+    it('CE-4: recovers from iOS interrupted state on subsequent manual play', async () => {
+        const env = setupEnvironment('running');
+        const { audioPlayer } = await import('@/lib/audioPlayer.svelte');
+
+        const firstPlay = audioPlayer.play(
+            'https://example.com/word-1.mp3',
+            'word-1',
+        );
+        await flushMicrotasks();
+
+        const context = env.createdContexts[0];
+        context.state = 'interrupted';
+        context.onstatechange?.();
+        expect(await firstPlay).toBe('failed');
+
+        const secondPlay = audioPlayer.play(
+            'https://example.com/word-1.mp3',
+            'word-1',
+        );
+        await flushMicrotasks();
+
+        expect(context.resume).toHaveBeenCalledTimes(1);
+        expect(context.state).toBe('running');
+        expect(audioPlayer.isPlaying('word-1')).toBe(true);
+
+        env.createdSources[1].onended?.();
+        expect(await secondPlay).toBe('ended');
+    });
+
+    it('CE-5: disconnects source, leaves onended null, and settles failed when source.start throws', async () => {
+        const env = setupEnvironment('running');
+        const { audioPlayer } = await import('@/lib/audioPlayer.svelte');
+
+        await audioPlayer.preload(['https://example.com/word-1.mp3']);
+        const context = env.createdContexts[0];
+        const originalCreate = context.createBufferSource;
+        context.createBufferSource.mockImplementationOnce(() => {
+            const source = originalCreate();
+            source.start.mockImplementationOnce(() => {
+                throw new Error('InvalidStateError');
+            });
+            return source;
+        });
+
+        const result = await audioPlayer.play(
+            'https://example.com/word-1.mp3',
+            'word-1',
+        );
+
+        expect(result).toBe('failed');
+        expect(audioPlayer.currentPlayingId).toBeNull();
+        expect(env.createdSources[0].disconnect).toHaveBeenCalledTimes(1);
+        expect(env.createdSources[0].onended).toBeNull();
+    });
+
+    it('starts cached playback synchronously in the same turn without microtask delay', async () => {
+        const env = setupEnvironment('running');
+        const { audioPlayer } = await import('@/lib/audioPlayer.svelte');
+
+        await audioPlayer.preload(['https://example.com/cached.mp3']);
+        expect(env.createdSources).toHaveLength(0);
+
+        const playPromise = audioPlayer.play(
+            'https://example.com/cached.mp3',
+            'cached-id',
+        );
+
+        // Synchronously started before any await / microtask flush
+        expect(env.createdSources).toHaveLength(1);
+        expect(env.createdSources[0].start).toHaveBeenCalledWith(0);
+        expect(audioPlayer.currentPlayingId).toBe('cached-id');
+
+        env.createdSources[0].onended?.();
+        expect(await playPromise).toBe('ended');
+    });
+
+    it('caps preload batch at 50 URLs, skips cached items, and bounds concurrency to 4', async () => {
+        const env = setupEnvironment('running');
+        let activeFetches = 0;
+        let maxActiveFetches = 0;
+        const resolvers: Array<() => void> = [];
+
+        env.fetchMock.mockImplementation(() => {
+            activeFetches += 1;
+            maxActiveFetches = Math.max(maxActiveFetches, activeFetches);
+            return new Promise((resolve) => {
+                resolvers.push(() => {
+                    activeFetches -= 1;
+                    resolve({
+                        ok: true,
+                        arrayBuffer: async () => new ArrayBuffer(8),
+                    });
+                });
+            });
+        });
+
+        const { audioPlayer } = await import('@/lib/audioPlayer.svelte');
+
+        const urls = Array.from(
+            { length: 65 },
+            (_, i) => `https://example.com/batch-${i}.mp3`,
+        );
+        const preloadPromise = audioPlayer.preload(urls);
+
+        // Drain queued async fetch completions
+        while (resolvers.length > 0) {
+            const next = resolvers.shift()!;
+            next();
+            await flushMicrotasks(4);
+        }
+        await preloadPromise;
+
+        expect(maxActiveFetches).toBeLessThanOrEqual(4);
+        expect(env.fetchMock).toHaveBeenCalledTimes(50);
+        expect(audioPlayer.cacheSize).toBe(50);
+
+        // Preloading already-cached URLs performs zero fetches
+        await audioPlayer.preload(urls.slice(0, 10));
+        expect(env.fetchMock).toHaveBeenCalledTimes(50);
+    });
+});
+
+describe('audioPlayer comprehensive state-machine & LRU property tests', () => {
+    beforeEach(() => {
+        vi.useFakeTimers();
+        vi.resetModules();
+    });
+
+    afterEach(() => {
+        vi.useRealTimers();
+        vi.clearAllMocks();
+        vi.restoreAllMocks();
+        vi.unstubAllGlobals();
+    });
+
+    it('maintains all safety, settlement, node-cleanup, and recovery invariants under faults', async () => {
+        const urlPool = Array.from(
+            { length: 20 },
+            (_, i) => `https://example.com/fault-${i}.mp3`,
+        );
+
+        for (let seed = 1; seed <= 30; seed++) {
+            vi.resetModules();
+            vi.clearAllMocks();
+            const env = setupEnvironment('running');
+            const rand = createRng(seed * 104729);
+
+            let hangNextFetch = false;
+            let throwNextStart = false;
+
+            const baseFetch = env.fetchMock.getMockImplementation()!;
+            env.fetchMock.mockImplementation(
+                (url?: RequestInfo | URL, init?: RequestInit) => {
+                    if (hangNextFetch) {
+                        hangNextFetch = false;
+                        return new Promise(() => {});
+                    }
+                    return baseFetch(url, init);
+                },
+            );
+
+            const { audioPlayer } = await import('@/lib/audioPlayer.svelte');
+
+            interface TrackedPlay {
+                promise: Promise<PlayResult>;
+                settledCount: number;
+                result: PlayResult | null;
+                sourceIndex: number;
+                staleOnEnded: (() => void) | null;
+            }
+
+            const history: TrackedPlay[] = [];
+            let activeId: string | null = null;
+            let activeSourceIndex: number | null = null;
+            let patchedContexts = 0;
+
+            const patchNewContexts = () => {
+                while (patchedContexts < env.createdContexts.length) {
+                    const ctx = env.createdContexts[patchedContexts++];
+                    const origCreate = ctx.createBufferSource;
+                    ctx.createBufferSource = vi.fn(() => {
+                        const src = origCreate();
+                        if (throwNextStart) {
+                            throwNextStart = false;
+                            src.start.mockImplementationOnce(() => {
+                                throw new Error('Simulated start error');
+                            });
+                        }
+                        return src;
+                    });
+                }
+            };
+
+            for (let step = 0; step < 40; step++) {
+                const action = Math.floor(rand() * 8);
+
+                if (action <= 2) {
+                    // Play (normal or autoPlay, occasionally with hung fetch or start throw)
+                    const urlIndex = Math.floor(rand() * urlPool.length);
+                    const id = `id-${urlIndex % 10}`;
+                    const autoPlay = action === 1;
+                    hangNextFetch = action === 2 && rand() < 0.5;
+                    throwNextStart = !hangNextFetch && rand() < 0.2;
+
+                    const prevSourcesLen = env.createdSources.length;
+                    activeId = null;
+                    activeSourceIndex = null;
+
+                    patchNewContexts();
+                    const promise = audioPlayer.play(urlPool[urlIndex], id, {
+                        autoPlay,
+                    });
+                    patchNewContexts();
+
+                    const record: TrackedPlay = {
+                        promise,
+                        settledCount: 0,
+                        result: null,
+                        sourceIndex: -1,
+                        staleOnEnded: null,
+                    };
+                    void promise.then((res) => {
+                        record.settledCount += 1;
+                        record.result = res;
+                    });
+                    history.push(record);
+
+                    await flushMicrotasks();
+                    hangNextFetch = false;
+                    throwNextStart = false;
+
+                    if (env.createdSources.length > prevSourcesLen) {
+                        const newIdx = env.createdSources.length - 1;
+                        const src = env.createdSources[newIdx];
+                        const startFailed =
+                            src.start.mock.results[0]?.type === 'throw';
+                        record.sourceIndex = newIdx;
+                        record.staleOnEnded = src.onended;
+                        if (!startFailed) {
+                            activeId = id;
+                            activeSourceIndex = newIdx;
+                        }
+                    }
+                } else if (action === 3) {
+                    audioPlayer.stop();
+                    activeId = null;
+                    activeSourceIndex = null;
+                    await flushMicrotasks();
+                } else if (action === 4 && history.length > 0) {
+                    const target = history[Math.floor(rand() * history.length)];
+                    if (target.sourceIndex >= 0) {
+                        const source = env.createdSources[target.sourceIndex];
+                        if (rand() < 0.5) {
+                            source.onended?.();
+                        } else {
+                            target.staleOnEnded?.();
+                        }
+                        if (target.sourceIndex === activeSourceIndex) {
+                            activeId = null;
+                            activeSourceIndex = null;
+                        }
+                        await flushMicrotasks();
+                    }
+                } else if (action === 5 && env.createdContexts.length > 0) {
+                    const ctx =
+                        env.createdContexts[env.createdContexts.length - 1];
+                    ctx.state = rand() < 0.7 ? 'interrupted' : 'closed';
+                    ctx.onstatechange?.();
+                    activeId = null;
+                    activeSourceIndex = null;
+                    await flushMicrotasks();
+                } else if (action === 6) {
+                    env.mockDocument.hidden = !env.mockDocument.hidden;
+                    env.documentTarget.dispatch('visibilitychange');
+                    await flushMicrotasks();
+                } else {
+                    const ms = rand() < 0.5 ? 3_000 : 10_000;
+                    await vi.advanceTimersByTimeAsync(ms);
+                    await flushMicrotasks();
+                }
+
+                // Invariant 1: single-playback exclusivity
+                expect(audioPlayer.currentPlayingId).toBe(activeId);
+
+                // Invariant 2: LRU bound
+                expect(audioPlayer.cacheSize).toBeLessThanOrEqual(50);
+
+                // Invariant 3: active source means latest AudioContext is running
+                if (activeId !== null && env.createdContexts.length > 0) {
+                    const latestCtx =
+                        env.createdContexts[env.createdContexts.length - 1];
+                    expect(latestCtx.state).toBe('running');
+                }
+
+                // Invariant 4: zero orphan connected AudioNodes
+                for (let idx = 0; idx < env.createdSources.length; idx++) {
+                    if (idx !== activeSourceIndex) {
+                        expect(
+                            env.createdSources[idx].disconnect.mock.calls
+                                .length,
+                        ).toBeGreaterThanOrEqual(1);
+                    }
+                }
+            }
+
+            audioPlayer.stop();
+            await flushMicrotasks();
+            await vi.advanceTimersByTimeAsync(10_000);
+            await flushMicrotasks();
+
+            if (env.createdContexts.length > 0) {
+                const latestCtx =
+                    env.createdContexts[env.createdContexts.length - 1];
+                expect(['suspended', 'interrupted', 'closed']).toContain(
+                    latestCtx.state,
+                );
+            }
+
+            for (const entry of history) {
+                expect(entry.settledCount).toBe(1);
+                expect(['ended', 'stopped', 'failed']).toContain(entry.result);
+            }
+        }
+    });
+
+    it('matches a reference LRU model across random preload batches, failures, and cache hits', async () => {
+        const urlPool = Array.from(
+            { length: 70 },
+            (_, i) => `https://example.com/lru-${i}.mp3`,
+        );
+
+        for (let seed = 1; seed <= 15; seed++) {
+            vi.resetModules();
+            vi.clearAllMocks();
+            const env = setupEnvironment('running');
+            const rand = createRng(seed * 31337);
+
+            const failingUrls = new Set<string>();
+            for (const url of urlPool) {
+                if (rand() < 0.15) {
+                    failingUrls.add(url);
+                }
+            }
+
+            let activeFetches = 0;
+            let maxActiveFetches = 0;
+            env.fetchMock.mockImplementation(
+                async (input?: RequestInfo | URL) => {
+                    const url =
+                        typeof input === 'string'
+                            ? input
+                            : input instanceof URL
+                              ? input.href
+                              : (input?.url ?? '');
+                    activeFetches += 1;
+                    maxActiveFetches = Math.max(
+                        maxActiveFetches,
+                        activeFetches,
+                    );
+                    await Promise.resolve();
+                    activeFetches -= 1;
+                    if (failingUrls.has(url)) {
+                        return {
+                            ok: false,
+                            arrayBuffer: async () => new ArrayBuffer(0),
+                        };
+                    }
+                    return {
+                        ok: true,
+                        arrayBuffer: async () => new ArrayBuffer(8),
+                    };
+                },
+            );
+
+            const { audioPlayer } = await import('@/lib/audioPlayer.svelte');
+
+            // Simple array-based LRU reference model (oldest at index 0, newest at end)
+            const refLru: string[] = [];
+            const refTouch = (url: string) => {
+                const idx = refLru.indexOf(url);
+                if (idx !== -1) {
+                    refLru.splice(idx, 1);
+                    refLru.push(url);
+                    return true;
+                }
+                return false;
+            };
+            const refInsert = (url: string) => {
+                const idx = refLru.indexOf(url);
+                if (idx !== -1) {
+                    refLru.splice(idx, 1);
+                } else if (refLru.length >= 50) {
+                    refLru.shift();
+                }
+                refLru.push(url);
+            };
+
+            for (let step = 0; step < 20; step++) {
+                if (rand() < 0.7) {
+                    const batchSize = 1 + Math.floor(rand() * 25);
+                    const batch: string[] = [];
+                    for (let i = 0; i < batchSize; i++) {
+                        batch.push(
+                            rand() < 0.1
+                                ? ''
+                                : urlPool[Math.floor(rand() * urlPool.length)],
+                        );
+                    }
+
+                    await audioPlayer.preload(batch);
+
+                    const seen = new Set<string>();
+                    let queued = 0;
+                    for (const url of batch) {
+                        if (!url || seen.has(url)) {
+                            continue;
+                        }
+                        seen.add(url);
+                        if (refTouch(url)) {
+                            continue;
+                        }
+                        queued += 1;
+                        if (!failingUrls.has(url)) {
+                            refInsert(url);
+                        }
+                        if (queued >= 50) {
+                            break;
+                        }
+                    }
+                } else {
+                    const url = urlPool[Math.floor(rand() * urlPool.length)];
+                    const prevCreated = env.createdSources.length;
+                    const playPromise = audioPlayer.play(url, 'lru-check');
+                    await flushMicrotasks();
+
+                    if (!failingUrls.has(url)) {
+                        refInsert(url);
+                        if (env.createdSources.length > prevCreated) {
+                            env.createdSources[
+                                env.createdSources.length - 1
+                            ].onended?.();
+                        }
+                    }
+                    await playPromise;
+                }
+
+                expect(audioPlayer.cacheSize).toBe(refLru.length);
+                expect(audioPlayer.cacheSize).toBeLessThanOrEqual(50);
+            }
+
+            expect(maxActiveFetches).toBeLessThanOrEqual(4);
+
+            // Verify exact retained set against reference LRU via fetch count on cached items
+            const fetchesBeforeCheck = env.fetchMock.mock.calls.length;
+            await audioPlayer.preload(refLru);
+            expect(env.fetchMock.mock.calls.length).toBe(fetchesBeforeCheck);
         }
     });
 });

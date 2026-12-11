@@ -2,7 +2,7 @@ import { on } from 'svelte/events';
 
 /**
  * Pure Web Audio API Audio Player & Preloader.
- * Preloads and decodes audio files from Cloudflare R2 into RAM for instantaneous (0ms) playback.
+ * Decodes audio files into an in-memory LRU cache for synchronous 0ms playback.
  */
 
 export type PlayResult = 'ended' | 'stopped' | 'failed';
@@ -15,30 +15,26 @@ export interface PlayOptions {
     autoPlay?: boolean;
 }
 
+interface ActivePlayback {
+    source: AudioBufferSourceNode | null;
+    settle: (result: PlayResult) => void;
+}
+
 const IDLE_SUSPEND_DELAY_MS = 5_000;
 const AUTO_PLAY_RESUME_TIMEOUT_MS = 300;
 const AUTO_PLAY_FETCH_TIMEOUT_MS = 3_000;
+const FETCH_TIMEOUT_MS = 10_000;
 const MAX_BUFFER_CACHE_SIZE = 50;
-// Default volume: 0.8 = 80% volume, 1 = original volume
-const DEFAULT_VOLUME = 0.8;
+const PRELOAD_CONCURRENCY = 4;
 
 let audioContext: AudioContext | null = null;
-let activeSource: AudioBufferSourceNode | null = null;
-let activeResolve: ((result: PlayResult) => void) | null = null;
-let masterGain: GainNode | null = null;
-let playGeneration = 0;
-let pendingPlays = 0;
+let active: ActivePlayback | null = null;
 let idleSuspendTimer: ReturnType<typeof setTimeout> | null = null;
 let removeUnlockListeners = (): void => {};
 const bufferCache = new Map<string, AudioBuffer>();
 const inFlightFetches = new Map<string, Promise<AudioBuffer | null>>();
 
 let currentPlayingId = $state<string | null>(null);
-let volume = $state(DEFAULT_VOLUME);
-
-function isAudioActive(): boolean {
-    return activeSource !== null || pendingPlays > 0;
-}
 
 function isAutoPlayBlockedByActivation(): boolean {
     if (typeof navigator === 'undefined') {
@@ -58,13 +54,17 @@ function raceWithTimeout<T>(
     promise: Promise<T>,
     timeoutMs: number,
     fallback: T,
+    onTimeout?: () => void,
 ): Promise<T> {
     let timeoutId: ReturnType<typeof setTimeout> | null = null;
 
     return Promise.race([
         promise,
         new Promise<T>((resolve) => {
-            timeoutId = setTimeout(() => resolve(fallback), timeoutMs);
+            timeoutId = setTimeout(() => {
+                onTimeout?.();
+                resolve(fallback);
+            }, timeoutMs);
         }),
     ]).finally(() => {
         if (timeoutId !== null) {
@@ -79,7 +79,6 @@ function getCachedBuffer(url: string): AudioBuffer | undefined {
         return undefined;
     }
 
-    // Refresh LRU recency
     bufferCache.delete(url);
     bufferCache.set(url, cached);
 
@@ -108,14 +107,14 @@ function clearIdleSuspend(): void {
 
 function suspendIfIdle(): void {
     clearIdleSuspend();
-    if (audioContext && audioContext.state === 'running' && !isAudioActive()) {
+    if (audioContext && audioContext.state === 'running' && active === null) {
         audioContext.suspend().catch(() => {});
     }
 }
 
 function scheduleIdleSuspend(): void {
     clearIdleSuspend();
-    if (!audioContext || isAudioActive()) {
+    if (!audioContext || audioContext.state === 'closed' || active !== null) {
         return;
     }
 
@@ -130,32 +129,44 @@ function scheduleIdleSuspend(): void {
     }, IDLE_SUSPEND_DELAY_MS);
 }
 
-function finishActivePlayback(result: PlayResult): void {
-    const resolve = activeResolve;
-    activeResolve = null;
+function disconnectSafely(source: AudioBufferSourceNode): void {
+    try {
+        source.disconnect();
+    } catch {
+        // Ignore disconnect errors
+    }
+}
 
-    if (activeSource) {
-        activeSource.onended = null;
+function cleanupSource(target: ActivePlayback, stopNode: boolean): void {
+    const source = target.source;
+    if (!source) {
+        return;
+    }
+
+    target.source = null;
+    source.onended = null;
+
+    if (stopNode) {
         try {
-            activeSource.stop();
+            source.stop();
         } catch {
             // Ignore if already stopped
         }
-        try {
-            activeSource.disconnect();
-        } catch {
-            // Ignore disconnect errors
-        }
-        activeSource = null;
     }
 
+    disconnectSafely(source);
+}
+
+function finishPlayback(target: ActivePlayback, result: PlayResult): void {
+    if (active !== target) {
+        return;
+    }
+
+    active = null;
     currentPlayingId = null;
-
-    if (!isAudioActive()) {
-        scheduleIdleSuspend();
-    }
-
-    resolve?.(result);
+    cleanupSource(target, result !== 'ended');
+    scheduleIdleSuspend();
+    target.settle(result);
 }
 
 function getAudioContext(): AudioContext | null {
@@ -164,25 +175,22 @@ function getAudioContext(): AudioContext | null {
     }
 
     if (!audioContext || audioContext.state === 'closed') {
-        audioContext = new window.AudioContext();
-        audioContext.onstatechange = () => {
+        const ctx = new window.AudioContext();
+        audioContext = ctx;
+        ctx.onstatechange = () => {
             if (
-                audioContext &&
-                (audioContext.state as string) === 'interrupted' &&
-                (activeSource !== null || activeResolve !== null)
+                audioContext === ctx &&
+                active !== null &&
+                ((ctx.state as string) === 'interrupted' ||
+                    ctx.state === 'closed')
             ) {
-                playGeneration += 1;
-                finishActivePlayback('failed');
+                finishPlayback(active, 'failed');
             }
         };
 
-        masterGain = audioContext.createGain();
-        masterGain.gain.value = volume;
-        masterGain.connect(audioContext.destination);
-
-        if (audioContext.state === 'running') {
+        if (ctx.state === 'running') {
             removeUnlockListeners();
-            if (!isAudioActive()) {
+            if (active === null) {
                 scheduleIdleSuspend();
             }
         }
@@ -195,7 +203,10 @@ async function ensureResumed(
     context: AudioContext,
     autoPlay = false,
 ): Promise<boolean> {
-    if (context.state === 'suspended') {
+    if (
+        context.state === 'suspended' ||
+        (context.state as string) === 'interrupted'
+    ) {
         if (autoPlay && isAutoPlayBlockedByActivation()) {
             return false;
         }
@@ -223,44 +234,146 @@ async function ensureResumed(
     return false;
 }
 
-async function fetchAndDecode(url: string): Promise<AudioBuffer | null> {
+function fetchAndDecode(
+    url: string,
+    timeoutMs = FETCH_TIMEOUT_MS,
+): Promise<AudioBuffer | null> {
     const cached = getCachedBuffer(url);
     if (cached) {
-        return cached;
+        return Promise.resolve(cached);
     }
 
-    const inFlight = inFlightFetches.get(url);
-    if (inFlight) {
-        return inFlight;
+    const existing = inFlightFetches.get(url);
+    if (existing) {
+        return timeoutMs < FETCH_TIMEOUT_MS
+            ? raceWithTimeout(existing, timeoutMs, null)
+            : existing;
     }
 
-    const fetchPromise = (async (): Promise<AudioBuffer | null> => {
+    const controller =
+        typeof AbortController !== 'undefined' ? new AbortController() : null;
+    let timedOut = false;
+
+    const task = (async (): Promise<AudioBuffer | null> => {
         try {
-            const response = await fetch(url, { mode: 'cors' });
-            if (!response.ok) {
+            const response = await fetch(url, {
+                mode: 'cors',
+                signal: controller?.signal,
+            });
+            if (timedOut || !response.ok) {
                 return null;
             }
 
             const arrayBuffer = await response.arrayBuffer();
+            if (timedOut) {
+                return null;
+            }
+
             const context = getAudioContext();
             if (!context) {
                 return null;
             }
 
             const audioBuffer = await context.decodeAudioData(arrayBuffer);
-            cacheBuffer(url, audioBuffer);
+            if (timedOut) {
+                return null;
+            }
 
+            cacheBuffer(url, audioBuffer);
             return audioBuffer;
         } catch {
             return null;
-        } finally {
-            inFlightFetches.delete(url);
         }
     })();
 
-    inFlightFetches.set(url, fetchPromise);
+    const bounded = raceWithTimeout(task, timeoutMs, null, () => {
+        timedOut = true;
+        controller?.abort();
+    }).finally(() => {
+        if (inFlightFetches.get(url) === bounded) {
+            inFlightFetches.delete(url);
+        }
+    });
 
-    return fetchPromise;
+    inFlightFetches.set(url, bounded);
+
+    return bounded;
+}
+
+function startSource(
+    context: AudioContext,
+    buffer: AudioBuffer,
+    id: string,
+    playback: ActivePlayback,
+): void {
+    if (active !== playback) {
+        return;
+    }
+
+    if (context.state !== 'running') {
+        finishPlayback(playback, 'failed');
+        return;
+    }
+
+    const source = context.createBufferSource();
+    source.buffer = buffer;
+    source.connect(context.destination);
+
+    try {
+        source.start(0);
+    } catch {
+        disconnectSafely(source);
+        finishPlayback(playback, 'failed');
+        return;
+    }
+
+    playback.source = source;
+    currentPlayingId = id;
+    source.onended = () => {
+        if (active === playback) {
+            finishPlayback(playback, 'ended');
+            return;
+        }
+
+        disconnectSafely(source);
+    };
+}
+
+async function playAsync(
+    context: AudioContext,
+    url: string,
+    id: string,
+    autoPlay: boolean,
+    playback: ActivePlayback,
+): Promise<void> {
+    if (context.state !== 'running') {
+        const resumed = await ensureResumed(context, autoPlay);
+        if (active !== playback) {
+            return;
+        }
+        if (!resumed) {
+            finishPlayback(playback, 'failed');
+            return;
+        }
+    }
+
+    const cached = getCachedBuffer(url);
+    const buffer =
+        cached ??
+        (await fetchAndDecode(
+            url,
+            autoPlay ? AUTO_PLAY_FETCH_TIMEOUT_MS : FETCH_TIMEOUT_MS,
+        ));
+
+    if (active !== playback) {
+        return;
+    }
+    if (!buffer) {
+        finishPlayback(playback, 'failed');
+        return;
+    }
+
+    startSource(context, buffer, id, playback);
 }
 
 export const audioPlayer = {
@@ -276,26 +389,6 @@ export const audioPlayer = {
         return currentPlayingId === id;
     },
 
-    get volume(): number {
-        return volume;
-    },
-
-    setVolume(value: number): void {
-        if (!Number.isFinite(value)) {
-            return;
-        }
-
-        volume = Math.min(1, Math.max(0, value));
-
-        if (masterGain && audioContext) {
-            masterGain.gain.setTargetAtTime(
-                volume,
-                audioContext.currentTime,
-                0.01,
-            );
-        }
-    },
-
     /**
      * Preload and decode a list of audio URLs into memory.
      */
@@ -304,12 +397,39 @@ export const audioPlayer = {
             return;
         }
 
-        const uniqueUrls = [...new Set(urls.filter(Boolean))];
-        if (uniqueUrls.length === 0) {
+        const seen = new Set<string>();
+        const toFetch: string[] = [];
+
+        for (const url of urls) {
+            if (!url || seen.has(url)) {
+                continue;
+            }
+            seen.add(url);
+
+            if (getCachedBuffer(url)) {
+                continue;
+            }
+
+            toFetch.push(url);
+            if (toFetch.length >= MAX_BUFFER_CACHE_SIZE) {
+                break;
+            }
+        }
+
+        if (toFetch.length === 0) {
             return;
         }
 
-        await Promise.allSettled(uniqueUrls.map((url) => fetchAndDecode(url)));
+        let nextIndex = 0;
+        const workerCount = Math.min(PRELOAD_CONCURRENCY, toFetch.length);
+        const workers = Array.from({ length: workerCount }, async () => {
+            while (nextIndex < toFetch.length) {
+                const url = toFetch[nextIndex++];
+                await fetchAndDecode(url);
+            }
+        });
+
+        await Promise.all(workers);
     },
 
     /**
@@ -319,107 +439,39 @@ export const audioPlayer = {
      */
     play(url: string, id: string, options?: PlayOptions): Promise<PlayResult> {
         const autoPlay = options?.autoPlay ?? false;
-        pendingPlays += 1;
-        clearIdleSuspend();
 
-        let settled = false;
-        let resolvePlayback!: (result: PlayResult) => void;
+        let settle!: (result: PlayResult) => void;
         const completion = new Promise<PlayResult>((resolve) => {
-            resolvePlayback = (result: PlayResult) => {
-                if (settled) {
-                    return;
-                }
-                settled = true;
-                if (activeResolve === resolvePlayback) {
-                    activeResolve = null;
-                }
-                resolve(result);
-            };
+            settle = resolve;
         });
 
-        void (async () => {
-            let started = false;
-            let failureResult: PlayResult = 'failed';
+        const playback: ActivePlayback = { source: null, settle };
+        const previous = active;
+        active = playback;
+        currentPlayingId = null;
+        clearIdleSuspend();
 
-            try {
-                playGeneration += 1;
-                finishActivePlayback('stopped');
-                const generation = ++playGeneration;
-                activeResolve = resolvePlayback;
+        if (previous) {
+            cleanupSource(previous, true);
+            previous.settle('stopped');
+        }
 
-                const context = getAudioContext();
-                if (!context) {
-                    return;
-                }
+        const context = url ? getAudioContext() : null;
+        if (!context) {
+            finishPlayback(playback, 'failed');
+            return completion;
+        }
 
-                const resumed = await ensureResumed(context, autoPlay);
-                if (generation !== playGeneration) {
-                    failureResult = 'stopped';
-                    return;
-                }
-                if (!resumed) {
-                    return;
-                }
-
-                const cached = getCachedBuffer(url);
-                const buffer =
-                    cached ??
-                    (autoPlay
-                        ? await raceWithTimeout(
-                              fetchAndDecode(url),
-                              AUTO_PLAY_FETCH_TIMEOUT_MS,
-                              null,
-                          )
-                        : await fetchAndDecode(url));
-
-                if (generation !== playGeneration) {
-                    failureResult = 'stopped';
-                    return;
-                }
-                if (!buffer) {
-                    return;
-                }
-
-                const source = context.createBufferSource();
-                source.buffer = buffer;
-                source.connect(masterGain ?? context.destination);
-
-                currentPlayingId = id;
-                activeSource = source;
-
-                source.onended = () => {
-                    try {
-                        source.disconnect();
-                    } catch {
-                        // Ignore disconnect errors
-                    }
-                    if (activeSource === source) {
-                        activeSource = null;
-                        currentPlayingId = null;
-                        scheduleIdleSuspend();
-                        resolvePlayback('ended');
-                    }
-                };
-
-                try {
-                    source.start(0);
-                    started = true;
-                } catch {
-                    if (activeSource === source) {
-                        activeSource = null;
-                        currentPlayingId = null;
-                    }
-                }
-            } finally {
-                pendingPlays -= 1;
-                if (!isAudioActive()) {
-                    scheduleIdleSuspend();
-                }
-                if (!started) {
-                    resolvePlayback(failureResult);
-                }
+        // Fast path: synchronous 0ms playback when context is running and buffer is cached
+        if (context.state === 'running') {
+            const cached = getCachedBuffer(url);
+            if (cached) {
+                startSource(context, cached, id, playback);
+                return completion;
             }
-        })();
+        }
+
+        void playAsync(context, url, id, autoPlay, playback);
 
         return completion;
     },
@@ -428,8 +480,9 @@ export const audioPlayer = {
      * Immediately stop active playback.
      */
     stop(): void {
-        playGeneration += 1;
-        finishActivePlayback('stopped');
+        if (active) {
+            finishPlayback(active, 'stopped');
+        }
     },
 };
 
@@ -452,9 +505,11 @@ if (typeof window !== 'undefined') {
             audioContext
                 .resume()
                 .then(() => {
-                    removeUnlockListeners();
-                    if (!isAudioActive()) {
-                        scheduleIdleSuspend();
+                    if (audioContext?.state === 'running') {
+                        removeUnlockListeners();
+                        if (active === null) {
+                            scheduleIdleSuspend();
+                        }
                     }
                 })
                 .catch(() => {})
