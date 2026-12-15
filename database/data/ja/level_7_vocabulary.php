@@ -452,8 +452,8 @@ return [
         'example_translation' => 'そのコメディアンはショーの中で下品なジョークを言ったとして批判されました。',
     ],
     6113 => [
-        'definition' => '教職員',
-        'example_translation' => '教職員たちは学校のカリキュラムの変更について話し合うために集まりました。',
+        'definition' => '共感',
+        'example_translation' => '困難な時期を過ごしている友人に対して、彼女は深い共感を示しました。',
     ],
     6114 => [
         'definition' => '補償範囲',
@@ -468,8 +468,8 @@ return [
         'example_translation' => '多くの人は砂糖を多く含みすぎる食べ物を避けます。',
     ],
     6117 => [
-        'definition' => '尿',
-        'example_translation' => '医師は感染の兆候がないか確認するため、患者の尿を検査しました。',
+        'definition' => '透明性',
+        'example_translation' => '有権者は市の公金支出においてさらなる透明性を求めました。',
     ],
     6118 => [
         'definition' => '精通していること',
@@ -628,12 +628,12 @@ return [
         'example_translation' => 'その放送局は今夜、大統領の演説を生中継します。',
     ],
     6157 => [
-        'definition' => '敬虔な',
-        'example_translation' => 'その敬虔な女性は毎朝寺院で静かに祈りを捧げていました。',
+        'definition' => '共感的な',
+        'example_translation' => '共感的なマネージャーは、従業員がストレスを抱えているときにしっかりと耳を傾けます。',
     ],
     6158 => [
-        'definition' => 'マラリア',
-        'example_translation' => '熱帯地域への旅行者はマラリアに対する予防策を講じるべきです。',
+        'definition' => '回復力',
+        'example_translation' => '壊滅的な地震の後、その地域社会は驚くべき回復力を示しました。',
     ],
     6159 => [
         'definition' => '障害',
@@ -696,8 +696,8 @@ return [
         'example_translation' => '科学者たちは、今その発見を発表するのは時期尚早であると警告しました。',
     ],
     6174 => [
-        'definition' => '語録',
-        'example_translation' => '『論語』には、孔子とその弟子たちのものとされる多くの言葉が収められています。',
+        'definition' => 'ニュアンス',
+        'example_translation' => '外国語の微妙なニュアンスをすべて理解するには、何年もの練習が必要です。',
     ],
     6175 => [
         'definition' => 'アップグレード',
@@ -856,16 +856,16 @@ return [
         'example_translation' => '彼らは子どもを育てるために静かな郊外の住宅地へ引っ越しました。',
     ],
     6214 => [
-        'definition' => '潰瘍',
-        'example_translation' => '医師はストレスが彼の胃潰瘍の一因になったと告げました。',
+        'definition' => '偏頭痛',
+        'example_translation' => '強い日差しと大きな騒音は、彼女にひどい偏頭痛を引き起こすことがよくあります。',
     ],
     6215 => [
         'definition' => '対立',
         'example_translation' => '指導者たちは暴力的な対立を避けるために非公式の会談を行いました。',
     ],
     6216 => [
-        'definition' => '粉ひき職人',
-        'example_translation' => '粉ひき職人は穀物を小麦粉にひく前に、穀物を検査しました。',
+        'definition' => '説明責任',
+        'example_translation' => '明確なルールは説明責任を促し、誰もが自分の業務に責任を持つようになります。',
     ],
     6217 => [
         'definition' => '官僚主義',
@@ -1116,8 +1116,8 @@ return [
         'example_translation' => 'その後の協議により、2つの組織間で合意に達しました。',
     ],
     6279 => [
-        'definition' => '騎兵隊',
-        'example_translation' => '騎兵隊は日没前に谷を越えました。',
+        'definition' => '信頼性',
+        'example_translation' => '新しい車を買う前に、多くのドライバーは長期的な信頼性についてのレビューを確認します。',
     ],
     6280 => [
         'definition' => '活動家',
@@ -1560,8 +1560,8 @@ return [
         'example_translation' => '双眼鏡を使って、私たちは遠くの崖にワシが巣を作る様子を観察しました。',
     ],
     6390 => [
-        'definition' => 'コピーする',
-        'example_translation' => '会議が始まる前に、これらの書類をコピーしてください。',
+        'definition' => '順番に並べる',
+        'example_translation' => 'システムは受信したリクエストを順番に並べて処理します。',
     ],
     6391 => [
         'definition' => '景色のよい',
@@ -1804,8 +1804,8 @@ return [
         'example_translation' => 'その政治家の力強い弁舌は多くの若い有権者を魅了しました。',
     ],
     6451 => [
-        'definition' => 'PDA',
-        'example_translation' => 'スマートフォンが普及する前は、多くの専門家が予定を管理するためにPDAを使っていました。',
+        'definition' => 'サイバーセキュリティ',
+        'example_translation' => '企業は顧客データをハッカーから守るため、サイバーセキュリティに多額の投資を行っています。',
     ],
     6452 => [
         'definition' => '皮肉',
@@ -2112,8 +2112,8 @@ return [
         'example_translation' => '鳥たちの毎年の渡りは、気候が寒くなると始まります。',
     ],
     6528 => [
-        'definition' => 'シリング',
-        'example_translation' => '昔の話では、農夫はパン1斤を1シリングで買いました。',
+        'definition' => '補助金',
+        'example_translation' => '政府は農家が最新の太陽光発電設備を購入できるよう補助金を提供しました。',
     ],
     6529 => [
         'definition' => 'ハッカー',
@@ -2156,8 +2156,8 @@ return [
         'example_translation' => '委員会は提案された変更について熟議するために会議を開きました。',
     ],
     6539 => [
-        'definition' => '激しい嵐',
-        'example_translation' => '船乗りたちは激しい嵐の中を船で乗り切るのに苦労しました。',
+        'definition' => '山火事',
+        'example_translation' => '乾燥した風により、山火事が山の斜面一帯に急速に広がりました。',
     ],
     6540 => [
         'definition' => '不況',
@@ -2576,8 +2576,8 @@ return [
         'example_translation' => 'コンサートの後、私たちは狭い階段を慎重に下りました。',
     ],
     6644 => [
-        'definition' => '尖塔',
-        'example_translation' => 'その教会の高い尖塔は何マイルも離れたところから見えました。',
+        'definition' => '記録保管する',
+        'example_translation' => 'その大学は何千もの歴史的な新聞をオンラインで記録保管する予定です。',
     ],
     6645 => [
         'definition' => '粘り強く続ける',
@@ -2612,8 +2612,8 @@ return [
         'example_translation' => 'その新聞社の海外特派員は紛争地域から報告を行いました。',
     ],
     6653 => [
-        'definition' => 'へそ',
-        'example_translation' => '母親がそっとへそに触れると、赤ちゃんはくすくす笑いました。',
+        'definition' => '信憑性',
+        'example_translation' => '専門家は信憑性を確認するため、その絵画を慎重に調査しました。',
     ],
     6654 => [
         'definition' => '素晴らしい',
@@ -2624,8 +2624,8 @@ return [
         'example_translation' => '理学療法士は、けがをした膝を強化するための運動を彼に教えました。',
     ],
     6656 => [
-        'definition' => 'ふけ',
-        'example_translation' => 'このシャンプーは私の頭皮のふけを減らすのに役立ちました。',
+        'definition' => '誤情報',
+        'example_translation' => 'ファクトチェックサイトは、SNSで共有される誤情報を読者が見抜くのに役立ちます。',
     ],
     6657 => [
         'definition' => '保護',
@@ -2908,8 +2908,8 @@ return [
         'example_translation' => '詐欺師は一人暮らしの高齢者をよく標的にします。',
     ],
     6727 => [
-        'definition' => '敬虔さ',
-        'example_translation' => '彼の敬虔さは、定期的に寺院へ参拝する姿に表れていました。',
+        'definition' => '一貫性',
+        'example_translation' => '毎日練習を続ける彼女の一貫性が、そのピアノ曲の習得に役立ちました。',
     ],
     6728 => [
         'definition' => '埋葬',
@@ -3264,8 +3264,8 @@ return [
         'example_translation' => 'その都市には世界中から集まった多様な人々が暮らしています。',
     ],
     6816 => [
-        'definition' => '二輪戦車',
-        'example_translation' => 'その古代の戦士は二輪戦車に乗って戦場へ向かいました。',
+        'definition' => 'パラダイム',
+        'example_translation' => 'リモートワークは、企業がグローバルチームを管理する方法に新しいパラダイムを生み出しました。',
     ],
     6817 => [
         'definition' => '人工遺物',
@@ -3400,8 +3400,8 @@ return [
         'example_translation' => '台北は多くの国のレストランが集まる国際都市です。',
     ],
     6850 => [
-        'definition' => 'サロン',
-        'example_translation' => '旅行者たちは長旅の後、ホテルのサロンでくつろぎました。',
+        'definition' => '停電',
+        'example_translation' => '嵐の間の突然の停電により、数千世帯が電気を使えなくなりました。',
     ],
     6851 => [
         'definition' => '断言する',
@@ -3528,8 +3528,8 @@ return [
         'example_translation' => '医師は私の腕の発疹を治療するためにクリームを処方しました。',
     ],
     6882 => [
-        'definition' => '天然痘',
-        'example_translation' => 'ワクチン接種は世界のほとんどの地域から天然痘を根絶するのに役立ちました。',
+        'definition' => 'パンデミック',
+        'example_translation' => '世界的なパンデミックは、人々の働き方や旅行、コミュニケーションのあり方を変えました。',
     ],
     6883 => [
         'definition' => '手探りする',
@@ -3548,8 +3548,8 @@ return [
         'example_translation' => '1人の行動に基づいて集団全体を一般化するのは不公平です。',
     ],
     6887 => [
-        'definition' => 'ラッパスイセン',
-        'example_translation' => '鮮やかな黄色のラッパスイセンが庭の小道に沿って咲いていました。',
+        'definition' => '排出物',
+        'example_translation' => '電気バスは都市の二酸化炭素排出量を減らし、大気質を改善するのに役立ちます。',
     ],
     6888 => [
         'definition' => '干ばつ',

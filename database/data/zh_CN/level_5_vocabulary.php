@@ -40,8 +40,8 @@ return [
         'example_translation' => '这家公司下个月将推出一款新款智能手机。',
     ],
     4010 => [
-        'definition' => '电报',
-        'example_translation' => '过去，人们使用电报跨越长距离发送紧急消息。',
+        'definition' => '通知',
+        'example_translation' => '我的手机震动了一下，弹出提醒下午会议的通知。',
     ],
     4011 => [
         'definition' => '承诺',
@@ -2040,8 +2040,8 @@ return [
         'example_translation' => '教授针对气候变化作了一场演讲。',
     ],
     4510 => [
-        'definition' => '电报',
-        'example_translation' => '这封电报带来士兵平安归来的消息。',
+        'definition' => '电子报',
+        'example_translation' => '这家书店每周都会发送包含阅读推荐的电子报。',
     ],
     4511 => [
         'definition' => '限制',
@@ -2916,8 +2916,8 @@ return [
         'example_translation' => '研究人员正在研究岛屿附近的海洋生物。',
     ],
     4729 => [
-        'definition' => '羊肉',
-        'example_translation' => '这家餐厅供应搭配烤蔬菜的嫩羊肉。',
+        'definition' => '开胃菜',
+        'example_translation' => '我们在主菜上桌前点了酥脆的春卷作为开胃菜。',
     ],
     4730 => [
         'definition' => '欢欣',
@@ -3040,8 +3040,8 @@ return [
         'example_translation' => '公司在年底给每位员工发了一笔奖金。',
     ],
     4760 => [
-        'definition' => '水手',
-        'example_translation' => '港口那位老水手帮我们搬运沉重的箱子。',
+        'definition' => '心态',
+        'example_translation' => '保持积极的心态能帮助你应对工作中的艰难挑战。',
     ],
     4761 => [
         'definition' => '肤浅的',
@@ -3236,8 +3236,8 @@ return [
         'example_translation' => '那名士兵举起盾牌，保护自己不被箭射中。',
     ],
     4809 => [
-        'definition' => '野蛮人',
-        'example_translation' => '在那则古老的故事中，村民害怕野蛮人可能会攻击他们的城镇。',
+        'definition' => '爱好者',
+        'example_translation' => '作为摄影爱好者，Daniel 周末都在山上拍照。',
     ],
     4810 => [
         'definition' => '异性恋的',
@@ -3252,8 +3252,8 @@ return [
         'example_translation' => '这对父母有时会纵容孩子，允许他晚睡。',
     ],
     4813 => [
-        'definition' => '农民',
-        'example_translation' => '那名农民努力耕作，种出足够全家食用的稻米。',
+        'definition' => '自由职业者',
+        'example_translation' => '担任自由职业者让她能自行安排时间并在家工作。',
     ],
     4814 => [
         'definition' => '减少',
@@ -3408,8 +3408,8 @@ return [
         'example_translation' => '那名士兵泄露军事机密后，被称为叛徒。',
     ],
     4852 => [
-        'definition' => '高保真音响',
-        'example_translation' => '我祖父买了一套新的高保真音响来欣赏他最喜爱的唱片。',
+        'definition' => '网络摄像头',
+        'example_translation' => '视频面试时请打开你的网络摄像头，好让团队能看到你。',
     ],
     4853 => [
         'definition' => '桨',
@@ -3772,8 +3772,8 @@ return [
         'example_translation' => '那张老沙发使用多年后看起来很破烂。',
     ],
     4943 => [
-        'definition' => '录像带',
-        'example_translation' => '我祖父给我们看了一卷他的婚礼录像带。',
+        'definition' => '缩略图',
+        'example_translation' => '明亮清晰的缩略图有助于吸引更多观众点击视频。',
     ],
     4944 => [
         'definition' => '请求',

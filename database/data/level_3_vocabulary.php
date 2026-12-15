@@ -912,10 +912,10 @@ return [
         ],
         [
             'id' => 2127,
-            'word' => 'cassette',
+            'word' => 'headset',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/kəˈsɛt/',
-            'example_sentence' => 'My father still has a cassette with his favorite songs.',
+            'pronunciation' => '/ˈhɛdˌsɛt/',
+            'example_sentence' => 'She wore a wireless headset during the online meeting.',
         ],
         [
             'id' => 2128,
@@ -2317,10 +2317,10 @@ return [
         ],
         [
             'id' => 2322,
-            'word' => 'typewriter',
+            'word' => 'desktop',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈtaɪpˌɹaɪtɝ/',
-            'example_sentence' => 'My grandfather still uses an old typewriter to write letters.',
+            'pronunciation' => '/ˈdɛskˌtɑp/',
+            'example_sentence' => 'He prefers working on a desktop at home because the screen is larger.',
         ],
         [
             'id' => 2323,
@@ -3685,10 +3685,10 @@ return [
         ],
         [
             'id' => 2512,
-            'word' => 'disco',
+            'word' => 'nightclub',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈdɪskoʊ/',
-            'example_sentence' => 'The teenagers danced at the disco until midnight.',
+            'pronunciation' => '/ˈnaɪtˌklʌb/',
+            'example_sentence' => 'Loud music played inside the nightclub until two in the morning.',
         ],
         [
             'id' => 2513,

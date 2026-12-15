@@ -40,8 +40,8 @@ return [
         'example_translation' => '這家公司下個月將推出一款新智慧型手機。',
     ],
     4010 => [
-        'definition' => '電報',
-        'example_translation' => '過去，人們使用電報跨越長距離傳送緊急訊息。',
+        'definition' => '通知',
+        'example_translation' => '我的手機震動了一下，跳出提醒下午會議的通知。',
     ],
     4011 => [
         'definition' => '承諾',
@@ -2040,8 +2040,8 @@ return [
         'example_translation' => '教授針對氣候變遷進行了一場演講。',
     ],
     4510 => [
-        'definition' => '電報',
-        'example_translation' => '這封電報帶來士兵平安返抵的消息。',
+        'definition' => '電子報',
+        'example_translation' => '這家書店每週都會寄出包含閱讀推薦的電子報。',
     ],
     4511 => [
         'definition' => '限制',
@@ -2916,8 +2916,8 @@ return [
         'example_translation' => '研究人員正在研究島嶼附近的海洋生物。',
     ],
     4729 => [
-        'definition' => '羊肉',
-        'example_translation' => '這家餐廳供應搭配烤蔬菜的嫩羊肉。',
+        'definition' => '開胃菜',
+        'example_translation' => '我們在主菜上桌前點了酥脆的春捲當開胃菜。',
     ],
     4730 => [
         'definition' => '歡欣',
@@ -3040,8 +3040,8 @@ return [
         'example_translation' => '公司在年底給每位員工一筆紅利。',
     ],
     4760 => [
-        'definition' => '水手',
-        'example_translation' => '港口那位老水手幫我們搬運沉重的箱子。',
+        'definition' => '心態',
+        'example_translation' => '保持正向的心態能幫助你應對工作上的艱難挑戰。',
     ],
     4761 => [
         'definition' => '膚淺的',
@@ -3236,8 +3236,8 @@ return [
         'example_translation' => '那名士兵舉起盾牌，保護自己不被箭射中。',
     ],
     4809 => [
-        'definition' => '野蠻人',
-        'example_translation' => '在那則古老的故事中，村民害怕野蠻人可能會攻擊他們的城鎮。',
+        'definition' => '愛好者',
+        'example_translation' => '身為攝影愛好者，Daniel 週末都在山上拍照。',
     ],
     4810 => [
         'definition' => '異性戀的',
@@ -3252,8 +3252,8 @@ return [
         'example_translation' => '這對父母有時會縱容孩子，允許他晚睡。',
     ],
     4813 => [
-        'definition' => '佃農',
-        'example_translation' => '那名佃農努力耕作，種出足夠全家食用的稻米。',
+        'definition' => '自由工作者',
+        'example_translation' => '擔任自由工作者讓她能自行安排時間並在家工作。',
     ],
     4814 => [
         'definition' => '減少',
@@ -3408,8 +3408,8 @@ return [
         'example_translation' => '那名士兵洩漏軍事機密後，被稱為叛徒。',
     ],
     4852 => [
-        'definition' => '高傳真音響',
-        'example_translation' => '我祖父買了一套新的高傳真音響來欣賞他最喜愛的唱片。',
+        'definition' => '網路攝影機',
+        'example_translation' => '視訊面試時請開啟你的網路攝影機，好讓團隊能看到你。',
     ],
     4853 => [
         'definition' => '槳',
@@ -3772,8 +3772,8 @@ return [
         'example_translation' => '那張老沙發使用多年後看起來很破爛。',
     ],
     4943 => [
-        'definition' => '錄影帶',
-        'example_translation' => '我祖父給我們看了一卷他的婚禮錄影帶。',
+        'definition' => '縮圖',
+        'example_translation' => '明亮清晰的縮圖有助於吸引更多觀眾點擊影片。',
     ],
     4944 => [
         'definition' => '請求',

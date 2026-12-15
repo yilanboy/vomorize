@@ -32,8 +32,8 @@ return [
         'example_translation' => '私たちはあらゆる場所を探しましたが、行方不明のボートはどこにも見つかりませんでした。',
     ],
     5008 => [
-        'definition' => 'やぶ医者',
-        'example_translation' => '数人の患者が重病になった後、その偽医者はやぶ医者であることが暴かれました。',
+        'definition' => '続編',
+        'example_translation' => 'その映画の続編が来年の夏に公開されるため、ファンたちはワクワクしています。',
     ],
     5009 => [
         'definition' => '窓ガラス',
@@ -1244,8 +1244,8 @@ return [
         'example_translation' => '船長は静かな島の近くでいかりを下ろしました。',
     ],
     5311 => [
-        'definition' => 'カイコ',
-        'example_translation' => 'その農家は上質な絹を生産するためにカイコを育てています。',
+        'definition' => 'テンプレート',
+        'example_translation' => 'デザイナーは再利用可能なテンプレートを使ってスライドを素早く作成します。',
     ],
     5312 => [
         'definition' => '居酒屋',
@@ -1280,8 +1280,8 @@ return [
         'example_translation' => 'その歌手のファーストアルバムは、若いリスナーの間で大評判になりました。',
     ],
     5320 => [
-        'definition' => 'ゴロゴロと鳴く',
-        'example_translation' => '七面鳥は農夫が近づいてくるのを見ると、大声でゴロゴロと鳴き始めました。',
+        'definition' => '妨害する',
+        'example_translation' => '警察は何者かが鉄道信号を妨害しようとしたとみて捜査しています。',
     ],
     5321 => [
         'definition' => '社交的な',
@@ -1652,8 +1652,8 @@ return [
         'example_translation' => '小さな窓から、かすかな光が差し込んでいました。',
     ],
     5413 => [
-        'definition' => '腸',
-        'example_translation' => '医師は、感染症が彼の腸の一部に影響を及ぼしていると説明しました。',
+        'definition' => 'スタミナ',
+        'example_translation' => '毎朝走ることは、選手がマラソンに必要なスタミナをつけるのに役立ちます。',
     ],
     5414 => [
         'definition' => '翡翠',
@@ -2036,16 +2036,16 @@ return [
         'example_translation' => '大雨による支障のため、試合は延期されました。',
     ],
     5509 => [
-        'definition' => '妻を亡くした男性',
-        'example_translation' => 'その支援グループは、妻を亡くした男性たちに仲間との交流とカウンセリングを提供しています。',
+        'definition' => '柔軟性',
+        'example_translation' => 'リモートワークは、仕事と私生活のバランスを取るうえで従業員により高い柔軟性をもたらします。',
     ],
     5510 => [
         'definition' => '対戦相手',
         'example_translation' => 'その若いボクサーは、試合後に対戦相手に敬意を示しました。',
     ],
     5511 => [
-        'definition' => '巡礼者',
-        'example_translation' => '各巡礼者は、長い旅の間、小さな水筒を持ち歩いていました。',
+        'definition' => '人員削減',
+        'example_translation' => '主要な顧客を失った後、その会社は50人の従業員に影響する突然の人員削減を発表しました。',
     ],
     5512 => [
         'definition' => 'ひと腹のひな',
@@ -2068,8 +2068,8 @@ return [
         'example_translation' => '著者の描写的な言葉づかいのおかげで、読者はその村をはっきりと想像することができました。',
     ],
     5517 => [
-        'definition' => '小便をする',
-        'example_translation' => 'その犬は散歩を続ける前に、木のそばで立ち止まって小便をしました。',
+        'definition' => 'デビュー',
+        'example_translation' => 'その若手歌手は全国音楽祭で印象的なデビューを果たしました。',
     ],
     5518 => [
         'definition' => 'ニッケル',
@@ -2280,8 +2280,8 @@ return [
         'example_translation' => 'その会社は新しいロゴをすべての製品に入れました。',
     ],
     5570 => [
-        'definition' => 'ロバ',
-        'example_translation' => '農夫はそのロバに2つの重いかごを載せました。',
+        'definition' => '強い反発',
+        'example_translation' => 'その値上げは常連客からの強い反発を引き起こしました。',
     ],
     5571 => [
         'definition' => '先史時代の',
@@ -2776,8 +2776,8 @@ return [
         'example_translation' => '私たちの学校は春休み中にバスケットボールの大会を開催しました。',
     ],
     5694 => [
-        'definition' => 'イナゴ',
-        'example_translation' => 'イナゴの大群が、農家の小麦の大部分を食い荒らしました。',
+        'definition' => '快適設備',
+        'example_translation' => 'そのホテルはジムや屋上プールなどの近代的な快適設備を提供しています。',
     ],
     5695 => [
         'definition' => '理解する',
@@ -2820,8 +2820,8 @@ return [
         'example_translation' => '祖母は健康を保つために、毎朝プルーンを1粒食べます。',
     ],
     5705 => [
-        'definition' => '野蛮な',
-        'example_translation' => '古代の人々は、侵略してきた軍隊を野蛮で残酷だと表現しました。',
+        'definition' => '積極的な',
+        'example_translation' => '積極的なマネージャーは、小さな問題が危機に発展する前に解決します。',
     ],
     5706 => [
         'definition' => '摂氏',
@@ -2924,8 +2924,8 @@ return [
         'example_translation' => 'その役人は賄賂を断り、その犯罪を通報しました。',
     ],
     5731 => [
-        'definition' => '鍛冶屋',
-        'example_translation' => '鍛冶屋は熱した金属を注意深く形作り、蹄鉄にしました。',
+        'definition' => '会場',
+        'example_translation' => '主催者は年次会議の会場として、広々とした海沿いのホールを選びました。',
     ],
     5732 => [
         'definition' => 'いびきをかく',
@@ -3020,8 +3020,8 @@ return [
         'example_translation' => '嵐のため、その試合は中止になる可能性が非常に高いです。',
     ],
     5755 => [
-        'definition' => '連',
-        'example_translation' => 'その詩の最後の連は、未来への希望を表現しています。',
+        'definition' => 'あらすじ',
+        'example_translation' => 'その小説を買う前に、彼女は裏表紙に印刷された簡潔なあらすじを読みました。',
     ],
     5756 => [
         'definition' => '言い返す',
@@ -3096,8 +3096,8 @@ return [
         'example_translation' => '落ちてきた枝が窓ガラスを粉々に割りました。',
     ],
     5774 => [
-        'definition' => 'ナイチンゲール',
-        'example_translation' => '夜、私たちは庭でナイチンゲールが鳴いているのを聞くことができました。',
+        'definition' => '生態系',
+        'example_translation' => '工場からの汚染が地元の川の生態系を脅かしています。',
     ],
     5775 => [
         'definition' => '答弁する',
@@ -3108,8 +3108,8 @@ return [
         'example_translation' => '修理には1時間かかりますので、その間はラウンジでお待ちいただけます。',
     ],
     5777 => [
-        'definition' => 'キツツキ',
-        'example_translation' => '1羽のキツツキがその古い木を何度もつついていました。',
+        'definition' => '評決',
+        'example_translation' => '法廷内の全員が陪審員の評決の発表を静かに待ちました。',
     ],
     5778 => [
         'definition' => '倫理',
@@ -3224,8 +3224,8 @@ return [
         'example_translation' => 'ハイカーたちは険しい山々を通る狭い道を進みました。',
     ],
     5806 => [
-        'definition' => '悩ませる',
-        'example_translation' => 'チームがプロジェクトを終わらせようとしている間、絶え間ない中断が彼らを悩ませました。',
+        'definition' => '隔離する',
+        'example_translation' => '保健当局はウイルスにさらされた乗客を隔離しました。',
     ],
     5807 => [
         'definition' => '貨物',
@@ -3820,8 +3820,8 @@ return [
         'example_translation' => '乾いていないペンキを踏まないように気をつけてください。',
     ],
     5955 => [
-        'definition' => '結核',
-        'example_translation' => 'その診療所では、リスクの高い患者に対して無料の結核検査を提供しています。',
+        'definition' => '免疫力',
+        'example_translation' => '十分な睡眠とバランスの取れた食事は、自然な免疫力を高めるのに役立ちます。',
     ],
     5956 => [
         'definition' => '物置',

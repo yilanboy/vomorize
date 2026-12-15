@@ -488,8 +488,8 @@ return [
         'example_translation' => '我爸爸每天早上读报纸。',
     ],
     122 => [
-        'definition' => '航空邮政',
-        'example_translation' => '我用航空邮政寄出这封信。',
+        'definition' => '笔记本电脑',
+        'example_translation' => '我带笔记本电脑去图书馆做作业。',
     ],
     123 => [
         'definition' => '嘴巴',

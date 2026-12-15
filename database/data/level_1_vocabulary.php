@@ -877,10 +877,10 @@ return [
         ],
         [
             'id' => 122,
-            'word' => 'airmail',
+            'word' => 'laptop',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈɛɹˌmeɪɫ/',
-            'example_sentence' => 'I sent the letter by airmail.',
+            'pronunciation' => '/ˈlæpˌtɑp/',
+            'example_sentence' => 'I bring my laptop to the library to do homework.',
         ],
         [
             'id' => 123,

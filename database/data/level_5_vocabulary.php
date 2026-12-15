@@ -69,10 +69,10 @@ return [
         ],
         [
             'id' => 4010,
-            'word' => 'telegraph',
+            'word' => 'notification',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈtɛɫəˌɡɹæf/',
-            'example_sentence' => 'In the past, people used the telegraph to send urgent messages over long distances.',
+            'pronunciation' => '/ˌnoʊtəfəˈkeɪʃən/',
+            'example_sentence' => 'My phone buzzed with a notification reminding me about the afternoon meeting.',
         ],
     ],
     'group_2' => [
@@ -3669,10 +3669,10 @@ return [
         ],
         [
             'id' => 4510,
-            'word' => 'telegram',
+            'word' => 'newsletter',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈtɛləˌɡɹæm/',
-            'example_sentence' => 'The telegram brought news that the soldiers had safely returned.',
+            'pronunciation' => '/ˈnuzˌɫɛtɚ/',
+            'example_sentence' => 'The bookstore sends out a weekly newsletter with reading recommendations.',
         ],
     ],
     'group_52' => [
@@ -5246,10 +5246,10 @@ return [
         ],
         [
             'id' => 4729,
-            'word' => 'mutton',
+            'word' => 'appetizer',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈmʌtən/',
-            'example_sentence' => 'The restaurant serves tender mutton with roasted vegetables.',
+            'pronunciation' => '/ˈæpəˌtaɪzɚ/',
+            'example_sentence' => 'We ordered crispy spring rolls as an appetizer before the main course.',
         ],
         [
             'id' => 4730,
@@ -5469,10 +5469,10 @@ return [
         ],
         [
             'id' => 4760,
-            'word' => 'jack',
+            'word' => 'mindset',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/dʒæk/',
-            'example_sentence' => 'The old jack at the harbor helped us carry the heavy boxes.',
+            'pronunciation' => '/ˈmaɪndˌsɛt/',
+            'example_sentence' => 'Adopting a positive mindset can help you handle difficult challenges at work.',
         ],
     ],
     'group_77' => [
@@ -5822,10 +5822,10 @@ return [
         ],
         [
             'id' => 4809,
-            'word' => 'barbarian',
+            'word' => 'enthusiast',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/bɑɹˈbɛɹiən/',
-            'example_sentence' => 'In the old story, the villagers feared that a barbarian might attack their town.',
+            'pronunciation' => '/ɪnˈθuziˌæst/',
+            'example_sentence' => 'As a photography enthusiast, Daniel spends his weekends taking pictures in the mountains.',
         ],
         [
             'id' => 4810,
@@ -5852,10 +5852,10 @@ return [
         ],
         [
             'id' => 4813,
-            'word' => 'peasant',
+            'word' => 'freelancer',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈpɛzənt/',
-            'example_sentence' => 'The peasant worked hard to grow enough rice for his family.',
+            'pronunciation' => '/ˈfɹiːˌlænsɚ/',
+            'example_sentence' => 'Working as a freelancer allows her to set her own schedule and work from home.',
         ],
         [
             'id' => 4814,
@@ -6133,10 +6133,10 @@ return [
         ],
         [
             'id' => 4852,
-            'word' => 'hi-fi',
+            'word' => 'webcam',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˌhaɪ ˈfaɪ/',
-            'example_sentence' => 'My grandfather bought a new hi-fi to enjoy his favorite records.',
+            'pronunciation' => '/ˈwɛbˌkæm/',
+            'example_sentence' => 'Please turn on your webcam during the video interview so the team can see you.',
         ],
         [
             'id' => 4853,
@@ -6788,10 +6788,10 @@ return [
         ],
         [
             'id' => 4943,
-            'word' => 'videotape',
+            'word' => 'thumbnail',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈvɪdioʊˌteɪp/',
-            'example_sentence' => 'My grandfather showed us a videotape of his wedding.',
+            'pronunciation' => '/ˈθʌmˌneɪɫ/',
+            'example_sentence' => 'A bright and clear thumbnail helps attract more viewers to click on a video.',
         ],
         [
             'id' => 4944,

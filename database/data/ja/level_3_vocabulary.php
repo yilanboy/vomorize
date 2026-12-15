@@ -508,8 +508,8 @@ return [
         'example_translation' => '彼はサッカーをしているときに腰を痛めました。',
     ],
     2127 => [
-        'definition' => 'カセットテープ',
-        'example_translation' => '父は今でもお気に入りの曲が入ったカセットテープを持っています。',
+        'definition' => 'ヘッドセット',
+        'example_translation' => '彼女はオンライン会議の間、ワイヤレスのヘッドセットを着けていました。',
     ],
     2128 => [
         'definition' => 'ピーという音',
@@ -1288,8 +1288,8 @@ return [
         'example_translation' => '先生に提出する前に私のレポートを校正してください。',
     ],
     2322 => [
-        'definition' => 'タイプライター',
-        'example_translation' => '祖父は今でも手紙を書くのに古いタイプライターを使っています。',
+        'definition' => 'デスクトップパソコン',
+        'example_translation' => '画面が大きいので、彼は家でデスクトップパソコンを使って作業するのを好みます。',
     ],
     2323 => [
         'definition' => '大学',
@@ -2048,8 +2048,8 @@ return [
         'example_translation' => 'その店は来月閉店するといううわさが広まりました。',
     ],
     2512 => [
-        'definition' => 'ディスコ',
-        'example_translation' => '十代の若者たちは真夜中までディスコで踊りました。',
+        'definition' => 'ナイトクラブ',
+        'example_translation' => 'ナイトクラブの中では午前2時まで大音量の音楽が流れていました。',
     ],
     2513 => [
         'definition' => '司書',

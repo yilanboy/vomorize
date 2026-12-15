@@ -1494,7 +1494,7 @@ return [
                 ['vocabulary_id' => 2123, 'word' => 'coal'],
                 ['vocabulary_id' => 2125, 'word' => 'male'],
                 ['vocabulary_id' => 2126, 'word' => 'hip'],
-                ['vocabulary_id' => 2127, 'word' => 'cassette'],
+                ['vocabulary_id' => 2127, 'word' => 'headset'],
                 ['vocabulary_id' => 2128, 'word' => 'beep'],
                 ['vocabulary_id' => 2129, 'word' => 'target'],
             ],
@@ -1507,7 +1507,7 @@ return [
                 ['vocabulary_id' => 2122, 'word' => 'shorts'],
                 ['vocabulary_id' => 2125, 'word' => 'male'],
                 ['vocabulary_id' => 2126, 'word' => 'hip'],
-                ['vocabulary_id' => 2127, 'word' => 'cassette'],
+                ['vocabulary_id' => 2127, 'word' => 'headset'],
                 ['vocabulary_id' => 2128, 'word' => 'beep'],
                 ['vocabulary_id' => 2129, 'word' => 'target'],
             ],
@@ -1532,7 +1532,7 @@ return [
                 ['vocabulary_id' => 2122, 'word' => 'shorts'],
                 ['vocabulary_id' => 2123, 'word' => 'coal'],
                 ['vocabulary_id' => 2126, 'word' => 'hip'],
-                ['vocabulary_id' => 2127, 'word' => 'cassette'],
+                ['vocabulary_id' => 2127, 'word' => 'headset'],
                 ['vocabulary_id' => 2128, 'word' => 'beep'],
                 ['vocabulary_id' => 2129, 'word' => 'target'],
             ],
@@ -1545,15 +1545,15 @@ return [
                 ['vocabulary_id' => 2122, 'word' => 'shorts'],
                 ['vocabulary_id' => 2123, 'word' => 'coal'],
                 ['vocabulary_id' => 2125, 'word' => 'male'],
-                ['vocabulary_id' => 2127, 'word' => 'cassette'],
+                ['vocabulary_id' => 2127, 'word' => 'headset'],
                 ['vocabulary_id' => 2128, 'word' => 'beep'],
                 ['vocabulary_id' => 2129, 'word' => 'target'],
             ],
         ],
         [
             'vocabulary_id' => 2127,
-            'sentence' => 'My father still has a {{blank}} with his favorite songs.',
-            'blank_word' => 'cassette',
+            'sentence' => 'She wore a wireless {{blank}} during the online meeting.',
+            'blank_word' => 'headset',
             'distractors' => [
                 ['vocabulary_id' => 2122, 'word' => 'shorts'],
                 ['vocabulary_id' => 2123, 'word' => 'coal'],
@@ -1572,7 +1572,7 @@ return [
                 ['vocabulary_id' => 2123, 'word' => 'coal'],
                 ['vocabulary_id' => 2125, 'word' => 'male'],
                 ['vocabulary_id' => 2126, 'word' => 'hip'],
-                ['vocabulary_id' => 2127, 'word' => 'cassette'],
+                ['vocabulary_id' => 2127, 'word' => 'headset'],
                 ['vocabulary_id' => 2129, 'word' => 'target'],
             ],
         ],
@@ -1585,7 +1585,7 @@ return [
                 ['vocabulary_id' => 2123, 'word' => 'coal'],
                 ['vocabulary_id' => 2125, 'word' => 'male'],
                 ['vocabulary_id' => 2126, 'word' => 'hip'],
-                ['vocabulary_id' => 2127, 'word' => 'cassette'],
+                ['vocabulary_id' => 2127, 'word' => 'headset'],
                 ['vocabulary_id' => 2128, 'word' => 'beep'],
             ],
         ],
@@ -3938,15 +3938,15 @@ return [
             'distractors' => [
                 ['vocabulary_id' => 2325, 'word' => 'erase'],
                 ['vocabulary_id' => 2328, 'word' => 'profit'],
-                ['vocabulary_id' => 2322, 'word' => 'typewriter'],
+                ['vocabulary_id' => 2322, 'word' => 'desktop'],
                 ['vocabulary_id' => 2323, 'word' => 'college'],
                 ['vocabulary_id' => 2324, 'word' => 'tow'],
             ],
         ],
         [
             'vocabulary_id' => 2322,
-            'sentence' => 'My grandfather still uses an old {{blank}} to write letters.',
-            'blank_word' => 'typewriter',
+            'sentence' => 'He prefers working on a {{blank}} at home because the screen is larger.',
+            'blank_word' => 'desktop',
             'distractors' => [
                 ['vocabulary_id' => 2323, 'word' => 'college'],
                 ['vocabulary_id' => 2324, 'word' => 'tow'],
@@ -3961,7 +3961,7 @@ return [
             'sentence' => 'My sister plans to go to {{blank}} next year.',
             'blank_word' => 'college',
             'distractors' => [
-                ['vocabulary_id' => 2322, 'word' => 'typewriter'],
+                ['vocabulary_id' => 2322, 'word' => 'desktop'],
                 ['vocabulary_id' => 2324, 'word' => 'tow'],
                 ['vocabulary_id' => 2326, 'word' => 'label'],
                 ['vocabulary_id' => 2327, 'word' => 'wheat'],
@@ -3974,7 +3974,7 @@ return [
             'sentence' => 'The broken car needs a {{blank}} to the repair shop.',
             'blank_word' => 'tow',
             'distractors' => [
-                ['vocabulary_id' => 2322, 'word' => 'typewriter'],
+                ['vocabulary_id' => 2322, 'word' => 'desktop'],
                 ['vocabulary_id' => 2323, 'word' => 'college'],
                 ['vocabulary_id' => 2326, 'word' => 'label'],
                 ['vocabulary_id' => 2327, 'word' => 'wheat'],
@@ -3989,7 +3989,7 @@ return [
             'distractors' => [
                 ['vocabulary_id' => 2321, 'word' => 'edit'],
                 ['vocabulary_id' => 2328, 'word' => 'profit'],
-                ['vocabulary_id' => 2322, 'word' => 'typewriter'],
+                ['vocabulary_id' => 2322, 'word' => 'desktop'],
                 ['vocabulary_id' => 2323, 'word' => 'college'],
                 ['vocabulary_id' => 2324, 'word' => 'tow'],
             ],
@@ -3999,7 +3999,7 @@ return [
             'sentence' => 'Read the {{blank}} before you wash the shirt.',
             'blank_word' => 'label',
             'distractors' => [
-                ['vocabulary_id' => 2322, 'word' => 'typewriter'],
+                ['vocabulary_id' => 2322, 'word' => 'desktop'],
                 ['vocabulary_id' => 2323, 'word' => 'college'],
                 ['vocabulary_id' => 2324, 'word' => 'tow'],
                 ['vocabulary_id' => 2327, 'word' => 'wheat'],
@@ -4012,7 +4012,7 @@ return [
             'sentence' => 'This bread is made from whole {{blank}}.',
             'blank_word' => 'wheat',
             'distractors' => [
-                ['vocabulary_id' => 2322, 'word' => 'typewriter'],
+                ['vocabulary_id' => 2322, 'word' => 'desktop'],
                 ['vocabulary_id' => 2323, 'word' => 'college'],
                 ['vocabulary_id' => 2324, 'word' => 'tow'],
                 ['vocabulary_id' => 2326, 'word' => 'label'],
@@ -4027,7 +4027,7 @@ return [
             'distractors' => [
                 ['vocabulary_id' => 2321, 'word' => 'edit'],
                 ['vocabulary_id' => 2325, 'word' => 'erase'],
-                ['vocabulary_id' => 2322, 'word' => 'typewriter'],
+                ['vocabulary_id' => 2322, 'word' => 'desktop'],
                 ['vocabulary_id' => 2323, 'word' => 'college'],
                 ['vocabulary_id' => 2324, 'word' => 'tow'],
             ],
@@ -4037,7 +4037,7 @@ return [
             'sentence' => 'There is a small {{blank}} in the fence.',
             'blank_word' => 'gap',
             'distractors' => [
-                ['vocabulary_id' => 2322, 'word' => 'typewriter'],
+                ['vocabulary_id' => 2322, 'word' => 'desktop'],
                 ['vocabulary_id' => 2323, 'word' => 'college'],
                 ['vocabulary_id' => 2324, 'word' => 'tow'],
                 ['vocabulary_id' => 2326, 'word' => 'label'],
@@ -4050,7 +4050,7 @@ return [
             'sentence' => 'The {{blank}} provides water for nearby farms.',
             'blank_word' => 'dam',
             'distractors' => [
-                ['vocabulary_id' => 2322, 'word' => 'typewriter'],
+                ['vocabulary_id' => 2322, 'word' => 'desktop'],
                 ['vocabulary_id' => 2323, 'word' => 'college'],
                 ['vocabulary_id' => 2324, 'word' => 'tow'],
                 ['vocabulary_id' => 2326, 'word' => 'label'],
@@ -6279,7 +6279,7 @@ return [
             'sentence' => 'A {{blank}} spread that the store would close next month.',
             'blank_word' => 'rumor',
             'distractors' => [
-                ['vocabulary_id' => 2512, 'word' => 'disco'],
+                ['vocabulary_id' => 2512, 'word' => 'nightclub'],
                 ['vocabulary_id' => 2513, 'word' => 'librarian'],
                 ['vocabulary_id' => 2514, 'word' => 'vitamin'],
                 ['vocabulary_id' => 2515, 'word' => 'cheek'],
@@ -6289,8 +6289,8 @@ return [
         ],
         [
             'vocabulary_id' => 2512,
-            'sentence' => 'The teenagers danced at the {{blank}} until midnight.',
-            'blank_word' => 'disco',
+            'sentence' => 'Loud music played inside the {{blank}} until two in the morning.',
+            'blank_word' => 'nightclub',
             'distractors' => [
                 ['vocabulary_id' => 2511, 'word' => 'rumor'],
                 ['vocabulary_id' => 2513, 'word' => 'librarian'],
@@ -6306,7 +6306,7 @@ return [
             'blank_word' => 'librarian',
             'distractors' => [
                 ['vocabulary_id' => 2511, 'word' => 'rumor'],
-                ['vocabulary_id' => 2512, 'word' => 'disco'],
+                ['vocabulary_id' => 2512, 'word' => 'nightclub'],
                 ['vocabulary_id' => 2514, 'word' => 'vitamin'],
                 ['vocabulary_id' => 2515, 'word' => 'cheek'],
                 ['vocabulary_id' => 2516, 'word' => 'choke'],
@@ -6319,7 +6319,7 @@ return [
             'blank_word' => 'vitamin',
             'distractors' => [
                 ['vocabulary_id' => 2511, 'word' => 'rumor'],
-                ['vocabulary_id' => 2512, 'word' => 'disco'],
+                ['vocabulary_id' => 2512, 'word' => 'nightclub'],
                 ['vocabulary_id' => 2513, 'word' => 'librarian'],
                 ['vocabulary_id' => 2515, 'word' => 'cheek'],
                 ['vocabulary_id' => 2516, 'word' => 'choke'],
@@ -6332,7 +6332,7 @@ return [
             'blank_word' => 'cheek',
             'distractors' => [
                 ['vocabulary_id' => 2511, 'word' => 'rumor'],
-                ['vocabulary_id' => 2512, 'word' => 'disco'],
+                ['vocabulary_id' => 2512, 'word' => 'nightclub'],
                 ['vocabulary_id' => 2513, 'word' => 'librarian'],
                 ['vocabulary_id' => 2514, 'word' => 'vitamin'],
                 ['vocabulary_id' => 2516, 'word' => 'choke'],
@@ -6345,7 +6345,7 @@ return [
             'blank_word' => 'choke',
             'distractors' => [
                 ['vocabulary_id' => 2511, 'word' => 'rumor'],
-                ['vocabulary_id' => 2512, 'word' => 'disco'],
+                ['vocabulary_id' => 2512, 'word' => 'nightclub'],
                 ['vocabulary_id' => 2513, 'word' => 'librarian'],
                 ['vocabulary_id' => 2514, 'word' => 'vitamin'],
                 ['vocabulary_id' => 2515, 'word' => 'cheek'],
@@ -6358,7 +6358,7 @@ return [
             'blank_word' => 'hangover',
             'distractors' => [
                 ['vocabulary_id' => 2511, 'word' => 'rumor'],
-                ['vocabulary_id' => 2512, 'word' => 'disco'],
+                ['vocabulary_id' => 2512, 'word' => 'nightclub'],
                 ['vocabulary_id' => 2513, 'word' => 'librarian'],
                 ['vocabulary_id' => 2514, 'word' => 'vitamin'],
                 ['vocabulary_id' => 2515, 'word' => 'cheek'],
@@ -6371,7 +6371,7 @@ return [
             'blank_word' => 'stiff',
             'distractors' => [
                 ['vocabulary_id' => 2511, 'word' => 'rumor'],
-                ['vocabulary_id' => 2512, 'word' => 'disco'],
+                ['vocabulary_id' => 2512, 'word' => 'nightclub'],
                 ['vocabulary_id' => 2513, 'word' => 'librarian'],
                 ['vocabulary_id' => 2514, 'word' => 'vitamin'],
                 ['vocabulary_id' => 2515, 'word' => 'cheek'],
@@ -6383,7 +6383,7 @@ return [
             'blank_word' => 'litter',
             'distractors' => [
                 ['vocabulary_id' => 2511, 'word' => 'rumor'],
-                ['vocabulary_id' => 2512, 'word' => 'disco'],
+                ['vocabulary_id' => 2512, 'word' => 'nightclub'],
                 ['vocabulary_id' => 2513, 'word' => 'librarian'],
                 ['vocabulary_id' => 2514, 'word' => 'vitamin'],
                 ['vocabulary_id' => 2515, 'word' => 'cheek'],
@@ -6396,7 +6396,7 @@ return [
             'blank_word' => 'employer',
             'distractors' => [
                 ['vocabulary_id' => 2511, 'word' => 'rumor'],
-                ['vocabulary_id' => 2512, 'word' => 'disco'],
+                ['vocabulary_id' => 2512, 'word' => 'nightclub'],
                 ['vocabulary_id' => 2513, 'word' => 'librarian'],
                 ['vocabulary_id' => 2514, 'word' => 'vitamin'],
                 ['vocabulary_id' => 2515, 'word' => 'cheek'],

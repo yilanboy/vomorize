@@ -1004,8 +1004,8 @@ return [
         'example_translation' => '先生は私たちに日本文化について紹介してくれました。',
     ],
     3251 => [
-        'definition' => 'ファクス',
-        'example_translation' => '事務所は署名済みの用紙をファクスで送りました。',
+        'definition' => '字幕',
+        'example_translation' => 'プレゼンテーションの各写真の下に分かりやすい字幕を付けました。',
     ],
     3252 => [
         'definition' => '水飲み場',
@@ -2192,8 +2192,8 @@ return [
         'example_translation' => '説明書を読んでいなかったので、彼はその規則を知りませんでした。',
     ],
     3548 => [
-        'definition' => 'DVD',
-        'example_translation' => '夕食後、私たちはDVDで映画を観ました。',
+        'definition' => 'ストリーミング',
+        'example_translation' => '多くのリスナーにとって、音楽のストリーミングはCDなどの購入に取って代わりました。',
     ],
     3549 => [
         'definition' => '不眠症',
@@ -2264,8 +2264,8 @@ return [
         'example_translation' => '事故の後、彼女はその家族に同情の意を表しました。',
     ],
     3566 => [
-        'definition' => 'CD',
-        'example_translation' => '大好きな歌手の新曲のCDを買いました。',
+        'definition' => 'ブラウザ',
+        'example_translation' => 'オンラインアカウントを安全に保つため、ウェブブラウザを定期的に更新してください。',
     ],
     3567 => [
         'definition' => '不安な',
@@ -2744,8 +2744,8 @@ return [
         'example_translation' => 'その選手は規則違反によりペナルティーを受けました。',
     ],
     3686 => [
-        'definition' => '乙女',
-        'example_translation' => 'その物語には、清らかさで尊敬されている若い乙女が登場します。',
+        'definition' => 'ハイブリッド',
+        'example_translation' => 'その新しい車は電気とガソリンの両方で走るハイブリッドです。',
     ],
     3687 => [
         'definition' => 'コメント',

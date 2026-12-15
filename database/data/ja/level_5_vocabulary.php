@@ -40,8 +40,8 @@ return [
         'example_translation' => 'その会社は来月新しいスマートフォンを発売します。',
     ],
     4010 => [
-        'definition' => '電信',
-        'example_translation' => '昔、人々は遠距離で急ぎの連絡を送るために電信を使っていました。',
+        'definition' => '通知',
+        'example_translation' => '午後の会議を知らせる通知で、スマートフォンが振動しました。',
     ],
     4011 => [
         'definition' => '約束する',
@@ -2040,8 +2040,8 @@ return [
         'example_translation' => '教授は気候変動についての講義を行いました。',
     ],
     4510 => [
-        'definition' => '電報',
-        'example_translation' => 'その電報は兵士たちが無事に帰還したという知らせを届けました。',
+        'definition' => 'ニュースレター',
+        'example_translation' => 'その書店はおすすめの本を紹介する週刊ニュースレターを配信しています。',
     ],
     4511 => [
         'definition' => '限界',
@@ -2916,8 +2916,8 @@ return [
         'example_translation' => '研究者たちはその島の近くで海洋生物を調査しています。',
     ],
     4729 => [
-        'definition' => '羊肉',
-        'example_translation' => 'そのレストランはローストした野菜を添えた柔らかい羊肉を提供しています。',
+        'definition' => '前菜',
+        'example_translation' => 'メイン料理の前に、前菜としてサクサクの春巻きを注文しました。',
     ],
     4730 => [
         'definition' => '大喜びする',
@@ -3040,8 +3040,8 @@ return [
         'example_translation' => 'その会社は年末に全従業員にボーナスを支給しました。',
     ],
     4760 => [
-        'definition' => '船員',
-        'example_translation' => '港にいた年配の船員が、重い箱を運ぶのを手伝ってくれました。',
+        'definition' => 'マインドセット',
+        'example_translation' => '前向きな心構えを持つことで、仕事での難しい課題に対処しやすくなります。',
     ],
     4761 => [
         'definition' => '浅はかな',
@@ -3236,8 +3236,8 @@ return [
         'example_translation' => 'その兵士は矢から身を守るために盾を構えました。',
     ],
     4809 => [
-        'definition' => '野蛮人',
-        'example_translation' => 'その古い物語では、村人たちは野蛮人が自分たちの町を襲うかもしれないと恐れていました。',
+        'definition' => '愛好家',
+        'example_translation' => '写真愛好家であるダニエルは、週末に山で写真を撮って過ごしています。',
     ],
     4810 => [
         'definition' => '異性愛の',
@@ -3252,8 +3252,8 @@ return [
         'example_translation' => 'その両親はときどき子どもが夜更かしするのを許して甘やかします。',
     ],
     4813 => [
-        'definition' => '小作農',
-        'example_translation' => 'その小作農は家族のために十分な米を育てようと懸命に働きました。',
+        'definition' => 'フリーランサー',
+        'example_translation' => 'フリーランサーとして働くことで、彼女は自分でスケジュールを決めて在宅勤務ができます。',
     ],
     4814 => [
         'definition' => '減らす',
@@ -3408,8 +3408,8 @@ return [
         'example_translation' => 'その兵士は軍事機密を漏らした後、裏切り者と呼ばれました。',
     ],
     4852 => [
-        'definition' => 'ハイファイ音響',
-        'example_translation' => '祖父はお気に入りのレコードを楽しむために新しいハイファイ音響機器を買いました。',
+        'definition' => 'ウェブカメラ',
+        'example_translation' => 'ビデオ面接中はチームがあなたの顔を見られるよう、ウェブカメラをオンにしてください。',
     ],
     4853 => [
         'definition' => 'パドル',
@@ -3772,8 +3772,8 @@ return [
         'example_translation' => 'その古いソファは何年も使った後でみすぼらしく見えました。',
     ],
     4943 => [
-        'definition' => 'ビデオテープ',
-        'example_translation' => '祖父は私たちに結婚式のビデオテープを見せてくれました。',
+        'definition' => 'サムネイル',
+        'example_translation' => '明るく分かりやすいサムネイルは、より多くの視聴者が動画をクリックするきっかけになります。',
     ],
     4944 => [
         'definition' => '嘆願',

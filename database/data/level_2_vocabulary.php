@@ -3562,10 +3562,10 @@ return [
         ],
         [
             'id' => 1495,
-            'word' => 'cock',
+            'word' => 'hamster',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈkɑk/',
-            'example_sentence' => 'The cock began to crow at sunrise.',
+            'pronunciation' => '/ˈhæmstɚ/',
+            'example_sentence' => 'My sister keeps a cute brown hamster in a clean cage.',
         ],
         [
             'id' => 1496,

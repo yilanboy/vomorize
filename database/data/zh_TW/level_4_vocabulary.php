@@ -1004,8 +1004,8 @@ return [
         'example_translation' => '老師向我們介紹了日本文化。',
     ],
     3251 => [
-        'definition' => '傳真',
-        'example_translation' => '辦公室用傳真寄出了簽名的表格。',
+        'definition' => '字幕',
+        'example_translation' => '我們在簡報中每張照片下方都加上了清楚的字幕說明。',
     ],
     3252 => [
         'definition' => '飲水機',
@@ -2192,8 +2192,8 @@ return [
         'example_translation' => '他不知道這些規則，因為他沒有閱讀說明。',
     ],
     3548 => [
-        'definition' => 'DVD碟片',
-        'example_translation' => '晚餐後，我們用 DVD 觀看了一部電影。',
+        'definition' => '串流',
+        'example_translation' => '對許多聽眾來說，音樂串流已經取代了購買實體專輯。',
     ],
     3549 => [
         'definition' => '失眠症',
@@ -2264,8 +2264,8 @@ return [
         'example_translation' => '事故發生後，她向那家人表示同情。',
     ],
     3566 => [
-        'definition' => '光碟',
-        'example_translation' => '我買了一張最喜歡的歌手所推出的新歌光碟。',
+        'definition' => '瀏覽器',
+        'example_translation' => '請定期更新你的網頁瀏覽器，以確保線上帳號的安全。',
     ],
     3567 => [
         'definition' => '焦慮的',
@@ -2744,8 +2744,8 @@ return [
         'example_translation' => '那名選手因違反規則而受到處罰。',
     ],
     3686 => [
-        'definition' => '處女',
-        'example_translation' => '這個故事描寫了一位因純潔而受人尊敬的年輕處女。',
+        'definition' => '混合體',
+        'example_translation' => '那輛新車是同時以電力和汽油運作的混合體。',
     ],
     3687 => [
         'definition' => '評論',

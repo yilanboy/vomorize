@@ -1446,15 +1446,15 @@ return [
             'sentence' => 'My dad reads the {{blank}} every morning.',
             'blank_word' => 'newspaper',
             'distractors' => [
-                ['vocabulary_id' => 122, 'word' => 'airmail'],
+                ['vocabulary_id' => 122, 'word' => 'laptop'],
                 ['vocabulary_id' => 123, 'word' => 'mouth'],
                 ['vocabulary_id' => 124, 'word' => 'fish'],
             ],
         ],
         [
             'vocabulary_id' => 122,
-            'sentence' => 'I sent the letter by {{blank}}.',
-            'blank_word' => 'airmail',
+            'sentence' => 'I bring my {{blank}} to the library to do homework.',
+            'blank_word' => 'laptop',
             'distractors' => [
                 ['vocabulary_id' => 121, 'word' => 'newspaper'],
                 ['vocabulary_id' => 123, 'word' => 'mouth'],
@@ -1467,7 +1467,7 @@ return [
             'blank_word' => 'mouth',
             'distractors' => [
                 ['vocabulary_id' => 121, 'word' => 'newspaper'],
-                ['vocabulary_id' => 122, 'word' => 'airmail'],
+                ['vocabulary_id' => 122, 'word' => 'laptop'],
                 ['vocabulary_id' => 124, 'word' => 'fish'],
             ],
         ],
@@ -1477,7 +1477,7 @@ return [
             'blank_word' => 'fish',
             'distractors' => [
                 ['vocabulary_id' => 121, 'word' => 'newspaper'],
-                ['vocabulary_id' => 122, 'word' => 'airmail'],
+                ['vocabulary_id' => 122, 'word' => 'laptop'],
                 ['vocabulary_id' => 123, 'word' => 'mouth'],
             ],
         ],
@@ -1508,7 +1508,7 @@ return [
             'blank_word' => 'am',
             'distractors' => [
                 ['vocabulary_id' => 121, 'word' => 'newspaper'],
-                ['vocabulary_id' => 122, 'word' => 'airmail'],
+                ['vocabulary_id' => 122, 'word' => 'laptop'],
                 ['vocabulary_id' => 123, 'word' => 'mouth'],
                 ['vocabulary_id' => 124, 'word' => 'fish'],
                 ['vocabulary_id' => 125, 'word' => 'offline'],
@@ -1531,7 +1531,7 @@ return [
             'distractors' => [
                 ['vocabulary_id' => 125, 'word' => 'offline'],
                 ['vocabulary_id' => 121, 'word' => 'newspaper'],
-                ['vocabulary_id' => 122, 'word' => 'airmail'],
+                ['vocabulary_id' => 122, 'word' => 'laptop'],
                 ['vocabulary_id' => 123, 'word' => 'mouth'],
                 ['vocabulary_id' => 124, 'word' => 'fish'],
             ],

@@ -1004,8 +1004,8 @@ return [
         'example_translation' => '老师向我们介绍了日本文化。',
     ],
     3251 => [
-        'definition' => '传真',
-        'example_translation' => '办公室通过传真发送了签好字的表格。',
+        'definition' => '字幕',
+        'example_translation' => '我们在演示文稿中每张照片下方都加上了清晰的字幕说明。',
     ],
     3252 => [
         'definition' => '饮水机',
@@ -2192,8 +2192,8 @@ return [
         'example_translation' => '他不知道这些规则，因为他没有阅读说明。',
     ],
     3548 => [
-        'definition' => 'DVD光盘',
-        'example_translation' => '晚饭后，我们看了一部 DVD 电影。',
+        'definition' => '流媒体',
+        'example_translation' => '对许多听众来说，音乐流媒体已经取代了购买实体专辑。',
     ],
     3549 => [
         'definition' => '失眠症',
@@ -2264,8 +2264,8 @@ return [
         'example_translation' => '事故发生后，她向那家人表示同情。',
     ],
     3566 => [
-        'definition' => '光盘',
-        'example_translation' => '我买了一张最喜欢的歌手推出的新歌 CD。',
+        'definition' => '浏览器',
+        'example_translation' => '请定期更新你的网页浏览器，以确保在线账号的安全。',
     ],
     3567 => [
         'definition' => '焦虑的',
@@ -2744,8 +2744,8 @@ return [
         'example_translation' => '那名选手因违反规则而受到处罚。',
     ],
     3686 => [
-        'definition' => '处女',
-        'example_translation' => '这个故事描写了一位因纯洁而受人尊敬的年轻处女。',
+        'definition' => '混合体',
+        'example_translation' => '那辆新车是同时以电力和汽油运作的混合体。',
     ],
     3687 => [
         'definition' => '评论',

@@ -55,10 +55,10 @@ return [
         ],
         [
             'id' => 5008,
-            'word' => 'quack',
+            'word' => 'sequel',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈkwæk/',
-            'example_sentence' => 'The fake doctor was exposed as a quack after several patients became seriously ill.',
+            'pronunciation' => '/ˈsikwəɫ/',
+            'example_sentence' => 'Fans are excited because the movie’s sequel will be released next summer.',
         ],
         [
             'id' => 5009,
@@ -2238,10 +2238,10 @@ return [
     'group_32' => [
         [
             'id' => 5311,
-            'word' => 'silkworm',
+            'word' => 'template',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈsɪlkˌwɚm/',
-            'example_sentence' => 'The farmer raises silkworms to produce fine silk.',
+            'pronunciation' => '/ˈtɛmpɫət/',
+            'example_sentence' => 'Designers use reusable templates to create slides quickly.',
         ],
         [
             'id' => 5312,
@@ -2301,10 +2301,10 @@ return [
         ],
         [
             'id' => 5320,
-            'word' => 'gobble',
-            'part_of_speech' => 'n.、vi.、vt.',
-            'pronunciation' => '/ˈɡɑbəl/',
-            'example_sentence' => 'The turkey began to gobble loudly when it saw the farmer approaching.',
+            'word' => 'sabotage',
+            'part_of_speech' => 'n.、vt.',
+            'pronunciation' => '/ˈsæbəˌtɑʒ/',
+            'example_sentence' => 'Police suspect someone tried to sabotage the railway signal.',
         ],
     ],
     'group_33' => [
@@ -2972,10 +2972,10 @@ return [
         ],
         [
             'id' => 5413,
-            'word' => 'bowel',
+            'word' => 'stamina',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈbaʊəl/',
-            'example_sentence' => 'The doctor explained that the infection had affected part of his bowel.',
+            'pronunciation' => '/ˈstæmənə/',
+            'example_sentence' => 'Running every morning helps athletes build the stamina needed for a marathon.',
         ],
         [
             'id' => 5414,
@@ -3662,10 +3662,10 @@ return [
         ],
         [
             'id' => 5509,
-            'word' => 'widowers',
+            'word' => 'flexibility',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈwɪdoʊɚz/',
-            'example_sentence' => 'The support group offers companionship and counseling to widowers.',
+            'pronunciation' => '/ˌfɫɛksəˈbɪɫəti/',
+            'example_sentence' => 'Remote work offers employees greater flexibility in balancing their jobs and personal lives.',
         ],
         [
             'id' => 5510,
@@ -3678,10 +3678,10 @@ return [
     'group_52' => [
         [
             'id' => 5511,
-            'word' => 'pilgrim',
+            'word' => 'layoff',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈpɪlɡɹəm/',
-            'example_sentence' => 'Each pilgrim carried a small bottle of water during the long journey.',
+            'pronunciation' => '/ˈɫeɪˌɔf/',
+            'example_sentence' => 'After the company lost major clients, it announced a sudden layoff affecting fifty workers.',
         ],
         [
             'id' => 5512,
@@ -3720,10 +3720,10 @@ return [
         ],
         [
             'id' => 5517,
-            'word' => 'piss',
-            'part_of_speech' => 'vi.、vt.、n.',
-            'pronunciation' => '/ˈpɪs/',
-            'example_sentence' => 'The dog stopped by a tree to piss before continuing its walk.',
+            'word' => 'debut',
+            'part_of_speech' => 'n.、vi.、vt.',
+            'pronunciation' => '/deɪˈbju/',
+            'example_sentence' => 'The young singer made a memorable debut at the national music festival.',
         ],
         [
             'id' => 5518,
@@ -4101,10 +4101,10 @@ return [
         ],
         [
             'id' => 5570,
-            'word' => 'ass',
+            'word' => 'backlash',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈæs/',
-            'example_sentence' => 'The farmer loaded the ass with two heavy baskets.',
+            'pronunciation' => '/ˈbækˌɫæʃ/',
+            'example_sentence' => 'The price increase triggered a strong backlash from loyal customers.',
         ],
     ],
     'group_58' => [
@@ -4995,10 +4995,10 @@ return [
         ],
         [
             'id' => 5694,
-            'word' => 'locust',
+            'word' => 'amenity',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈloʊkəst/',
-            'example_sentence' => 'A swarm of locusts destroyed much of the farmers\' wheat.',
+            'pronunciation' => '/əˈmɛnəti/',
+            'example_sentence' => 'The hotel offers modern amenities such as a gym and a rooftop pool.',
         ],
         [
             'id' => 5695,
@@ -5074,10 +5074,10 @@ return [
         ],
         [
             'id' => 5705,
-            'word' => 'barbarian',
+            'word' => 'proactive',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/bɑɹˈbɛɹiən/',
-            'example_sentence' => 'The ancient people described the invading army as barbarian and cruel.',
+            'pronunciation' => '/pɹoʊˈæktɪv/',
+            'example_sentence' => 'A proactive manager solves small problems before they grow into crises.',
         ],
         [
             'id' => 5706,
@@ -5262,10 +5262,10 @@ return [
     'group_74' => [
         [
             'id' => 5731,
-            'word' => 'blacksmith',
+            'word' => 'venue',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈblækˌsmɪθ/',
-            'example_sentence' => 'The blacksmith carefully shaped the hot metal into a horseshoe.',
+            'pronunciation' => '/ˈvɛnju/',
+            'example_sentence' => 'The organizers chose a spacious waterfront hall as the venue for the annual conference.',
         ],
         [
             'id' => 5732,
@@ -5434,10 +5434,10 @@ return [
         ],
         [
             'id' => 5755,
-            'word' => 'stanza',
+            'word' => 'synopsis',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈstænzə/',
-            'example_sentence' => 'The final stanza of the poem expresses hope for the future.',
+            'pronunciation' => '/səˈnɑpsəs/',
+            'example_sentence' => 'Before buying the novel, she read the brief synopsis printed on the back cover.',
         ],
         [
             'id' => 5756,
@@ -5571,10 +5571,10 @@ return [
         ],
         [
             'id' => 5774,
-            'word' => 'nightingale',
+            'word' => 'ecosystem',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈnaɪtənˌɡeɪl/',
-            'example_sentence' => 'We could hear a nightingale singing in the garden at night.',
+            'pronunciation' => '/ˈikoʊˌsɪstəm/',
+            'example_sentence' => 'Pollution from the factory threatens the local river ecosystem.',
         ],
         [
             'id' => 5775,
@@ -5592,10 +5592,10 @@ return [
         ],
         [
             'id' => 5777,
-            'word' => 'woodpecker',
+            'word' => 'verdict',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈwʊdˌpɛkɝ/',
-            'example_sentence' => 'A woodpecker tapped repeatedly on the old tree.',
+            'pronunciation' => '/ˈvɝdɪkt/',
+            'example_sentence' => 'Everyone in the courtroom waited quietly for the jury to announce its verdict.',
         ],
         [
             'id' => 5778,
@@ -5801,10 +5801,10 @@ return [
         ],
         [
             'id' => 5806,
-            'word' => 'plague',
+            'word' => 'quarantine',
             'part_of_speech' => 'n.、vt.',
-            'pronunciation' => '/ˈpɫeɪɡ/',
-            'example_sentence' => 'Constant interruptions plagued the team while they were trying to finish the project.',
+            'pronunciation' => '/ˈkwɔɹənˌtin/',
+            'example_sentence' => 'Health officials quarantined the passengers who had been exposed to the virus.',
         ],
         [
             'id' => 5807,
@@ -6874,10 +6874,10 @@ return [
         ],
         [
             'id' => 5955,
-            'word' => 'tuberculosis',
+            'word' => 'immunity',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/tuˌbɚkjəˈloʊsəs/',
-            'example_sentence' => 'The clinic provides free tests for tuberculosis to high-risk patients.',
+            'pronunciation' => '/ɪˈmjunəti/',
+            'example_sentence' => 'Getting enough sleep and eating well can help strengthen your natural immunity.',
         ],
         [
             'id' => 5956,

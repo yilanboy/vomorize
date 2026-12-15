@@ -452,8 +452,8 @@ return [
         'example_translation' => '那名喜劇演員因在表演中講粗俗的笑話而受到批評。',
     ],
     6113 => [
-        'definition' => '全體教職員',
-        'example_translation' => '全體教職員開會討論學校課程的變動。',
+        'definition' => '同理心',
+        'example_translation' => '當朋友經歷困難時期時，她展現出極大的同理心。',
     ],
     6114 => [
         'definition' => '保障範圍',
@@ -468,8 +468,8 @@ return [
         'example_translation' => '許多人躲開含糖量過高的食物。',
     ],
     6117 => [
-        'definition' => '尿',
-        'example_translation' => '醫生檢查病人的尿液，以確認是否有感染的跡象。',
+        'definition' => '透明度',
+        'example_translation' => '選民要求市府在使用公帑方面提高透明度。',
     ],
     6118 => [
         'definition' => '熟悉',
@@ -628,12 +628,12 @@ return [
         'example_translation' => '電視台今晚將現場轉播總統的演講。',
     ],
     6157 => [
-        'definition' => '虔誠的',
-        'example_translation' => '那位虔誠的女士每天早上都在寺廟裡安靜地祈禱。',
+        'definition' => '有同理心的',
+        'example_translation' => '有同理心的主管會在員工承受壓力時仔細傾聽。',
     ],
     6158 => [
-        'definition' => '瘧疾',
-        'example_translation' => '前往熱帶地區的旅客應採取預防瘧疾的措施。',
+        'definition' => '韌性',
+        'example_translation' => '這場毀滅性的地震過後，這個社區展現了驚人的韌性。',
     ],
     6159 => [
         'definition' => '身心障礙',
@@ -696,8 +696,8 @@ return [
         'example_translation' => '科學家警告，現在宣布這項發現還為時過早。',
     ],
     6174 => [
-        'definition' => '語錄',
-        'example_translation' => '《論語》收錄了許多被認為出自孔子及其弟子的語錄。',
+        'definition' => '細微差別',
+        'example_translation' => '要理解外語中每一個細微差別需要多年的練習。',
     ],
     6175 => [
         'definition' => '升級',
@@ -856,16 +856,16 @@ return [
         'example_translation' => '他們搬到一個安靜的郊區社區養育孩子。',
     ],
     6214 => [
-        'definition' => '潰瘍',
-        'example_translation' => '醫生告訴他，壓力促成了他的胃潰瘍。',
+        'definition' => '偏頭痛',
+        'example_translation' => '強烈的陽光與噪音常常會引發她嚴重的偏頭痛。',
     ],
     6215 => [
         'definition' => '對抗',
         'example_translation' => '領袖們舉行私下會談，以避免暴力對抗。',
     ],
     6216 => [
-        'definition' => '磨坊主',
-        'example_translation' => '磨坊主在把穀物磨成麵粉前先檢查了穀物。',
+        'definition' => '問責',
+        'example_translation' => '明確的規定能促進問責機制，讓每個人都為自己的任務負責。',
     ],
     6217 => [
         'definition' => '官僚',
@@ -1116,8 +1116,8 @@ return [
         'example_translation' => '隨後的討論促成了兩個組織之間的協議。',
     ],
     6279 => [
-        'definition' => '騎兵',
-        'example_translation' => '騎兵在夜幕降臨前越過了山谷。',
+        'definition' => '可靠性',
+        'example_translation' => '在買新車之前，許多駕駛會查看關於其長期可靠性的評價。',
     ],
     6280 => [
         'definition' => '活動家',
@@ -1560,8 +1560,8 @@ return [
         'example_translation' => '我們用雙筒望遠鏡觀察老鷹在遠處的懸崖上築巢。',
     ],
     6390 => [
-        'definition' => '影印',
-        'example_translation' => '請在會議開始前影印這些文件。',
+        'definition' => '排隊',
+        'example_translation' => '系統會將傳入的請求排隊並依序處理。',
     ],
     6391 => [
         'definition' => '風景的',
@@ -1804,8 +1804,8 @@ return [
         'example_translation' => '那位政治人物強而有力的修辭吸引了許多年輕選民。',
     ],
     6451 => [
-        'definition' => '個人數位助理',
-        'example_translation' => '在智慧型手機普及之前，許多專業人士使用個人數位助理來安排日程。',
+        'definition' => '網路安全',
+        'example_translation' => '企業正大力投資網路安全，以保護客戶資料免受駭客侵害。',
     ],
     6452 => [
         'definition' => '諷刺',
@@ -2112,8 +2112,8 @@ return [
         'example_translation' => '每年鳥類的遷徙會在天氣轉冷時開始。',
     ],
     6528 => [
-        'definition' => '先令',
-        'example_translation' => '在那個古老的故事中，農夫花一先令買了一條麵包。',
+        'definition' => '補助',
+        'example_translation' => '政府提供補助，協助農民購買現代化的太陽能設備。',
     ],
     6529 => [
         'definition' => '駭客',
@@ -2156,8 +2156,8 @@ return [
         'example_translation' => '委員會開會仔細考慮所提議的變更。',
     ],
     6539 => [
-        'definition' => '暴風雨',
-        'example_translation' => '水手們努力駕駛船隻穿越猛烈的暴風雨。',
+        'definition' => '野火',
+        'example_translation' => '乾燥的強風使野火迅速蔓延整片山坡。',
     ],
     6540 => [
         'definition' => '衰退',
@@ -2576,8 +2576,8 @@ return [
         'example_translation' => '音樂會結束後，我們小心地走下狹窄的樓梯。',
     ],
     6644 => [
-        'definition' => '尖塔',
-        'example_translation' => '那座教堂高聳的尖塔從幾英里外都看得見。',
+        'definition' => '存檔',
+        'example_translation' => '這所大學計畫將數千份歷史報紙存檔到線上系統中。',
     ],
     6645 => [
         'definition' => '堅持不懈',
@@ -2612,8 +2612,8 @@ return [
         'example_translation' => '那家報紙的駐外記者從戰區發回報導。',
     ],
     6653 => [
-        'definition' => '肚臍',
-        'example_translation' => '媽媽輕輕碰觸女嬰的肚臍時，她咯咯地笑了起來。',
+        'definition' => '真實性',
+        'example_translation' => '專家仔細檢驗這幅畫作，以確認它的真實性。',
     ],
     6654 => [
         'definition' => '驚人的',
@@ -2624,8 +2624,8 @@ return [
         'example_translation' => '物理治療師教他做運動，以強化受傷的膝蓋。',
     ],
     6656 => [
-        'definition' => '頭皮屑',
-        'example_translation' => '這款洗髮精有助於減少我頭皮上的頭皮屑。',
+        'definition' => '不實資訊',
+        'example_translation' => '事實查核網站能幫助讀者辨識社群媒體上流傳的不實資訊。',
     ],
     6657 => [
         'definition' => '保育',
@@ -2908,8 +2908,8 @@ return [
         'example_translation' => '詐騙者常使獨居的老年人受害。',
     ],
     6727 => [
-        'definition' => '虔誠',
-        'example_translation' => '他透過定期參拜寺廟展現虔誠。',
+        'definition' => '一致性',
+        'example_translation' => '她每天持續練習的一致性，幫助她熟練掌握了這首鋼琴曲。',
     ],
     6728 => [
         'definition' => '埋葬',
@@ -3264,8 +3264,8 @@ return [
         'example_translation' => '這座城市有來自世界各地、形形色色的居民。',
     ],
     6816 => [
-        'definition' => '雙輪戰車',
-        'example_translation' => '那名古代戰士駕著雙輪戰車上戰場。',
+        'definition' => '典範',
+        'example_translation' => '遠距工作為企業管理全球團隊創造了新的典範。',
     ],
     6817 => [
         'definition' => '人工製品',
@@ -3400,8 +3400,8 @@ return [
         'example_translation' => '臺北是一座世界性的城市，擁有來自許多國家的餐廳。',
     ],
     6850 => [
-        'definition' => '交誼廳',
-        'example_translation' => '旅客們經過長途旅程後，在飯店交誼廳裡放鬆休息。',
+        'definition' => '停電',
+        'example_translation' => '暴風雨期間一場突如其來的停電，讓數千戶家庭陷入無電可用的狀況。',
     ],
     6851 => [
         'definition' => '斷言',
@@ -3528,8 +3528,8 @@ return [
         'example_translation' => '醫生開了一種藥膏來治療我手臂上的疹子。',
     ],
     6882 => [
-        'definition' => '天花',
-        'example_translation' => '疫苗接種已協助消滅世界大部分地區的天花。',
+        'definition' => '大流行病',
+        'example_translation' => '這場全球大流行改變了人們工作、旅行與溝通的方式。',
     ],
     6883 => [
         'definition' => '摸索',
@@ -3548,8 +3548,8 @@ return [
         'example_translation' => '根據一個人的行為就對整個群體妄下結論是不公平的。',
     ],
     6887 => [
-        'definition' => '黃水仙',
-        'example_translation' => '明亮的黃色黃水仙沿著花園小徑盛開。',
+        'definition' => '排放物',
+        'example_translation' => '電動公車有助於城市減少碳排放並改善空氣品質。',
     ],
     6888 => [
         'definition' => '乾旱',

@@ -508,8 +508,8 @@ return [
         'example_translation' => '他踢足球时弄伤了臀部。',
     ],
     2127 => [
-        'definition' => '卡式磁带',
-        'example_translation' => '我爸爸仍然留着一盘录有他最喜欢歌曲的盒式磁带。',
+        'definition' => '耳麦',
+        'example_translation' => '她在线上会议期间戴着无线耳麦。',
     ],
     2128 => [
         'definition' => '哔哔的声音',
@@ -1288,8 +1288,8 @@ return [
         'example_translation' => '请在我把报告寄给老师之前帮我校订一下。',
     ],
     2322 => [
-        'definition' => '打字机',
-        'example_translation' => '我祖父仍然使用一台老式打字机写信。',
+        'definition' => '台式电脑',
+        'example_translation' => '他更喜欢在家里用台式电脑工作，因为屏幕更大。',
     ],
     2323 => [
         'definition' => '大学',
@@ -2048,8 +2048,8 @@ return [
         'example_translation' => '有谣言传出那家商店下个月将会关门。',
     ],
     2512 => [
-        'definition' => '迪斯科舞厅',
-        'example_translation' => '那些青少年在迪斯科舞厅跳舞直到午夜。',
+        'definition' => '夜店',
+        'example_translation' => '夜店里响亮的音乐一直放到凌晨两点。',
     ],
     2513 => [
         'definition' => '图书馆员',

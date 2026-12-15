@@ -1980,8 +1980,8 @@ return [
         'example_translation' => '優勝者は金メダルを受け取りました。',
     ],
     1495 => [
-        'definition' => '雄鶏',
-        'example_translation' => '雄鶏は日の出とともに鳴き始めました。',
+        'definition' => 'ハムスター',
+        'example_translation' => '妹は清潔なケージの中でかわいい茶色のハムスターを飼っています。',
     ],
     1496 => [
         'definition' => 'ベンチ',

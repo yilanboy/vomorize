@@ -12,7 +12,7 @@ return [
                 ['vocabulary_id' => 4002, 'word' => 'concrete'],
                 ['vocabulary_id' => 4006, 'word' => 'register'],
                 ['vocabulary_id' => 4009, 'word' => 'launch'],
-                ['vocabulary_id' => 4010, 'word' => 'telegraph'],
+                ['vocabulary_id' => 4010, 'word' => 'notification'],
             ],
         ],
         [
@@ -23,7 +23,7 @@ return [
                 ['vocabulary_id' => 4001, 'word' => 'resolution'],
                 ['vocabulary_id' => 4006, 'word' => 'register'],
                 ['vocabulary_id' => 4009, 'word' => 'launch'],
-                ['vocabulary_id' => 4010, 'word' => 'telegraph'],
+                ['vocabulary_id' => 4010, 'word' => 'notification'],
             ],
         ],
         [
@@ -70,7 +70,7 @@ return [
                 ['vocabulary_id' => 4003, 'word' => 'invade'],
                 ['vocabulary_id' => 4008, 'word' => 'endure'],
                 ['vocabulary_id' => 4009, 'word' => 'launch'],
-                ['vocabulary_id' => 4010, 'word' => 'telegraph'],
+                ['vocabulary_id' => 4010, 'word' => 'notification'],
             ],
         ],
         [
@@ -105,13 +105,13 @@ return [
                 ['vocabulary_id' => 4003, 'word' => 'invade'],
                 ['vocabulary_id' => 4006, 'word' => 'register'],
                 ['vocabulary_id' => 4008, 'word' => 'endure'],
-                ['vocabulary_id' => 4010, 'word' => 'telegraph'],
+                ['vocabulary_id' => 4010, 'word' => 'notification'],
             ],
         ],
         [
             'vocabulary_id' => 4010,
-            'sentence' => 'In the past, people used the {{blank}} to send urgent messages over long distances.',
-            'blank_word' => 'telegraph',
+            'sentence' => 'My phone buzzed with a {{blank}} reminding me about the afternoon meeting.',
+            'blank_word' => 'notification',
             'distractors' => [
                 ['vocabulary_id' => 4001, 'word' => 'resolution'],
                 ['vocabulary_id' => 4002, 'word' => 'concrete'],
@@ -6154,7 +6154,7 @@ return [
                 ['vocabulary_id' => 4507, 'word' => 'characteristic'],
                 ['vocabulary_id' => 4508, 'word' => 'access'],
                 ['vocabulary_id' => 4509, 'word' => 'lecture'],
-                ['vocabulary_id' => 4510, 'word' => 'telegram'],
+                ['vocabulary_id' => 4510, 'word' => 'newsletter'],
             ],
         ],
         [
@@ -6167,7 +6167,7 @@ return [
                 ['vocabulary_id' => 4507, 'word' => 'characteristic'],
                 ['vocabulary_id' => 4508, 'word' => 'access'],
                 ['vocabulary_id' => 4509, 'word' => 'lecture'],
-                ['vocabulary_id' => 4510, 'word' => 'telegram'],
+                ['vocabulary_id' => 4510, 'word' => 'newsletter'],
             ],
         ],
         [
@@ -6202,7 +6202,7 @@ return [
                 ['vocabulary_id' => 4504, 'word' => 'diploma'],
                 ['vocabulary_id' => 4508, 'word' => 'access'],
                 ['vocabulary_id' => 4509, 'word' => 'lecture'],
-                ['vocabulary_id' => 4510, 'word' => 'telegram'],
+                ['vocabulary_id' => 4510, 'word' => 'newsletter'],
             ],
         ],
         [
@@ -6215,7 +6215,7 @@ return [
                 ['vocabulary_id' => 4504, 'word' => 'diploma'],
                 ['vocabulary_id' => 4507, 'word' => 'characteristic'],
                 ['vocabulary_id' => 4509, 'word' => 'lecture'],
-                ['vocabulary_id' => 4510, 'word' => 'telegram'],
+                ['vocabulary_id' => 4510, 'word' => 'newsletter'],
             ],
         ],
         [
@@ -6233,8 +6233,8 @@ return [
         ],
         [
             'vocabulary_id' => 4510,
-            'sentence' => 'The {{blank}} brought news that the soldiers had safely returned.',
-            'blank_word' => 'telegram',
+            'sentence' => 'The bookstore sends out a weekly {{blank}} with reading recommendations.',
+            'blank_word' => 'newsletter',
             'distractors' => [
                 ['vocabulary_id' => 4502, 'word' => 'fuel'],
                 ['vocabulary_id' => 4503, 'word' => 'funeral'],
@@ -8825,7 +8825,7 @@ return [
                 ['vocabulary_id' => 4723, 'word' => 'performer'],
                 ['vocabulary_id' => 4725, 'word' => 'mammal'],
                 ['vocabulary_id' => 4726, 'word' => 'stock'],
-                ['vocabulary_id' => 4729, 'word' => 'mutton'],
+                ['vocabulary_id' => 4729, 'word' => 'appetizer'],
             ],
         ],
         [
@@ -8837,7 +8837,7 @@ return [
                 ['vocabulary_id' => 4723, 'word' => 'performer'],
                 ['vocabulary_id' => 4725, 'word' => 'mammal'],
                 ['vocabulary_id' => 4726, 'word' => 'stock'],
-                ['vocabulary_id' => 4729, 'word' => 'mutton'],
+                ['vocabulary_id' => 4729, 'word' => 'appetizer'],
                 ['vocabulary_id' => 4730, 'word' => 'rejoice'],
             ],
         ],
@@ -8850,7 +8850,7 @@ return [
                 ['vocabulary_id' => 4722, 'word' => 'curb'],
                 ['vocabulary_id' => 4725, 'word' => 'mammal'],
                 ['vocabulary_id' => 4726, 'word' => 'stock'],
-                ['vocabulary_id' => 4729, 'word' => 'mutton'],
+                ['vocabulary_id' => 4729, 'word' => 'appetizer'],
             ],
         ],
         [
@@ -8874,7 +8874,7 @@ return [
                 ['vocabulary_id' => 4722, 'word' => 'curb'],
                 ['vocabulary_id' => 4723, 'word' => 'performer'],
                 ['vocabulary_id' => 4726, 'word' => 'stock'],
-                ['vocabulary_id' => 4729, 'word' => 'mutton'],
+                ['vocabulary_id' => 4729, 'word' => 'appetizer'],
             ],
         ],
         [
@@ -8886,7 +8886,7 @@ return [
                 ['vocabulary_id' => 4722, 'word' => 'curb'],
                 ['vocabulary_id' => 4723, 'word' => 'performer'],
                 ['vocabulary_id' => 4725, 'word' => 'mammal'],
-                ['vocabulary_id' => 4729, 'word' => 'mutton'],
+                ['vocabulary_id' => 4729, 'word' => 'appetizer'],
             ],
         ],
         [
@@ -8915,8 +8915,8 @@ return [
         ],
         [
             'vocabulary_id' => 4729,
-            'sentence' => 'The restaurant serves tender {{blank}} with roasted vegetables.',
-            'blank_word' => 'mutton',
+            'sentence' => 'We ordered crispy spring rolls as an {{blank}} before the main course.',
+            'blank_word' => 'appetizer',
             'distractors' => [
                 ['vocabulary_id' => 4721, 'word' => 'acknowledgement'],
                 ['vocabulary_id' => 4722, 'word' => 'curb'],
@@ -9192,7 +9192,7 @@ return [
                 ['vocabulary_id' => 4756, 'word' => 'herb'],
                 ['vocabulary_id' => 4758, 'word' => 'tyrant'],
                 ['vocabulary_id' => 4759, 'word' => 'bonus'],
-                ['vocabulary_id' => 4760, 'word' => 'jack'],
+                ['vocabulary_id' => 4760, 'word' => 'mindset'],
             ],
         ],
         [
@@ -9204,7 +9204,7 @@ return [
                 ['vocabulary_id' => 4756, 'word' => 'herb'],
                 ['vocabulary_id' => 4758, 'word' => 'tyrant'],
                 ['vocabulary_id' => 4759, 'word' => 'bonus'],
-                ['vocabulary_id' => 4760, 'word' => 'jack'],
+                ['vocabulary_id' => 4760, 'word' => 'mindset'],
             ],
         ],
         [
@@ -9252,7 +9252,7 @@ return [
                 ['vocabulary_id' => 4752, 'word' => 'boyhood'],
                 ['vocabulary_id' => 4758, 'word' => 'tyrant'],
                 ['vocabulary_id' => 4759, 'word' => 'bonus'],
-                ['vocabulary_id' => 4760, 'word' => 'jack'],
+                ['vocabulary_id' => 4760, 'word' => 'mindset'],
             ],
         ],
         [
@@ -9276,7 +9276,7 @@ return [
                 ['vocabulary_id' => 4752, 'word' => 'boyhood'],
                 ['vocabulary_id' => 4756, 'word' => 'herb'],
                 ['vocabulary_id' => 4759, 'word' => 'bonus'],
-                ['vocabulary_id' => 4760, 'word' => 'jack'],
+                ['vocabulary_id' => 4760, 'word' => 'mindset'],
             ],
         ],
         [
@@ -9288,13 +9288,13 @@ return [
                 ['vocabulary_id' => 4752, 'word' => 'boyhood'],
                 ['vocabulary_id' => 4756, 'word' => 'herb'],
                 ['vocabulary_id' => 4758, 'word' => 'tyrant'],
-                ['vocabulary_id' => 4760, 'word' => 'jack'],
+                ['vocabulary_id' => 4760, 'word' => 'mindset'],
             ],
         ],
         [
             'vocabulary_id' => 4760,
-            'sentence' => 'The old {{blank}} at the harbor helped us carry the heavy boxes.',
-            'blank_word' => 'jack',
+            'sentence' => 'Adopting a positive {{blank}} can help you handle difficult challenges at work.',
+            'blank_word' => 'mindset',
             'distractors' => [
                 ['vocabulary_id' => 4751, 'word' => 'rail'],
                 ['vocabulary_id' => 4752, 'word' => 'boyhood'],
@@ -9911,8 +9911,8 @@ return [
         ],
         [
             'vocabulary_id' => 4809,
-            'sentence' => 'In the old story, the villagers feared that a {{blank}} might attack their town.',
-            'blank_word' => 'barbarian',
+            'sentence' => 'As a photography {{blank}}, Daniel spends his weekends taking pictures in the mountains.',
+            'blank_word' => 'enthusiast',
             'distractors' => [
                 ['vocabulary_id' => 4801, 'word' => 'duration'],
                 ['vocabulary_id' => 4802, 'word' => 'resident'],
@@ -9964,8 +9964,8 @@ return [
         ],
         [
             'vocabulary_id' => 4813,
-            'sentence' => 'The {{blank}} worked hard to grow enough rice for his family.',
-            'blank_word' => 'peasant',
+            'sentence' => 'Working as a {{blank}} allows her to set her own schedule and work from home.',
+            'blank_word' => 'freelancer',
             'distractors' => [
                 ['vocabulary_id' => 4815, 'word' => 'gasp'],
                 ['vocabulary_id' => 4816, 'word' => 'stake'],
@@ -9993,7 +9993,7 @@ return [
             'distractors' => [
                 ['vocabulary_id' => 4811, 'word' => 'secure'],
                 ['vocabulary_id' => 4812, 'word' => 'indulge'],
-                ['vocabulary_id' => 4813, 'word' => 'peasant'],
+                ['vocabulary_id' => 4813, 'word' => 'freelancer'],
                 ['vocabulary_id' => 4814, 'word' => 'lessen'],
                 ['vocabulary_id' => 4816, 'word' => 'stake'],
                 ['vocabulary_id' => 4817, 'word' => 'exclaim'],
@@ -10004,7 +10004,7 @@ return [
             'sentence' => 'The safety of hundreds of passengers is at {{blank}}.',
             'blank_word' => 'stake',
             'distractors' => [
-                ['vocabulary_id' => 4813, 'word' => 'peasant'],
+                ['vocabulary_id' => 4813, 'word' => 'freelancer'],
                 ['vocabulary_id' => 4815, 'word' => 'gasp'],
                 ['vocabulary_id' => 4818, 'word' => 'mumble'],
                 ['vocabulary_id' => 4820, 'word' => 'mock'],
@@ -10043,7 +10043,7 @@ return [
             'distractors' => [
                 ['vocabulary_id' => 4811, 'word' => 'secure'],
                 ['vocabulary_id' => 4812, 'word' => 'indulge'],
-                ['vocabulary_id' => 4813, 'word' => 'peasant'],
+                ['vocabulary_id' => 4813, 'word' => 'freelancer'],
                 ['vocabulary_id' => 4814, 'word' => 'lessen'],
                 ['vocabulary_id' => 4815, 'word' => 'gasp'],
             ],
@@ -10055,7 +10055,7 @@ return [
             'distractors' => [
                 ['vocabulary_id' => 4811, 'word' => 'secure'],
                 ['vocabulary_id' => 4812, 'word' => 'indulge'],
-                ['vocabulary_id' => 4813, 'word' => 'peasant'],
+                ['vocabulary_id' => 4813, 'word' => 'freelancer'],
                 ['vocabulary_id' => 4814, 'word' => 'lessen'],
                 ['vocabulary_id' => 4815, 'word' => 'gasp'],
                 ['vocabulary_id' => 4816, 'word' => 'stake'],
@@ -10449,7 +10449,7 @@ return [
             'sentence' => 'The soldier was called a {{blank}} after sharing military secrets.',
             'blank_word' => 'traitor',
             'distractors' => [
-                ['vocabulary_id' => 4852, 'word' => 'hi-fi'],
+                ['vocabulary_id' => 4852, 'word' => 'webcam'],
                 ['vocabulary_id' => 4853, 'word' => 'paddle'],
                 ['vocabulary_id' => 4854, 'word' => 'Fahrenheit'],
                 ['vocabulary_id' => 4855, 'word' => 'plunge'],
@@ -10459,8 +10459,8 @@ return [
         ],
         [
             'vocabulary_id' => 4852,
-            'sentence' => 'My grandfather bought a new {{blank}} to enjoy his favorite records.',
-            'blank_word' => 'hi-fi',
+            'sentence' => 'Please turn on your {{blank}} during the video interview so the team can see you.',
+            'blank_word' => 'webcam',
             'distractors' => [
                 ['vocabulary_id' => 4851, 'word' => 'traitor'],
                 ['vocabulary_id' => 4853, 'word' => 'paddle'],
@@ -10476,7 +10476,7 @@ return [
             'blank_word' => 'paddle',
             'distractors' => [
                 ['vocabulary_id' => 4851, 'word' => 'traitor'],
-                ['vocabulary_id' => 4852, 'word' => 'hi-fi'],
+                ['vocabulary_id' => 4852, 'word' => 'webcam'],
                 ['vocabulary_id' => 4854, 'word' => 'Fahrenheit'],
                 ['vocabulary_id' => 4855, 'word' => 'plunge'],
                 ['vocabulary_id' => 4857, 'word' => 'caretaker'],
@@ -10489,7 +10489,7 @@ return [
             'blank_word' => 'Fahrenheit',
             'distractors' => [
                 ['vocabulary_id' => 4851, 'word' => 'traitor'],
-                ['vocabulary_id' => 4852, 'word' => 'hi-fi'],
+                ['vocabulary_id' => 4852, 'word' => 'webcam'],
                 ['vocabulary_id' => 4853, 'word' => 'paddle'],
                 ['vocabulary_id' => 4855, 'word' => 'plunge'],
                 ['vocabulary_id' => 4857, 'word' => 'caretaker'],
@@ -10503,7 +10503,7 @@ return [
             'distractors' => [
                 ['vocabulary_id' => 4856, 'word' => 'distressed'],
                 ['vocabulary_id' => 4851, 'word' => 'traitor'],
-                ['vocabulary_id' => 4852, 'word' => 'hi-fi'],
+                ['vocabulary_id' => 4852, 'word' => 'webcam'],
                 ['vocabulary_id' => 4853, 'word' => 'paddle'],
                 ['vocabulary_id' => 4854, 'word' => 'Fahrenheit'],
             ],
@@ -10515,7 +10515,7 @@ return [
             'distractors' => [
                 ['vocabulary_id' => 4855, 'word' => 'plunged'],
                 ['vocabulary_id' => 4851, 'word' => 'traitor'],
-                ['vocabulary_id' => 4852, 'word' => 'hi-fi'],
+                ['vocabulary_id' => 4852, 'word' => 'webcam'],
                 ['vocabulary_id' => 4853, 'word' => 'paddle'],
                 ['vocabulary_id' => 4854, 'word' => 'Fahrenheit'],
             ],
@@ -10526,7 +10526,7 @@ return [
             'blank_word' => 'caretaker',
             'distractors' => [
                 ['vocabulary_id' => 4851, 'word' => 'traitor'],
-                ['vocabulary_id' => 4852, 'word' => 'hi-fi'],
+                ['vocabulary_id' => 4852, 'word' => 'webcam'],
                 ['vocabulary_id' => 4853, 'word' => 'paddle'],
                 ['vocabulary_id' => 4854, 'word' => 'Fahrenheit'],
                 ['vocabulary_id' => 4855, 'word' => 'plunge'],
@@ -10539,7 +10539,7 @@ return [
             'blank_word' => 'vacancy',
             'distractors' => [
                 ['vocabulary_id' => 4851, 'word' => 'traitor'],
-                ['vocabulary_id' => 4852, 'word' => 'hi-fi'],
+                ['vocabulary_id' => 4852, 'word' => 'webcam'],
                 ['vocabulary_id' => 4853, 'word' => 'paddle'],
                 ['vocabulary_id' => 4854, 'word' => 'Fahrenheit'],
                 ['vocabulary_id' => 4855, 'word' => 'plunge'],
@@ -10552,7 +10552,7 @@ return [
             'blank_word' => 'lump',
             'distractors' => [
                 ['vocabulary_id' => 4851, 'word' => 'traitor'],
-                ['vocabulary_id' => 4852, 'word' => 'hi-fi'],
+                ['vocabulary_id' => 4852, 'word' => 'webcam'],
                 ['vocabulary_id' => 4853, 'word' => 'paddle'],
                 ['vocabulary_id' => 4854, 'word' => 'Fahrenheit'],
                 ['vocabulary_id' => 4855, 'word' => 'plunge'],
@@ -10565,7 +10565,7 @@ return [
             'blank_word' => 'astronaut',
             'distractors' => [
                 ['vocabulary_id' => 4851, 'word' => 'traitor'],
-                ['vocabulary_id' => 4852, 'word' => 'hi-fi'],
+                ['vocabulary_id' => 4852, 'word' => 'webcam'],
                 ['vocabulary_id' => 4853, 'word' => 'paddle'],
                 ['vocabulary_id' => 4854, 'word' => 'Fahrenheit'],
                 ['vocabulary_id' => 4855, 'word' => 'plunge'],
@@ -11548,7 +11548,7 @@ return [
             'sentence' => 'She used a {{blank}} of paper to write down the phone number.',
             'blank_word' => 'scrap',
             'distractors' => [
-                ['vocabulary_id' => 4943, 'word' => 'videotape'],
+                ['vocabulary_id' => 4943, 'word' => 'thumbnail'],
                 ['vocabulary_id' => 4944, 'word' => 'plea'],
                 ['vocabulary_id' => 4945, 'word' => 'abolish'],
                 ['vocabulary_id' => 4946, 'word' => 'preference'],
@@ -11562,7 +11562,7 @@ return [
             'blank_word' => 'shabby',
             'distractors' => [
                 ['vocabulary_id' => 4941, 'word' => 'scrap'],
-                ['vocabulary_id' => 4943, 'word' => 'videotape'],
+                ['vocabulary_id' => 4943, 'word' => 'thumbnail'],
                 ['vocabulary_id' => 4944, 'word' => 'plea'],
                 ['vocabulary_id' => 4945, 'word' => 'abolish'],
                 ['vocabulary_id' => 4946, 'word' => 'preference'],
@@ -11570,8 +11570,8 @@ return [
         ],
         [
             'vocabulary_id' => 4943,
-            'sentence' => 'My grandfather showed us a {{blank}} of his wedding.',
-            'blank_word' => 'videotape',
+            'sentence' => 'A bright and clear {{blank}} helps attract more viewers to click on a video.',
+            'blank_word' => 'thumbnail',
             'distractors' => [
                 ['vocabulary_id' => 4941, 'word' => 'scrap'],
                 ['vocabulary_id' => 4944, 'word' => 'plea'],
@@ -11587,7 +11587,7 @@ return [
             'blank_word' => 'plea',
             'distractors' => [
                 ['vocabulary_id' => 4941, 'word' => 'scrap'],
-                ['vocabulary_id' => 4943, 'word' => 'videotape'],
+                ['vocabulary_id' => 4943, 'word' => 'thumbnail'],
                 ['vocabulary_id' => 4946, 'word' => 'preference'],
                 ['vocabulary_id' => 4947, 'word' => 'eclipse'],
                 ['vocabulary_id' => 4948, 'word' => 'comedian'],
@@ -11602,7 +11602,7 @@ return [
                 ['vocabulary_id' => 4941, 'word' => 'scrap'],
                 ['vocabulary_id' => 4949, 'word' => 'gnaw'],
                 ['vocabulary_id' => 4942, 'word' => 'shabby'],
-                ['vocabulary_id' => 4943, 'word' => 'videotape'],
+                ['vocabulary_id' => 4943, 'word' => 'thumbnail'],
                 ['vocabulary_id' => 4944, 'word' => 'plea'],
             ],
         ],
@@ -11612,7 +11612,7 @@ return [
             'blank_word' => 'preference',
             'distractors' => [
                 ['vocabulary_id' => 4941, 'word' => 'scrap'],
-                ['vocabulary_id' => 4943, 'word' => 'videotape'],
+                ['vocabulary_id' => 4943, 'word' => 'thumbnail'],
                 ['vocabulary_id' => 4944, 'word' => 'plea'],
                 ['vocabulary_id' => 4947, 'word' => 'eclipse'],
                 ['vocabulary_id' => 4948, 'word' => 'comedian'],
@@ -11625,7 +11625,7 @@ return [
             'blank_word' => 'eclipse',
             'distractors' => [
                 ['vocabulary_id' => 4941, 'word' => 'scrap'],
-                ['vocabulary_id' => 4943, 'word' => 'videotape'],
+                ['vocabulary_id' => 4943, 'word' => 'thumbnail'],
                 ['vocabulary_id' => 4944, 'word' => 'plea'],
                 ['vocabulary_id' => 4946, 'word' => 'preference'],
                 ['vocabulary_id' => 4948, 'word' => 'comedian'],
@@ -11638,7 +11638,7 @@ return [
             'blank_word' => 'comedian',
             'distractors' => [
                 ['vocabulary_id' => 4941, 'word' => 'scrap'],
-                ['vocabulary_id' => 4943, 'word' => 'videotape'],
+                ['vocabulary_id' => 4943, 'word' => 'thumbnail'],
                 ['vocabulary_id' => 4944, 'word' => 'plea'],
                 ['vocabulary_id' => 4946, 'word' => 'preference'],
                 ['vocabulary_id' => 4947, 'word' => 'eclipse'],
@@ -11653,7 +11653,7 @@ return [
                 ['vocabulary_id' => 4941, 'word' => 'scrapped'],
                 ['vocabulary_id' => 4945, 'word' => 'abolished'],
                 ['vocabulary_id' => 4942, 'word' => 'shabby'],
-                ['vocabulary_id' => 4943, 'word' => 'videotape'],
+                ['vocabulary_id' => 4943, 'word' => 'thumbnail'],
                 ['vocabulary_id' => 4944, 'word' => 'plea'],
             ],
         ],
@@ -11663,7 +11663,7 @@ return [
             'blank_word' => 'porch',
             'distractors' => [
                 ['vocabulary_id' => 4941, 'word' => 'scrap'],
-                ['vocabulary_id' => 4943, 'word' => 'videotape'],
+                ['vocabulary_id' => 4943, 'word' => 'thumbnail'],
                 ['vocabulary_id' => 4944, 'word' => 'plea'],
                 ['vocabulary_id' => 4946, 'word' => 'preference'],
                 ['vocabulary_id' => 4947, 'word' => 'eclipse'],

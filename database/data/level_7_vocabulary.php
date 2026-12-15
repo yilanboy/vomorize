@@ -812,10 +812,10 @@ return [
         ],
         [
             'id' => 6113,
-            'word' => 'faculty',
+            'word' => 'empathy',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈfækəɫti/',
-            'example_sentence' => 'The faculty met to discuss changes to the school’s curriculum.',
+            'pronunciation' => '/ˈɛmpəθi/',
+            'example_sentence' => 'She showed great empathy toward her friend who was going through a difficult time.',
         ],
         [
             'id' => 6114,
@@ -840,10 +840,10 @@ return [
         ],
         [
             'id' => 6117,
-            'word' => 'urine',
+            'word' => 'transparency',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈjʊɹɪn/',
-            'example_sentence' => 'The doctor tested the patient’s urine for signs of infection.',
+            'pronunciation' => '/tɹænˈspɛɹənsi/',
+            'example_sentence' => 'Voters demanded greater transparency in how the city spent public funds.',
         ],
         [
             'id' => 6118,
@@ -1128,17 +1128,17 @@ return [
         ],
         [
             'id' => 6157,
-            'word' => 'pious',
+            'word' => 'empathetic',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˈpaɪəs/',
-            'example_sentence' => 'The pious woman prayed quietly in the temple every morning.',
+            'pronunciation' => '/ˌɛmpəˈθɛtɪk/',
+            'example_sentence' => 'An empathetic manager listens carefully to employees when they are under stress.',
         ],
         [
             'id' => 6158,
-            'word' => 'malaria',
+            'word' => 'resilience',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/məˈlɛɹiə/',
-            'example_sentence' => 'Travelers to the tropical region should take precautions against malaria.',
+            'pronunciation' => '/ɹɪˈzɪɫjəns/',
+            'example_sentence' => 'The community showed remarkable resilience after the devastating earthquake.',
         ],
         [
             'id' => 6159,
@@ -1251,10 +1251,10 @@ return [
         ],
         [
             'id' => 6174,
-            'word' => 'analects',
+            'word' => 'nuance',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈænəˌlɛkts/',
-            'example_sentence' => 'The Analects contain many sayings attributed to Confucius and his students.',
+            'pronunciation' => '/ˈnuˌɑns/',
+            'example_sentence' => 'It takes years of practice to understand every subtle nuance of a foreign language.',
         ],
         [
             'id' => 6175,
@@ -1539,10 +1539,10 @@ return [
         ],
         [
             'id' => 6214,
-            'word' => 'ulcer',
+            'word' => 'migraine',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈʌlsɚ/',
-            'example_sentence' => 'The doctor told him that stress had contributed to his stomach ulcer.',
+            'pronunciation' => '/ˈmaɪˌɡɹeɪn/',
+            'example_sentence' => 'Bright sunlight and loud noise often trigger a severe migraine for her.',
         ],
         [
             'id' => 6215,
@@ -1553,10 +1553,10 @@ return [
         ],
         [
             'id' => 6216,
-            'word' => 'miller',
+            'word' => 'accountability',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈmɪlɚ/',
-            'example_sentence' => 'The miller inspected the grain before grinding it into flour.',
+            'pronunciation' => '/əˌkaʊntəˈbɪɫəti/',
+            'example_sentence' => 'Clear rules promote accountability so everyone takes responsibility for their own tasks.',
         ],
         [
             'id' => 6217,
@@ -2006,10 +2006,10 @@ return [
         ],
         [
             'id' => 6279,
-            'word' => 'cavalry',
+            'word' => 'reliability',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈkævəlɹi/',
-            'example_sentence' => 'The cavalry crossed the valley before nightfall.',
+            'pronunciation' => '/ɹiˌɫaɪəˈbɪɫəti/',
+            'example_sentence' => 'Before buying a new car, many drivers check reviews about its long-term reliability.',
         ],
         [
             'id' => 6280,
@@ -2805,10 +2805,10 @@ return [
         ],
         [
             'id' => 6390,
-            'word' => 'Xerox',
-            'part_of_speech' => 'n.、vt.',
-            'pronunciation' => '/ˈzɪɹˌɑks/',
-            'example_sentence' => 'Please Xerox these documents before the meeting begins.',
+            'word' => 'queue',
+            'part_of_speech' => 'n.、vt.、vi.',
+            'pronunciation' => '/ˈkju/',
+            'example_sentence' => 'The system will queue incoming requests and process them in order.',
         ],
     ],
     'group_40' => [
@@ -3246,10 +3246,10 @@ return [
     'group_46' => [
         [
             'id' => 6451,
-            'word' => 'PDA',
+            'word' => 'cybersecurity',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˌpidiˈeɪ/',
-            'example_sentence' => 'Before smartphones became common, many professionals used a PDA to organize their schedules.',
+            'pronunciation' => '/ˌsaɪbɚsɪˈkjʊɹəti/',
+            'example_sentence' => 'Companies are investing heavily in cybersecurity to protect customer data from hackers.',
         ],
         [
             'id' => 6452,
@@ -3799,10 +3799,10 @@ return [
         ],
         [
             'id' => 6528,
-            'word' => 'shilling',
+            'word' => 'subsidy',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈʃɪlɪŋ/',
-            'example_sentence' => 'In the old story, the farmer paid one shilling for a loaf of bread.',
+            'pronunciation' => '/ˈsʌbsədi/',
+            'example_sentence' => 'The government offered a subsidy to help farmers buy modern solar equipment.',
         ],
         [
             'id' => 6529,
@@ -3878,10 +3878,10 @@ return [
         ],
         [
             'id' => 6539,
-            'word' => 'tempest',
+            'word' => 'wildfire',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈtɛmpɪst/',
-            'example_sentence' => 'The sailors struggled to guide the ship through the violent tempest.',
+            'pronunciation' => '/ˈwaɪɫdˌfaɪɚ/',
+            'example_sentence' => 'Dry winds caused the wildfire to spread rapidly across the hillside.',
         ],
         [
             'id' => 6540,
@@ -4635,10 +4635,10 @@ return [
         ],
         [
             'id' => 6644,
-            'word' => 'spire',
-            'part_of_speech' => 'n.、vt.、vi.',
-            'pronunciation' => '/ˈspaɪɚ/',
-            'example_sentence' => 'The church’s tall spire could be seen from miles away.',
+            'word' => 'archive',
+            'part_of_speech' => 'n.、vt.',
+            'pronunciation' => '/ˈɑɹˌkaɪv/',
+            'example_sentence' => 'The university plans to archive thousands of historic newspapers online.',
         ],
         [
             'id' => 6645,
@@ -4700,10 +4700,10 @@ return [
         ],
         [
             'id' => 6653,
-            'word' => 'navel',
+            'word' => 'authenticity',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈneɪvəl/',
-            'example_sentence' => 'The baby giggled when her mother gently touched her navel.',
+            'pronunciation' => '/ˌɔθɛnˈtɪsəti/',
+            'example_sentence' => 'Experts examined the painting carefully to confirm its authenticity.',
         ],
         [
             'id' => 6654,
@@ -4721,10 +4721,10 @@ return [
         ],
         [
             'id' => 6656,
-            'word' => 'dandruff',
+            'word' => 'misinformation',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈdændɹəf/',
-            'example_sentence' => 'This shampoo helped reduce the dandruff on my scalp.',
+            'pronunciation' => '/ˌmɪsɪnfɝˈmeɪʃən/',
+            'example_sentence' => 'Fact-checking websites help readers spot misinformation shared on social media.',
         ],
         [
             'id' => 6657,
@@ -5232,10 +5232,10 @@ return [
         ],
         [
             'id' => 6727,
-            'word' => 'piety',
+            'word' => 'consistency',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈpaɪəti/',
-            'example_sentence' => 'His piety was shown through his regular visits to the temple.',
+            'pronunciation' => '/kənˈsɪstənsi/',
+            'example_sentence' => 'Her consistency in practicing every day helped her master the piano piece.',
         ],
         [
             'id' => 6728,
@@ -5873,10 +5873,10 @@ return [
         ],
         [
             'id' => 6816,
-            'word' => 'chariot',
+            'word' => 'paradigm',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈtʃɛɹiət/',
-            'example_sentence' => 'The ancient warrior rode a chariot into battle.',
+            'pronunciation' => '/ˈpɛɹəˌdaɪm/',
+            'example_sentence' => 'Remote work created a new paradigm for how companies manage global teams.',
         ],
         [
             'id' => 6817,
@@ -6117,10 +6117,10 @@ return [
         ],
         [
             'id' => 6850,
-            'word' => 'saloon',
+            'word' => 'outage',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/səˈlun/',
-            'example_sentence' => 'The travelers relaxed in the hotel saloon after a long journey.',
+            'pronunciation' => '/ˈaʊtɪdʒ/',
+            'example_sentence' => 'A sudden power outage left thousands of homes without electricity during the storm.',
         ],
     ],
     'group_86' => [
@@ -6349,10 +6349,10 @@ return [
         ],
         [
             'id' => 6882,
-            'word' => 'smallpox',
+            'word' => 'pandemic',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈsmɔlˌpɑks/',
-            'example_sentence' => 'Vaccination has helped eliminate smallpox from most parts of the world.',
+            'pronunciation' => '/pænˈdɛmɪk/',
+            'example_sentence' => 'The global pandemic changed how people work, travel, and communicate.',
         ],
         [
             'id' => 6883,
@@ -6384,10 +6384,10 @@ return [
         ],
         [
             'id' => 6887,
-            'word' => 'daffodil',
+            'word' => 'emission',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈdæfəˌdɪl/',
-            'example_sentence' => 'Bright yellow daffodils bloomed along the garden path.',
+            'pronunciation' => '/ɪˈmɪʃən/',
+            'example_sentence' => 'Electric buses help cities reduce carbon emissions and improve air quality.',
         ],
         [
             'id' => 6888,

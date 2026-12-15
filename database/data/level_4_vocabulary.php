@@ -1806,10 +1806,10 @@ return [
     'group_26' => [
         [
             'id' => 3251,
-            'word' => 'fax',
+            'word' => 'subtitle',
             'part_of_speech' => 'n.、vt.',
-            'pronunciation' => '/ˈfæks/',
-            'example_sentence' => 'The office sent the signed form by fax.',
+            'pronunciation' => '/ˈsʌbˌtaɪtəɫ/',
+            'example_sentence' => 'We added a clear subtitle under each photo in the presentation.',
         ],
         [
             'id' => 3252,
@@ -3943,10 +3943,10 @@ return [
         ],
         [
             'id' => 3548,
-            'word' => 'DVD',
+            'word' => 'streaming',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˌdiːviːˈdiː/',
-            'example_sentence' => 'We watched a movie on DVD after dinner.',
+            'pronunciation' => '/ˈstɹimɪŋ/',
+            'example_sentence' => 'Music streaming has replaced buying physical albums for many listeners.',
         ],
         [
             'id' => 3549,
@@ -4073,10 +4073,10 @@ return [
         ],
         [
             'id' => 3566,
-            'word' => 'CD',
+            'word' => 'browser',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˌsiːˈdiː/',
-            'example_sentence' => 'I bought a CD of my favorite singer\'s new songs.',
+            'pronunciation' => '/ˈbɹaʊzɚ/',
+            'example_sentence' => 'Update your web browser regularly to keep your online accounts safe.',
         ],
         [
             'id' => 3567,
@@ -4937,10 +4937,10 @@ return [
         ],
         [
             'id' => 3686,
-            'word' => 'virgin',
+            'word' => 'hybrid',
             'part_of_speech' => 'n.、adj.',
-            'pronunciation' => '/ˈvɝdʒɪn/',
-            'example_sentence' => 'The story describes a young virgin who is respected for her purity.',
+            'pronunciation' => '/ˈhaɪbɹɪd/',
+            'example_sentence' => 'That new car is a hybrid that runs on both electricity and gasoline.',
         ],
         [
             'id' => 3687,

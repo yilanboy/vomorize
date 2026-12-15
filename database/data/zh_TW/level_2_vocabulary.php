@@ -1980,8 +1980,8 @@ return [
         'example_translation' => '優勝者獲得了一面金牌。',
     ],
     1495 => [
-        'definition' => '公雞',
-        'example_translation' => '公雞在日出時開始啼叫。',
+        'definition' => '倉鼠',
+        'example_translation' => '我妹妹在乾淨的籠子裡養了一隻可愛的棕色倉鼠。',
     ],
     1496 => [
         'definition' => '長椅',

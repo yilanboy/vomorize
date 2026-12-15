@@ -488,8 +488,8 @@ return [
         'example_translation' => '父は毎朝新聞を読みます。',
     ],
     122 => [
-        'definition' => '航空便',
-        'example_translation' => '私はその手紙を航空便で送りました。',
+        'definition' => 'ノートパソコン',
+        'example_translation' => '宿題をするために図書館へノートパソコンを持っていきます。',
     ],
     123 => [
         'definition' => '口',

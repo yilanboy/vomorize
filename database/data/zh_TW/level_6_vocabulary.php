@@ -32,8 +32,8 @@ return [
         'example_translation' => '我們到處找過了，但就是找不到那艘失蹤的船。',
     ],
     5008 => [
-        'definition' => '庸醫',
-        'example_translation' => '幾名病人病重後，這名假醫生被揭發是個庸醫。',
+        'definition' => '續集',
+        'example_translation' => '影迷們都很興奮，因為這部電影的續集將於明年夏天上映。',
     ],
     5009 => [
         'definition' => '窗玻璃',
@@ -1244,8 +1244,8 @@ return [
         'example_translation' => '船長在寧靜的小島附近下了錨。',
     ],
     5311 => [
-        'definition' => '蠶',
-        'example_translation' => '農夫養蠶以生產精美的絲綢。',
+        'definition' => '範本',
+        'example_translation' => '設計師使用可重複利用的範本來快速製作簡報。',
     ],
     5312 => [
         'definition' => '酒館',
@@ -1280,8 +1280,8 @@ return [
         'example_translation' => '這位歌手的第一張專輯在年輕聽眾之間引起轟動。',
     ],
     5320 => [
-        'definition' => '火雞咯咯叫',
-        'example_translation' => '火雞看到農夫走近時，開始大聲咯咯叫。',
+        'definition' => '蓄意破壞',
+        'example_translation' => '警方懷疑有人企圖蓄意破壞鐵路號誌。',
     ],
     5321 => [
         'definition' => '外向的',
@@ -1652,8 +1652,8 @@ return [
         'example_translation' => '微弱的光線從小窗戶透進來。',
     ],
     5413 => [
-        'definition' => '腸',
-        'example_translation' => '醫生說明感染已影響到他部分的腸子。',
+        'definition' => '耐力',
+        'example_translation' => '每天早上跑步能幫助運動員培養馬拉松所需的耐力。',
     ],
     5414 => [
         'definition' => '玉',
@@ -2036,16 +2036,16 @@ return [
         'example_translation' => '比賽因大雨造成的干擾而延遲。',
     ],
     5509 => [
-        'definition' => '鰥夫',
-        'example_translation' => '這個互助團體為鰥夫提供陪伴與諮商。',
+        'definition' => '彈性',
+        'example_translation' => '遠距工作讓員工在平衡工作與個人生活方面享有更大的彈性。',
     ],
     5510 => [
         'definition' => '對手',
         'example_translation' => '這名年輕拳擊手在比賽後向他的對手表示尊敬。',
     ],
     5511 => [
-        'definition' => '朝聖者',
-        'example_translation' => '每位朝聖者在漫長的旅程中都帶著一小瓶水。',
+        'definition' => '裁員',
+        'example_translation' => '公司在失去主要客戶後，宣布了一項影響五十名員工的突發裁員。',
     ],
     5512 => [
         'definition' => '一窩',
@@ -2068,8 +2068,8 @@ return [
         'example_translation' => '作者描述性的語言讓讀者能清楚想像那座村莊。',
     ],
     5517 => [
-        'definition' => '小便',
-        'example_translation' => '那隻狗在繼續散步前停在一棵樹旁小便。',
+        'definition' => '首次亮相',
+        'example_translation' => '這位年輕歌手在全國音樂節上帶來了令人難忘的首次亮相。',
     ],
     5518 => [
         'definition' => '鎳',
@@ -2280,8 +2280,8 @@ return [
         'example_translation' => '那家公司把新的標誌印在每一項產品上。',
     ],
     5570 => [
-        'definition' => '驢子',
-        'example_translation' => '農夫讓那頭驢子背上兩個沉重的籃子。',
+        'definition' => '強烈反彈',
+        'example_translation' => '這次漲價引發了忠實顧客的強烈反彈。',
     ],
     5571 => [
         'definition' => '史前的',
@@ -2776,8 +2776,8 @@ return [
         'example_translation' => '我們的學校在春假期間舉辦了一場籃球錦標賽。',
     ],
     5694 => [
-        'definition' => '蝗蟲',
-        'example_translation' => '一大群蝗蟲摧毀了農民大部分的小麥。',
+        'definition' => '便利設施',
+        'example_translation' => '這家飯店提供健身房和頂樓泳池等現代化便利設施。',
     ],
     5695 => [
         'definition' => '理解',
@@ -2820,8 +2820,8 @@ return [
         'example_translation' => '我祖母每天早上吃一顆西梅以維持健康。',
     ],
     5705 => [
-        'definition' => '野蠻的',
-        'example_translation' => '古人形容入侵的軍隊野蠻而殘酷。',
+        'definition' => '主動積極的',
+        'example_translation' => '主動積極的主管會在小問題演變成危機前就先解決。',
     ],
     5706 => [
         'definition' => '攝氏',
@@ -2924,8 +2924,8 @@ return [
         'example_translation' => '那名官員拒絕了賄賂，並舉報了這起犯罪。',
     ],
     5731 => [
-        'definition' => '鐵匠',
-        'example_translation' => '鐵匠仔細地把燒熱的金屬打造成馬蹄鐵。',
+        'definition' => '活動場地',
+        'example_translation' => '主辦單位選擇了一座寬敞的海濱禮堂作為年度會議的場地。',
     ],
     5732 => [
         'definition' => '打呼',
@@ -3020,8 +3020,8 @@ return [
         'example_translation' => '這場比賽很有可能會因暴風雨而取消。',
     ],
     5755 => [
-        'definition' => '詩節',
-        'example_translation' => '這首詩的最後一節表達了對未來的希望。',
+        'definition' => '內容概要',
+        'example_translation' => '買這本小說之前，她先看了印在封底的簡短內容概要。',
     ],
     5756 => [
         'definition' => '反駁',
@@ -3096,8 +3096,8 @@ return [
         'example_translation' => '掉落的樹枝把窗戶打碎了。',
     ],
     5774 => [
-        'definition' => '夜鶯',
-        'example_translation' => '我們晚上可以聽見夜鶯在花園裡歌唱。',
+        'definition' => '生態系統',
+        'example_translation' => '工廠排放的污染威脅著當地河川的生態系統。',
     ],
     5775 => [
         'definition' => '答辯',
@@ -3108,8 +3108,8 @@ return [
         'example_translation' => '修理需要一個小時；在此同時，你可以在休息室等候。',
     ],
     5777 => [
-        'definition' => '啄木鳥',
-        'example_translation' => '一隻啄木鳥不斷地啄著那棵老樹。',
+        'definition' => '裁決',
+        'example_translation' => '法庭裡的每個人都安靜地等待陪審團宣布裁決。',
     ],
     5778 => [
         'definition' => '倫理',
@@ -3224,8 +3224,8 @@ return [
         'example_translation' => '健行者沿著一條狹窄的小徑穿越高低不平的山區。',
     ],
     5806 => [
-        'definition' => '瘟疫',
-        'example_translation' => '團隊試圖完成專案時，不斷的干擾使他們備受困擾。',
+        'definition' => '隔離',
+        'example_translation' => '衛生官員將曾接觸病毒的乘客進行隔離。',
     ],
     5807 => [
         'definition' => '貨物',
@@ -3820,8 +3820,8 @@ return [
         'example_translation' => '小心不要踩到未乾的油漆。',
     ],
     5955 => [
-        'definition' => '結核病',
-        'example_translation' => '這間診所為高風險患者提供免費的結核病檢測。',
+        'definition' => '免疫力',
+        'example_translation' => '充足的睡眠和均衡的飲食有助於增強你的自然免疫力。',
     ],
     5956 => [
         'definition' => '棚',
