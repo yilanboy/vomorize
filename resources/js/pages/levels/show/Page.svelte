@@ -13,14 +13,13 @@
         type TactileTileVariant,
     } from '@/components/TactileTile.svelte';
     import { t } from '@/lib/i18n';
-    import {
-        computeLevelProgressData,
-        learningProgressDb,
-        type GroupProgressSummary,
-        type LevelGroupsProgressData,
-    } from '@/lib/learningProgressDb';
+    import { learningProgressDb } from '@/lib/learningProgressDb';
     import { index as levelsIndex, show as showLevel } from '@/routes/levels';
-    import type { BreadcrumbItem } from '@/types';
+    import type {
+        BreadcrumbItem,
+        GroupProgressSummary,
+        LevelGroupsProgressData,
+    } from '@/types';
 
     interface LevelData {
         id: number;
@@ -124,10 +123,10 @@
             return;
         }
 
-        const records = await learningProgressDb.getLevelProgressList(level.id);
-        if (records.length > 0) {
-            localProgress = computeLevelProgressData(records, groups.length);
-        }
+        localProgress = await learningProgressDb.getLevelSummary(
+            level.id,
+            groups.length,
+        );
     });
 </script>
 

@@ -4,12 +4,9 @@
     import AppHead from '@/components/AppHead.svelte';
     import TactileTile from '@/components/TactileTile.svelte';
     import { t } from '@/lib/i18n';
-    import {
-        computeLevelsProgressMap,
-        learningProgressDb,
-        type LevelProgressSummaryItem,
-    } from '@/lib/learningProgressDb';
+    import { learningProgressDb } from '@/lib/learningProgressDb';
     import { show as showLevel } from '@/routes/levels';
+    import type { LevelProgressSummaryItem } from '@/types';
 
     interface LevelItem {
         id: number;
@@ -62,10 +59,7 @@
             return;
         }
 
-        const records = await learningProgressDb.getAllProgress();
-        if (records.length > 0) {
-            localProgress = computeLevelsProgressMap(records, levels);
-        }
+        localProgress = await learningProgressDb.getLevelsSummary(levels);
     });
 </script>
 

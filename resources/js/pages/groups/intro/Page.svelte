@@ -7,14 +7,12 @@
     import QuizStepRunner from '@/components/quiz/QuizStepRunner.svelte';
     import { audioPlayer } from '@/lib/audioPlayer.svelte';
     import { t } from '@/lib/i18n';
-    import {
-        learningProgressDb,
-        type GroupProgressSummary,
-    } from '@/lib/learningProgressDb';
+    import { learningProgressDb } from '@/lib/learningProgressDb';
     import {
         createQuizSession,
         type QuizSessionResult,
     } from '@/lib/quizSession.svelte';
+    import type { GroupProgressSummary } from '@/types';
     import type { Stage1SessionData } from '@/types/quiz';
 
     interface GroupData {
@@ -69,11 +67,11 @@
         }
 
         try {
-            await learningProgressDb.recordQuizResult(
-                group.id,
-                group.level_id,
-                result.score,
-            );
+            await learningProgressDb.recordQuizResult({
+                groupId: group.id,
+                levelId: group.level_id,
+                score: result.score,
+            });
         } finally {
             isSavingProgress = false;
         }
@@ -106,8 +104,8 @@
     onMount(() => {
         // Guest check: if stage >= 1 in local IndexedDB, redirect to groups.show
         if (!progress) {
-            void learningProgressDb.getGroupProgress(group.id).then((local) => {
-                if (local && local.stage >= 1) {
+            void learningProgressDb.getGroupSummary(group.id).then((local) => {
+                if (local.stage >= 1) {
                     runner?.navigateWithoutGuard(`/groups/${group.id}`, {
                         replace: true,
                     });

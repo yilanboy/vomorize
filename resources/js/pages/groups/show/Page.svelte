@@ -12,13 +12,9 @@
     import VocabularyCard from '@/components/VocabularyCard.svelte';
     import { audioPlayer } from '@/lib/audioPlayer.svelte';
     import { t } from '@/lib/i18n';
-    import {
-        determineLocalGroupStatus,
-        learningProgressDb,
-        type GroupProgressSummary,
-    } from '@/lib/learningProgressDb';
+    import { learningProgressDb } from '@/lib/learningProgressDb';
     import { index as levelsIndex, show as showLevel } from '@/routes/levels';
-    import type { BreadcrumbItem } from '@/types';
+    import type { BreadcrumbItem, GroupProgressSummary } from '@/types';
 
     interface GroupData {
         id: number;
@@ -165,20 +161,19 @@
             cleanupCooldown = startCooldownCountdown(progress);
         } else {
             void learningProgressDb
-                .getGroupProgress(group.id)
-                .then((record) => {
+                .getGroupSummary(group.id)
+                .then((resolved) => {
                     if (!isMounted) {
                         return;
                     }
 
-                    if (!record || record.stage < 1) {
+                    if (resolved.stage < 1) {
                         router.visit(introGroup.url(group.id), {
                             replace: true,
                         });
                         return;
                     }
 
-                    const resolved = determineLocalGroupStatus(record);
                     localProgress = resolved;
                     cleanupCooldown = startCooldownCountdown(resolved);
                 });

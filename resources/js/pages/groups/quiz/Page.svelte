@@ -9,15 +9,13 @@
     import QuizStepRunner from '@/components/quiz/QuizStepRunner.svelte';
     import { audioPlayer } from '@/lib/audioPlayer.svelte';
     import { t } from '@/lib/i18n';
-    import {
-        determineLocalGroupStatus,
-        learningProgressDb,
-        type GroupProgressSummary,
-    } from '@/lib/learningProgressDb';
+    import { learningProgressDb } from '@/lib/learningProgressDb';
     import {
         createQuizSession,
         type QuizSessionResult,
     } from '@/lib/quizSession.svelte';
+    import { getPassThreshold } from '@/lib/srsProgress';
+    import type { GroupProgressSummary } from '@/types';
     import type { Stage1SessionData } from '@/types/quiz';
 
     interface GroupData {
@@ -54,7 +52,7 @@
     const activeStage = $derived((progress ?? localProgress)?.stage ?? 1);
     const activeIsMasteredRetake = $derived(activeStage >= 6);
     const activeTargetStage = $derived(Math.min(6, activeStage + 1));
-    const passThreshold = $derived(completedTargetStage >= 6 ? 90 : 80);
+    const passThreshold = $derived(getPassThreshold(completedTargetStage));
     const isPassed = $derived(
         completedIsMasteredRetake || quizSession.finalScore >= passThreshold,
     );
@@ -83,12 +81,11 @@
         }
 
         try {
-            const updated = await learningProgressDb.recordQuizResult(
-                group.id,
-                group.level_id,
-                result.score,
-            );
-            localProgress = determineLocalGroupStatus(updated);
+            localProgress = await learningProgressDb.recordQuizResult({
+                groupId: group.id,
+                levelId: group.level_id,
+                score: result.score,
+            });
         } finally {
             isSavingProgress = false;
         }
@@ -120,24 +117,25 @@
 
     onMount(() => {
         if (!progress) {
-            void learningProgressDb.getGroupProgress(group.id).then((local) => {
-                if (!local || local.stage < 1) {
-                    runner?.navigateWithoutGuard(introGroup.url(group.id), {
-                        replace: true,
-                    });
-                    return;
-                }
+            void learningProgressDb
+                .getGroupSummary(group.id)
+                .then((resolved) => {
+                    if (resolved.stage < 1) {
+                        runner?.navigateWithoutGuard(introGroup.url(group.id), {
+                            replace: true,
+                        });
+                        return;
+                    }
 
-                const resolved = determineLocalGroupStatus(local);
-                if (resolved.status === 'cooldown') {
-                    runner?.navigateWithoutGuard(showGroup.url(group.id), {
-                        replace: true,
-                    });
-                    return;
-                }
+                    if (resolved.status === 'cooldown') {
+                        runner?.navigateWithoutGuard(showGroup.url(group.id), {
+                            replace: true,
+                        });
+                        return;
+                    }
 
-                localProgress = resolved;
-            });
+                    localProgress = resolved;
+                });
         }
     });
 </script>

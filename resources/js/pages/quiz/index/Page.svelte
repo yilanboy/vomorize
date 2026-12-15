@@ -85,11 +85,10 @@
 
     onMount(async () => {
         if (unlockedWordCount === null) {
-            const records = await learningProgressDb.getAllProgress();
-            const passed = records.filter((r) => r.stage >= 1);
-            form.passed_group_ids = passed.map((r) => r.group_id);
-            localPassedGroupCount = passed.length;
-            localUnlockedWordCount = passed.length * vocabularyPerGroup;
+            const passedGroupIds = await learningProgressDb.getPassedGroupIds();
+            form.passed_group_ids = passedGroupIds;
+            localPassedGroupCount = passedGroupIds.length;
+            localUnlockedWordCount = passedGroupIds.length * vocabularyPerGroup;
         }
 
         const availableWordCount =

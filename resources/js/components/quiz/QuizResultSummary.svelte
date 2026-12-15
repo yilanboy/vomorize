@@ -9,9 +9,10 @@
     import VocabularyCard from '@/components/VocabularyCard.svelte';
     import { t } from '@/lib/i18n';
     import {
+        getPassThreshold,
         STAGE_COOLDOWN_HOURS,
         STAGE_FAILURE_COOLDOWN_HOURS,
-    } from '@/lib/learningProgressDb';
+    } from '@/lib/srsProgress';
     import type { MistakeReviewItem } from '@/types/quiz';
 
     let {
@@ -49,7 +50,7 @@
     } = $props();
 
     const isAuthenticated = $derived(Boolean(page.props.auth?.user));
-    const passThresholdScore = $derived(stage >= 6 ? 90 : 80);
+    const passThresholdScore = $derived(getPassThreshold(stage));
     const failureCooldownHours = $derived(
         STAGE_FAILURE_COOLDOWN_HOURS[stage] ?? null,
     );
