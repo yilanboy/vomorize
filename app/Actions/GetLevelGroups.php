@@ -6,25 +6,17 @@ namespace App\Actions;
 
 use App\Models\Group;
 use App\Models\Level;
-use Illuminate\Support\Collection;
+use Illuminate\Database\Eloquent\Collection;
 
 readonly class GetLevelGroups
 {
     /**
-     * @return Collection<int, array{
-     *     id: int,
-     *     sequence: int,
-     *     vocabularies_count: int,
-     * }>
+     * @return Collection<int, Group>
      */
     public function handle(Level $level): Collection
     {
-        $groups = $level->groups()->orderBy('sequence', 'asc')->get(['id', 'sequence']);
-
-        return $groups->map(fn (Group $group): array => [
-            'id' => $group->id,
-            'sequence' => $group->sequence,
-            'vocabularies_count' => Group::VOCABULARY_PER_GROUP,
-        ]);
+        return $level->groups()
+            ->orderBy('sequence', 'asc')
+            ->get(['id', 'sequence']);
     }
 }

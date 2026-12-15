@@ -9,41 +9,40 @@ use App\Models\Group;
 readonly class GetGroupDetail
 {
     /**
-     * Retrieve the objective group details.
+     * Load the group's level relation, vocabulary count, and optional adjacent group IDs.
      *
      * @return array{
-     *     id: int,
-     *     sequence: int,
-     *     level_id: int,
-     *     level_name: string,
-     *     vocabularies_count: int,
+     *     group: Group,
      *     prev_group_id: int|null,
      *     next_group_id: int|null,
      * }
      */
-    public function handle(Group $group): array
+    public function handle(Group $group, bool $includeAdjacent = false): array
     {
         $group->loadMissing('level.translation');
         $group->loadCount('vocabularies');
 
-        $prevGroupId = Group::query()
-            ->where('level_id', $group->level_id)
-            ->where('sequence', '<', $group->sequence)
-            ->orderByDesc('sequence')
-            ->value('id');
+        $prevGroupId = null;
+        $nextGroupId = null;
 
-        $nextGroupId = Group::query()
-            ->where('level_id', $group->level_id)
-            ->where('sequence', '>', $group->sequence)
-            ->orderBy('sequence')
-            ->value('id');
+        if ($includeAdjacent) {
+            /** @var int|null $prevGroupId */
+            $prevGroupId = Group::query()
+                ->where('level_id', $group->level_id)
+                ->where('sequence', '<', $group->sequence)
+                ->orderByDesc('sequence')
+                ->value('id');
+
+            /** @var int|null $nextGroupId */
+            $nextGroupId = Group::query()
+                ->where('level_id', $group->level_id)
+                ->where('sequence', '>', $group->sequence)
+                ->orderBy('sequence')
+                ->value('id');
+        }
 
         return [
-            'id' => $group->id,
-            'sequence' => $group->sequence,
-            'level_id' => $group->level_id,
-            'level_name' => $group->level->name,
-            'vocabularies_count' => (int) ($group->vocabularies_count ?? Group::VOCABULARY_PER_GROUP),
+            'group' => $group,
             'prev_group_id' => $prevGroupId,
             'next_group_id' => $nextGroupId,
         ];

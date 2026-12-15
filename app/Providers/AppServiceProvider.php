@@ -28,7 +28,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        JsonResource::withoutWrapping();
         $this->configureDefaults();
     }
 
@@ -37,6 +36,8 @@ class AppServiceProvider extends ServiceProvider
      */
     protected function configureDefaults(): void
     {
+        JsonResource::withoutWrapping();
+
         Model::shouldBeStrict();
 
         Date::use(CarbonImmutable::class);
