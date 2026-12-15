@@ -22,7 +22,7 @@
 <div
     class="bg-background text-foreground flex min-h-screen flex-col transition-colors duration-300"
 >
-    <AppHeader />
+    <AppHeader overlay={headerOverlay} />
 
     {#if breadcrumbs.length > 0}
         <div class="mx-auto w-full max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">

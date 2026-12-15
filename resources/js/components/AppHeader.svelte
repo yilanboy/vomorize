@@ -1,8 +1,6 @@
 <script lang="ts">
     import { Link, page } from '@inertiajs/svelte';
     import Menu from '@lucide/svelte/icons/menu';
-    import { onMount } from 'svelte';
-    import { on } from 'svelte/events';
     import MobileNavSheet from '@/components/MobileNavSheet.svelte';
     import SiteLanguageSwitcher from '@/components/SiteLanguageSwitcher.svelte';
     import ThemeToggle from '@/components/ThemeToggle.svelte';
@@ -27,8 +25,10 @@
 
     let {
         class: className = '',
+        overlay = false,
     }: {
         class?: string;
+        overlay?: boolean;
     } = $props();
 
     const auth = $derived(page.props.auth);
@@ -36,7 +36,8 @@
     const brandHref = $derived(auth.user ? toUrl(dashboard()) : toUrl(home()));
 
     let mobileNavOpen = $state(false);
-    let scrolled = $state(false);
+    let scrollY = $state(0);
+    const isTransparent = $derived(overlay && scrollY <= 12);
 
     const navItems = $derived.by(() => {
         const items = auth.user
@@ -70,24 +71,16 @@
 
         return items;
     });
-
-    onMount(() => {
-        const updateScrolled = () => {
-            scrolled = window.scrollY > 12;
-        };
-
-        updateScrolled();
-
-        return on(window, 'scroll', updateScrolled, { passive: true });
-    });
 </script>
+
+<svelte:window bind:scrollY />
 
 <header
     data-test="app-header"
     class={{
         'sticky top-0 z-40 h-16 w-full border-b transition-[background-color,border-color,backdrop-filter] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none': true,
-        'border-transparent bg-transparent': !scrolled,
-        'border-border/80 bg-background/88 backdrop-blur-md': scrolled,
+        'border-transparent bg-transparent': isTransparent,
+        'border-border/80 bg-background/88 backdrop-blur-md': !isTransparent,
         [className]: Boolean(className),
     }}
 >
