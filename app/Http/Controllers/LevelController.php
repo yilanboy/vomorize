@@ -9,6 +9,8 @@ use App\Actions\GetLevelGroups;
 use App\Actions\GetLevelProgress;
 use App\Actions\GetLevels;
 use App\Actions\GetLevelsProgress;
+use App\Http\Resources\GroupResource;
+use App\Http\Resources\LevelResource;
 use App\Models\Level;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -29,7 +31,7 @@ class LevelController extends Controller
         $user = $request->user();
 
         return Inertia::render('levels/index/Page', [
-            'levels' => $getLevels->handle(),
+            'levels' => LevelResource::collection($getLevels->handle()),
             'progress' => $user instanceof User ? $getLevelsProgress->handle($user) : null,
         ]);
     }
@@ -48,8 +50,8 @@ class LevelController extends Controller
         $user = $request->user();
 
         return Inertia::render('levels/show/Page', [
-            'level' => $getLevelDetail->handle($level),
-            'groups' => $getLevelGroups->handle($level),
+            'level' => LevelResource::make($getLevelDetail->handle($level)),
+            'groups' => GroupResource::collection($getLevelGroups->handle($level)),
             'progress' => $user instanceof User ? $getLevelProgress->handle($level, $user) : null,
         ]);
     }

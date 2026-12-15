@@ -22,8 +22,8 @@ class LevelResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'name' => $this->translation->name,
-            'description' => $this->translation->description,
+            'name' => $this->name,
+            'description' => $this->description,
             'vocabularies_count' => $this->whenCounted('vocabularies'),
             'groups_count' => $this->whenCounted('groups'),
         ];

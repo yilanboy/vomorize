@@ -7,6 +7,7 @@ namespace App\Http\Controllers;
 use App\Actions\EnsureSufficientQuizVocabulary;
 use App\Actions\GenerateCustomQuizSession;
 use App\Enums\QuizMode;
+use App\Http\Resources\VocabularyResource;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -45,6 +46,7 @@ class QuizPlayController extends Controller
         );
 
         $session = $generateCustomQuizSession->handle($availableGroupIds, $questionCount, $quizMode);
+        $session['steps'] = VocabularyResource::mapSessionSteps($session['steps']);
 
         return Inertia::render('quiz/play/Page', [
             'session' => $session,

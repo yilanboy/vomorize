@@ -22,6 +22,7 @@ class VocabularyResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'group_id' => $this->whenHas('group_id'),
             'word' => $this->word,
             'part_of_speech' => $this->part_of_speech,
             'pronunciation' => $this->pronunciation,
@@ -31,5 +32,22 @@ class VocabularyResource extends JsonResource
             'word_audio_url' => $this->word_audio_url,
             'sentence_audio_url' => $this->sentence_audio_url,
         ];
+    }
+
+    /**
+     * Wrap each session step's vocabulary model with VocabularyResource.
+     *
+     * @param  array<int, array<string, mixed>>  $steps
+     * @return array<int, array<string, mixed>>
+     */
+    public static function mapSessionSteps(array $steps): array
+    {
+        return array_map(
+            static fn (array $step): array => [
+                ...$step,
+                'vocabulary' => self::make($step['vocabulary']),
+            ],
+            $steps,
+        );
     }
 }

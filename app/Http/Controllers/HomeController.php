@@ -37,7 +37,7 @@ final class HomeController extends Controller
 
         return Inertia::render('Page', [
             'levels' => LevelResource::collection($levels),
-            'vocabulary' => new VocabularyResource($vocabulary),
+            'vocabulary' => VocabularyResource::make($vocabulary),
             'cloze_question' => $buildSentenceClozeQuestion->handle($vocabulary),
             'spelling_question' => $buildSpellingQuestion->handle($vocabulary),
         ]);

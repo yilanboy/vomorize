@@ -12,18 +12,6 @@ use Illuminate\Support\Collection;
 use LogicException;
 
 /**
- * @phpstan-type VocabularyPayload array{
- *     id: int,
- *     group_id: int,
- *     word: string,
- *     part_of_speech: string,
- *     pronunciation: string,
- *     definition: string,
- *     example_sentence: string,
- *     example_translation: string,
- *     word_audio_url: string,
- *     sentence_audio_url: string,
- * }
  * @phpstan-type SentenceSegmentPayload array{
  *     type: 'text'|'blank',
  *     text: string,
@@ -63,7 +51,7 @@ use LogicException;
  *     id: string,
  *     step_index: int,
  *     kind: 'quiz',
- *     vocabulary: VocabularyPayload,
+ *     vocabulary: Vocabulary,
  *     quiz: QuizQuestionPayload|SpellingQuestionPayload,
  *     fallback_quiz: QuizQuestionPayload|null,
  * }
@@ -138,25 +126,6 @@ readonly class GenerateCustomQuizSession
     }
 
     /**
-     * @return VocabularyPayload
-     */
-    private function formatVocabularyPayload(Vocabulary $vocabulary): array
-    {
-        return [
-            'id' => $vocabulary->id,
-            'group_id' => $vocabulary->group_id,
-            'word' => $vocabulary->word,
-            'part_of_speech' => $vocabulary->part_of_speech,
-            'pronunciation' => $vocabulary->pronunciation,
-            'definition' => $vocabulary->definition,
-            'example_sentence' => $vocabulary->example_sentence,
-            'example_translation' => $vocabulary->example_translation,
-            'word_audio_url' => $vocabulary->word_audio_url,
-            'sentence_audio_url' => $vocabulary->sentence_audio_url,
-        ];
-    }
-
-    /**
      * Filter eligible vocabularies for the mode and randomly sample the requested count.
      *
      * @param  Collection<int, Vocabulary>  $allVocabularies
@@ -213,7 +182,7 @@ readonly class GenerateCustomQuizSession
             'id' => "step-{$stepIndex}-custom-quiz-{$target->id}",
             'step_index' => $stepIndex,
             'kind' => 'quiz',
-            'vocabulary' => $this->formatVocabularyPayload($target),
+            'vocabulary' => $target,
             'quiz' => $quiz,
             'fallback_quiz' => $fallbackQuiz,
         ];

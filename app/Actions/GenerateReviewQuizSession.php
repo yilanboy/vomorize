@@ -6,19 +6,10 @@ namespace App\Actions;
 
 use App\Enums\QuizType;
 use App\Models\Group;
+use App\Models\Vocabulary;
+use Illuminate\Support\Collection;
 
 /**
- * @phpstan-type VocabularyPayload array{
- *     id: int,
- *     word: string,
- *     part_of_speech: string,
- *     pronunciation: string,
- *     definition: string,
- *     example_sentence: string,
- *     example_translation: string,
- *     word_audio_url: string,
- *     sentence_audio_url: string,
- * }
  * @phpstan-type QuizOptionPayload array{
  *     id: int,
  *     text: string,
@@ -35,7 +26,7 @@ use App\Models\Group;
  * }
  * @phpstan-type RawQuizStep array{
  *     kind: 'quiz',
- *     vocabulary: VocabularyPayload,
+ *     vocabulary: Vocabulary,
  *     quiz: QuizQuestionPayload,
  *     fallback_quiz: QuizQuestionPayload|null,
  * }
@@ -43,7 +34,7 @@ use App\Models\Group;
  *     id: string,
  *     step_index: int,
  *     kind: 'quiz',
- *     vocabulary: VocabularyPayload,
+ *     vocabulary: Vocabulary,
  *     quiz: QuizQuestionPayload,
  *     fallback_quiz: QuizQuestionPayload|null,
  * }
@@ -70,7 +61,7 @@ readonly class GenerateReviewQuizSession
         $vocabularies = $this->getGroupVocabularies->handle($group);
         $cdnUrl = rtrim((string) (config('filesystems.disks.r2.url') ?: 'https://assets.vomorize.com'), '/');
 
-        if (count($vocabularies) < Group::VOCABULARY_PER_GROUP) {
+        if ($vocabularies->count() < Group::VOCABULARY_PER_GROUP) {
             return [
                 'steps' => [],
                 'correct_audio_url' => "{$cdnUrl}/quiz/correct.mp3",
@@ -121,18 +112,18 @@ readonly class GenerateReviewQuizSession
         $firstHalf = collect($round1Raw)->shuffle()->values()->all();
 
         $tailVocabIds = [
-            $firstHalf[7]['vocabulary']['id'],
-            $firstHalf[8]['vocabulary']['id'],
-            $firstHalf[9]['vocabulary']['id'],
+            $firstHalf[7]['vocabulary']->id,
+            $firstHalf[8]['vocabulary']->id,
+            $firstHalf[9]['vocabulary']->id,
         ];
 
         $safeForPrefix = collect($round2Raw)
-            ->filter(fn (array $step): bool => ! in_array($step['vocabulary']['id'], $tailVocabIds, true))
+            ->filter(fn (array $step): bool => ! in_array($step['vocabulary']->id, $tailVocabIds, true))
             ->shuffle()
             ->values();
 
         $delayedForSuffix = collect($round2Raw)
-            ->filter(fn (array $step): bool => in_array($step['vocabulary']['id'], $tailVocabIds, true))
+            ->filter(fn (array $step): bool => in_array($step['vocabulary']->id, $tailVocabIds, true))
             ->values();
 
         /** @var array<int, RawQuizStep> $secondHalfPrefix */
@@ -152,8 +143,9 @@ readonly class GenerateReviewQuizSession
         $steps = [];
         foreach ($rawSteps as $index => $step) {
             $stepIndex = $index + 1;
+            $vocabId = $step['vocabulary']->id;
             $steps[] = [
-                'id' => "step-{$stepIndex}-quiz-{$step['vocabulary']['id']}",
+                'id' => "step-{$stepIndex}-quiz-{$vocabId}",
                 'step_index' => $stepIndex,
                 'kind' => 'quiz',
                 'vocabulary' => $step['vocabulary'],
@@ -170,45 +162,42 @@ readonly class GenerateReviewQuizSession
     }
 
     /**
-     * @param  VocabularyPayload  $target
-     * @param  array<int, VocabularyPayload>  $allVocabularies
+     * @param  Collection<int, Vocabulary>  $allVocabularies
      * @return QuizQuestionPayload
      */
-    private function buildQuizQuestion(array $target, array $allVocabularies, QuizType $type): array
+    private function buildQuizQuestion(Vocabulary $target, Collection $allVocabularies, QuizType $type): array
     {
-        $distractors = collect($allVocabularies)
-            ->filter(fn (array $v): bool => $v['id'] !== $target['id'])
+        $distractors = $allVocabularies
+            ->filter(fn (Vocabulary $v): bool => $v->id !== $target->id)
             ->shuffle()
             ->take(3)
-            ->values()
-            ->all();
+            ->values();
 
-        $allOptionsRaw = array_merge([$target], $distractors);
-
-        $options = collect($allOptionsRaw)
+        $options = $distractors
+            ->prepend($target)
             ->shuffle()
             ->values()
-            ->map(fn (array $v): array => [
-                'id' => $v['id'],
-                'text' => $type === QuizType::DefinitionToWord ? $v['word'] : $v['definition'],
-                'part_of_speech' => $v['part_of_speech'],
-                'word' => $v['word'],
-                'definition' => $v['definition'],
+            ->map(fn (Vocabulary $v): array => [
+                'id' => $v->id,
+                'text' => $type === QuizType::DefinitionToWord ? $v->word : $v->definition,
+                'part_of_speech' => $v->part_of_speech,
+                'word' => $v->word,
+                'definition' => $v->definition,
             ])
             ->all();
 
         $stem = match ($type) {
-            QuizType::WordToDefinition => $target['word'],
-            QuizType::DefinitionToWord, QuizType::Spelling => $target['definition'],
+            QuizType::WordToDefinition => $target->word,
+            QuizType::DefinitionToWord, QuizType::Spelling => $target->definition,
             QuizType::AudioToDefinition, QuizType::SentenceCloze => '',
         };
 
         return [
             'quiz_type' => $type->value,
             'stem' => $stem,
-            'audio_url' => $target['word_audio_url'],
+            'audio_url' => $target->word_audio_url,
             'options' => $options,
-            'correct_option_id' => $target['id'],
+            'correct_option_id' => $target->id,
         ];
     }
 }

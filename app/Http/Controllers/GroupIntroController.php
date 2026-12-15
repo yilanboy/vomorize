@@ -7,6 +7,8 @@ namespace App\Http\Controllers;
 use App\Actions\GenerateStage1Session;
 use App\Actions\GetGroupDetail;
 use App\Actions\GetGroupProgress;
+use App\Http\Resources\GroupResource;
+use App\Http\Resources\VocabularyResource;
 use App\Models\Group;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
@@ -36,9 +38,16 @@ class GroupIntroController extends Controller
             }
         }
 
+        $detail = $getGroupDetail->handle($group);
+
         return Inertia::render('groups/intro/Page', [
-            'group' => $getGroupDetail->handle($group),
-            'session' => fn () => $generateStage1Session->handle($group),
+            'group' => GroupResource::make($detail['group']),
+            'session' => function () use ($generateStage1Session, $group): array {
+                $session = $generateStage1Session->handle($group);
+                $session['steps'] = VocabularyResource::mapSessionSteps($session['steps']);
+
+                return $session;
+            },
             'progress' => $user instanceof User ? $getGroupProgress->handle($group, $user) : null,
         ]);
     }
