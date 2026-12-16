@@ -220,8 +220,8 @@ return [
         'example_translation' => '那位魔術師從帽子裡變出一隻兔子。',
     ],
     2055 => [
-        'definition' => '結婚',
-        'example_translation' => '這對夫妻計畫在春天結婚。',
+        'definition' => '充電',
+        'example_translation' => '這顆電池要花兩個小時充電。',
     ],
     2056 => [
         'definition' => '窗簾',
@@ -628,8 +628,8 @@ return [
         'example_translation' => '老師要求我們把否定句改成問句。',
     ],
     2157 => [
-        'definition' => '黑板',
-        'example_translation' => '老師在黑板上寫了三個新單字。',
+        'definition' => '白板',
+        'example_translation' => '老師把答案寫在白板上。',
     ],
     2158 => [
         'definition' => '負責任的',
@@ -832,8 +832,8 @@ return [
         'example_translation' => '那位科學家從實驗中收集了資料。',
     ],
     2208 => [
-        'definition' => '外帶',
-        'example_translation' => '我們晚餐點了一份外帶咖哩。',
+        'definition' => '美食街',
+        'example_translation' => '購物中心頂樓的美食街有很多餐廳。',
     ],
     2209 => [
         'definition' => '簡單地',
@@ -912,8 +912,8 @@ return [
         'example_translation' => '他只吃了一小部分蛋糕。',
     ],
     2228 => [
-        'definition' => '擴聲器',
-        'example_translation' => '老師使用擴聲器，讓每個人都能聽見她的聲音。',
+        'definition' => '行動電源',
+        'example_translation' => '我的手機快沒電了，所以我用了行動電源。',
     ],
     2229 => [
         'definition' => '進口',
@@ -1092,8 +1092,8 @@ return [
         'example_translation' => '湯變熱時開始沸騰起泡。',
     ],
     2273 => [
-        'definition' => '奇怪的',
-        'example_translation' => '我們聽到空房間裡傳來一陣奇怪的聲音。',
+        'definition' => '不尋常的',
+        'example_translation' => '湯姆通常很早到，所以他遲到很不尋常。',
     ],
     2274 => [
         'definition' => '行李',
@@ -1120,8 +1120,8 @@ return [
         'example_translation' => '我在網路上看到一則新款智慧型手機的廣告。',
     ],
     2280 => [
-        'definition' => '驚奇',
-        'example_translation' => '令我們驚訝的是，那隻走失的狗找到了回家的路。',
+        'definition' => '興奮',
+        'example_translation' => '孩子們看到雪時興奮地大叫。',
     ],
     2281 => [
         'definition' => '犯罪',
@@ -1180,8 +1180,8 @@ return [
         'example_translation' => '那座島嶼曾經是另一個國家的殖民地。',
     ],
     2295 => [
-        'definition' => '行為',
-        'example_translation' => '那名士兵因英勇的行為而獲得一枚獎章。',
+        'definition' => '善意',
+        'example_translation' => '我們應該以善意對待動物。',
     ],
     2296 => [
         'definition' => '值得嚮往的',
@@ -1240,8 +1240,8 @@ return [
         'example_translation' => '那名乞丐在車站外向人們乞討食物。',
     ],
     2310 => [
-        'definition' => '女僕',
-        'example_translation' => '女僕仔細地打掃寬敞的飯店房間。',
+        'definition' => '洗碗機',
+        'example_translation' => '我們把髒盤子放進洗碗機。',
     ],
     2311 => [
         'definition' => '引文',
@@ -1384,8 +1384,8 @@ return [
         'example_translation' => '這款電玩含有太多暴力內容，不適合年幼的孩子。',
     ],
     2346 => [
-        'definition' => '領帶',
-        'example_translation' => '我爸爸戴著一條藍色領帶去參加工作面試。',
+        'definition' => '打嗝',
+        'example_translation' => '我汽水喝太快，結果打嗝了。',
     ],
     2347 => [
         'definition' => '首飾',
@@ -1892,8 +1892,8 @@ return [
         'example_translation' => '她用濕紙巾擦乾淨嬰兒的手。',
     ],
     2473 => [
-        'definition' => '額頭',
-        'example_translation' => '長跑後，他擦去額頭上的汗水。',
+        'definition' => '指甲',
+        'example_translation' => '我緊張的時候會咬指甲。',
     ],
     2474 => [
         'definition' => '公斤',
@@ -2292,8 +2292,8 @@ return [
         'example_translation' => '她友善的個性讓她很容易交到新朋友。',
     ],
     2573 => [
-        'definition' => '圖釘',
-        'example_translation' => '我用一根圖釘把照片釘在牆上。',
+        'definition' => '迴紋針',
+        'example_translation' => '用迴紋針把這些紙夾在一起。',
     ],
     2574 => [
         'definition' => '蟋蟀',
@@ -2344,8 +2344,8 @@ return [
         'example_translation' => '我在沙發底下找到一枚一角硬幣。',
     ],
     2586 => [
-        'definition' => '薄煎餅',
-        'example_translation' => '我爸爸今天早上做了一片薄煎餅給我。',
+        'definition' => '歐姆蛋',
+        'example_translation' => '爸爸用三顆蛋做了一個歐姆蛋。',
     ],
     2587 => [
         'definition' => '痕跡',
@@ -2500,8 +2500,8 @@ return [
         'example_translation' => '那個年輕人幫助他的祖母提袋子。',
     ],
     2625 => [
-        'definition' => '磁碟',
-        'example_translation' => '我在從電腦刪除照片前，先把它們儲存在磁碟上。',
+        'definition' => '隨身碟',
+        'example_translation' => '我把作業存在隨身碟裡。',
     ],
     2626 => [
         'definition' => '昏倒',
@@ -2804,8 +2804,8 @@ return [
         'example_translation' => '那隻狗看到我時開始搖尾巴。',
     ],
     2701 => [
-        'definition' => '立體聲的',
-        'example_translation' => '立體聲讓這部電影感覺更刺激。',
+        'definition' => '高科技的',
+        'example_translation' => '這所新學校有許多高科技教室。',
     ],
     2702 => [
         'definition' => '柱',
@@ -2885,7 +2885,7 @@ return [
     ],
     2721 => [
         'definition' => '人類',
-        'example_translation' => '人類在科學與科技方面已取得很大的進步。',
+        'example_translation' => '乾淨的水對全人類都很重要。',
     ],
     2722 => [
         'definition' => '牛群',
@@ -2948,8 +2948,8 @@ return [
         'example_translation' => '那位勇敢的獵人在森林裡面對一頭危險的野獸。',
     ],
     2737 => [
-        'definition' => '延期',
-        'example_translation' => '比賽延期是因為大雨造成的。',
+        'definition' => '安排',
+        'example_translation' => '我們做好安排，中午在車站見面。',
     ],
     2738 => [
         'definition' => '爪子',
@@ -3216,8 +3216,8 @@ return [
         'example_translation' => '那位勇敢的騎士保護村民免受危險。',
     ],
     2804 => [
-        'definition' => '大衣',
-        'example_translation' => '她出門前穿上了大衣。',
+        'definition' => '泳衣',
+        'example_translation' => '如果你想去游泳池，就帶上你的泳衣。',
     ],
     2805 => [
         'definition' => '嫩的',
@@ -3664,8 +3664,8 @@ return [
         'example_translation' => '她送給母親一束花。',
     ],
     2916 => [
-        'definition' => '木材',
-        'example_translation' => '工人把木材搬到工地。',
+        'definition' => '回收',
+        'example_translation' => '回收塑膠瓶有助於保護環境。',
     ],
     2917 => [
         'definition' => '使困惑',
@@ -3772,12 +3772,12 @@ return [
         'example_translation' => '船開始下沉後，水手們爬進了救生艇。',
     ],
     2943 => [
-        'definition' => '立體音響',
-        'example_translation' => '我哥哥買了一台新的立體音響放在他的房間裡。',
+        'definition' => '投影機',
+        'example_translation' => '老師用投影機把影片投在牆上。',
     ],
     2944 => [
-        'definition' => '醒',
-        'example_translation' => '巨大的雷聲在半夜把我吵醒了。',
+        'definition' => '做白日夢',
+        'example_translation' => '我常常做白日夢，幻想環遊世界。',
     ],
     2945 => [
         'definition' => '診所',
@@ -3808,8 +3808,8 @@ return [
         'example_translation' => '老師不准許我們在課堂上使用手機。',
     ],
     2952 => [
-        'definition' => '圓環',
-        'example_translation' => '在圓環處左轉，繼續走兩個街區。',
+        'definition' => '紅綠燈',
+        'example_translation' => '紅綠燈變紅時要停下來。',
     ],
     2953 => [
         'definition' => '咀嚼',
@@ -3872,8 +3872,8 @@ return [
         'example_translation' => '交通警察示意車輛停下來。',
     ],
     2968 => [
-        'definition' => '有氧運動',
-        'example_translation' => '我媽媽每天早上做有氧運動來保持健康。',
+        'definition' => '體能',
+        'example_translation' => '我爸爸去健身房鍛鍊體能。',
     ],
     2969 => [
         'definition' => '平原',
@@ -3888,8 +3888,8 @@ return [
         'example_translation' => '這份文件證明他擁有這棟房子的所有權。',
     ],
     2972 => [
-        'definition' => '小溪',
-        'example_translation' => '一條清澈的小溪流經我們家後方。',
+        'definition' => '海邊',
+        'example_translation' => '我們沿著海邊散步，看著海浪。',
     ],
     2973 => [
         'definition' => '馬棚',

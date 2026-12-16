@@ -303,7 +303,7 @@ return [
             'id' => 1042,
             'word' => 'they',
             'part_of_speech' => 'pron.',
-            'pronunciation' => '/ðeɪ/',
+            'pronunciation' => '/ˈðeɪ/',
             'example_sentence' => 'They are playing soccer in the park.',
         ],
         [
@@ -1467,10 +1467,10 @@ return [
         ],
         [
             'id' => 1204,
-            'word' => 'dial',
+            'word' => 'swipe',
             'part_of_speech' => 'vt.、vi.',
-            'pronunciation' => '/ˈdaɪəɫ/',
-            'example_sentence' => 'Please dial my number if you need help.',
+            'pronunciation' => '/ˈswaɪp/',
+            'example_sentence' => 'Swipe left to see the next photo.',
         ],
         [
             'id' => 1205,
@@ -1748,10 +1748,10 @@ return [
         ],
         [
             'id' => 1243,
-            'word' => 'fireman',
+            'word' => 'firefighter',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈfaɪɝmən/',
-            'example_sentence' => 'The fireman helped the family out of the burning house.',
+            'pronunciation' => '/ˈfaɪɝˌfaɪtɝ/',
+            'example_sentence' => 'The firefighter put out the fire quickly.',
         ],
         [
             'id' => 1244,
@@ -2050,10 +2050,10 @@ return [
         ],
         [
             'id' => 1285,
-            'word' => 'cooker',
+            'word' => 'toaster',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈkʊkɝ/',
-            'example_sentence' => 'My mother uses a rice cooker to make dinner.',
+            'pronunciation' => '/ˈtoʊstɝ/',
+            'example_sentence' => 'The toaster makes the bread hot and crispy.',
         ],
         [
             'id' => 1286,
@@ -2078,10 +2078,10 @@ return [
         ],
         [
             'id' => 1289,
-            'word' => 'jeep',
+            'word' => 'parking lot',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈdʒip/',
-            'example_sentence' => 'We drove a jeep up the mountain road.',
+            'pronunciation' => '/ˈpɑɹkɪŋ ˈɫɑt/',
+            'example_sentence' => 'We left our car in the parking lot near the mall.',
         ],
         [
             'id' => 1290,
@@ -2835,10 +2835,10 @@ return [
         ],
         [
             'id' => 1394,
-            'word' => 'handkerchief',
+            'word' => 'toothbrush',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈhæŋkɝtʃif/',
-            'example_sentence' => 'She used a handkerchief to wipe her tears.',
+            'pronunciation' => '/ˈtuθˌbɹəʃ/',
+            'example_sentence' => 'I brush my teeth with a new toothbrush.',
         ],
         [
             'id' => 1395,
@@ -2870,10 +2870,10 @@ return [
         ],
         [
             'id' => 1399,
-            'word' => 'movable',
+            'word' => 'wireless',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˈmuvəbəɫ/',
-            'example_sentence' => 'The table has movable wheels, so we can change its position easily.',
+            'pronunciation' => '/ˈwaɪɝɫəs/',
+            'example_sentence' => 'I like wireless earbuds because there are no cables.',
         ],
         [
             'id' => 1400,
@@ -3007,10 +3007,10 @@ return [
         ],
         [
             'id' => 1418,
-            'word' => 'riches',
+            'word' => 'piggy bank',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈɹɪtʃəz/',
-            'example_sentence' => 'The king used his riches to help poor people.',
+            'pronunciation' => '/ˈpɪɡi ˈbæŋk/',
+            'example_sentence' => 'I put my coins in my piggy bank.',
         ],
         [
             'id' => 1419,
@@ -3165,10 +3165,10 @@ return [
         ],
         [
             'id' => 1440,
-            'word' => 'telephone',
-            'part_of_speech' => 'n.、vt.',
-            'pronunciation' => '/ˈtɛɫəˌfoʊn/',
-            'example_sentence' => 'I will telephone my grandmother tonight.',
+            'word' => 'voicemail',
+            'part_of_speech' => 'n.',
+            'pronunciation' => '/ˈvɔɪsˌmeɪɫ/',
+            'example_sentence' => 'I left a voicemail because she did not answer the phone.',
         ],
     ],
     'group_45' => [
@@ -3296,7 +3296,7 @@ return [
         [
             'id' => 1458,
             'word' => 'be used to',
-            'part_of_speech' => 'adj.、phrase',
+            'part_of_speech' => 'phrase',
             'pronunciation' => '/bi ˈjust ˌtu/',
             'example_sentence' => 'I am used to getting up early every morning.',
         ],
@@ -3564,7 +3564,7 @@ return [
             'id' => 1495,
             'word' => 'hamster',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈhæmstɚ/',
+            'pronunciation' => '/ˈhæmstɝ/',
             'example_sentence' => 'My sister keeps a cute brown hamster in a clean cage.',
         ],
         [
@@ -3792,10 +3792,10 @@ return [
         ],
         [
             'id' => 1527,
-            'word' => 'measurable',
+            'word' => 'careless',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˈmɛʒɝəbəɫ/',
-            'example_sentence' => 'The new exercise plan led to a measurable improvement in her health.',
+            'pronunciation' => '/ˈkɛɹɫəs/',
+            'example_sentence' => 'Tom made a careless mistake on the test.',
         ],
         [
             'id' => 1528,
@@ -4182,10 +4182,10 @@ return [
     'group_59' => [
         [
             'id' => 1581,
-            'word' => 'dumb',
+            'word' => 'crowded',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˈdəm/',
-            'example_sentence' => 'The boy was dumb, so he communicated by writing.',
+            'pronunciation' => '/ˈkɹaʊdɪd/',
+            'example_sentence' => 'The train is very crowded in the morning.',
         ],
         [
             'id' => 1582,
@@ -4526,10 +4526,10 @@ return [
         ],
         [
             'id' => 1629,
-            'word' => 'believable',
+            'word' => 'amazing',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/bɪˈɫivəbəɫ/',
-            'example_sentence' => 'The actor gave a believable performance.',
+            'pronunciation' => '/əˈmeɪzɪŋ/',
+            'example_sentence' => 'The view from the mountain was amazing.',
         ],
         [
             'id' => 1630,
@@ -4621,10 +4621,10 @@ return [
         ],
         [
             'id' => 1642,
-            'word' => 'slipper',
+            'word' => 'raincoat',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈsɫɪpɝ/',
-            'example_sentence' => 'I put on my slipper before walking around the house.',
+            'pronunciation' => '/ˈɹeɪnˌkoʊt/',
+            'example_sentence' => 'Wear your raincoat because it is raining.',
         ],
         [
             'id' => 1643,
@@ -5095,10 +5095,10 @@ return [
         ],
         [
             'id' => 1708,
-            'word' => 'dial',
+            'word' => 'emoji',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈdaɪəɫ/',
-            'example_sentence' => 'The dial on the machine shows the temperature.',
+            'pronunciation' => '/ɪˈmoʊdʒi/',
+            'example_sentence' => 'She sent me a smiley emoji in her text.',
         ],
         [
             'id' => 1709,
@@ -5283,10 +5283,10 @@ return [
         ],
         [
             'id' => 1734,
-            'word' => 'backward',
-            'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˈbækwɝd/',
-            'example_sentence' => 'Take one backward step when the music starts.',
+            'word' => 'upside down',
+            'part_of_speech' => 'adj.、adv.',
+            'pronunciation' => '/ˈəpˌsaɪd ˈdaʊn/',
+            'example_sentence' => 'The picture on the wall is upside down.',
         ],
         [
             'id' => 1735,
@@ -6017,10 +6017,10 @@ return [
         ],
         [
             'id' => 1836,
-            'word' => 'anyhow',
+            'word' => 'actually',
             'part_of_speech' => 'adv.',
-            'pronunciation' => '/ˈɛniˌhaʊ/',
-            'example_sentence' => 'It was raining, but we went for a walk anyhow.',
+            'pronunciation' => '/ˈæktʃuəɫi/',
+            'example_sentence' => 'I thought he was ten, but he is actually twelve.',
         ],
         [
             'id' => 1837,
@@ -6038,10 +6038,10 @@ return [
         ],
         [
             'id' => 1839,
-            'word' => 'clothe',
+            'word' => 'rinse',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/ˈkɫoʊð/',
-            'example_sentence' => 'The charity helps clothe children in need.',
+            'pronunciation' => '/ˈɹɪns/',
+            'example_sentence' => 'Please rinse the cup with water.',
         ],
         [
             'id' => 1840,
@@ -6189,10 +6189,10 @@ return [
         ],
         [
             'id' => 1860,
-            'word' => 'baby-sitter',
+            'word' => 'babysitter',
             'part_of_speech' => 'n.',
             'pronunciation' => '/ˈbeɪbiˌsɪtɝ/',
-            'example_sentence' => 'We hired a baby-sitter to watch our children for the evening.',
+            'example_sentence' => 'We hired a babysitter to watch our children for the evening.',
         ],
     ],
     'group_87' => [
@@ -6240,10 +6240,10 @@ return [
         ],
         [
             'id' => 1867,
-            'word' => 'bluetooth',
+            'word' => 'Bluetooth',
             'part_of_speech' => 'n.',
             'pronunciation' => '/ˈbɫuˌtuθ/',
-            'example_sentence' => 'I used bluetooth to connect my phone to the speaker.',
+            'example_sentence' => 'I used Bluetooth to connect my phone to the speaker.',
         ],
         [
             'id' => 1868,
@@ -7162,10 +7162,10 @@ return [
         ],
         [
             'id' => 1995,
-            'word' => 'bloody',
+            'word' => 'homemade',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˈbɫədi/',
-            'example_sentence' => 'He had a bloody nose after the accident.',
+            'pronunciation' => '/ˈhoʊmˈmeɪd/',
+            'example_sentence' => 'This homemade bread is better than the bread from the store.',
         ],
         [
             'id' => 1996,

@@ -1028,8 +1028,8 @@ return [
         'example_translation' => '下一班公交车很快就会到。',
     ],
     257 => [
-        'definition' => '因此',
-        'example_translation' => '这条路封闭了；因此，我们走了另一条路。',
+        'definition' => '真的',
+        'example_translation' => '这个披萨真的很好吃。',
     ],
     258 => [
         'definition' => '穿',
@@ -1064,8 +1064,8 @@ return [
         'example_translation' => '我的祖父六十岁。',
     ],
     266 => [
-        'definition' => '管理者',
-        'example_translation' => '动物园管理员每天早上喂动物。',
+        'definition' => '贴纸',
+        'example_translation' => '老师因为我表现很好，给了我一张贴纸。',
     ],
     267 => [
         'definition' => '冰',
@@ -1160,8 +1160,8 @@ return [
         'example_translation' => '这些毛巾现在是干的。',
     ],
     290 => [
-        'definition' => '阶梯',
-        'example_translation' => '小心最后一阶阶梯。',
+        'definition' => '楼梯',
+        'example_translation' => '下楼梯的时候要小心。',
     ],
     291 => [
         'definition' => '无线网络',
@@ -2181,7 +2181,7 @@ return [
     ],
     545 => [
         'definition' => '警察',
-        'example_translation' => '那位警察帮助了迷路的小孩。',
+        'example_translation' => '如果有人偷了你的包，就给警察打电话。',
     ],
     546 => [
         'definition' => '勇敢的',
@@ -2548,8 +2548,8 @@ return [
         'example_translation' => '我今天想待在家里。',
     ],
     637 => [
-        'definition' => '缓解',
-        'example_translation' => '这种药减轻了他的疼痛。',
+        'definition' => '冰淇淋',
+        'example_translation' => '孩子们喜欢在夏天吃冰淇淋。',
     ],
     638 => [
         'definition' => '带来',
@@ -3980,8 +3980,8 @@ return [
         'example_translation' => '服务员为客人提供食物。',
     ],
     995 => [
-        'definition' => '自我',
-        'example_translation' => '要忠于你内在的自我。',
+        'definition' => '我自己',
+        'example_translation' => '我今晚自己做了晚饭。',
     ],
     996 => [
         'definition' => '某人',

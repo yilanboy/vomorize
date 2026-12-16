@@ -552,8 +552,8 @@ return [
         'example_translation' => '我們在沙發前放了一張色彩繽紛的小地毯。',
     ],
     3138 => [
-        'definition' => '偷看',
-        'example_translation' => '那個好奇的孩子從半開的門縫向內偷看。',
+        'definition' => '瞇眼',
+        'example_translation' => '陽光太刺眼了，我只好瞇起眼睛。',
     ],
     3139 => [
         'definition' => '潮濕的',
@@ -596,8 +596,8 @@ return [
         'example_translation' => '這個價格已含稅，所以你不需要另外付費。',
     ],
     3149 => [
-        'definition' => '修補',
-        'example_translation' => '我的祖母幫我修補襯衫上的破洞。',
+        'definition' => '客製化',
+        'example_translation' => '你可以用自己的設計客製化你的球鞋。',
     ],
     3150 => [
         'definition' => '蚱蜢',
@@ -692,8 +692,8 @@ return [
         'example_translation' => '醫生說喝太多酒可能會傷害肝臟。',
     ],
     3173 => [
-        'definition' => '哭泣',
-        'example_translation' => '那名女孩弄丟玩具後，傳來一陣低聲哭泣。',
+        'definition' => '眼神接觸',
+        'example_translation' => '和面試官保持眼神接觸，展現你的自信。',
     ],
     3174 => [
         'definition' => '發誓',
@@ -724,8 +724,8 @@ return [
         'example_translation' => '村民們住在偏僻的山區。',
     ],
     3181 => [
-        'definition' => '人行道',
-        'example_translation' => '在繁忙的道路旁行走時，請待在人行道上。',
+        'definition' => '減速丘',
+        'example_translation' => '車子在學校前面的減速丘慢了下來。',
     ],
     3182 => [
         'definition' => '濺',
@@ -772,8 +772,8 @@ return [
         'example_translation' => '輕輕攪拌湯，才不會讓它黏在鍋子上。',
     ],
     3193 => [
-        'definition' => '長襪',
-        'example_translation' => '寒冷的早晨，她每條腿都穿了一隻保暖長襪。',
+        'definition' => '褲襪',
+        'example_translation' => '她在裙子底下穿了黑色褲襪。',
     ],
     3194 => [
         'definition' => '群',
@@ -808,8 +808,8 @@ return [
         'example_translation' => '那座古老城堡的外牆是用厚石頭砌成的。',
     ],
     3202 => [
-        'definition' => '包裹',
-        'example_translation' => '今天早上有一個包裹送到我家。',
+        'definition' => '信箱',
+        'example_translation' => '我今天早上看了信箱裡有沒有信。',
     ],
     3203 => [
         'definition' => '鬱金香',
@@ -840,8 +840,8 @@ return [
         'example_translation' => '那名搶劫者在警方抵達前逃走了。',
     ],
     3210 => [
-        'definition' => '汽車',
-        'example_translation' => '我爸爸去年買了一輛二手汽車。',
+        'definition' => '塞車',
+        'example_translation' => '高速公路上塞車，所以我們遲到了。',
     ],
     3211 => [
         'definition' => '迷因',
@@ -964,8 +964,8 @@ return [
         'example_translation' => '孩子們很興奮能看到馬戲團來到鎮上。',
     ],
     3241 => [
-        'definition' => '餅乾',
-        'example_translation' => '她在午餐盒裡放了一塊餅乾。',
+        'definition' => '瑪芬',
+        'example_translation' => '我早餐吃了一個藍莓瑪芬，配一杯咖啡。',
     ],
     3242 => [
         'definition' => '體育館',
@@ -1168,8 +1168,8 @@ return [
         'example_translation' => '那個孩子的玩具壞掉時開始哭泣。',
     ],
     3292 => [
-        'definition' => '使聽不見',
-        'example_translation' => '巨大的爆炸聲幾乎使房間裡的每個人都聽不見。',
+        'definition' => '聽力',
+        'example_translation' => '太大聲的音樂會損害你的聽力。',
     ],
     3293 => [
         'definition' => '輕鬆通過',
@@ -1684,8 +1684,8 @@ return [
         'example_translation' => '地板上有一堆衣服。',
     ],
     3421 => [
-        'definition' => '醒來',
-        'example_translation' => '我通常在鬧鐘響之前醒來。',
+        'definition' => '放鬆',
+        'example_translation' => '下班後，我會彈吉他放鬆。',
     ],
     3422 => [
         'definition' => '收集',
@@ -2428,8 +2428,8 @@ return [
         'example_translation' => '強風吹亂了我桌上的文件。',
     ],
     3607 => [
-        'definition' => '給配置',
-        'example_translation' => '他們用簡單的木製家具布置了新公寓。',
+        'definition' => '重新布置',
+        'example_translation' => '我們打算用新窗簾重新布置客廳。',
     ],
     3608 => [
         'definition' => '口譯',
@@ -2532,8 +2532,8 @@ return [
         'example_translation' => '學校採取了幾項措施來提升學生的安全。',
     ],
     3633 => [
-        'definition' => '悲傷的',
-        'example_translation' => '那名悲傷的女子默默地看著那張老照片。',
+        'definition' => '心碎的',
+        'example_translation' => '她的貓死掉時，她非常心碎。',
     ],
     3634 => [
         'definition' => '部',
@@ -2548,8 +2548,8 @@ return [
         'example_translation' => '她輕輕撫摸那隻狗的頭，讓牠平靜下來。',
     ],
     3637 => [
-        'definition' => '隨之發生的',
-        'example_translation' => '暴風雨造成停電，學校也因此關閉。',
+        'definition' => '即將到來的',
+        'example_translation' => '你準備好下週即將到來的考試了嗎？',
     ],
     3638 => [
         'definition' => '有希望的',
@@ -2588,8 +2588,8 @@ return [
         'example_translation' => '科學家檢查了測驗結果的準確性。',
     ],
     3647 => [
-        'definition' => '運動員',
-        'example_translation' => '這位運動員每天早上都為國際比賽訓練。',
+        'definition' => '隊友',
+        'example_translation' => '我的隊友把球傳給我，我就進球了。',
     ],
     3648 => [
         'definition' => '水泥',
@@ -2704,8 +2704,8 @@ return [
         'example_translation' => '這項發現對醫學研究的未來具有重大意義。',
     ],
     3676 => [
-        'definition' => '有益於健康的',
-        'example_translation' => '吃一頓有益健康的早餐能讓你整個早上都充滿活力。',
+        'definition' => '均衡的',
+        'example_translation' => '均衡的早餐能讓你整個早上都充滿活力。',
     ],
     3677 => [
         'definition' => '跡象',
@@ -2836,8 +2836,8 @@ return [
         'example_translation' => '她努力工作，以履行對父母的承諾。',
     ],
     3709 => [
-        'definition' => '博學的',
-        'example_translation' => '那位博學的教授發表了一場關於古代歷史的演講。',
+        'definition' => '輕便的',
+        'example_translation' => '這件輕便的外套旅行時很好攜帶。',
     ],
     3710 => [
         'definition' => '退休',
@@ -2852,8 +2852,8 @@ return [
         'example_translation' => '批評別人很容易，但幫助他們更有用。',
     ],
     3713 => [
-        'definition' => '運動員精神',
-        'example_translation' => '隊長祝賀對方隊伍，展現了優良的運動員精神。',
+        'definition' => '團隊合作',
+        'example_translation' => '沒有人能獨自獲勝，因為足球需要團隊合作。',
     ],
     3714 => [
         'definition' => '溫和的',
@@ -3376,8 +3376,8 @@ return [
         'example_translation' => '老師非常重視清楚地說話。',
     ],
     3844 => [
-        'definition' => '催促',
-        'example_translation' => '我們必須加快努力，才能準時完成這項計畫。',
+        'definition' => '拖延',
+        'example_translation' => '如果你拖延，就無法準時完成作業。',
     ],
     3845 => [
         'definition' => '公正的',
@@ -3748,8 +3748,8 @@ return [
         'example_translation' => '工人修路時，請不要妨礙他們。',
     ],
     3937 => [
-        'definition' => '令人厭倦的',
-        'example_translation' => '那場漫長又重複的會議令人厭倦。',
+        'definition' => '累人的',
+        'example_translation' => '搬新家是一件累人的工作。',
     ],
     3938 => [
         'definition' => '母音',

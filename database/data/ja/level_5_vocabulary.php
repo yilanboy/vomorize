@@ -228,8 +228,8 @@ return [
         'example_translation' => '生徒たちは地元の動物保護施設でボランティア活動をしました。',
     ],
     4057 => [
-        'definition' => '不可欠な',
-        'example_translation' => 'きれいな水は、すべての地域の健康にとって不可欠です。',
+        'definition' => 'バイリンガルの',
+        'example_translation' => 'エイミーはカナダで育ったので、英語とフランス語のバイリンガルです。',
     ],
     4058 => [
         'definition' => 'ほこりだらけの',
@@ -692,8 +692,8 @@ return [
         'example_translation' => '医師は患者を数日間ベッドで安静にするよう制限しました。',
     ],
     4173 => [
-        'definition' => '主婦',
-        'example_translation' => 'その主婦は家族の1週間分の食事を丁寧に計画しました。',
+        'definition' => '家事を担う人',
+        'example_translation' => '家事を担う人として、おじは家族全員のために料理や掃除をしています。',
     ],
     4174 => [
         'definition' => '大いに喜ばせる',
@@ -760,8 +760,8 @@ return [
         'example_translation' => 'チームはファンと一緒に栄光ある勝利を祝いました。',
     ],
     4190 => [
-        'definition' => '奥様',
-        'example_translation' => '店員は丁寧に「奥様、何かお手伝いいたしましょうか」と尋ねました。',
+        'definition' => '栄養士',
+        'example_translation' => '栄養士は私に、野菜を多めに、砂糖を控えめにするように言いました。',
     ],
     4191 => [
         'definition' => '豊富な',
@@ -1172,8 +1172,8 @@ return [
         'example_translation' => '申込書を提出する締め切りは金曜日です。',
     ],
     4293 => [
-        'definition' => '受験者',
-        'example_translation' => '各受験者は試験室に入る前に身分証明書を提示しなければなりません。',
+        'definition' => 'シラバス',
+        'example_translation' => '先生は最初の授業でシラバスを配りました。',
     ],
     4294 => [
         'definition' => '濃縮液',
@@ -1232,8 +1232,8 @@ return [
         'example_translation' => 'ダニエルはためらうことなく、けがをしたサイクリストを助けました。',
     ],
     4308 => [
-        'definition' => '音楽専門テレビ',
-        'example_translation' => '姉は以前、放課後によくMTVを見ていました。',
+        'definition' => 'プレイリスト',
+        'example_translation' => 'ドライブ旅行のために、お気に入りの曲のプレイリストを作りました。',
     ],
     4309 => [
         'definition' => '近視の',
@@ -1284,8 +1284,8 @@ return [
         'example_translation' => '数か月に及ぶ議論の後、双方は本格的に交渉を始めました。',
     ],
     4321 => [
-        'definition' => '弁護できる',
-        'example_translation' => '弁護士は入手可能な証拠に基づき、弁護可能な主張を展開しました。',
+        'definition' => '説得力のある',
+        'example_translation' => '彼女の言い訳はとても説得力があったので、みんな彼女を信じました。',
     ],
     4322 => [
         'definition' => '極めて重要な',
@@ -1428,12 +1428,12 @@ return [
         'example_translation' => 'その有名な作曲家はオーケストラのために美しい曲を書きました。',
     ],
     4357 => [
-        'definition' => 'タイピスト',
-        'example_translation' => 'そのタイピストは情報をコンピューターに慎重に入力しました。',
+        'definition' => 'プログラマー',
+        'example_translation' => 'そのプログラマーが新しいアプリのコードを書きました。',
     ],
     4358 => [
-        'definition' => '締め切り',
-        'example_translation' => '私たちは金曜日の締め切り前に報告書を完成させなければなりません。',
+        'definition' => '年表',
+        'example_translation' => '先生は戦争の重要な出来事を示すために年表を書きました。',
     ],
     4359 => [
         'definition' => '磁気の',
@@ -2124,8 +2124,8 @@ return [
         'example_translation' => 'その会社は新製品に対して好意的な反応を得ました。',
     ],
     4531 => [
-        'definition' => 'ポーター',
-        'example_translation' => '重いスーツケースをホテルの部屋まで運んでもらうよう、ポーターにお願いしました。',
+        'definition' => 'コンシェルジュ',
+        'example_translation' => 'ホテルのコンシェルジュが近くのおいしいレストランを勧めてくれました。',
     ],
     4532 => [
         'definition' => '影響',
@@ -2168,16 +2168,16 @@ return [
         'example_translation' => '医師はその患者が重大な危険な状態にあると警告しました。',
     ],
     4542 => [
-        'definition' => 'しまった',
-        'example_translation' => '鍵をなくしたことに気づいたとき、彼は「しまった！」と叫びました。',
+        'definition' => 'おっと',
+        'example_translation' => '「おっと！携帯を落としちゃった」とトムは言いました。',
     ],
     4543 => [
         'definition' => '普遍的な',
         'example_translation' => '友情への願いは、人々の間でほぼ普遍的なものです。',
     ],
     4544 => [
-        'definition' => '稼働率',
-        'example_translation' => 'そのホテルは連休の週末に満室になりました。',
+        'definition' => 'ルームサービス',
+        'example_translation' => '疲れて外出したくなかったので、ルームサービスを頼みました。',
     ],
     4545 => [
         'definition' => '永久的な',
@@ -2276,8 +2276,8 @@ return [
         'example_translation' => 'その事故は地域社会に複数の問題を引き起こしました。',
     ],
     4569 => [
-        'definition' => '女性店員',
-        'example_translation' => '女性店員が私のサイズに合うジャケットを見つけるのを手伝ってくれました。',
+        'definition' => '受付係',
+        'example_translation' => '受付係が電話に出ました。',
     ],
     4570 => [
         'definition' => '取ってくる',
@@ -2288,8 +2288,8 @@ return [
         'example_translation' => '彼の良心は、拾った財布を自分のものにすることを許しませんでした。',
     ],
     4572 => [
-        'definition' => '耐えられる',
-        'example_translation' => '騒音は大きかったですが、短い時間ならまだ耐えられる程度でした。',
+        'definition' => '果てしない',
+        'example_translation' => 'この果てしなく続く雨にはうんざりです。',
     ],
     4573 => [
         'definition' => '航海',
@@ -2436,8 +2436,8 @@ return [
         'example_translation' => '彼女は仕事での燃え尽き症候群から回復するため、短い休暇を取りました。',
     ],
     4609 => [
-        'definition' => '不自由にする',
-        'example_translation' => 'その重大な事故により、彼の右足は不自由になりました。',
+        'definition' => '悪化する',
+        'example_translation' => '休まないと、風邪が悪化するかもしれません。',
     ],
     4610 => [
         'definition' => '対処する',
@@ -2824,8 +2824,8 @@ return [
         'example_translation' => '乗り手は出発前に馬の背に慎重に鞍を乗せました。',
     ],
     4706 => [
-        'definition' => '獰猛な',
-        'example_translation' => '探検家たちは森の中で獰猛な動物に襲われました。',
+        'definition' => '冷酷な',
+        'example_translation' => 'その冷酷な王は、自分に反対する者を誰でも罰しました。',
     ],
     4707 => [
         'definition' => 'オール',
@@ -2920,20 +2920,20 @@ return [
         'example_translation' => 'メイン料理の前に、前菜としてサクサクの春巻きを注文しました。',
     ],
     4730 => [
-        'definition' => '大喜びする',
-        'example_translation' => '行方不明だった子どもが無事に戻ってきたとき、村人たちは大喜びしました。',
+        'definition' => '大喜びの',
+        'example_translation' => 'おじいちゃんが退院したと聞いて、私たちは大喜びしました。',
     ],
     4731 => [
         'definition' => '刈り取る',
         'example_translation' => '農家は初夏に小麦を刈り取ります。',
     ],
     4732 => [
-        'definition' => '愚か者',
-        'example_translation' => 'これほど明白な警告を無視するのは愚か者だけです。',
+        'definition' => '新参者',
+        'example_translation' => '街に来たばかりの新参者だったので、彼女には知り合いがあまりいませんでした。',
     ],
     4733 => [
-        'definition' => '女主人',
-        'example_translation' => 'その家の女主人はゲストをダイニングルームに迎え入れました。',
+        'definition' => 'ルームメイト',
+        'example_translation' => 'ルームメイトと私は小さなアパートを一緒に借りています。',
     ],
     4734 => [
         'definition' => '油',
@@ -3152,8 +3152,8 @@ return [
         'example_translation' => '馬たちは毎朝、野原で静かに草をはんでいます。',
     ],
     4788 => [
-        'definition' => '許される',
-        'example_translation' => 'テストのこのパートでは電卓の使用が許されています。',
+        'definition' => '手頃な',
+        'example_translation' => 'このレストランは手頃な値段でおいしい料理を出しています。',
     ],
     4789 => [
         'definition' => '太もも',
@@ -3240,8 +3240,8 @@ return [
         'example_translation' => '写真愛好家であるダニエルは、週末に山で写真を撮って過ごしています。',
     ],
     4810 => [
-        'definition' => '異性愛の',
-        'example_translation' => 'その調査では、各回答者が異性愛者か、同性愛者か、それとも両性愛者かを尋ねました。',
+        'definition' => 'インクルージョン',
+        'example_translation' => '学校は、すべての生徒が歓迎されていると感じられるよう、インクルージョンを推進しています。',
     ],
     4811 => [
         'definition' => '安全な',
@@ -3288,8 +3288,8 @@ return [
         'example_translation' => 'デザイナーはより着心地を良くするためにそのドレスを修正しました。',
     ],
     4822 => [
-        'definition' => '真っただ中',
-        'example_translation' => '嵐の真っただ中で、漁師たちは岸へ戻りました。',
+        'definition' => '中間試験',
+        'example_translation' => '数学の中間試験のために一生懸命勉強しました。',
     ],
     4823 => [
         'definition' => '説教',
@@ -3504,8 +3504,8 @@ return [
         'example_translation' => '農夫は朝早くに馬房を掃除しました。',
     ],
     4876 => [
-        'definition' => '小切手帳',
-        'example_translation' => '彼は小切手を郵送する前に、支払内容を小切手帳に記入しました。',
+        'definition' => 'クレジットカード',
+        'example_translation' => 'クレジットカードで払えますか。',
     ],
     4877 => [
         'definition' => '動機',
@@ -3516,8 +3516,8 @@ return [
         'example_translation' => '全粒粉パンには食物繊維が豊富に含まれています。',
     ],
     4879 => [
-        'definition' => '美しくする',
-        'example_translation' => 'その市は通りを美しくするために花を植えました。',
+        'definition' => '明るくする',
+        'example_translation' => '黄色いカーテンは暗い部屋を明るくしてくれます。',
     ],
     4880 => [
         'definition' => '陽気な',
@@ -3528,8 +3528,8 @@ return [
         'example_translation' => '大きな爆発音は作業員たちを呆然とさせ、そのうちの一人は気絶してしまいました。',
     ],
     4882 => [
-        'definition' => '放浪者',
-        'example_translation' => 'その放浪者は小さな袋を持ちながら田舎道を歩いていました。',
+        'definition' => 'バックパッカー',
+        'example_translation' => 'そのバックパッカーは少ない予算でヨーロッパを旅しました。',
     ],
     4883 => [
         'definition' => '宇宙船',
@@ -3540,8 +3540,8 @@ return [
         'example_translation' => '調理する前に、豆を一晩水に浸して柔らかくしてください。',
     ],
     4885 => [
-        'definition' => '学生寮',
-        'example_translation' => '私の学生寮は大学図書館の近くにあります。',
+        'definition' => '卒業生',
+        'example_translation' => '創立100周年に、多くの卒業生が学校を訪れました。',
     ],
     4886 => [
         'definition' => '種をまく',
@@ -3668,8 +3668,8 @@ return [
         'example_translation' => '期限内にプロジェクトを終えられるよう努力します。',
     ],
     4917 => [
-        'definition' => '寂しい',
-        'example_translation' => 'その寂しそうな子どもは窓辺に静かに座っていました。',
+        'definition' => '懐かしい',
+        'example_translation' => '古い歌を聴くと、学生時代が懐かしくなります。',
     ],
     4918 => [
         'definition' => '永遠の',
@@ -3680,8 +3680,8 @@ return [
         'example_translation' => '空室があるかどうか問い合わせるため、ホテルに電話をかけました。',
     ],
     4920 => [
-        'definition' => '頑固な',
-        'example_translation' => 'その頑固な少年は自分が間違っていたと認めるのを拒みました。',
+        'definition' => '決意した',
+        'example_translation' => '雨の中でも、彼女はマラソンを完走すると決意していました。',
     ],
     4921 => [
         'definition' => '猟犬',
@@ -3692,16 +3692,16 @@ return [
         'example_translation' => 'その店では地元の芸術家が手作りした器を販売しています。',
     ],
     4923 => [
-        'definition' => 'クォート',
-        'example_translation' => 'このレシピには1クォートの牛乳が必要です。',
+        'definition' => 'ミリリットル',
+        'example_translation' => 'スープに水を200ミリリットル加えてください。',
     ],
     4924 => [
         'definition' => '地下貯蔵室',
         'example_translation' => '彼らは古いワインのボトルを涼しい地下貯蔵室に保管しています。',
     ],
     4925 => [
-        'definition' => '王国',
-        'example_translation' => '昔の物語では、勇敢な騎士たちが王国を危険から守りました。',
+        'definition' => 'ドメイン',
+        'example_translation' => '会社のウェブサイト用に新しいドメイン名を購入しました。',
     ],
     4926 => [
         'definition' => 'ひれ',
@@ -3796,8 +3796,8 @@ return [
         'example_translation' => 'そのコメディアンは面白い話で観客を笑わせました。',
     ],
     4949 => [
-        'definition' => 'かじる',
-        'example_translation' => 'ネズミは夜のうちに木箱をかじって穴を開けました。',
+        'definition' => 'むしゃむしゃ食べる',
+        'example_translation' => '子どもたちは映画を見ながらポップコーンをむしゃむしゃ食べました。',
     ],
     4950 => [
         'definition' => 'ポーチ',
@@ -3832,8 +3832,8 @@ return [
         'example_translation' => '私は年に一度、健康診断を受けるために病院へ行きます。',
     ],
     4958 => [
-        'definition' => 'スニーカー',
-        'example_translation' => '彼はけがをした足のために新しいスニーカーを片方買いました。',
+        'definition' => 'ビーチサンダル',
+        'example_translation' => '海に行くときはビーチサンダルを履きます。',
     ],
     4959 => [
         'definition' => '避難所',
@@ -3876,8 +3876,8 @@ return [
         'example_translation' => '電話をかけてきますので、ここでしばらくお待ちください。',
     ],
     4969 => [
-        'definition' => 'サンダル',
-        'example_translation' => '彼女が砂浜を歩いているとき、片方のサンダルが壊れてしまいました。',
+        'definition' => 'ハイヒール',
+        'example_translation' => 'ハイヒールで長い距離を歩くのは大変です。',
     ],
     4970 => [
         'definition' => '低迷する',

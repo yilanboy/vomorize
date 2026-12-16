@@ -816,8 +816,8 @@ return [
         'example_translation' => '小丑逗得孩子们哈哈大笑。',
     ],
     1204 => [
-        'definition' => '拨',
-        'example_translation' => '如果你需要帮忙，请拨我的电话号码。',
+        'definition' => '滑动',
+        'example_translation' => '向左滑就能看到下一张照片。',
     ],
     1205 => [
         'definition' => '环保的',
@@ -973,7 +973,7 @@ return [
     ],
     1243 => [
         'definition' => '消防员',
-        'example_translation' => '那名消防员帮助那家人逃离着火的房子。',
+        'example_translation' => '消防员很快就把火扑灭了。',
     ],
     1244 => [
         'definition' => '环境',
@@ -1140,8 +1140,8 @@ return [
         'example_translation' => '这条河形成了两个村庄之间的天然分水岭。',
     ],
     1285 => [
-        'definition' => '烹调器具',
-        'example_translation' => '我妈妈用电饭煲准备晚餐。',
+        'definition' => '烤面包机',
+        'example_translation' => '烤面包机让面包变得又热又脆。',
     ],
     1286 => [
         'definition' => '杏仁',
@@ -1156,8 +1156,8 @@ return [
         'example_translation' => '即使事情很困难，她仍然保持积极的态度。',
     ],
     1289 => [
-        'definition' => '吉普车',
-        'example_translation' => '我们开着一辆吉普车上山路。',
+        'definition' => '停车场',
+        'example_translation' => '我们把车停在商场附近的停车场。',
     ],
     1290 => [
         'definition' => '冷冻柜',
@@ -1576,8 +1576,8 @@ return [
         'example_translation' => '那只山羊正在山丘上吃草。',
     ],
     1394 => [
-        'definition' => '手帕',
-        'example_translation' => '她用手帕擦拭眼泪。',
+        'definition' => '牙刷',
+        'example_translation' => '我用新牙刷刷牙。',
     ],
     1395 => [
         'definition' => '认为',
@@ -1596,8 +1596,8 @@ return [
         'example_translation' => '因为嘴唇很干，我涂了润唇膏。',
     ],
     1399 => [
-        'definition' => '可移动的',
-        'example_translation' => '这张桌子有可移动的轮子，所以我们可以轻松改变它的位置。',
+        'definition' => '无线的',
+        'example_translation' => '我喜欢无线耳机，因为没有线。',
     ],
     1400 => [
         'definition' => '答复',
@@ -1672,8 +1672,8 @@ return [
         'example_translation' => '每个人都希望这两个国家能和平共处。',
     ],
     1418 => [
-        'definition' => '财富',
-        'example_translation' => '国王用他的财富帮助穷人。',
+        'definition' => '存钱罐',
+        'example_translation' => '我把硬币放进我的存钱罐里。',
     ],
     1419 => [
         'definition' => '在……之内',
@@ -1760,8 +1760,8 @@ return [
         'example_translation' => '农夫用稻草覆盖地面。',
     ],
     1440 => [
-        'definition' => '电话',
-        'example_translation' => '我今晚会打电话给我的祖母。',
+        'definition' => '语音留言',
+        'example_translation' => '她没接电话，所以我留了语音留言。',
     ],
     1441 => [
         'definition' => '确定位置',
@@ -2108,8 +2108,8 @@ return [
         'example_translation' => '那两辆自行车在转角处相撞。',
     ],
     1527 => [
-        'definition' => '可测量的',
-        'example_translation' => '新的运动计划让她的健康有了可测量的改善。',
+        'definition' => '粗心的',
+        'example_translation' => '汤姆在考试中犯了一个粗心的错误。',
     ],
     1528 => [
         'definition' => '挤满',
@@ -2324,8 +2324,8 @@ return [
         'example_translation' => '他努力工作来还清债务。',
     ],
     1581 => [
-        'definition' => '不能说话的',
-        'example_translation' => '那个男孩不能说话，所以他用写字来沟通。',
+        'definition' => '拥挤的',
+        'example_translation' => '早上的火车非常拥挤。',
     ],
     1582 => [
         'definition' => '淹没',
@@ -2516,8 +2516,8 @@ return [
         'example_translation' => '心脏是人体内重要的器官。',
     ],
     1629 => [
-        'definition' => '令人信服的',
-        'example_translation' => '那名演员的演出非常逼真。',
+        'definition' => '令人惊叹的',
+        'example_translation' => '从山上看出去的风景令人惊叹。',
     ],
     1630 => [
         'definition' => '青少年',
@@ -2568,8 +2568,8 @@ return [
         'example_translation' => '午餐后，我点了一杯热卡布奇诺咖啡。',
     ],
     1642 => [
-        'definition' => '拖鞋',
-        'example_translation' => '我穿上拖鞋后才在屋子里走动。',
+        'definition' => '雨衣',
+        'example_translation' => '下雨了，穿上你的雨衣。',
     ],
     1643 => [
         'definition' => '魔法',
@@ -2832,8 +2832,8 @@ return [
         'example_translation' => '你可以坐在候诊室的任何地方。',
     ],
     1708 => [
-        'definition' => '刻度盘',
-        'example_translation' => '机器上的刻度盘显示温度。',
+        'definition' => '表情符号',
+        'example_translation' => '她在短信里给我发了一个笑脸表情符号。',
     ],
     1709 => [
         'definition' => '镜子',
@@ -2936,8 +2936,8 @@ return [
         'example_translation' => '农夫在洞口附近放了一个陷阱来抓老鼠。',
     ],
     1734 => [
-        'definition' => '向后的',
-        'example_translation' => '音乐开始时，向后退一步。',
+        'definition' => '颠倒的',
+        'example_translation' => '墙上的画挂颠倒了。',
     ],
     1735 => [
         'definition' => '慷慨的',
@@ -3344,8 +3344,8 @@ return [
         'example_translation' => '这个社团为年长者提供社交活动。',
     ],
     1836 => [
-        'definition' => '无论如何',
-        'example_translation' => '当时正在下雨，但我们无论如何还是去散步了。',
+        'definition' => '其实',
+        'example_translation' => '我以为他十岁，但他其实十二岁。',
     ],
     1837 => [
         'definition' => '普通的',
@@ -3356,8 +3356,8 @@ return [
         'example_translation' => '老师给了我们简短的说明。',
     ],
     1839 => [
-        'definition' => '提供衣物给……',
-        'example_translation' => '这个慈善机构帮助提供衣物给有需要的儿童。',
+        'definition' => '冲洗',
+        'example_translation' => '请用水冲洗这个杯子。',
     ],
     1840 => [
         'definition' => '涌出',
@@ -3980,8 +3980,8 @@ return [
         'example_translation' => '如果你持续努力，就会成功。',
     ],
     1995 => [
-        'definition' => '流血的',
-        'example_translation' => '他在事故后流鼻血了。',
+        'definition' => '自制的',
+        'example_translation' => '这个自制面包比店里买的还好吃。',
     ],
     1996 => [
         'definition' => '地毯',

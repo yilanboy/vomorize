@@ -124,8 +124,8 @@ return [
         'example_translation' => '那名独自旅行的人喜欢坐在安静的湖边阅读。',
     ],
     5031 => [
-        'definition' => '居住',
-        'example_translation' => '许多家庭居住在这座山谷，因为这里既宁静又肥沃。',
+        'definition' => '搬迁',
+        'example_translation' => '公司决定把办公室搬迁到台中。',
     ],
     5032 => [
         'definition' => '鲈鱼',
@@ -204,8 +204,8 @@ return [
         'example_translation' => '会众起立，一同唱了一首圣歌。',
     ],
     5051 => [
-        'definition' => '杀害',
-        'example_translation' => '根据传说，这名骑士受命去杀死那条龙。',
+        'definition' => '制服',
+        'example_translation' => '两名保安成功制服小偷，并把他抓住直到警察赶到。',
     ],
     5052 => [
         'definition' => '闪烁',
@@ -360,8 +360,8 @@ return [
         'example_translation' => '她在汤里加入切碎的芹菜，增添风味和口感。',
     ],
     5090 => [
-        'definition' => '住处',
-        'example_translation' => '这座古老的住处是用石头和黏土建造的。',
+        'definition' => '联排别墅',
+        'example_translation' => '我们搬进了一栋带小花园的三层联排别墅。',
     ],
     5091 => [
         'definition' => '女房东',
@@ -372,8 +372,8 @@ return [
         'example_translation' => '那家工厂因将有毒化学物质倾倒进河里而被处以罚款。',
     ],
     5093 => [
-        'definition' => '使电脑化',
-        'example_translation' => '这家医院计划明年将病历记录电脑化。',
+        'definition' => '使自动化',
+        'example_translation' => '这家工厂用机器人让包装流程自动化。',
     ],
     5094 => [
         'definition' => '条纹',
@@ -568,8 +568,8 @@ return [
         'example_translation' => '冷风吹得我的鼻孔刺痛。',
     ],
     5142 => [
-        'definition' => '女乘务员',
-        'example_translation' => '女乘务员帮我找到座位，并端了一杯饮料给我。',
+        'definition' => '空乘人员',
+        'example_translation' => '飞行途中，一位空乘人员给我拿了一条毯子。',
     ],
     5143 => [
         'definition' => '涟漪',
@@ -620,8 +620,8 @@ return [
         'example_translation' => '我可以听到靴子踩在雪地上发出的嘎吱声。',
     ],
     5155 => [
-        'definition' => '小贩',
-        'example_translation' => '一名水果小贩在火车站附近售卖新鲜芒果。',
+        'definition' => '店主',
+        'example_translation' => '因为暴风雨，店主提早关店了。',
     ],
     5156 => [
         'definition' => '索引',
@@ -648,16 +648,16 @@ return [
         'example_translation' => '我们急忙在截止期限前凑出一份演示文稿。',
     ],
     5162 => [
-        'definition' => '袖珍书',
-        'example_translation' => '她带着一本小巧的旅游信息手册。',
+        'definition' => '托特包',
+        'example_translation' => '她用帆布托特包装书。',
     ],
     5163 => [
         'definition' => '男子气概的',
         'example_translation' => '那位演员嗓音低沉，外貌阳刚且充满男子气概。',
     ],
     5164 => [
-        'definition' => '少年',
-        'example_translation' => '那名少年帮助祖父搬箱子。',
+        'definition' => '幼儿',
+        'example_translation' => '这个幼儿才刚开始学走路。',
     ],
     5165 => [
         'definition' => '盛怒',
@@ -716,8 +716,8 @@ return [
         'example_translation' => '她在外套上别了一枚银色胸针。',
     ],
     5179 => [
-        'definition' => '亲属',
-        'example_translation' => '他邀请最亲近的亲属参加家庭庆祝活动。',
+        'definition' => '血统',
+        'example_translation' => 'DNA检测可以告诉你自己的血统。',
     ],
     5180 => [
         'definition' => '鳄鱼',
@@ -972,8 +972,8 @@ return [
         'example_translation' => '潜水员看见五彩缤纷的珊瑚生长在清澈的海水下。',
     ],
     5243 => [
-        'definition' => '客厅',
-        'example_translation' => '晚餐后，客人们聚集在客厅聊天。',
+        'definition' => '顶层豪华公寓',
+        'example_translation' => '那位富商住在大楼顶层的豪华公寓里。',
     ],
     5244 => [
         'definition' => '水果挞',
@@ -1024,8 +1024,8 @@ return [
         'example_translation' => '这家人聚在一起哀悼他们深爱的祖母。',
     ],
     5256 => [
-        'definition' => '敌人',
-        'example_translation' => '英雄在最后一场战斗中面对他最危险的敌人。',
+        'definition' => '急救员',
+        'example_translation' => '急救员在送受伤的男子去医院前先给他做了检查。',
     ],
     5257 => [
         'definition' => '撕扯',
@@ -1248,8 +1248,8 @@ return [
         'example_translation' => '设计师使用可重复利用的模板来快速制作幻灯片。',
     ],
     5312 => [
-        'definition' => '酒馆',
-        'example_translation' => '旅客在一家小酒馆停下来吃晚餐、喝热饮。',
+        'definition' => '小餐馆',
+        'example_translation' => '我们在公路旁的一家小餐馆吃了汉堡和薯条。',
     ],
     5313 => [
         'definition' => '呼吸道',
@@ -1372,8 +1372,8 @@ return [
         'example_translation' => '明亮的舞台灯光使观众目眩。',
     ],
     5343 => [
-        'definition' => '以免',
-        'example_translation' => '她把地址写下来，以免忘记。',
+        'definition' => '以防',
+        'example_translation' => '带把伞以防下雨。',
     ],
     5344 => [
         'definition' => '腐败',
@@ -1384,8 +1384,8 @@ return [
         'example_translation' => '这座沿海渔场为村里许多家庭提供工作机会。',
     ],
     5346 => [
-        'definition' => '蒸锅',
-        'example_translation' => '我祖母仍然使用竹制蒸锅来蒸煮蔬菜。',
+        'definition' => '快艇',
+        'example_translation' => '我们坐快艇，十分钟就到了小岛。',
     ],
     5347 => [
         'definition' => '预防',
@@ -1416,8 +1416,8 @@ return [
         'example_translation' => '艺术家先在纸上画了一个矩形，然后再加上细节。',
     ],
     5354 => [
-        'definition' => '群众',
-        'example_translation' => '演唱会开始前，一大群人聚集在体育场外。',
+        'definition' => '路人',
+        'example_translation' => '一位路人看到车祸后叫了救护车。',
     ],
     5355 => [
         'definition' => '发型',
@@ -1428,8 +1428,8 @@ return [
         'example_translation' => '这位科学家深受同事们的敬重。',
     ],
     5357 => [
-        'definition' => '胸',
-        'example_translation' => '母亲把哭泣的婴儿紧紧抱在胸前。',
+        'definition' => '躯干',
+        'example_translation' => '这座雕像只有躯干，没有手臂和腿。',
     ],
     5358 => [
         'definition' => '承认',
@@ -1720,8 +1720,8 @@ return [
         'example_translation' => '渔夫们在日出前聚集在码头上。',
     ],
     5430 => [
-        'definition' => '死亡',
-        'example_translation' => '没有足够的水，这些幼苗会在夏日高温中死亡。',
+        'definition' => '蒸发',
+        'example_translation' => '炎热的夏天，水会很快蒸发。',
     ],
     5431 => [
         'definition' => '草率的',
@@ -1784,12 +1784,12 @@ return [
         'example_translation' => '登山者开始攀登陡峭的山路。',
     ],
     5446 => [
-        'definition' => '往外去的',
-        'example_translation' => '这些门向外开，以便在房间内留出更多空间。',
+        'definition' => '下坡',
+        'example_translation' => '孩子们坐着雪橇在雪地里往下坡滑。',
     ],
     5447 => [
-        'definition' => '向上的',
-        'example_translation' => '气球向上升入晴朗的蓝天。',
+        'definition' => '上坡',
+        'example_translation' => '我们往上坡走了两个小时才到达山顶，累坏了。',
     ],
     5448 => [
         'definition' => '代表团',
@@ -1812,8 +1812,8 @@ return [
         'example_translation' => '工程师发现设计中有一个小瑕疵。',
     ],
     5453 => [
-        'definition' => '少女',
-        'example_translation' => '那名少女提着一篮鲜花走过村庄。',
+        'definition' => '榜样',
+        'example_translation' => '我姐姐是我的榜样，因为她工作努力又乐于助人。',
     ],
     5454 => [
         'definition' => '机会',
@@ -2016,8 +2016,8 @@ return [
         'example_translation' => '暴风雨过后，工人们恢复修理受损的桥梁。',
     ],
     5504 => [
-        'definition' => '使相形见绌',
-        'example_translation' => '那座巨大的新摩天大楼使附近所有较老的建筑物都相形见绌。',
+        'definition' => '升级再造',
+        'example_translation' => '她喜欢把旧牛仔裤升级再造成包包。',
     ],
     5505 => [
         'definition' => '结巴',
@@ -2200,8 +2200,8 @@ return [
         'example_translation' => '我们花了一个下午漫游在这座城镇的老街上。',
     ],
     5550 => [
-        'definition' => '矮人',
-        'example_translation' => '在那本奇幻小说中，一名勇敢的矮人帮助英雄打败了龙。',
+        'definition' => '独角兽',
+        'example_translation' => '小女孩画了一只头上有长角的独角兽。',
     ],
     5551 => [
         'definition' => '母亲身份',
@@ -2236,8 +2236,8 @@ return [
         'example_translation' => '这座农场饲养鸡、鸭等家禽。',
     ],
     5559 => [
-        'definition' => '退房',
-        'example_translation' => '退房时间是中午，所以请将钥匙留在前台。',
+        'definition' => '前台',
+        'example_translation' => '退房时请把房间钥匙交到前台。',
     ],
     5560 => [
         'definition' => '巨大的',
@@ -2288,8 +2288,8 @@ return [
         'example_translation' => '这座博物馆收藏着史前动物的化石。',
     ],
     5572 => [
-        'definition' => '跛脚',
-        'example_translation' => '那匹受伤的马左腿跛了。',
+        'definition' => '受时差影响的',
+        'example_translation' => '长途飞行后，我受时差影响了三天。',
     ],
     5573 => [
         'definition' => '荒谬的',
@@ -2396,8 +2396,8 @@ return [
         'example_translation' => '定期练习对话帮助他达到英语流利的程度。',
     ],
     5599 => [
-        'definition' => '悲痛',
-        'example_translation' => '这首诗描述了一家人在失去家园后的悲痛。',
+        'definition' => '孤独',
+        'example_translation' => '许多独居的老人饱受孤独之苦。',
     ],
     5600 => [
         'definition' => '拳击手',
@@ -2508,8 +2508,8 @@ return [
         'example_translation' => '一道鲜红色的条纹出现在傍晚的天空中。',
     ],
     5627 => [
-        'definition' => '堕胎',
-        'example_translation' => '这部纪录片探讨了堕胎所涉及的艰难个人与法律问题。',
+        'definition' => '请愿书',
+        'example_translation' => '超过一万人在请愿书上签名，要求保留这座老公园。',
     ],
     5628 => [
         'definition' => '混合物',
@@ -2536,8 +2536,8 @@ return [
         'example_translation' => '请接受我对你慷慨协助的诚挚谢意。',
     ],
     5634 => [
-        'definition' => '男乘务员',
-        'example_translation' => '火车上的男乘务员帮助一位年长乘客找到座位。',
+        'definition' => '登机牌',
+        'example_translation' => '登机前请在登机口出示你的登机牌。',
     ],
     5635 => [
         'definition' => '流浪',
@@ -2616,8 +2616,8 @@ return [
         'example_translation' => '我睡过头了，错过了第一班上学的公交车。',
     ],
     5654 => [
-        'definition' => '东方的',
-        'example_translation' => '这间餐厅以美丽的东方画作和灯笼装饰。',
+        'definition' => '亚洲的',
+        'example_translation' => '许多亚洲国家都会庆祝农历新年。',
     ],
     5655 => [
         'definition' => '评论员',
@@ -2628,8 +2628,8 @@ return [
         'example_translation' => '这座岛屿由一座长桥与大陆相连。',
     ],
     5657 => [
-        'definition' => '内部的',
-        'example_translation' => '虽然她看起来很镇定，但内心感到非常焦虑。',
+        'definition' => '地下的',
+        'example_translation' => '这座城市正在修建一条新的地下铁路。',
     ],
     5658 => [
         'definition' => '独唱',
@@ -2668,8 +2668,8 @@ return [
         'example_translation' => '所有访客都必须遵守博物馆的规定。',
     ],
     5667 => [
-        'definition' => '火车头',
-        'example_translation' => '那台强劲的火车头拉着长长的列车爬上陡峭的山坡。',
+        'definition' => '高铁',
+        'example_translation' => '从台北坐高铁到高雄只要九十分钟。',
     ],
     5668 => [
         'definition' => '莲花',
@@ -2716,8 +2716,8 @@ return [
         'example_translation' => '徒步者被森林里传来的可怕声音吓到了。',
     ],
     5679 => [
-        'definition' => '妨碍',
-        'example_translation' => '交通不足可能会妨碍居住在偏远地区的学生。',
+        'definition' => '无障碍',
+        'example_translation' => '博物馆增设了坡道和电梯，改善无障碍环境。',
     ],
     5680 => [
         'definition' => '数不清的',
@@ -2732,8 +2732,8 @@ return [
         'example_translation' => '这座城镇举行了一场典礼，以纪念大家心爱的老师。',
     ],
     5683 => [
-        'definition' => '琐事',
-        'example_translation' => '我们不该让一件琐事破坏彼此的友谊。',
+        'definition' => '小器具',
+        'example_translation' => '我叔叔很喜欢买最新的厨房小器具。',
     ],
     5684 => [
         'definition' => '元帅',
@@ -2744,12 +2744,12 @@ return [
         'example_translation' => '这场辩论聚焦于个人自由与公共安全之间的对立。',
     ],
     5686 => [
-        'definition' => '吉卜赛人',
-        'example_translation' => '在这部小说中，有个角色被描述为吉卜赛人；如今许多人认为这个词已过时且具有冒犯性。',
+        'definition' => '商队',
+        'example_translation' => '一支骆驼商队穿越了沙漠。',
     ],
     5687 => [
-        'definition' => '传达',
-        'example_translation' => '使者的到来表示国王的消息已传达到村子里。',
+        'definition' => '预示',
+        'example_translation' => '第一幕的乌云预示了电影后段的悲剧。',
     ],
     5688 => [
         'definition' => '仓库',
@@ -2900,8 +2900,8 @@ return [
         'example_translation' => '下雨后，湿透的衬衫紧贴着他的背。',
     ],
     5725 => [
-        'definition' => '和平的',
-        'example_translation' => '两位领袖达成和平协议，以解决这场争端。',
+        'definition' => '太平洋',
+        'example_translation' => '太平洋是地球上最大的海洋。',
     ],
     5726 => [
         'definition' => '手工艺品',
@@ -3188,8 +3188,8 @@ return [
         'example_translation' => '这座岛屿有充足的阳光和淡水。',
     ],
     5797 => [
-        'definition' => '同性恋',
-        'example_translation' => '这部电影讲述一对同性恋伴侣共同建立生活的故事。',
+        'definition' => '自尊心',
+        'example_translation' => '老师的称赞有助于建立孩子的自尊心。',
     ],
     5798 => [
         'definition' => '产量',
@@ -3204,8 +3204,8 @@ return [
         'example_translation' => '这张地图显示了该地区的地理特征。',
     ],
     5801 => [
-        'definition' => '辛劳',
-        'example_translation' => '经过多年的辛劳，农夫们终于收成了丰硕的作物。',
+        'definition' => '一心多用',
+        'example_translation' => '双职工父母常常得一心多用，一边做晚饭一边辅导孩子写作业。',
     ],
     5802 => [
         'definition' => '贫瘠的',
@@ -3240,8 +3240,8 @@ return [
         'example_translation' => '那名少年违法后被送往少年法庭。',
     ],
     5810 => [
-        'definition' => '家禽',
-        'example_translation' => '那位农夫饲养好几种家禽，包括鸡和鸭。',
+        'definition' => '火烈鸟',
+        'example_translation' => '粉色的火烈鸟单脚站在水中。',
     ],
     5811 => [
         'definition' => '健忘的',
@@ -3864,8 +3864,8 @@ return [
         'example_translation' => '我的腿突然抽筋，迫使我停止跑步。',
     ],
     5966 => [
-        'definition' => '海洛因',
-        'example_translation' => '这部纪录片说明了海洛因成瘾如何摧毁一个人的健康与人际关系。',
+        'definition' => '脱水',
+        'example_translation' => '当身体流失的水分比摄入的还多时，就会发生脱水。',
     ],
     5967 => [
         'definition' => '出售',
@@ -3960,8 +3960,8 @@ return [
         'example_translation' => '工地持续不断的噪音令人非常恼怒。',
     ],
     5990 => [
-        'definition' => '奴役',
-        'example_translation' => '这部小说描述一个家庭努力逃离奴役的故事。',
+        'definition' => '隔离',
+        'example_translation' => '美国通过法律终结了学校里的种族隔离。',
     ],
     5991 => [
         'definition' => '断言',

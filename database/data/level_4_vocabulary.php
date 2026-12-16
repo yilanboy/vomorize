@@ -22,7 +22,7 @@ return [
             'id' => 3003,
             'word' => 'avocado',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˌævəˈkɑːdoʊ/',
+            'pronunciation' => '/ˌævəˈkɑdoʊ/',
             'example_sentence' => 'I added some avocado to my sandwich for extra flavor.',
         ],
         [
@@ -43,7 +43,7 @@ return [
             'id' => 3006,
             'word' => 'forehead',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈfɔːrhɛd/',
+            'pronunciation' => '/ˈfɔɹhɛd/',
             'example_sentence' => 'She touched her forehead to see if she had a fever.',
         ],
         [
@@ -122,7 +122,7 @@ return [
             'id' => 3017,
             'word' => 'wage',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/weɪdʒ/',
+            'pronunciation' => '/ˈweɪdʒ/',
             'example_sentence' => 'The workers are asking for a higher hourly wage.',
         ],
         [
@@ -547,14 +547,14 @@ return [
             'id' => 3076,
             'word' => 'pave',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/peɪv/',
+            'pronunciation' => '/ˈpeɪv/',
             'example_sentence' => 'The workers will pave the road near the school next week.',
         ],
         [
             'id' => 3077,
             'word' => 'scam',
             'part_of_speech' => 'n.、vt.',
-            'pronunciation' => '/skæm/',
+            'pronunciation' => '/ˈskæm/',
             'example_sentence' => 'The email was a scam that tried to steal my bank information.',
         ],
         [
@@ -684,7 +684,7 @@ return [
             'id' => 3095,
             'word' => 'carpool',
             'part_of_speech' => 'vi.、n.',
-            'pronunciation' => '/ˈkɑːrˌpuːl/',
+            'pronunciation' => '/ˈkɑɹˌpuɫ/',
             'example_sentence' => 'Several coworkers carpool to work every morning.',
         ],
         [
@@ -763,7 +763,7 @@ return [
             'id' => 3106,
             'word' => 'additional',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/əˈdɪʃənəl/',
+            'pronunciation' => '/əˈdɪʃənəɫ/',
             'example_sentence' => 'The hotel charged an additional fee for breakfast.',
         ],
         [
@@ -991,10 +991,10 @@ return [
         ],
         [
             'id' => 3138,
-            'word' => 'peep',
-            'part_of_speech' => 'vi.、n.',
-            'pronunciation' => '/ˈpip/',
-            'example_sentence' => 'The curious child peeped through the partly open door.',
+            'word' => 'squint',
+            'part_of_speech' => 'vi.',
+            'pronunciation' => '/ˈskwɪnt/',
+            'example_sentence' => 'I had to squint because the sun was so bright.',
         ],
         [
             'id' => 3139,
@@ -1070,10 +1070,10 @@ return [
         ],
         [
             'id' => 3149,
-            'word' => 'mend',
+            'word' => 'customize',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/ˈmɛnd/',
-            'example_sentence' => 'My grandmother helped me mend the hole in my shirt.',
+            'pronunciation' => '/ˈkəstəˌmaɪz/',
+            'example_sentence' => 'You can customize your sneakers with your own design.',
         ],
         [
             'id' => 3150,
@@ -1244,10 +1244,10 @@ return [
         ],
         [
             'id' => 3173,
-            'word' => 'weep',
+            'word' => 'eye contact',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈwip/',
-            'example_sentence' => 'A quiet weep came from the child after she lost her toy.',
+            'pronunciation' => '/ˈaɪ ˈkɑnˌtækt/',
+            'example_sentence' => 'Make eye contact with the interviewer to show confidence.',
         ],
         [
             'id' => 3174,
@@ -1302,10 +1302,10 @@ return [
     'group_19' => [
         [
             'id' => 3181,
-            'word' => 'pavement',
+            'word' => 'speed bump',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈpeɪvmənt/',
-            'example_sentence' => 'Please stay on the pavement when you walk beside the busy road.',
+            'pronunciation' => '/ˈspid ˈbəmp/',
+            'example_sentence' => 'The car slowed down at the speed bump in front of the school.',
         ],
         [
             'id' => 3182,
@@ -1388,10 +1388,10 @@ return [
         ],
         [
             'id' => 3193,
-            'word' => 'stocking',
+            'word' => 'tights',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈstɑːkɪŋ/',
-            'example_sentence' => 'She wore a warm stocking on each leg during the cold morning.',
+            'pronunciation' => '/ˈtaɪts/',
+            'example_sentence' => 'She wore black tights under her skirt.',
         ],
         [
             'id' => 3194,
@@ -1404,7 +1404,7 @@ return [
             'id' => 3195,
             'word' => 'changeable',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˈtʃeɪndʒəbəl/',
+            'pronunciation' => '/ˈtʃeɪndʒəbəɫ/',
             'example_sentence' => 'The weather is very changeable in spring, so bring a jacket.',
         ],
         [
@@ -1453,16 +1453,16 @@ return [
         ],
         [
             'id' => 3202,
-            'word' => 'parcel',
+            'word' => 'mailbox',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈpɑɹsəɫ/',
-            'example_sentence' => 'A parcel arrived at my house this morning.',
+            'pronunciation' => '/ˈmeɪɫˌbɑks/',
+            'example_sentence' => 'I checked the mailbox for letters this morning.',
         ],
         [
             'id' => 3203,
             'word' => 'tulip',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈtuːlɪp/',
+            'pronunciation' => '/ˈtuɫɪp/',
             'example_sentence' => 'She planted a red tulip in her garden.',
         ],
         [
@@ -1509,10 +1509,10 @@ return [
         ],
         [
             'id' => 3210,
-            'word' => 'automobile',
+            'word' => 'traffic jam',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈɔːtəməˌbiːl/',
-            'example_sentence' => 'My father bought a used automobile last year.',
+            'pronunciation' => '/ˈtɹæfɪk ˈdʒæm/',
+            'example_sentence' => 'There was a traffic jam on the highway, so we were late.',
         ],
     ],
     'group_22' => [
@@ -1520,7 +1520,7 @@ return [
             'id' => 3211,
             'word' => 'meme',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/miːm/',
+            'pronunciation' => '/ˈmim/',
             'example_sentence' => 'My friend sent me a funny meme about studying for exams.',
         ],
         [
@@ -1713,7 +1713,7 @@ return [
             'id' => 3238,
             'word' => 'earbuds',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈɪrˌbʌdz/',
+            'pronunciation' => '/ˈɪɹˌbədz/',
             'example_sentence' => 'I always put my earbuds in their case after listening to music.',
         ],
         [
@@ -1734,16 +1734,16 @@ return [
     'group_25' => [
         [
             'id' => 3241,
-            'word' => 'biscuit',
+            'word' => 'muffin',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈbɪskət/',
-            'example_sentence' => 'She packed a biscuit in her lunch box.',
+            'pronunciation' => '/ˈməfən/',
+            'example_sentence' => 'I had a blueberry muffin and coffee for breakfast.',
         ],
         [
             'id' => 3242,
             'word' => 'gym',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/dʒɪm/',
+            'pronunciation' => '/ˈdʒɪm/',
             'example_sentence' => 'The students play basketball in the gym after school.',
         ],
         [
@@ -1792,7 +1792,7 @@ return [
             'id' => 3249,
             'word' => 'introvert',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈɪntrəvɜːrt/',
+            'pronunciation' => '/ˈɪntɹəvɝt/',
             'example_sentence' => 'As an introvert, Mia enjoys reading quietly by herself.',
         ],
         [
@@ -1808,7 +1808,7 @@ return [
             'id' => 3251,
             'word' => 'subtitle',
             'part_of_speech' => 'n.、vt.',
-            'pronunciation' => '/ˈsʌbˌtaɪtəɫ/',
+            'pronunciation' => '/ˈsəbˌtaɪtəɫ/',
             'example_sentence' => 'We added a clear subtitle under each photo in the presentation.',
         ],
         [
@@ -2101,10 +2101,10 @@ return [
         ],
         [
             'id' => 3292,
-            'word' => 'deafen',
-            'part_of_speech' => 'vt.',
-            'pronunciation' => '/ˈdɛfən/',
-            'example_sentence' => 'The loud explosion nearly deafened everyone in the room.',
+            'word' => 'hearing',
+            'part_of_speech' => 'n.',
+            'pronunciation' => '/ˈhɪɹɪŋ/',
+            'example_sentence' => 'Loud music can damage your hearing.',
         ],
         [
             'id' => 3293,
@@ -2294,10 +2294,10 @@ return [
         ],
         [
             'id' => 3319,
-            'word' => 'vice-president',
+            'word' => 'vice president',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˌvaɪsˈprɛzɪdənt/',
-            'example_sentence' => 'The vice-president attended the meeting with the president.',
+            'pronunciation' => '/ˌvaɪsˈpɹɛzɪdənt/',
+            'example_sentence' => 'The vice president attended the meeting with the president.',
         ],
         [
             'id' => 3320,
@@ -2354,7 +2354,7 @@ return [
             'id' => 3327,
             'word' => 'stretching',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈstrɛtʃɪŋ/',
+            'pronunciation' => '/ˈstɹɛtʃɪŋ/',
             'example_sentence' => 'A few minutes of stretching can help your muscles relax after exercise.',
         ],
         [
@@ -2412,7 +2412,7 @@ return [
             'id' => 3335,
             'word' => 'microphone',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈmaɪkrəˌfoʊn/',
+            'pronunciation' => '/ˈmaɪkɹəˌfoʊn/',
             'example_sentence' => 'The singer held the microphone close to her mouth during the concert.',
         ],
         [
@@ -2426,7 +2426,7 @@ return [
             'id' => 3337,
             'word' => 'sprain',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/spreɪn/',
+            'pronunciation' => '/ˈspɹeɪn/',
             'example_sentence' => 'I sprained my ankle while playing basketball yesterday.',
         ],
         [
@@ -2663,7 +2663,7 @@ return [
             'id' => 3370,
             'word' => 'Bible',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈbaɪbəl/',
+            'pronunciation' => '/ˈbaɪbəɫ/',
             'example_sentence' => 'My grandmother reads the Bible every morning.',
         ],
     ],
@@ -2786,7 +2786,7 @@ return [
             'id' => 3387,
             'word' => 'belly',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈbɛli/',
+            'pronunciation' => '/ˈbɛɫi/',
             'example_sentence' => 'The baby laughed when his father gently tickled his belly.',
         ],
         [
@@ -2951,7 +2951,7 @@ return [
             'id' => 3410,
             'word' => 'pilates',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/pəˈlɑːtiːz/',
+            'pronunciation' => '/pəˈɫɑtiz/',
             'example_sentence' => 'My mother does Pilates twice a week to improve her balance.',
         ],
     ],
@@ -3016,7 +3016,7 @@ return [
             'id' => 3419,
             'word' => 'scarecrow',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈskɛrˌkroʊ/',
+            'pronunciation' => '/ˈskɛɹˌkɹoʊ/',
             'example_sentence' => 'The farmer put a scarecrow in the field to frighten the birds away.',
         ],
         [
@@ -3030,10 +3030,10 @@ return [
     'group_43' => [
         [
             'id' => 3421,
-            'word' => 'waken',
-            'part_of_speech' => 'vi.、vt.',
-            'pronunciation' => '/ˈweɪkən/',
-            'example_sentence' => 'I usually waken before my alarm rings.',
+            'word' => 'unwind',
+            'part_of_speech' => 'vi.',
+            'pronunciation' => '/ənˈwaɪnd/',
+            'example_sentence' => 'After work, I unwind by playing the guitar.',
         ],
         [
             'id' => 3422,
@@ -3053,7 +3053,7 @@ return [
             'id' => 3424,
             'word' => 'sprain',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/spreɪn/',
+            'pronunciation' => '/ˈspɹeɪn/',
             'example_sentence' => 'He got a painful sprain in his ankle during the game.',
         ],
         [
@@ -3095,7 +3095,7 @@ return [
             'id' => 3430,
             'word' => 'manageable',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˈmænɪdʒəbəl/',
+            'pronunciation' => '/ˈmænɪdʒəbəɫ/',
             'example_sentence' => 'Breaking the project into smaller tasks made it more manageable.',
         ],
     ],
@@ -3146,7 +3146,7 @@ return [
             'id' => 3437,
             'word' => 'replace',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/rɪˈpleɪs/',
+            'pronunciation' => '/ɹɪˈpɫeɪs/',
             'example_sentence' => 'Please replace the empty water bottle with a full one.',
         ],
         [
@@ -3211,7 +3211,7 @@ return [
             'id' => 3446,
             'word' => 'livestream',
             'part_of_speech' => 'n.、vi.',
-            'pronunciation' => '/ˈlaɪvˌstriːm/',
+            'pronunciation' => '/ˈɫaɪvˌstɹim/',
             'example_sentence' => 'The singer will livestream her concert tonight.',
         ],
         [
@@ -3232,7 +3232,7 @@ return [
             'id' => 3449,
             'word' => 'skincare',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈskɪnˌkɛr/',
+            'pronunciation' => '/ˈskɪnˌkɛɹ/',
             'example_sentence' => 'She uses simple skincare products every morning.',
         ],
         [
@@ -3399,7 +3399,7 @@ return [
             'id' => 3472,
             'word' => 'zone',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/zoʊn/',
+            'pronunciation' => '/ˈzoʊn/',
             'example_sentence' => 'This is a no-parking zone, so please move your car.',
         ],
         [
@@ -3629,7 +3629,7 @@ return [
             'id' => 3504,
             'word' => 'boast',
             'part_of_speech' => 'vi.、n.',
-            'pronunciation' => '/boʊst/',
+            'pronunciation' => '/ˈboʊst/',
             'example_sentence' => 'He often boasts about how fast he can run.',
         ],
         [
@@ -3678,10 +3678,10 @@ return [
     'group_52' => [
         [
             'id' => 3511,
-            'word' => 'Internet',
+            'word' => 'internet',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈɪntərˌnɛt/',
-            'example_sentence' => 'I used the Internet to find information for my report.',
+            'pronunciation' => '/ˈɪntɝˌnɛt/',
+            'example_sentence' => 'I used the internet to find information for my report.',
         ],
         [
             'id' => 3512,
@@ -3952,7 +3952,7 @@ return [
             'id' => 3549,
             'word' => 'insomnia',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ɪnˈsɑːmniə/',
+            'pronunciation' => '/ɪnˈsɑmniə/',
             'example_sentence' => 'Her insomnia made it difficult to stay awake at work.',
         ],
         [
@@ -4075,7 +4075,7 @@ return [
             'id' => 3566,
             'word' => 'browser',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈbɹaʊzɚ/',
+            'pronunciation' => '/ˈbɹaʊzɝ/',
             'example_sentence' => 'Update your web browser regularly to keep your online accounts safe.',
         ],
         [
@@ -4161,7 +4161,7 @@ return [
             'id' => 3578,
             'word' => 'AIDS',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/eɪdz/',
+            'pronunciation' => '/ˈeɪdz/',
             'example_sentence' => 'Doctors and researchers continue to work hard to prevent AIDS.',
         ],
         [
@@ -4368,10 +4368,10 @@ return [
         ],
         [
             'id' => 3607,
-            'word' => 'furnish',
+            'word' => 'redecorate',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/ˈfɝnɪʃ/',
-            'example_sentence' => 'They furnished the new apartment with simple wooden furniture.',
+            'pronunciation' => '/ɹiˈdɛkɝˌeɪt/',
+            'example_sentence' => 'We plan to redecorate the living room with new curtains.',
         ],
         [
             'id' => 3608,
@@ -4384,7 +4384,7 @@ return [
             'id' => 3609,
             'word' => 'tug-of-war',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˌtʌɡəvˈwɔːr/',
+            'pronunciation' => '/ˌtəɡəvˈwɔɹ/',
             'example_sentence' => 'Our class won the tug-of-war at the school sports day.',
         ],
         [
@@ -4556,10 +4556,10 @@ return [
         ],
         [
             'id' => 3633,
-            'word' => 'sorrowful',
+            'word' => 'heartbroken',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˈsɑɹoʊfəɫ/',
-            'example_sentence' => 'The sorrowful woman looked at the old photograph in silence.',
+            'pronunciation' => '/ˈhɑɹtˌbɹoʊkən/',
+            'example_sentence' => 'She was heartbroken when her cat died.',
         ],
         [
             'id' => 3634,
@@ -4584,10 +4584,10 @@ return [
         ],
         [
             'id' => 3637,
-            'word' => 'consequent',
+            'word' => 'upcoming',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˈkɑnsəkwənt/',
-            'example_sentence' => 'The storm caused a power failure and the consequent closure of the school.',
+            'pronunciation' => '/ˈəpˌkəmɪŋ/',
+            'example_sentence' => 'Are you ready for the upcoming exam next week?',
         ],
         [
             'id' => 3638,
@@ -4656,10 +4656,10 @@ return [
         ],
         [
             'id' => 3647,
-            'word' => 'sportsman',
+            'word' => 'teammate',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈspɔɹtsmən/',
-            'example_sentence' => 'The sportsman trained every morning for the international competition.',
+            'pronunciation' => '/ˈtimˌmeɪt/',
+            'example_sentence' => 'My teammate passed me the ball, and I scored a goal.',
         ],
         [
             'id' => 3648,
@@ -4816,7 +4816,7 @@ return [
             'id' => 3669,
             'word' => 'reschedule',
             'part_of_speech' => 'vt.、vi.',
-            'pronunciation' => '/riːˈskɛdʒuːl/',
+            'pronunciation' => '/ɹiˈskɛdʒuɫ/',
             'example_sentence' => 'We had to reschedule the meeting because the manager was ill.',
         ],
         [
@@ -4865,10 +4865,10 @@ return [
         ],
         [
             'id' => 3676,
-            'word' => 'healthful',
+            'word' => 'balanced',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˈhɛɫθfəɫ/',
-            'example_sentence' => 'Eating a healthful breakfast can give you energy for the whole morning.',
+            'pronunciation' => '/ˈbæɫənst/',
+            'example_sentence' => 'A balanced breakfast gives you energy for the whole morning.',
         ],
         [
             'id' => 3677,
@@ -4960,7 +4960,7 @@ return [
             'id' => 3689,
             'word' => 'noun',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/naʊn/',
+            'pronunciation' => '/ˈnaʊn/',
             'example_sentence' => 'In the sentence “The dog barked,” “dog” is a noun.',
         ],
         [
@@ -4976,7 +4976,7 @@ return [
             'id' => 3691,
             'word' => 'refresh',
             'part_of_speech' => 'vt.、vi.',
-            'pronunciation' => '/rɪˈfrɛʃ/',
+            'pronunciation' => '/ɹɪˈfɹɛʃ/',
             'example_sentence' => 'A short walk outside helped refresh me after a long meeting.',
         ],
         [
@@ -5097,21 +5097,21 @@ return [
             'id' => 3708,
             'word' => 'fulfill',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/fʊlˈfɪl/',
+            'pronunciation' => '/fʊɫˈfɪɫ/',
             'example_sentence' => 'She worked hard to fulfill her promise to her parents.',
         ],
         [
             'id' => 3709,
-            'word' => 'learned',
+            'word' => 'lightweight',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˈɫɝnd/',
-            'example_sentence' => 'The learned professor gave a talk about ancient history.',
+            'pronunciation' => '/ˈɫaɪtˌweɪt/',
+            'example_sentence' => 'This lightweight jacket is easy to carry when I travel.',
         ],
         [
             'id' => 3710,
             'word' => 'retire',
             'part_of_speech' => 'vt.、vi.',
-            'pronunciation' => '/rɪˈtaɪər/',
+            'pronunciation' => '/ɹɪˈtaɪɝ/',
             'example_sentence' => 'My father plans to retire from his job next year.',
         ],
     ],
@@ -5132,10 +5132,10 @@ return [
         ],
         [
             'id' => 3713,
-            'word' => 'sportsmanship',
+            'word' => 'teamwork',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈspɔɹtsmənˌʃɪp/',
-            'example_sentence' => 'The captain showed excellent sportsmanship by congratulating the other team.',
+            'pronunciation' => '/ˈtimˌwɝk/',
+            'example_sentence' => 'No one can win alone, because soccer needs teamwork.',
         ],
         [
             'id' => 3714,
@@ -5169,7 +5169,7 @@ return [
             'id' => 3718,
             'word' => 'coworking',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˌkoʊˈwɜːrkɪŋ/',
+            'pronunciation' => '/ˌkoʊˈwɝkɪŋ/',
             'example_sentence' => 'Coworking gives freelancers a place to work and meet other professionals.',
         ],
         [
@@ -5327,7 +5327,7 @@ return [
             'id' => 3740,
             'word' => 'establish',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/ɪˈstæblɪʃ/',
+            'pronunciation' => '/ɪˈstæbɫɪʃ/',
             'example_sentence' => 'The company plans to establish a new office in Kaohsiung.',
         ],
     ],
@@ -5443,7 +5443,7 @@ return [
             'id' => 3756,
             'word' => 'preposition',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˌprɛpəˈzɪʃən/',
+            'pronunciation' => '/ˌpɹɛpəˈzɪʃən/',
             'example_sentence' => 'In the sentence “The book is on the table,” “on” is a preposition.',
         ],
         [
@@ -5457,7 +5457,7 @@ return [
             'id' => 3758,
             'word' => 'nylon',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈnaɪlɑːn/',
+            'pronunciation' => '/ˈnaɪɫɑn/',
             'example_sentence' => 'This jacket is made of strong, lightweight nylon.',
         ],
         [
@@ -5534,10 +5534,10 @@ return [
         ],
         [
             'id' => 3769,
-            'word' => 'headphone',
+            'word' => 'headphones',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈhɛdˌfoʊn/',
-            'example_sentence' => 'Please plug your headphone into the audio system before the lesson begins.',
+            'pronunciation' => '/ˈhɛdˌfoʊnz/',
+            'example_sentence' => 'Please plug your headphones into the audio system before the lesson begins.',
         ],
         [
             'id' => 3770,
@@ -5587,7 +5587,7 @@ return [
             'id' => 3776,
             'word' => 'comic',
             'part_of_speech' => 'adj.、n.',
-            'pronunciation' => '/ˈkɑːmɪk/',
+            'pronunciation' => '/ˈkɑmɪk/',
             'example_sentence' => 'My brother reads a comic before going to bed every night.',
         ],
         [
@@ -5687,7 +5687,7 @@ return [
             'id' => 3790,
             'word' => 'accomplish',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/əˈkɑːmplɪʃ/',
+            'pronunciation' => '/əˈkɑmpɫɪʃ/',
             'example_sentence' => 'With careful planning, we can accomplish our goal by the end of the year.',
         ],
     ],
@@ -5703,7 +5703,7 @@ return [
             'id' => 3792,
             'word' => 'spoiler',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈspɔɪlər/',
+            'pronunciation' => '/ˈspɔɪɫɝ/',
             'example_sentence' => 'Please do not give me any spoilers before I watch the movie.',
         ],
         [
@@ -5731,7 +5731,7 @@ return [
             'id' => 3796,
             'word' => 'involve',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/ɪnˈvɑːlv/',
+            'pronunciation' => '/ɪnˈvɑɫv/',
             'example_sentence' => 'The project will involve students from several different schools.',
         ],
         [
@@ -5782,7 +5782,7 @@ return [
             'id' => 3803,
             'word' => 'adjust',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/əˈdʒʌst/',
+            'pronunciation' => '/əˈdʒəst/',
             'example_sentence' => 'Please adjust the chair so that you can sit comfortably.',
         ],
         [
@@ -5817,7 +5817,7 @@ return [
             'id' => 3808,
             'word' => 'credential',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/krɪˈdɛnʃəl/',
+            'pronunciation' => '/kɹɪˈdɛnʃəɫ/',
             'example_sentence' => 'The applicant showed her teaching credential during the interview.',
         ],
         [
@@ -6075,10 +6075,10 @@ return [
         ],
         [
             'id' => 3844,
-            'word' => 'hasten',
-            'part_of_speech' => 'vt.、vi.',
-            'pronunciation' => '/ˈheɪsən/',
-            'example_sentence' => 'We must hasten our efforts to finish the project on time.',
+            'word' => 'procrastinate',
+            'part_of_speech' => 'vi.',
+            'pronunciation' => '/pɹəˈkɹæstəˌneɪt/',
+            'example_sentence' => 'If you procrastinate, you will not finish your homework on time.',
         ],
         [
             'id' => 3845,
@@ -6321,14 +6321,14 @@ return [
             'id' => 3878,
             'word' => 'imaginable',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ɪˈmædʒɪnəbəl/',
+            'pronunciation' => '/ɪˈmædʒɪnəbəɫ/',
             'example_sentence' => 'The storm caused the worst damage imaginable.',
         ],
         [
             'id' => 3879,
             'word' => 'enlarge',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/ɪnˈlɑːrdʒ/',
+            'pronunciation' => '/ɪnˈɫɑɹdʒ/',
             'example_sentence' => 'Could you enlarge this photo so I can see the details?',
         ],
         [
@@ -6358,14 +6358,14 @@ return [
             'id' => 3883,
             'word' => 'validate',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/ˈvælɪdeɪt/',
+            'pronunciation' => '/ˈvæɫɪdeɪt/',
             'example_sentence' => 'The scientist repeated the test to validate the results.',
         ],
         [
             'id' => 3884,
             'word' => 'petal',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈpɛtəl/',
+            'pronunciation' => '/ˈpɛtəɫ/',
             'example_sentence' => 'A pink petal fell from the rose.',
         ],
         [
@@ -6465,7 +6465,7 @@ return [
             'id' => 3898,
             'word' => 'yogurt',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈjoʊɡərt/',
+            'pronunciation' => '/ˈjoʊɡɝt/',
             'example_sentence' => 'I usually eat yogurt with fruit for breakfast.',
         ],
         [
@@ -6744,10 +6744,10 @@ return [
         ],
         [
             'id' => 3937,
-            'word' => 'tiresome',
+            'word' => 'tiring',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˈtaɪɝsəm/',
-            'example_sentence' => 'The long and repetitive meeting was tiresome.',
+            'pronunciation' => '/ˈtaɪɝɪŋ/',
+            'example_sentence' => 'Moving to a new house was a tiring job.',
         ],
         [
             'id' => 3938,
@@ -6904,7 +6904,7 @@ return [
             'id' => 3959,
             'word' => 'binge-watch',
             'part_of_speech' => 'vt.、vi.',
-            'pronunciation' => '/ˈbɪndʒˌwɑːtʃ/',
+            'pronunciation' => '/ˈbɪndʒˌwɑtʃ/',
             'example_sentence' => 'I stayed home on Saturday to binge-watch my favorite TV series.',
         ],
         [
@@ -7078,7 +7078,7 @@ return [
             'id' => 3983,
             'word' => 'catalog',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈkætəlɔːɡ/',
+            'pronunciation' => '/ˈkætəɫɔɡ/',
             'example_sentence' => 'I ordered a new jacket from the online catalog.',
         ],
         [

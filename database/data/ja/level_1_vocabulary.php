@@ -1028,8 +1028,8 @@ return [
         'example_translation' => '次のバスがもうすぐ到着します。',
     ],
     257 => [
-        'definition' => 'したがって',
-        'example_translation' => 'その道は通行止めでした。したがって、私たちは別の道を通りました。',
+        'definition' => '本当に',
+        'example_translation' => 'このピザは本当においしいです。',
     ],
     258 => [
         'definition' => '身につける',
@@ -1064,8 +1064,8 @@ return [
         'example_translation' => '私の祖父は60歳です。',
     ],
     266 => [
-        'definition' => '飼育員',
-        'example_translation' => '動物園の飼育員は毎朝動物たちにえさをやります。',
+        'definition' => 'シール',
+        'example_translation' => '先生は、よくできたごほうびにシールをくれました。',
     ],
     267 => [
         'definition' => '氷',
@@ -1160,8 +1160,8 @@ return [
         'example_translation' => 'タオルはもう乾いています。',
     ],
     290 => [
-        'definition' => '階段の段',
-        'example_translation' => '最後の段に気をつけてください。',
+        'definition' => '階段',
+        'example_translation' => '階段を下りるときは気をつけてください。',
     ],
     291 => [
         'definition' => 'Wi-Fi',
@@ -2181,7 +2181,7 @@ return [
     ],
     545 => [
         'definition' => '警察官',
-        'example_translation' => '警察官は迷子になった子どもを助けました。',
+        'example_translation' => '誰かにかばんを盗まれたら、警察官に電話してください。',
     ],
     546 => [
         'definition' => '勇敢な',
@@ -2548,8 +2548,8 @@ return [
         'example_translation' => '今日は家にいたいです。',
     ],
     637 => [
-        'definition' => '和らぎ',
-        'example_translation' => 'その薬は彼の痛みを和らげました。',
+        'definition' => 'アイスクリーム',
+        'example_translation' => '子どもたちは夏にアイスクリームを食べるのが大好きです。',
     ],
     638 => [
         'definition' => '持ってくる',
@@ -3980,8 +3980,8 @@ return [
         'example_translation' => 'ウェイターはお客様に料理を出します。',
     ],
     995 => [
-        'definition' => '自己',
-        'example_translation' => '自分の内なる自己に忠実でいましょう。',
+        'definition' => '私自身',
+        'example_translation' => '今夜は自分で夕食を作りました。',
     ],
     996 => [
         'definition' => '誰か',

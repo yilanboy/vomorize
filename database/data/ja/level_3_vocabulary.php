@@ -220,8 +220,8 @@ return [
         'example_translation' => 'その手品師は帽子の中からウサギを取り出しました。',
     ],
     2055 => [
-        'definition' => '結婚する',
-        'example_translation' => 'そのカップルは春に結婚する予定です。',
+        'definition' => '充電する',
+        'example_translation' => 'このバッテリーは充電に2時間かかります。',
     ],
     2056 => [
         'definition' => 'カーテン',
@@ -628,8 +628,8 @@ return [
         'example_translation' => '先生は私たちに否定文を疑問文に変えるよう言いました。',
     ],
     2157 => [
-        'definition' => '黒板',
-        'example_translation' => '先生は黒板に3つの新しい単語を書きました。',
+        'definition' => 'ホワイトボード',
+        'example_translation' => '先生は答えをホワイトボードに書きました。',
     ],
     2158 => [
         'definition' => '責任がある',
@@ -832,8 +832,8 @@ return [
         'example_translation' => 'その科学者は実験からデータを集めました。',
     ],
     2208 => [
-        'definition' => 'テイクアウト',
-        'example_translation' => '私たちは夕食にテイクアウトのカレーを注文しました。',
+        'definition' => 'フードコート',
+        'example_translation' => 'ショッピングモールの最上階のフードコートには、たくさんの飲食店があります。',
     ],
     2209 => [
         'definition' => '簡単に',
@@ -912,8 +912,8 @@ return [
         'example_translation' => '彼はケーキをごく一部しか食べませんでした。',
     ],
     2228 => [
-        'definition' => '拡声器',
-        'example_translation' => '先生は全員に聞こえるように拡声器を使いました。',
+        'definition' => 'モバイルバッテリー',
+        'example_translation' => '携帯の電池が少なくなったので、モバイルバッテリーを使いました。',
     ],
     2229 => [
         'definition' => '輸入する',
@@ -1092,8 +1092,8 @@ return [
         'example_translation' => 'スープが熱くなると泡立ち始めました。',
     ],
     2273 => [
-        'definition' => '奇妙な',
-        'example_translation' => '空き部屋から奇妙な音が聞こえてきました。',
+        'definition' => '珍しい',
+        'example_translation' => 'トムはいつも早く来るので、遅刻するのは珍しいです。',
     ],
     2274 => [
         'definition' => '手荷物',
@@ -1120,8 +1120,8 @@ return [
         'example_translation' => 'インターネットで新しいスマートフォンの広告を見ました。',
     ],
     2280 => [
-        'definition' => '驚き',
-        'example_translation' => '私たちが驚いたことに、迷子になった犬は自力で家への道を見つけました。',
+        'definition' => '興奮',
+        'example_translation' => '子どもたちは雪を見て興奮して叫びました。',
     ],
     2281 => [
         'definition' => '罪を犯す',
@@ -1180,8 +1180,8 @@ return [
         'example_translation' => 'その島はかつて他の国の植民地でした。',
     ],
     2295 => [
-        'definition' => '行い',
-        'example_translation' => 'その兵士は勇敢な行いに対して勲章を授与されました。',
+        'definition' => '優しさ',
+        'example_translation' => '動物には優しさをもって接するべきです。',
     ],
     2296 => [
         'definition' => '望ましい',
@@ -1240,8 +1240,8 @@ return [
         'example_translation' => 'その物乞いの人は駅の外で人々に食べ物を求めました。',
     ],
     2310 => [
-        'definition' => 'メイド',
-        'example_translation' => 'メイドは広いホテルの部屋を丁寧に掃除しました。',
+        'definition' => '食器洗い機',
+        'example_translation' => '汚れたお皿を食器洗い機に入れました。',
     ],
     2311 => [
         'definition' => '引用文',
@@ -1384,8 +1384,8 @@ return [
         'example_translation' => 'そのテレビゲームは幼い子どもには暴力描写が多すぎます。',
     ],
     2346 => [
-        'definition' => 'ネクタイ',
-        'example_translation' => '父は就職面接に青いネクタイを締めて行きました。',
+        'definition' => 'しゃっくり',
+        'example_translation' => '炭酸飲料を急いで飲んだら、しゃっくりが出ました。',
     ],
     2347 => [
         'definition' => '宝石',
@@ -1892,8 +1892,8 @@ return [
         'example_translation' => '彼女はウェットティッシュを使って赤ちゃんの手を拭きました。',
     ],
     2473 => [
-        'definition' => '額',
-        'example_translation' => '長距離を走った後、彼は額の汗をぬぐいました。',
+        'definition' => '爪',
+        'example_translation' => '私は緊張すると爪をかみます。',
     ],
     2474 => [
         'definition' => 'キログラム',
@@ -2292,8 +2292,8 @@ return [
         'example_translation' => '彼女の親しみやすい性格のおかげで、新しい友達を作りやすいです。',
     ],
     2573 => [
-        'definition' => '画びょう',
-        'example_translation' => '私は壁に写真を貼るために画びょうを使いました。',
+        'definition' => 'クリップ',
+        'example_translation' => 'このクリップで書類をまとめてください。',
     ],
     2574 => [
         'definition' => 'コオロギ',
@@ -2344,8 +2344,8 @@ return [
         'example_translation' => 'ソファの下で10セント硬貨を見つけました。',
     ],
     2586 => [
-        'definition' => 'パンケーキ',
-        'example_translation' => '今朝、父が私にパンケーキを1枚焼いてくれました。',
+        'definition' => 'オムレツ',
+        'example_translation' => '父は卵3個でオムレツを作りました。',
     ],
     2587 => [
         'definition' => '痕跡',
@@ -2500,8 +2500,8 @@ return [
         'example_translation' => 'その若者はおばあちゃんが袋を運ぶのを手伝いました。',
     ],
     2625 => [
-        'definition' => 'ディスク',
-        'example_translation' => 'コンピューターから写真を削除する前に、ディスクに保存しました。',
+        'definition' => 'USBメモリ',
+        'example_translation' => '宿題をUSBメモリに保存しました。',
     ],
     2626 => [
         'definition' => '気絶する',
@@ -2804,8 +2804,8 @@ return [
         'example_translation' => 'その犬は私を見たとき、しっぽを振り始めました。',
     ],
     2701 => [
-        'definition' => 'ステレオの',
-        'example_translation' => 'ステレオ音響のおかげで、その映画はより迫力があるように感じられました。',
+        'definition' => 'ハイテクの',
+        'example_translation' => '新しい学校にはハイテクの教室がたくさんあります。',
     ],
     2702 => [
         'definition' => 'ポール',
@@ -2885,7 +2885,7 @@ return [
     ],
     2721 => [
         'definition' => '人類',
-        'example_translation' => '人類は科学技術において大きな進歩を遂げてきました。',
+        'example_translation' => 'きれいな水は全人類にとって大切です。',
     ],
     2722 => [
         'definition' => '牛',
@@ -2948,8 +2948,8 @@ return [
         'example_translation' => 'その勇敢な猟師は森の中で危険な野獣に立ち向かいました。',
     ],
     2737 => [
-        'definition' => '延期',
-        'example_translation' => '試合の延期は大雨が原因でした。',
+        'definition' => '取り決め',
+        'example_translation' => '私たちは正午に駅で会う取り決めをしました。',
     ],
     2738 => [
         'definition' => '前足',
@@ -3216,8 +3216,8 @@ return [
         'example_translation' => 'その勇敢な騎士は危険から村を守りました。',
     ],
     2804 => [
-        'definition' => 'オーバーコート',
-        'example_translation' => '彼女は外に出る前にオーバーコートを着ました。',
+        'definition' => '水着',
+        'example_translation' => 'プールに行きたいなら、水着を持ってきてください。',
     ],
     2805 => [
         'definition' => '柔らかい',
@@ -3664,8 +3664,8 @@ return [
         'example_translation' => '彼女は母親に花束を贈りました。',
     ],
     2916 => [
-        'definition' => '木材',
-        'example_translation' => '作業員たちは建設現場へ木材を運びました。',
+        'definition' => 'リサイクル',
+        'example_translation' => 'ペットボトルのリサイクルは環境を守るのに役立ちます。',
     ],
     2917 => [
         'definition' => '混乱させる',
@@ -3772,12 +3772,12 @@ return [
         'example_translation' => '船が沈み始めた後、船員たちは救命ボートに乗り込みました。',
     ],
     2943 => [
-        'definition' => 'ステレオ装置',
-        'example_translation' => '兄は自分の寝室用に新しいステレオを買いました。',
+        'definition' => 'プロジェクター',
+        'example_translation' => '先生はプロジェクターで動画を壁に映しました。',
     ],
     2944 => [
-        'definition' => '目を覚まさせる',
-        'example_translation' => '大きな雷が真夜中に私を目覚めさせました。',
+        'definition' => '空想する',
+        'example_translation' => '私はよく世界中を旅することを空想します。',
     ],
     2945 => [
         'definition' => 'クリニック',
@@ -3808,8 +3808,8 @@ return [
         'example_translation' => '先生は授業中に私たちがスマートフォンを使うことを許可しませんでした。',
     ],
     2952 => [
-        'definition' => '環状交差点',
-        'example_translation' => '環状交差点を左に曲がり、2ブロック進んでください。',
+        'definition' => '信号機',
+        'example_translation' => '信号が赤になったら止まりましょう。',
     ],
     2953 => [
         'definition' => 'かむ',
@@ -3872,8 +3872,8 @@ return [
         'example_translation' => '交通警官は車に止まるよう合図しました。',
     ],
     2968 => [
-        'definition' => 'エアロビクス',
-        'example_translation' => '母は健康を保つために毎朝エアロビクスをしています。',
+        'definition' => '体力',
+        'example_translation' => '父は体力をつけるためにジムに通っています。',
     ],
     2969 => [
         'definition' => '平野',
@@ -3888,8 +3888,8 @@ return [
         'example_translation' => 'その書類は彼がその家の所有権を持っていることを証明しています。',
     ],
     2972 => [
-        'definition' => '小川',
-        'example_translation' => '私たちの家の後ろを澄んだ小川が流れています。',
+        'definition' => '海辺',
+        'example_translation' => '私たちは海辺を歩きながら波を眺めました。',
     ],
     2973 => [
         'definition' => '馬小屋',

@@ -816,8 +816,8 @@ return [
         'example_translation' => 'ピエロは子どもたちを笑わせました。',
     ],
     1204 => [
-        'definition' => '電話をかける',
-        'example_translation' => '助けが必要なら私の番号に電話をかけてください。',
+        'definition' => 'スワイプする',
+        'example_translation' => '左にスワイプすると次の写真が見られます。',
     ],
     1205 => [
         'definition' => '環境にやさしい',
@@ -973,7 +973,7 @@ return [
     ],
     1243 => [
         'definition' => '消防士',
-        'example_translation' => '消防士はその家族が燃えている家から脱出するのを助けました。',
+        'example_translation' => '消防士はすぐに火を消しました。',
     ],
     1244 => [
         'definition' => '環境',
@@ -1140,8 +1140,8 @@ return [
         'example_translation' => 'その川は2つの村の間の自然な境界となっています。',
     ],
     1285 => [
-        'definition' => '調理器具',
-        'example_translation' => '母は夕食を作るのに炊飯器を使います。',
+        'definition' => 'トースター',
+        'example_translation' => 'トースターでパンが熱くカリカリになります。',
     ],
     1286 => [
         'definition' => 'アーモンド',
@@ -1156,8 +1156,8 @@ return [
         'example_translation' => '物事が難しいときでも、彼女は前向きな姿勢を保っています。',
     ],
     1289 => [
-        'definition' => 'ジープ',
-        'example_translation' => '私たちはジープを運転して山道を登りました。',
+        'definition' => '駐車場',
+        'example_translation' => '私たちはショッピングモールの近くの駐車場に車を停めました。',
     ],
     1290 => [
         'definition' => '冷凍庫',
@@ -1576,8 +1576,8 @@ return [
         'example_translation' => 'ヤギが丘の上で草を食べています。',
     ],
     1394 => [
-        'definition' => 'ハンカチ',
-        'example_translation' => '彼女はハンカチで涙を拭きました。',
+        'definition' => '歯ブラシ',
+        'example_translation' => '新しい歯ブラシで歯をみがきます。',
     ],
     1395 => [
         'definition' => '～とみなす',
@@ -1596,8 +1596,8 @@ return [
         'example_translation' => '唇が乾燥していたのでリップクリームを塗りました。',
     ],
     1399 => [
-        'definition' => '動かせる',
-        'example_translation' => 'このテーブルには動かせる車輪がついているので、簡単に位置を変えられます。',
+        'definition' => 'ワイヤレスの',
+        'example_translation' => 'ケーブルがないので、ワイヤレスイヤホンが好きです。',
     ],
     1400 => [
         'definition' => '返信する',
@@ -1672,8 +1672,8 @@ return [
         'example_translation' => '誰もがその2つの国が平和に暮らせることを願っています。',
     ],
     1418 => [
-        'definition' => '財産',
-        'example_translation' => '王様は自分の財産を使って貧しい人々を助けました。',
+        'definition' => '貯金箱',
+        'example_translation' => '私は硬貨を貯金箱に入れます。',
     ],
     1419 => [
         'definition' => '～以内に',
@@ -1760,8 +1760,8 @@ return [
         'example_translation' => '農夫は地面を覆うためにわらを使いました。',
     ],
     1440 => [
-        'definition' => '電話をかける',
-        'example_translation' => '今夜、祖母に電話をかけます。',
+        'definition' => '留守電',
+        'example_translation' => '彼女が電話に出なかったので、留守電にメッセージを残しました。',
     ],
     1441 => [
         'definition' => '～の位置を特定する',
@@ -2108,8 +2108,8 @@ return [
         'example_translation' => '2台の自転車が角でぶつかりました。',
     ],
     1527 => [
-        'definition' => '測定可能な',
-        'example_translation' => '新しい運動計画によって、彼女の健康状態には測定可能な改善が見られました。',
+        'definition' => '不注意な',
+        'example_translation' => 'トムはテストで不注意なミスをしました。',
     ],
     1528 => [
         'definition' => 'ぎっしり詰める',
@@ -2324,8 +2324,8 @@ return [
         'example_translation' => '彼は借金を返すために一生懸命働きました。',
     ],
     1581 => [
-        'definition' => '話せない',
-        'example_translation' => 'その男の子は話すことができなかったため、文字を書いて意思疎通をしました。',
+        'definition' => '混雑した',
+        'example_translation' => '朝の電車はとても混雑しています。',
     ],
     1582 => [
         'definition' => '～を浸水させる',
@@ -2516,8 +2516,8 @@ return [
         'example_translation' => '心臓は人間の体の中で重要な臓器です。',
     ],
     1629 => [
-        'definition' => '説得力のある',
-        'example_translation' => 'その俳優は迫真の演技をしました。',
+        'definition' => 'すばらしい',
+        'example_translation' => '山からの景色はすばらしかったです。',
     ],
     1630 => [
         'definition' => '十代の若者',
@@ -2568,8 +2568,8 @@ return [
         'example_translation' => '私は昼食後に温かいカプチーノを注文しました。',
     ],
     1642 => [
-        'definition' => 'スリッパ',
-        'example_translation' => '私は家の中を歩く前にスリッパを履きました。',
+        'definition' => 'レインコート',
+        'example_translation' => '雨が降っているので、レインコートを着てください。',
     ],
     1643 => [
         'definition' => '魔法',
@@ -2832,8 +2832,8 @@ return [
         'example_translation' => '待合室のどこに座っても構いません。',
     ],
     1708 => [
-        'definition' => '目盛り板',
-        'example_translation' => '機械の目盛り板が温度を示しています。',
+        'definition' => '絵文字',
+        'example_translation' => '彼女はメッセージで笑顔の絵文字を送ってくれました。',
     ],
     1709 => [
         'definition' => '鏡',
@@ -2936,8 +2936,8 @@ return [
         'example_translation' => '農夫はネズミを捕まえるために穴の近くにわなを仕掛けました。',
     ],
     1734 => [
-        'definition' => '後ろ向きの',
-        'example_translation' => '音楽が始まったら、後ろに一歩下がってください。',
+        'definition' => '逆さまの',
+        'example_translation' => '壁の絵が逆さまになっています。',
     ],
     1735 => [
         'definition' => '気前の良い',
@@ -3344,8 +3344,8 @@ return [
         'example_translation' => 'そのクラブは高齢者のために社交活動を提供しています。',
     ],
     1836 => [
-        'definition' => 'とにかく',
-        'example_translation' => '雨が降っていましたが、とにかく散歩に出かけました。',
+        'definition' => '実は',
+        'example_translation' => '彼は10歳だと思っていましたが、実は12歳です。',
     ],
     1837 => [
         'definition' => '普通の',
@@ -3356,8 +3356,8 @@ return [
         'example_translation' => '先生は私たちに簡潔な説明をしてくれました。',
     ],
     1839 => [
-        'definition' => '～に衣服を与える',
-        'example_translation' => 'その慈善団体は支援を必要とする子どもたちに衣服を提供するのを助けています。',
+        'definition' => 'すすぐ',
+        'example_translation' => 'コップを水ですすいでください。',
     ],
     1840 => [
         'definition' => '湧き出る',
@@ -3980,8 +3980,8 @@ return [
         'example_translation' => '努力し続ければ、きっと成功します。',
     ],
     1995 => [
-        'definition' => '血が出た',
-        'example_translation' => '彼はその事故の後、鼻から血を出していました。',
+        'definition' => '手作りの',
+        'example_translation' => 'この手作りのパンは店のパンよりおいしいです。',
     ],
     1996 => [
         'definition' => 'カーペット',

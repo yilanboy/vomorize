@@ -572,8 +572,8 @@ return [
         'example_translation' => '你可以按下 Ctrl+Z 取消这项变更。',
     ],
     6143 => [
-        'definition' => '原住民',
-        'example_translation' => '这座博物馆展出该岛原住民的艺术与传统。',
+        'definition' => '生物多样性',
+        'example_translation' => '热带雨林拥有丰富的生物多样性，有数千种动植物。',
     ],
     6144 => [
         'definition' => '壮观的',
@@ -1616,8 +1616,8 @@ return [
         'example_translation' => '那名说话风趣的学生用机智的评论逗得大家哈哈大笑。',
     ],
     6404 => [
-        'definition' => '国会议员',
-        'example_translation' => '那位国会议员谈到改善公共交通的必要性。',
+        'definition' => '说客',
+        'example_translation' => '那位说客试图说服议员支持石油产业。',
     ],
     6405 => [
         'definition' => '善于表达的',
@@ -1724,16 +1724,16 @@ return [
         'example_translation' => '阅读各种类型的书籍能丰富你对世界的理解。',
     ],
     6431 => [
-        'definition' => '疯的',
-        'example_translation' => '在如此危险的山路上开得这么快，真是疯狂。',
+        'definition' => '精神科医生',
+        'example_translation' => '她去看精神科医生，帮助自己对抗抑郁症。',
     ],
     6432 => [
         'definition' => '现代化',
         'example_translation' => '铁路系统的现代化使旅行变得更快速、更安全。',
     ],
     6433 => [
-        'definition' => '气压计',
-        'example_translation' => '水手查看了气压计，因为一场突如其来的暴风雨可能正在接近。',
+        'definition' => '传感器',
+        'example_translation' => '传感器检测到有人时，门就会自动打开。',
     ],
     6434 => [
         'definition' => '纯净',
@@ -1876,8 +1876,8 @@ return [
         'example_translation' => '会议开始前，我只有时间快速浏览那份报告。',
     ],
     6469 => [
-        'definition' => '怪诞的',
-        'example_translation' => '他在正式晚宴上的怪诞行为让同桌的每个人都感到震惊。',
+        'definition' => '工作狂',
+        'example_translation' => '她是个工作狂，连在自己的婚礼上都在回工作邮件。',
     ],
     6470 => [
         'definition' => '狂喜',
@@ -2128,8 +2128,8 @@ return [
         'example_translation' => '这部纪录片批评物质主义及其对家庭生活的影响。',
     ],
     6532 => [
-        'definition' => '争取',
-        'example_translation' => '这位候选人走访全国，争取尚未决定投票对象的选民。',
+        'definition' => '迷住',
+        'example_translation' => '魔术师的戏法迷住了全场观众。',
     ],
     6533 => [
         'definition' => '培训课程',
@@ -2212,8 +2212,8 @@ return [
         'example_translation' => '吵闹的施工已经成为附近居民严重的困扰。',
     ],
     6553 => [
-        'definition' => '此后',
-        'example_translation' => '此后，所有访客都必须在前台登记。',
+        'definition' => '随后',
+        'example_translation' => '他被逮捕，随后被送进监狱。',
     ],
     6554 => [
         'definition' => '天然的',
@@ -2336,16 +2336,16 @@ return [
         'example_translation' => '那位邮票收集者自豪地展示他的珍藏。',
     ],
     6584 => [
-        'definition' => '食品杂货商',
-        'example_translation' => '那名食品杂货商把新鲜蔬菜放在店门口附近。',
+        'definition' => '零售商',
+        'example_translation' => '这家网络零售商对超过五百元的订单提供免运费服务。',
     ],
     6585 => [
         'definition' => '威吓',
         'example_translation' => '年长的学生试图威吓那名新生，但她仍然保持冷静。',
     ],
     6586 => [
-        'definition' => '晶体管',
-        'example_translation' => '技师更换了收音机里损坏的晶体管。',
+        'definition' => '半导体',
+        'example_translation' => '半导体几乎是每一种电子设备的重要部件。',
     ],
     6587 => [
         'definition' => '兽医',
@@ -2384,8 +2384,8 @@ return [
         'example_translation' => '尖锐的刺刺穿了园丁的手套。',
     ],
     6596 => [
-        'definition' => '逃学者',
-        'example_translation' => '学校联系了一名逃学者的父母，因为他已经缺了好几节课。',
+        'definition' => '辍学生',
+        'example_translation' => '这个项目帮助高中辍学生重返校园并取得文凭。',
     ],
     6597 => [
         'definition' => '精英',
@@ -3208,8 +3208,8 @@ return [
         'example_translation' => '他不顾天气警报，仍去山里徒步。',
     ],
     6802 => [
-        'definition' => '遗弃',
-        'example_translation' => '她承诺在困难时期绝不遗弃家人。',
+        'definition' => '弃权',
+        'example_translation' => '因为到场的球员不够，这支队伍只好弃权。',
     ],
     6803 => [
         'definition' => '光谱',
@@ -3300,8 +3300,8 @@ return [
         'example_translation' => '北回归线通过北半球的几个国家。',
     ],
     6825 => [
-        'definition' => '流行',
-        'example_translation' => '鲜艳的色彩在夏季时尚季流行起来。',
+        'definition' => '美学风格',
+        'example_translation' => '这家咖啡馆走极简美学风格，有白色的墙和木桌。',
     ],
     6826 => [
         'definition' => '劝阻',
@@ -3448,8 +3448,8 @@ return [
         'example_translation' => '公司提供奖金，作为激励员工提升工作表现的动力。',
     ],
     6862 => [
-        'definition' => '反馈',
-        'example_translation' => '老师针对我的展示给了我有用的反馈。',
+        'definition' => '推荐语',
+        'example_translation' => '这个网站展示了一位满意顾客的推荐语。',
     ],
     6863 => [
         'definition' => '联合抵制',
@@ -3480,8 +3480,8 @@ return [
         'example_translation' => '她在书桌上放着一个小型的城堡模型。',
     ],
     6870 => [
-        'definition' => '镇定剂',
-        'example_translation' => '手术前，医生给焦虑的病人服用了一剂镇定剂。',
+        'definition' => '止痛药',
+        'example_translation' => '医生给我开了止痛药治牙痛。',
     ],
     6871 => [
         'definition' => '新闻主播',

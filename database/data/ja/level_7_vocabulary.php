@@ -572,8 +572,8 @@ return [
         'example_translation' => 'Ctrl+Z を押すことで変更を元に戻すことができます。',
     ],
     6143 => [
-        'definition' => '先住民',
-        'example_translation' => 'その博物館では、その島の先住民の芸術と伝統を紹介しています。',
+        'definition' => '生物多様性',
+        'example_translation' => '熱帯雨林は生物多様性に富み、何千種類もの動植物が生息しています。',
     ],
     6144 => [
         'definition' => '堂々とした',
@@ -1616,8 +1616,8 @@ return [
         'example_translation' => 'その機知に富んだ学生は、気の利いたコメントでみんなを笑わせました。',
     ],
     6404 => [
-        'definition' => '国会議員',
-        'example_translation' => 'その国会議員はより良い公共交通機関の必要性について話しました。',
+        'definition' => 'ロビイスト',
+        'example_translation' => 'そのロビイストは、石油業界を支持するよう議員たちを説得しようとしました。',
     ],
     6405 => [
         'definition' => '明確に表現できる',
@@ -1724,16 +1724,16 @@ return [
         'example_translation' => 'さまざまな種類の本を読むことで、世界に対する理解を豊かにすることができます。',
     ],
     6431 => [
-        'definition' => '常軌を逸した',
-        'example_translation' => 'そのような危険な山道であれほど速く運転するのは無謀でした。',
+        'definition' => '精神科医',
+        'example_translation' => '彼女はうつ病に向き合うために精神科医に診てもらっています。',
     ],
     6432 => [
         'definition' => '近代化',
         'example_translation' => '鉄道システムの近代化により、移動はより速く安全になりました。',
     ],
     6433 => [
-        'definition' => '気圧計',
-        'example_translation' => '突然の嵐が近づいているかもしれないため、船乗りは気圧計を確認しました。',
+        'definition' => 'センサー',
+        'example_translation' => 'センサーが人を感知すると、ドアが自動で開きます。',
     ],
     6434 => [
         'definition' => '純度',
@@ -1876,8 +1876,8 @@ return [
         'example_translation' => '会議が始まる前、私はその報告書にざっと目を通す時間しかありませんでした。',
     ],
     6469 => [
-        'definition' => '異常な',
-        'example_translation' => '正式な夕食会での彼の突飛な行動は、同席していた全員を驚かせました。',
+        'definition' => '仕事人間',
+        'example_translation' => '彼女は大の仕事人間で、自分の結婚式でさえ仕事のメールに返信していました。',
     ],
     6470 => [
         'definition' => '有頂天',
@@ -2128,8 +2128,8 @@ return [
         'example_translation' => 'そのドキュメンタリーは物質主義とそれが家庭生活に与える影響を批判しました。',
     ],
     6532 => [
-        'definition' => '引きつける',
-        'example_translation' => 'その候補者は、まだ投票先を決めていない有権者の支持を得るために全国を回りました。',
+        'definition' => '魅了する',
+        'example_translation' => 'マジシャンの手品は観客全員を魅了しました。',
     ],
     6533 => [
         'definition' => '講習',
@@ -2212,8 +2212,8 @@ return [
         'example_translation' => '騒々しい建設工事は近隣住民にとって深刻な迷惑となっています。',
     ],
     6553 => [
-        'definition' => '今後',
-        'example_translation' => '今後、すべての来訪者はフロントで記帳しなければなりません。',
+        'definition' => 'その後',
+        'example_translation' => '彼は逮捕され、その後刑務所に送られました。',
     ],
     6554 => [
         'definition' => '未精製の',
@@ -2336,16 +2336,16 @@ return [
         'example_translation' => 'その切手収集家は自慢の貴重なコレクションを誇らしげに展示しました。',
     ],
     6584 => [
-        'definition' => '食料品店主',
-        'example_translation' => 'その食料品店主は店の入り口の近くに新鮮な野菜を並べています。',
+        'definition' => '小売業者',
+        'example_translation' => 'そのオンライン小売業者は、500ドル以上の注文で送料無料にしています。',
     ],
     6585 => [
         'definition' => '威嚇する',
         'example_translation' => '上級生たちはその新入生を威嚇しようとしましたが、彼女は落ち着きを保ちました。',
     ],
     6586 => [
-        'definition' => 'トランジスター',
-        'example_translation' => '技術者はラジオの中の故障したトランジスターを交換しました。',
+        'definition' => '半導体',
+        'example_translation' => '半導体はほとんどすべての電子機器に欠かせない部品です。',
     ],
     6587 => [
         'definition' => '獣医師',
@@ -2384,8 +2384,8 @@ return [
         'example_translation' => '鋭いとげが庭師の手袋を突き刺しました。',
     ],
     6596 => [
-        'definition' => '無断欠席者',
-        'example_translation' => '学校は何度も授業を休んだ無断欠席者の保護者に連絡しました。',
+        'definition' => '中退者',
+        'example_translation' => 'このプログラムは、高校中退者が学校に戻り卒業資格を得られるよう支援しています。',
     ],
     6597 => [
         'definition' => 'エリート',
@@ -3208,8 +3208,8 @@ return [
         'example_translation' => '彼は天気の警報にもかかわらず、山へハイキングに出かけました。',
     ],
     6802 => [
-        'definition' => '見捨てる',
-        'example_translation' => '彼女は困難な時期でも決して家族を見捨てないと約束しました。',
+        'definition' => '棄権する',
+        'example_translation' => '選手が足りなかったため、そのチームは試合を棄権しなければなりませんでした。',
     ],
     6803 => [
         'definition' => 'スペクトル',
@@ -3300,8 +3300,8 @@ return [
         'example_translation' => '北回帰線は北半球のいくつかの国を通過しています。',
     ],
     6825 => [
-        'definition' => '流行',
-        'example_translation' => '夏のファッションシーズンに明るい色が流行しました。',
+        'definition' => '美的スタイル',
+        'example_translation' => 'そのカフェは、白い壁と木のテーブルが特徴のミニマルな美的スタイルです。',
     ],
     6826 => [
         'definition' => '思いとどまらせる',
@@ -3448,8 +3448,8 @@ return [
         'example_translation' => '会社は従業員の業績向上を促すインセンティブとしてボーナスを提供しました。',
     ],
     6862 => [
-        'definition' => 'フィードバック',
-        'example_translation' => '先生は私のプレゼンテーションに対して有益なフィードバックをくれました。',
+        'definition' => '推薦の言葉',
+        'example_translation' => 'そのウェブサイトには、満足した顧客からの推薦の言葉が載っています。',
     ],
     6863 => [
         'definition' => 'ボイコットする',
@@ -3480,8 +3480,8 @@ return [
         'example_translation' => '彼女は机の上に城のミニチュア模型を置いています。',
     ],
     6870 => [
-        'definition' => '鎮静剤',
-        'example_translation' => '手術前に、医師は不安を抱える患者に鎮静剤を投与しました。',
+        'definition' => '鎮痛剤',
+        'example_translation' => '歯が痛かったので、医者が鎮痛剤を出してくれました。',
     ],
     6871 => [
         'definition' => 'ニュースキャスター',

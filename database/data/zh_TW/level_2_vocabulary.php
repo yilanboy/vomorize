@@ -816,8 +816,8 @@ return [
         'example_translation' => '小丑逗得孩子們哈哈大笑。',
     ],
     1204 => [
-        'definition' => '撥',
-        'example_translation' => '如果你需要幫忙，請撥我的電話號碼。',
+        'definition' => '滑動',
+        'example_translation' => '往左滑就能看到下一張照片。',
     ],
     1205 => [
         'definition' => '環保的',
@@ -972,8 +972,8 @@ return [
         'example_translation' => '你離開時請把大門關上。',
     ],
     1243 => [
-        'definition' => '消防隊員',
-        'example_translation' => '那名消防隊員幫助那家人逃離著火的房子。',
+        'definition' => '消防員',
+        'example_translation' => '消防員很快就把火撲滅了。',
     ],
     1244 => [
         'definition' => '環境',
@@ -1140,8 +1140,8 @@ return [
         'example_translation' => '這條河形成了兩個村莊之間的天然分水嶺。',
     ],
     1285 => [
-        'definition' => '烹調器具',
-        'example_translation' => '我媽媽用電鍋準備晚餐。',
+        'definition' => '烤麵包機',
+        'example_translation' => '烤麵包機讓麵包變得又熱又酥脆。',
     ],
     1286 => [
         'definition' => '杏仁',
@@ -1156,8 +1156,8 @@ return [
         'example_translation' => '即使事情很困難，她仍然抱持積極的態度。',
     ],
     1289 => [
-        'definition' => '吉普車',
-        'example_translation' => '我們開著一輛吉普車上山路。',
+        'definition' => '停車場',
+        'example_translation' => '我們把車停在購物中心附近的停車場。',
     ],
     1290 => [
         'definition' => '冷凍櫃',
@@ -1576,8 +1576,8 @@ return [
         'example_translation' => '那隻山羊正在山丘上吃草。',
     ],
     1394 => [
-        'definition' => '手帕',
-        'example_translation' => '她用手帕擦拭眼淚。',
+        'definition' => '牙刷',
+        'example_translation' => '我用新的牙刷刷牙。',
     ],
     1395 => [
         'definition' => '認為',
@@ -1596,8 +1596,8 @@ return [
         'example_translation' => '因為嘴唇很乾，我擦了護唇膏。',
     ],
     1399 => [
-        'definition' => '可移動的',
-        'example_translation' => '這張桌子有可移動的輪子，所以我們可以輕鬆改變它的位置。',
+        'definition' => '無線的',
+        'example_translation' => '我喜歡無線耳機，因為沒有線。',
     ],
     1400 => [
         'definition' => '答覆',
@@ -1672,8 +1672,8 @@ return [
         'example_translation' => '每個人都希望這兩個國家能和平共處。',
     ],
     1418 => [
-        'definition' => '財富',
-        'example_translation' => '國王用他的財富幫助窮人。',
+        'definition' => '撲滿',
+        'example_translation' => '我把硬幣放進我的撲滿裡。',
     ],
     1419 => [
         'definition' => '在……之內',
@@ -1760,8 +1760,8 @@ return [
         'example_translation' => '農夫用稻草覆蓋地面。',
     ],
     1440 => [
-        'definition' => '電話',
-        'example_translation' => '我今晚會打電話給我的祖母。',
+        'definition' => '語音留言',
+        'example_translation' => '她沒接電話，所以我留了語音留言。',
     ],
     1441 => [
         'definition' => '確定位置',
@@ -2108,8 +2108,8 @@ return [
         'example_translation' => '那兩輛腳踏車在轉角處相撞。',
     ],
     1527 => [
-        'definition' => '可測量的',
-        'example_translation' => '新的運動計畫讓她的健康有了可測量的改善。',
+        'definition' => '粗心的',
+        'example_translation' => '湯姆在考試中犯了一個粗心的錯誤。',
     ],
     1528 => [
         'definition' => '擠滿',
@@ -2324,8 +2324,8 @@ return [
         'example_translation' => '他努力工作來還清債務。',
     ],
     1581 => [
-        'definition' => '不能說話的',
-        'example_translation' => '那個男孩不能說話，所以他用寫字來溝通。',
+        'definition' => '擁擠的',
+        'example_translation' => '早上的火車非常擁擠。',
     ],
     1582 => [
         'definition' => '淹沒',
@@ -2516,8 +2516,8 @@ return [
         'example_translation' => '心臟是人體內重要的器官。',
     ],
     1629 => [
-        'definition' => '令人信服的',
-        'example_translation' => '那名演員的演出非常逼真。',
+        'definition' => '令人驚嘆的',
+        'example_translation' => '從山上看出去的風景令人驚嘆。',
     ],
     1630 => [
         'definition' => '青少年',
@@ -2568,8 +2568,8 @@ return [
         'example_translation' => '午餐後，我點了一杯熱卡布奇諾咖啡。',
     ],
     1642 => [
-        'definition' => '拖鞋',
-        'example_translation' => '我穿上拖鞋後才在屋子裡走動。',
+        'definition' => '雨衣',
+        'example_translation' => '下雨了，穿上你的雨衣。',
     ],
     1643 => [
         'definition' => '魔法',
@@ -2832,8 +2832,8 @@ return [
         'example_translation' => '你可以坐在候診室的任何地方。',
     ],
     1708 => [
-        'definition' => '刻度盤',
-        'example_translation' => '機器上的刻度盤顯示溫度。',
+        'definition' => '表情符號',
+        'example_translation' => '她在訊息裡傳給我一個笑臉表情符號。',
     ],
     1709 => [
         'definition' => '鏡子',
@@ -2936,8 +2936,8 @@ return [
         'example_translation' => '農夫在洞口附近放了一個陷阱來抓老鼠。',
     ],
     1734 => [
-        'definition' => '向後的',
-        'example_translation' => '音樂開始時，向後退一步。',
+        'definition' => '顛倒的',
+        'example_translation' => '牆上的畫掛顛倒了。',
     ],
     1735 => [
         'definition' => '慷慨的',
@@ -3344,8 +3344,8 @@ return [
         'example_translation' => '這個社團為年長者提供社交活動。',
     ],
     1836 => [
-        'definition' => '無論如何',
-        'example_translation' => '當時正在下雨，但我們無論如何還是去散步了。',
+        'definition' => '其實',
+        'example_translation' => '我以為他十歲，但他其實十二歲。',
     ],
     1837 => [
         'definition' => '普通的',
@@ -3356,8 +3356,8 @@ return [
         'example_translation' => '老師給了我們簡短的說明。',
     ],
     1839 => [
-        'definition' => '提供衣物給……',
-        'example_translation' => '這個慈善機構幫助提供衣物給有需要的兒童。',
+        'definition' => '沖洗',
+        'example_translation' => '請用水沖洗這個杯子。',
     ],
     1840 => [
         'definition' => '湧出',
@@ -3468,8 +3468,8 @@ return [
         'example_translation' => '這個機構幫助有需要的兒童。',
     ],
     1867 => [
-        'definition' => '藍牙傳輸',
-        'example_translation' => '我使用藍牙傳輸將手機連接到喇叭。',
+        'definition' => '藍牙',
+        'example_translation' => '我使用藍牙將手機連接到喇叭。',
     ],
     1868 => [
         'definition' => '科學家',
@@ -3980,8 +3980,8 @@ return [
         'example_translation' => '如果你持續努力，就會成功。',
     ],
     1995 => [
-        'definition' => '流血的',
-        'example_translation' => '他在事故後鼻子流血了。',
+        'definition' => '自製的',
+        'example_translation' => '這個自製麵包比店裡買的還好吃。',
     ],
     1996 => [
         'definition' => '地毯',

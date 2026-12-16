@@ -264,10 +264,10 @@ return [
         ],
         [
             'id' => 2037,
-            'word' => 'baby-sit',
+            'word' => 'babysit',
             'part_of_speech' => 'vi.、vt.',
             'pronunciation' => '/ˈbeɪbiˌsɪt/',
-            'example_sentence' => 'I will baby-sit my little cousin tonight.',
+            'example_sentence' => 'I will babysit my little cousin tonight.',
         ],
         [
             'id' => 2038,
@@ -394,10 +394,10 @@ return [
         ],
         [
             'id' => 2055,
-            'word' => 'wed',
+            'word' => 'recharge',
             'part_of_speech' => 'vt.、vi.',
-            'pronunciation' => '/ˈwɛd/',
-            'example_sentence' => 'The couple plans to wed in the spring.',
+            'pronunciation' => '/ɹiˈtʃɑɹdʒ/',
+            'example_sentence' => 'The battery takes two hours to recharge.',
         ],
         [
             'id' => 2056,
@@ -1128,10 +1128,10 @@ return [
         ],
         [
             'id' => 2157,
-            'word' => 'blackboard',
+            'word' => 'whiteboard',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈbɫækˌbɔɹd/',
-            'example_sentence' => 'The teacher wrote three new words on the blackboard.',
+            'pronunciation' => '/ˈwaɪtˌbɔɹd/',
+            'example_sentence' => 'The teacher wrote the answer on the whiteboard.',
         ],
         [
             'id' => 2158,
@@ -1495,10 +1495,10 @@ return [
         ],
         [
             'id' => 2208,
-            'word' => 'takeaway',
-            'part_of_speech' => 'n.、adj.',
-            'pronunciation' => '/ˈteɪkəˌweɪ/',
-            'example_sentence' => 'We ordered a takeaway curry for dinner.',
+            'word' => 'food court',
+            'part_of_speech' => 'n.',
+            'pronunciation' => '/ˈfud ˈkɔɹt/',
+            'example_sentence' => 'The food court on the top floor of the mall has many restaurants.',
         ],
         [
             'id' => 2209,
@@ -1639,10 +1639,10 @@ return [
         ],
         [
             'id' => 2228,
-            'word' => 'loudspeaker',
+            'word' => 'power bank',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈɫaʊdˌspikɝ/',
-            'example_sentence' => 'The teacher used a loudspeaker so everyone could hear her.',
+            'pronunciation' => '/ˈpaʊɝ ˈbæŋk/',
+            'example_sentence' => 'My phone battery was low, so I used a power bank.',
         ],
         [
             'id' => 2229,
@@ -1964,10 +1964,10 @@ return [
         ],
         [
             'id' => 2273,
-            'word' => 'queer',
+            'word' => 'unusual',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˈkwɪɹ/',
-            'example_sentence' => 'We heard a queer noise coming from the empty room.',
+            'pronunciation' => '/ənˈjuʒuəɫ/',
+            'example_sentence' => 'Tom is usually early, so it is unusual for him to be late.',
         ],
         [
             'id' => 2274,
@@ -2008,15 +2008,15 @@ return [
             'id' => 2279,
             'word' => 'advertisement',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˌædvɚˈtaɪzmənt/',
+            'pronunciation' => '/ˌædvɝˈtaɪzmənt/',
             'example_sentence' => 'I saw an advertisement for a new smartphone online.',
         ],
         [
             'id' => 2280,
-            'word' => 'amazement',
+            'word' => 'excitement',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/əˈmeɪzmənt/',
-            'example_sentence' => 'To our amazement, the lost dog found its way home.',
+            'pronunciation' => '/ɪkˈsaɪtmənt/',
+            'example_sentence' => 'The children shouted with excitement when they saw the snow.',
         ],
     ],
     'group_29' => [
@@ -2122,10 +2122,10 @@ return [
         ],
         [
             'id' => 2295,
-            'word' => 'deed',
+            'word' => 'kindness',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈdid/',
-            'example_sentence' => 'The soldier received a medal for his brave deed.',
+            'pronunciation' => '/ˈkaɪndnəs/',
+            'example_sentence' => 'We should treat animals with kindness.',
         ],
         [
             'id' => 2296,
@@ -2187,10 +2187,10 @@ return [
         ],
         [
             'id' => 2304,
-            'word' => 'air-conditioner',
+            'word' => 'air conditioner',
             'part_of_speech' => 'n.',
             'pronunciation' => '/ˈɛɹ kənˌdɪʃənɝ/',
-            'example_sentence' => 'Please turn on the air-conditioner because the room is very hot.',
+            'example_sentence' => 'Please turn on the air conditioner because the room is very hot.',
         ],
         [
             'id' => 2305,
@@ -2229,10 +2229,10 @@ return [
         ],
         [
             'id' => 2310,
-            'word' => 'maid',
+            'word' => 'dishwasher',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈmeɪd/',
-            'example_sentence' => 'The maid carefully cleaned the large hotel room.',
+            'pronunciation' => '/ˈdɪʃˌwɑʃɝ/',
+            'example_sentence' => 'We put the dirty plates in the dishwasher.',
         ],
     ],
     'group_32' => [
@@ -2489,10 +2489,10 @@ return [
         ],
         [
             'id' => 2346,
-            'word' => 'necktie',
+            'word' => 'hiccup',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈnɛkˌtaɪ/',
-            'example_sentence' => 'My father wore a blue necktie to the job interview.',
+            'pronunciation' => '/ˈhɪkəp/',
+            'example_sentence' => 'I got the hiccups after drinking soda too fast.',
         ],
         [
             'id' => 2347,
@@ -2505,7 +2505,7 @@ return [
             'id' => 2348,
             'word' => 'leftovers',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈɫɛftˌoʊvɚz/',
+            'pronunciation' => '/ˈɫɛftˌoʊvɝz/',
             'example_sentence' => 'We had the leftovers for lunch the next day.',
         ],
         [
@@ -3404,10 +3404,10 @@ return [
         ],
         [
             'id' => 2473,
-            'word' => 'brow',
+            'word' => 'fingernail',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈbɹaʊ/',
-            'example_sentence' => 'He wiped the sweat from his brow after the long run.',
+            'pronunciation' => '/ˈfɪŋɡɝˌneɪɫ/',
+            'example_sentence' => 'I bite my fingernails when I feel nervous.',
         ],
         [
             'id' => 2474,
@@ -3506,7 +3506,7 @@ return [
             'id' => 2487,
             'word' => 'advertise',
             'part_of_speech' => 'v.',
-            'pronunciation' => '/ˈædvɚˌtaɪz/',
+            'pronunciation' => '/ˈædvɝˌtaɪz/',
             'example_sentence' => 'The company will advertise its new product online.',
         ],
         [
@@ -3687,7 +3687,7 @@ return [
             'id' => 2512,
             'word' => 'nightclub',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈnaɪtˌklʌb/',
+            'pronunciation' => '/ˈnaɪtˌkɫəb/',
             'example_sentence' => 'Loud music played inside the nightclub until two in the morning.',
         ],
         [
@@ -4124,10 +4124,10 @@ return [
         ],
         [
             'id' => 2573,
-            'word' => 'tack',
+            'word' => 'paper clip',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈtæk/',
-            'example_sentence' => 'I used a tack to put the picture on the wall.',
+            'pronunciation' => '/ˈpeɪpɝ ˈkɫɪp/',
+            'example_sentence' => 'Use a paper clip to keep these papers together.',
         ],
         [
             'id' => 2574,
@@ -4217,10 +4217,10 @@ return [
         ],
         [
             'id' => 2586,
-            'word' => 'pancake',
+            'word' => 'omelet',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈpænˌkeɪk/',
-            'example_sentence' => 'My dad made a pancake for me this morning.',
+            'pronunciation' => '/ˈɑmɫət/',
+            'example_sentence' => 'Dad made an omelet with three eggs.',
         ],
         [
             'id' => 2587,
@@ -4498,10 +4498,10 @@ return [
         ],
         [
             'id' => 2625,
-            'word' => 'disk',
+            'word' => 'flash drive',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈdɪsk/',
-            'example_sentence' => 'I saved the photos on a disk before deleting them from my computer.',
+            'pronunciation' => '/ˈfɫæʃ ˈdɹaɪv/',
+            'example_sentence' => 'I saved my homework on a flash drive.',
         ],
         [
             'id' => 2626,
@@ -5046,10 +5046,10 @@ return [
     'group_71' => [
         [
             'id' => 2701,
-            'word' => 'stereo',
+            'word' => 'high-tech',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˈstɛɹiˌoʊ/',
-            'example_sentence' => 'The stereo sound made the movie feel more exciting.',
+            'pronunciation' => '/ˈhaɪˈtɛk/',
+            'example_sentence' => 'The new school has many high-tech classrooms.',
         ],
         [
             'id' => 2702,
@@ -5190,10 +5190,10 @@ return [
     'group_73' => [
         [
             'id' => 2721,
-            'word' => 'mankind',
+            'word' => 'humankind',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/mænˈkaɪnd/',
-            'example_sentence' => 'Mankind has made great progress in science and technology.',
+            'pronunciation' => '/ˈhjumənˌkaɪnd/',
+            'example_sentence' => 'Clean water is important for all of humankind.',
         ],
         [
             'id' => 2722,
@@ -5278,7 +5278,7 @@ return [
             'id' => 2733,
             'word' => 'manners',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈmænɚz/',
+            'pronunciation' => '/ˈmænɝz/',
             'example_sentence' => 'Good manners are important when you visit someone’s home.',
         ],
         [
@@ -5304,10 +5304,10 @@ return [
         ],
         [
             'id' => 2737,
-            'word' => 'postponement',
+            'word' => 'arrangement',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/poʊstˈpoʊnmənt/',
-            'example_sentence' => 'The postponement of the game was caused by heavy rain.',
+            'pronunciation' => '/əˈɹeɪndʒmənt/',
+            'example_sentence' => 'We made an arrangement to meet at the station at noon.',
         ],
         [
             'id' => 2738,
@@ -5787,10 +5787,10 @@ return [
         ],
         [
             'id' => 2804,
-            'word' => 'overcoat',
+            'word' => 'swimsuit',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈoʊvɝˌkoʊt/',
-            'example_sentence' => 'She put on her overcoat before going outside.',
+            'pronunciation' => '/ˈswɪmˌsut/',
+            'example_sentence' => 'Bring your swimsuit if you want to go to the pool.',
         ],
         [
             'id' => 2805,
@@ -5845,10 +5845,10 @@ return [
         ],
         [
             'id' => 2812,
-            'word' => 'jetlag',
+            'word' => 'jet lag',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈdʒɛtˌɫæɡ/',
-            'example_sentence' => 'I had severe jetlag after flying from Taiwan to Europe.',
+            'pronunciation' => '/ˈdʒɛt ˌɫæɡ/',
+            'example_sentence' => 'I had severe jet lag after flying from Taiwan to Europe.',
         ],
         [
             'id' => 2813,
@@ -6593,10 +6593,10 @@ return [
         ],
         [
             'id' => 2916,
-            'word' => 'timber',
+            'word' => 'recycling',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈtɪmbɝ/',
-            'example_sentence' => 'The workers carried the timber to the building site.',
+            'pronunciation' => '/ɹiˈsaɪkɫɪŋ/',
+            'example_sentence' => 'Recycling plastic bottles helps protect the environment.',
         ],
         [
             'id' => 2917,
@@ -6788,17 +6788,17 @@ return [
         ],
         [
             'id' => 2943,
-            'word' => 'stereo',
+            'word' => 'projector',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈstɛɹiˌoʊ/',
-            'example_sentence' => 'My brother bought a new stereo for his bedroom.',
+            'pronunciation' => '/pɹəˈdʒɛktɝ/',
+            'example_sentence' => 'The teacher used a projector to show the video on the wall.',
         ],
         [
             'id' => 2944,
-            'word' => 'awaken',
-            'part_of_speech' => 'vi.、vt.',
-            'pronunciation' => '/əˈweɪkən/',
-            'example_sentence' => 'The loud thunder awakened me in the middle of the night.',
+            'word' => 'daydream',
+            'part_of_speech' => 'vi.',
+            'pronunciation' => '/ˈdeɪˌdɹim/',
+            'example_sentence' => 'I often daydream about traveling around the world.',
         ],
         [
             'id' => 2945,
@@ -6853,10 +6853,10 @@ return [
         ],
         [
             'id' => 2952,
-            'word' => 'roundabout',
+            'word' => 'traffic light',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈɹaʊndəˌbaʊt/',
-            'example_sentence' => 'Turn left at the roundabout and continue for two blocks.',
+            'pronunciation' => '/ˈtɹæfɪk ˈɫaɪt/',
+            'example_sentence' => 'Stop when the traffic light turns red.',
         ],
         [
             'id' => 2953,
@@ -6967,10 +6967,10 @@ return [
         ],
         [
             'id' => 2968,
-            'word' => 'aerobics',
+            'word' => 'fitness',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ɛˈɹoʊbɪks/',
-            'example_sentence' => 'My mother does aerobics every morning to stay healthy.',
+            'pronunciation' => '/ˈfɪtnəs/',
+            'example_sentence' => 'My dad goes to the gym to improve his fitness.',
         ],
         [
             'id' => 2969,
@@ -6997,10 +6997,10 @@ return [
         ],
         [
             'id' => 2972,
-            'word' => 'brook',
+            'word' => 'seaside',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈbɹʊk/',
-            'example_sentence' => 'A clear brook runs behind our house.',
+            'pronunciation' => '/ˈsiˌsaɪd/',
+            'example_sentence' => 'We walked along the seaside and watched the waves.',
         ],
         [
             'id' => 2973,

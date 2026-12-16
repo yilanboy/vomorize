@@ -552,8 +552,8 @@ return [
         'example_translation' => '私たちはソファの前に色鮮やかなラグを敷きました。',
     ],
     3138 => [
-        'definition' => 'のぞき見する',
-        'example_translation' => '好奇心旺盛な子どもは、少し開いたドアのすき間からのぞき見しました。',
+        'definition' => '目を細める',
+        'example_translation' => '日差しがまぶしかったので、目を細めなければなりませんでした。',
     ],
     3139 => [
         'definition' => '湿った',
@@ -596,8 +596,8 @@ return [
         'example_translation' => 'この価格には税金が含まれているため、追加で支払う必要はありません。',
     ],
     3149 => [
-        'definition' => '繕う',
-        'example_translation' => '祖母は私のシャツの穴を繕うのを手伝ってくれました。',
+        'definition' => 'カスタマイズする',
+        'example_translation' => '自分のデザインでスニーカーをカスタマイズできます。',
     ],
     3150 => [
         'definition' => 'バッタ',
@@ -692,8 +692,8 @@ return [
         'example_translation' => '医師はお酒を飲みすぎると肝臓を傷める可能性があると話しました。',
     ],
     3173 => [
-        'definition' => 'すすり泣き',
-        'example_translation' => 'おもちゃをなくした後、その女の子から静かなすすり泣きが聞こえました。',
+        'definition' => 'アイコンタクト',
+        'example_translation' => '自信を示すために、面接官とアイコンタクトをとりましょう。',
     ],
     3174 => [
         'definition' => '誓う',
@@ -724,8 +724,8 @@ return [
         'example_translation' => '村人たちは人里離れた山あいの地域に住んでいます。',
     ],
     3181 => [
-        'definition' => '歩道',
-        'example_translation' => '交通量の多い道路のそばを歩くときは、歩道の上を歩いてください。',
+        'definition' => '減速帯',
+        'example_translation' => '車は学校の前の減速帯でスピードを落としました。',
     ],
     3182 => [
         'definition' => 'はねかける',
@@ -772,8 +772,8 @@ return [
         'example_translation' => '鍋にくっつかないように、スープをやさしくかき混ぜてください。',
     ],
     3193 => [
-        'definition' => '長靴下',
-        'example_translation' => '寒い朝、彼女は両足に暖かい長靴下を履いていました。',
+        'definition' => 'タイツ',
+        'example_translation' => '彼女はスカートの下に黒いタイツをはいていました。',
     ],
     3194 => [
         'definition' => '群れ',
@@ -808,8 +808,8 @@ return [
         'example_translation' => 'その古い城の外壁は厚い石でできています。',
     ],
     3202 => [
-        'definition' => '小包',
-        'example_translation' => '今朝、私の家に小包が届きました。',
+        'definition' => '郵便受け',
+        'example_translation' => '今朝、郵便受けに手紙が来ていないか確認しました。',
     ],
     3203 => [
         'definition' => 'チューリップ',
@@ -840,8 +840,8 @@ return [
         'example_translation' => 'その強盗は警察が到着する前に逃げました。',
     ],
     3210 => [
-        'definition' => '自動車',
-        'example_translation' => '父は昨年、中古の自動車を買いました。',
+        'definition' => '渋滞',
+        'example_translation' => '高速道路が渋滞していたので、遅刻しました。',
     ],
     3211 => [
         'definition' => 'ミーム',
@@ -964,8 +964,8 @@ return [
         'example_translation' => '子どもたちはサーカスが町にやって来るのを見て大喜びしました。',
     ],
     3241 => [
-        'definition' => 'ビスケット',
-        'example_translation' => '彼女はお弁当箱にビスケットを1枚入れました。',
+        'definition' => 'マフィン',
+        'example_translation' => '朝食にブルーベリーマフィンとコーヒーをとりました。',
     ],
     3242 => [
         'definition' => '体育館',
@@ -1168,8 +1168,8 @@ return [
         'example_translation' => 'おもちゃが壊れたとき、その子は泣き始めました。',
     ],
     3292 => [
-        'definition' => '～の耳を聞こえなくする',
-        'example_translation' => '大きな爆発音で、部屋にいた全員の耳がほとんど聞こえなくなりそうでした。',
+        'definition' => '聴力',
+        'example_translation' => '大音量の音楽は聴力を損なうことがあります。',
     ],
     3293 => [
         'definition' => '楽々と通り抜ける',
@@ -1684,8 +1684,8 @@ return [
         'example_translation' => '床の上に服が山積みになっていました。',
     ],
     3421 => [
-        'definition' => '目が覚める',
-        'example_translation' => '私はたいてい目覚まし時計が鳴る前に目が覚めます。',
+        'definition' => 'くつろぐ',
+        'example_translation' => '仕事の後、ギターを弾いてくつろぎます。',
     ],
     3422 => [
         'definition' => 'コレクション',
@@ -2428,8 +2428,8 @@ return [
         'example_translation' => '強い風が私の机の上の書類を散らかしました。',
     ],
     3607 => [
-        'definition' => '～に家具を備え付ける',
-        'example_translation' => '彼らは新しいアパートにシンプルな木製の家具を備え付けました。',
+        'definition' => '模様替えする',
+        'example_translation' => '新しいカーテンでリビングを模様替えする予定です。',
     ],
     3608 => [
         'definition' => '～を通訳する',
@@ -2532,8 +2532,8 @@ return [
         'example_translation' => '学校は生徒の安全を向上させるためにいくつかの対策を講じました。',
     ],
     3633 => [
-        'definition' => '悲しそうな',
-        'example_translation' => 'その悲しそうな女性は古い写真を黙って見つめていました。',
+        'definition' => '悲嘆にくれた',
+        'example_translation' => '飼い猫が死んで、彼女は悲嘆にくれました。',
     ],
     3634 => [
         'definition' => '省',
@@ -2548,8 +2548,8 @@ return [
         'example_translation' => '彼女は犬を落ち着かせるために頭をやさしくなでました。',
     ],
     3637 => [
-        'definition' => '結果として起こる',
-        'example_translation' => '嵐により停電が起き、その結果として学校が休校になりました。',
+        'definition' => '今度の',
+        'example_translation' => '来週に迫った試験の準備はできていますか。',
     ],
     3638 => [
         'definition' => '期待している',
@@ -2588,8 +2588,8 @@ return [
         'example_translation' => '科学者は検査結果の正確さを確認しました。',
     ],
     3647 => [
-        'definition' => 'スポーツ選手',
-        'example_translation' => 'そのスポーツ選手は国際大会に向けて毎朝トレーニングしました。',
+        'definition' => 'チームメイト',
+        'example_translation' => 'チームメイトがボールをパスしてくれて、私はゴールを決めました。',
     ],
     3648 => [
         'definition' => 'セメント',
@@ -2704,8 +2704,8 @@ return [
         'example_translation' => 'その発見は医学研究の未来にとって大きな意義を持っています。',
     ],
     3676 => [
-        'definition' => '健康に良い',
-        'example_translation' => '健康に良い朝食をとると、午前中ずっと元気に過ごすことができます。',
+        'definition' => 'バランスの取れた',
+        'example_translation' => 'バランスの取れた朝食をとると、午前中ずっと元気でいられます。',
     ],
     3677 => [
         'definition' => '兆候',
@@ -2836,8 +2836,8 @@ return [
         'example_translation' => '彼女は両親との約束を果たすために一生懸命努力しました。',
     ],
     3709 => [
-        'definition' => '博識な',
-        'example_translation' => 'その博識な教授は古代史について講演を行いました。',
+        'definition' => '軽量の',
+        'example_translation' => 'この軽量のジャケットは旅行のときに持ち運びやすいです。',
     ],
     3710 => [
         'definition' => '退職する',
@@ -2852,8 +2852,8 @@ return [
         'example_translation' => '他人を批判するのは簡単ですが、助けることのほうがずっと有益です。',
     ],
     3713 => [
-        'definition' => 'スポーツマンシップ',
-        'example_translation' => 'キャプテンは相手チームを祝福して、素晴らしいスポーツマンシップを示しました。',
+        'definition' => 'チームワーク',
+        'example_translation' => 'サッカーにはチームワークが必要なので、一人では勝てません。',
     ],
     3714 => [
         'definition' => '軽い',
@@ -3376,8 +3376,8 @@ return [
         'example_translation' => '先生ははっきりと話すことをとても重視しました。',
     ],
     3844 => [
-        'definition' => '～を急がせる',
-        'example_translation' => '期限内にプロジェクトを終えるために、取り組みを急がなければなりません。',
+        'definition' => '先延ばしにする',
+        'example_translation' => '先延ばしにしていると、宿題を期限までに終わらせられません。',
     ],
     3845 => [
         'definition' => '公正な',
@@ -3748,8 +3748,8 @@ return [
         'example_translation' => '作業員が道路を修理している間は邪魔をしないでください。',
     ],
     3937 => [
-        'definition' => '退屈な',
-        'example_translation' => '長くて同じことの繰り返しの会議は退屈でした。',
+        'definition' => '疲れる',
+        'example_translation' => '新しい家への引っ越しは疲れる作業でした。',
     ],
     3938 => [
         'definition' => '母音',

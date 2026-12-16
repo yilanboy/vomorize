@@ -496,7 +496,7 @@ return [
             'id' => 69,
             'word' => 'our',
             'part_of_speech' => 'adj.、pron.',
-            'pronunciation' => '/aʊɝ/',
+            'pronunciation' => '/ˈaʊɝ/',
             'example_sentence' => 'Our house is near the school.',
         ],
         [
@@ -783,7 +783,7 @@ return [
         [
             'id' => 109,
             'word' => 'o\'clock',
-            'part_of_speech' => 'n.',
+            'part_of_speech' => 'adv.',
             'pronunciation' => '/əˈkɫɑk/',
             'example_sentence' => 'The clock says three o\'clock.',
         ],
@@ -807,7 +807,7 @@ return [
             'id' => 112,
             'word' => 'you',
             'part_of_speech' => 'pron.',
-            'pronunciation' => '/ju/',
+            'pronunciation' => '/ˈju/',
             'example_sentence' => 'You are my best friend.',
         ],
         [
@@ -879,7 +879,7 @@ return [
             'id' => 122,
             'word' => 'laptop',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈlæpˌtɑp/',
+            'pronunciation' => '/ˈɫæpˌtɑp/',
             'example_sentence' => 'I bring my laptop to the library to do homework.',
         ],
         [
@@ -1490,7 +1490,7 @@ return [
             'id' => 207,
             'word' => 'he',
             'part_of_speech' => 'pron.',
-            'pronunciation' => '/hi/',
+            'pronunciation' => '/ˈhi/',
             'example_sentence' => 'He is my older brother.',
         ],
         [
@@ -1848,10 +1848,10 @@ return [
         ],
         [
             'id' => 257,
-            'word' => 'thus',
+            'word' => 'really',
             'part_of_speech' => 'adv.',
-            'pronunciation' => '/ˈðəs/',
-            'example_sentence' => 'The road was closed; thus, we took another way.',
+            'pronunciation' => '/ˈɹɪɫi/',
+            'example_sentence' => 'This pizza is really good.',
         ],
         [
             'id' => 258,
@@ -1913,10 +1913,10 @@ return [
         ],
         [
             'id' => 266,
-            'word' => 'keeper',
+            'word' => 'sticker',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈkipɝ/',
-            'example_sentence' => 'The zoo keeper feeds the animals every morning.',
+            'pronunciation' => '/ˈstɪkɝ/',
+            'example_sentence' => 'The teacher gave me a sticker for my good work.',
         ],
         [
             'id' => 267,
@@ -2085,19 +2085,19 @@ return [
         ],
         [
             'id' => 290,
-            'word' => 'stair',
+            'word' => 'stairs',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈstɛɹ/',
-            'example_sentence' => 'Be careful on the last stair.',
+            'pronunciation' => '/ˈstɛɹz/',
+            'example_sentence' => 'Be careful when you go down the stairs.',
         ],
     ],
     'group_30' => [
         [
             'id' => 291,
-            'word' => 'wifi',
+            'word' => 'Wi-Fi',
             'part_of_speech' => 'n.',
             'pronunciation' => '/ˈwaɪˌfaɪ/',
-            'example_sentence' => 'The hotel has free WiFi.',
+            'example_sentence' => 'The hotel has free Wi-Fi.',
         ],
         [
             'id' => 292,
@@ -2254,7 +2254,7 @@ return [
             'id' => 313,
             'word' => 'its',
             'part_of_speech' => 'pron.',
-            'pronunciation' => '/ɪts/',
+            'pronunciation' => '/ˈɪts/',
             'example_sentence' => 'The cat is licking its paw.',
         ],
         [
@@ -2447,7 +2447,7 @@ return [
             'id' => 340,
             'word' => 'him',
             'part_of_speech' => 'pron.',
-            'pronunciation' => '/hɪm/',
+            'pronunciation' => '/ˈhɪm/',
             'example_sentence' => 'I gave him my old book.',
         ],
     ],
@@ -2786,7 +2786,7 @@ return [
             'id' => 387,
             'word' => 'we',
             'part_of_speech' => 'pron.',
-            'pronunciation' => '/wi/',
+            'pronunciation' => '/ˈwi/',
             'example_sentence' => 'We walk to school together.',
         ],
         [
@@ -3536,7 +3536,7 @@ return [
             'id' => 491,
             'word' => 'she',
             'part_of_speech' => 'pron.',
-            'pronunciation' => '/ʃi/',
+            'pronunciation' => '/ˈʃi/',
             'example_sentence' => 'She is my sister.',
         ],
         [
@@ -3831,7 +3831,7 @@ return [
             'id' => 532,
             'word' => 'her',
             'part_of_speech' => 'pron.',
-            'pronunciation' => '/hɝ/',
+            'pronunciation' => '/ˈhɝ/',
             'example_sentence' => 'I gave her my pencil.',
         ],
         [
@@ -3922,10 +3922,10 @@ return [
         ],
         [
             'id' => 545,
-            'word' => 'policeman',
+            'word' => 'police officer',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/pəˈɫismən/',
-            'example_sentence' => 'The policeman helped the lost child.',
+            'pronunciation' => '/pəˈɫis ˈɔfəsɝ/',
+            'example_sentence' => 'Call a police officer if someone steals your bag.',
         ],
         [
             'id' => 546,
@@ -4584,10 +4584,10 @@ return [
         ],
         [
             'id' => 637,
-            'word' => 'ease',
+            'word' => 'ice cream',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈiz/',
-            'example_sentence' => 'The medicine brought ease to his pain.',
+            'pronunciation' => '/ˈaɪs ˈkɹim/',
+            'example_sentence' => 'Kids love to eat ice cream in summer.',
         ],
         [
             'id' => 638,
@@ -4816,7 +4816,7 @@ return [
             'id' => 669,
             'word' => 'me',
             'part_of_speech' => 'pron.',
-            'pronunciation' => '/mi/',
+            'pronunciation' => '/ˈmi/',
             'example_sentence' => 'Please give me the book.',
         ],
         [
@@ -5299,7 +5299,7 @@ return [
             'id' => 736,
             'word' => 'my',
             'part_of_speech' => 'pron.',
-            'pronunciation' => '/maɪ/',
+            'pronunciation' => '/ˈmaɪ/',
             'example_sentence' => 'My bag is under the table.',
         ],
         [
@@ -5522,7 +5522,7 @@ return [
             'id' => 767,
             'word' => 'your',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/jɔɹ/',
+            'pronunciation' => '/ˈjɔɹ/',
             'example_sentence' => 'Please bring your book to class.',
         ],
         [
@@ -5543,7 +5543,7 @@ return [
             'id' => 770,
             'word' => 'it',
             'part_of_speech' => 'pron.',
-            'pronunciation' => '/ɪt/',
+            'pronunciation' => '/ˈɪt/',
             'example_sentence' => 'I found a ball, and it is red.',
         ],
     ],
@@ -5724,7 +5724,7 @@ return [
             'id' => 795,
             'word' => 'his',
             'part_of_speech' => 'pron.',
-            'pronunciation' => '/hɪz/',
+            'pronunciation' => '/ˈhɪz/',
             'example_sentence' => 'The blue bag is his.',
         ],
         [
@@ -5745,7 +5745,7 @@ return [
             'id' => 798,
             'word' => 'I',
             'part_of_speech' => 'pron.',
-            'pronunciation' => '/aɪ/',
+            'pronunciation' => '/ˈaɪ/',
             'example_sentence' => 'I am a student.',
         ],
         [
@@ -6869,7 +6869,7 @@ return [
             'id' => 954,
             'word' => 'us',
             'part_of_speech' => 'pron.',
-            'pronunciation' => '/əs/',
+            'pronunciation' => '/ˈəs/',
             'example_sentence' => 'Our teacher helps us with our homework.',
         ],
         [
@@ -6999,7 +6999,7 @@ return [
             'id' => 972,
             'word' => 'them',
             'part_of_speech' => 'pron.',
-            'pronunciation' => '/ðɛm/',
+            'pronunciation' => '/ˈðɛm/',
             'example_sentence' => 'I see them at school every day.',
         ],
         [
@@ -7078,7 +7078,7 @@ return [
             'id' => 983,
             'word' => 'their',
             'part_of_speech' => 'adj.、pron.',
-            'pronunciation' => '/ðɛɹ/',
+            'pronunciation' => '/ˈðɛɹ/',
             'example_sentence' => 'The students put their books on the table.',
         ],
         [
@@ -7162,10 +7162,10 @@ return [
         ],
         [
             'id' => 995,
-            'word' => 'self',
-            'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈsɛɫf/',
-            'example_sentence' => 'Be true to your inner self.',
+            'word' => 'myself',
+            'part_of_speech' => 'pron.',
+            'pronunciation' => '/maɪˈsɛɫf/',
+            'example_sentence' => 'I cooked dinner myself tonight.',
         ],
         [
             'id' => 996,

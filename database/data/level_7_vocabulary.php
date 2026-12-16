@@ -43,7 +43,7 @@ return [
             'id' => 6006,
             'word' => 'uphold',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/ʌpˈhoʊld/',
+            'pronunciation' => '/əpˈhoʊɫd/',
             'example_sentence' => 'The court upheld the original decision after reviewing the evidence.',
         ],
         [
@@ -115,7 +115,7 @@ return [
             'id' => 6016,
             'word' => 'mold',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/ˈmoʊld/',
+            'pronunciation' => '/ˈmoʊɫd/',
             'example_sentence' => 'The sculptor used clay to mold the figure’s face.',
         ],
         [
@@ -152,7 +152,7 @@ return [
             'id' => 6021,
             'word' => 'plight',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈplaɪt/',
+            'pronunciation' => '/ˈpɫaɪt/',
             'example_sentence' => 'The charity raised money to improve the plight of families affected by the flood.',
         ],
         [
@@ -208,7 +208,7 @@ return [
             'id' => 6029,
             'word' => 'stapler',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈsteɪplɚ/',
+            'pronunciation' => '/ˈsteɪpɫɝ/',
             'example_sentence' => 'I used a stapler to attach the report pages together.',
         ],
         [
@@ -224,21 +224,21 @@ return [
             'id' => 6031,
             'word' => 'massacre',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈmæsəkɚ/',
+            'pronunciation' => '/ˈmæsəkɝ/',
             'example_sentence' => 'The museum was built to remember the victims of the wartime massacre.',
         ],
         [
             'id' => 6032,
             'word' => 'upbringing',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈʌpˌbɹɪŋɪŋ/',
+            'pronunciation' => '/ˈəpˌbɹɪŋɪŋ/',
             'example_sentence' => 'His kind and respectful behavior reflects his excellent upbringing.',
         ],
         [
             'id' => 6033,
             'word' => 'naval',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˈneɪvəl/',
+            'pronunciation' => '/ˈneɪvəɫ/',
             'example_sentence' => 'The country established a new naval base near the harbor.',
         ],
         [
@@ -259,14 +259,14 @@ return [
             'id' => 6036,
             'word' => 'tremor',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈtɹɛmɚ/',
+            'pronunciation' => '/ˈtɹɛmɝ/',
             'example_sentence' => 'A slight tremor shook the windows during the night.',
         ],
         [
             'id' => 6037,
             'word' => 'disperse',
             'part_of_speech' => 'vt.、vi.',
-            'pronunciation' => '/dɪˈspɚs/',
+            'pronunciation' => '/dɪˈspɝs/',
             'example_sentence' => 'The police asked the crowd to disperse after the concert ended.',
         ],
         [
@@ -296,7 +296,7 @@ return [
             'id' => 6041,
             'word' => 'administer',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/ædˈmɪnəstɚ/',
+            'pronunciation' => '/ædˈmɪnəstɝ/',
             'example_sentence' => 'The nurse administered the medicine to the patient before bedtime.',
         ],
         [
@@ -382,7 +382,7 @@ return [
             'id' => 6053,
             'word' => 'perseverance',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˌpɚsəˈvɪɹəns/',
+            'pronunciation' => '/ˌpɝsəˈvɪɹəns/',
             'example_sentence' => 'Her perseverance enabled her to finish the difficult training program.',
         ],
         [
@@ -396,7 +396,7 @@ return [
             'id' => 6055,
             'word' => 'crumble',
             'part_of_speech' => 'vt.、vi.',
-            'pronunciation' => '/ˈkɹʌmbəl/',
+            'pronunciation' => '/ˈkɹəmbəɫ/',
             'example_sentence' => 'The ancient stone wall began to crumble after years of heavy rain.',
         ],
         [
@@ -482,7 +482,7 @@ return [
             'id' => 6067,
             'word' => 'tranquil',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˈtɹæŋkwəl/',
+            'pronunciation' => '/ˈtɹæŋkwəɫ/',
             'example_sentence' => 'We spent the afternoon in a tranquil garden beside the lake.',
         ],
         [
@@ -561,7 +561,7 @@ return [
             'id' => 6078,
             'word' => 'unpack',
             'part_of_speech' => 'vt.、vi.',
-            'pronunciation' => '/ʌnˈpæk/',
+            'pronunciation' => '/ənˈpæk/',
             'example_sentence' => 'After arriving at the hotel, we began to unpack our suitcases.',
         ],
         [
@@ -719,7 +719,7 @@ return [
             'id' => 6100,
             'word' => 'pollutant',
             'part_of_speech' => 'n.、adj.',
-            'pronunciation' => '/pəˈlutənt/',
+            'pronunciation' => '/pəˈɫutənt/',
             'example_sentence' => 'The factory installed new equipment to reduce harmful pollutants in the air.',
         ],
     ],
@@ -749,7 +749,7 @@ return [
             'id' => 6104,
             'word' => 'incidental',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˌɪnsəˈdɛntəl/',
+            'pronunciation' => '/ˌɪnsəˈdɛntəɫ/',
             'example_sentence' => 'The small fee is incidental to the main cost of the trip.',
         ],
         [
@@ -807,7 +807,7 @@ return [
             'id' => 6112,
             'word' => 'vulgar',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˈvʌlɡɚ/',
+            'pronunciation' => '/ˈvəɫɡɝ/',
             'example_sentence' => 'The comedian was criticized for making vulgar jokes during the show.',
         ],
         [
@@ -835,7 +835,7 @@ return [
             'id' => 6116,
             'word' => 'shun',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/ˈʃʌn/',
+            'pronunciation' => '/ˈʃən/',
             'example_sentence' => 'Many people shun foods that contain too much sugar.',
         ],
         [
@@ -986,7 +986,7 @@ return [
             'id' => 6137,
             'word' => 'displease',
             'part_of_speech' => 'vt.、vi.',
-            'pronunciation' => '/dɪsˈpliz/',
+            'pronunciation' => '/dɪsˈpɫiz/',
             'example_sentence' => 'The sudden change in the schedule displeased many of the employees.',
         ],
         [
@@ -1028,10 +1028,10 @@ return [
         ],
         [
             'id' => 6143,
-            'word' => 'aborigine',
+            'word' => 'biodiversity',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˌæbəˈɹɪdʒəni/',
-            'example_sentence' => 'The museum features the art and traditions of the island’s aborigines.',
+            'pronunciation' => '/ˌbaɪoʊdɪˈvɝsəti/',
+            'example_sentence' => 'Rainforests have rich biodiversity, with thousands of species of plants and animals.',
         ],
         [
             'id' => 6144,
@@ -1044,7 +1044,7 @@ return [
             'id' => 6145,
             'word' => 'inference',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈɪnfɚɹəns/',
+            'pronunciation' => '/ˈɪnfɝɹəns/',
             'example_sentence' => 'From the empty streets, we made the inference that the storm had frightened everyone indoors.',
         ],
         [
@@ -1116,7 +1116,7 @@ return [
             'id' => 6155,
             'word' => 'topple',
             'part_of_speech' => 'vt.、vi.',
-            'pronunciation' => '/ˈtɑpəl/',
+            'pronunciation' => '/ˈtɑpəɫ/',
             'example_sentence' => 'Strong winds toppled several trees along the road.',
         ],
         [
@@ -1216,7 +1216,7 @@ return [
             'id' => 6169,
             'word' => 'chuckle',
             'part_of_speech' => 'vi.',
-            'pronunciation' => '/ˈtʃʌkəl/',
+            'pronunciation' => '/ˈtʃəkəɫ/',
             'example_sentence' => 'He began to chuckle when he remembered the funny mistake he had made.',
         ],
         [
@@ -1311,7 +1311,7 @@ return [
             'id' => 6182,
             'word' => 'frail',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˈfɹeɪl/',
+            'pronunciation' => '/ˈfɹeɪɫ/',
             'example_sentence' => 'The frail old man needed help crossing the street.',
         ],
         [
@@ -1346,7 +1346,7 @@ return [
             'id' => 6187,
             'word' => 'enlighten',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/ɪnˈlaɪtən/',
+            'pronunciation' => '/ɪnˈɫaɪtən/',
             'example_sentence' => 'The lecture enlightened us about the causes of climate change.',
         ],
         [
@@ -1367,7 +1367,7 @@ return [
             'id' => 6190,
             'word' => 'supersonic',
             'part_of_speech' => 'adj.、n.',
-            'pronunciation' => '/ˌsupɚˈsɑnɪk/',
+            'pronunciation' => '/ˌsupɝˈsɑnɪk/',
             'example_sentence' => 'The supersonic aircraft traveled faster than the speed of sound.',
         ],
     ],
@@ -1397,7 +1397,7 @@ return [
             'id' => 6194,
             'word' => 'stunt',
             'part_of_speech' => 'n.、vt.、vi.',
-            'pronunciation' => '/ˈstʌnt/',
+            'pronunciation' => '/ˈstənt/',
             'example_sentence' => 'The actor performed a dangerous stunt without a stunt double.',
         ],
         [
@@ -1448,14 +1448,14 @@ return [
             'id' => 6201,
             'word' => 'fidelity',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/fəˈdɛləti/',
+            'pronunciation' => '/fəˈdɛɫəti/',
             'example_sentence' => 'The soldier was honored for his fidelity to his country during the crisis.',
         ],
         [
             'id' => 6202,
             'word' => 'clench',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/ˈklɛntʃ/',
+            'pronunciation' => '/ˈkɫɛntʃ/',
             'example_sentence' => 'She clenched her fists and tried to remain calm.',
         ],
         [
@@ -1592,7 +1592,7 @@ return [
             'id' => 6221,
             'word' => 'theatrical',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/θiˈætɹɪkəl/',
+            'pronunciation' => '/θiˈætɹɪkəɫ/',
             'example_sentence' => 'Her theatrical reaction to the small mistake made everyone laugh.',
         ],
         [
@@ -1699,14 +1699,14 @@ return [
             'id' => 6236,
             'word' => 'smother',
             'part_of_speech' => 'vt.、vi.',
-            'pronunciation' => '/ˈsmʌðɚ/',
+            'pronunciation' => '/ˈsməðɝ/',
             'example_sentence' => 'The thick blanket smothered the small fire before it spread.',
         ],
         [
             'id' => 6237,
             'word' => 'naturalist',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈnætʃɚələst/',
+            'pronunciation' => '/ˈnætʃɝəɫəst/',
             'example_sentence' => 'The naturalist spent years studying birds in the tropical forest.',
         ],
         [
@@ -1771,7 +1771,7 @@ return [
             'id' => 6246,
             'word' => 'eloquence',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈɛləkwəns/',
+            'pronunciation' => '/ˈɛɫəkwəns/',
             'example_sentence' => 'Her eloquence moved the audience to support the charity.',
         ],
         [
@@ -1799,7 +1799,7 @@ return [
             'id' => 6250,
             'word' => 'clamp',
             'part_of_speech' => 'v.',
-            'pronunciation' => '/ˈklæmp/',
+            'pronunciation' => '/ˈkɫæmp/',
             'example_sentence' => 'Clamp the hose tightly before turning on the water.',
         ],
     ],
@@ -1822,7 +1822,7 @@ return [
             'id' => 6253,
             'word' => 'flare',
             'part_of_speech' => 'vi.、vt.',
-            'pronunciation' => '/ˈflɛɹ/',
+            'pronunciation' => '/ˈfɫɛɹ/',
             'example_sentence' => 'The flames flared brightly when the dry leaves caught fire.',
         ],
         [
@@ -1850,7 +1850,7 @@ return [
             'id' => 6257,
             'word' => 'flutter',
             'part_of_speech' => 'vi.',
-            'pronunciation' => '/ˈflʌtɚ/',
+            'pronunciation' => '/ˈfɫətɝ/',
             'example_sentence' => 'Several birds fluttered above the lake as the sun rose.',
         ],
         [
@@ -1929,7 +1929,7 @@ return [
             'id' => 6268,
             'word' => 'artery',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈɑɹtɚi/',
+            'pronunciation' => '/ˈɑɹtɝi/',
             'example_sentence' => 'The new highway has become a major artery connecting the two cities.',
         ],
         [
@@ -2131,7 +2131,7 @@ return [
             'id' => 6296,
             'word' => 'melancholy',
             'part_of_speech' => 'n.、adj.',
-            'pronunciation' => '/ˈmɛlənˌkɑli/',
+            'pronunciation' => '/ˈmɛɫənˌkɑɫi/',
             'example_sentence' => 'A sense of melancholy filled her as she looked through the old photographs.',
         ],
         [
@@ -2168,7 +2168,7 @@ return [
             'id' => 6301,
             'word' => 'poacher',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈpoʊtʃɚ/',
+            'pronunciation' => '/ˈpoʊtʃɝ/',
             'example_sentence' => 'The poacher was arrested for hunting protected animals in the national park.',
         ],
         [
@@ -2231,7 +2231,7 @@ return [
             'id' => 6310,
             'word' => 'sprawl',
             'part_of_speech' => 'vi.、vt.',
-            'pronunciation' => '/ˈspɹɔl/',
+            'pronunciation' => '/ˈspɹɔɫ/',
             'example_sentence' => 'After the long hike, the children sprawl on the grass and rest.',
         ],
     ],
@@ -2333,7 +2333,7 @@ return [
             'id' => 6324,
             'word' => 'asylum',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/əˈsaɪləm/',
+            'pronunciation' => '/əˈsaɪɫəm/',
             'example_sentence' => 'The journalist requested political asylum after exposing government corruption.',
         ],
         [
@@ -2347,7 +2347,7 @@ return [
             'id' => 6326,
             'word' => 'relish',
             'part_of_speech' => 'n.、vt.、vi.',
-            'pronunciation' => '/ˈɹɛlɪʃ/',
+            'pronunciation' => '/ˈɹɛɫɪʃ/',
             'example_sentence' => 'She relished the chance to discuss her ideas with experienced researchers.',
         ],
         [
@@ -2368,7 +2368,7 @@ return [
             'id' => 6329,
             'word' => 'lyric',
             'part_of_speech' => 'n.、adj.',
-            'pronunciation' => '/ˈlɪɹɪk/',
+            'pronunciation' => '/ˈɫɪɹɪk/',
             'example_sentence' => 'One lyric in the song expresses the singer’s longing for home.',
         ],
         [
@@ -2577,7 +2577,7 @@ return [
             'id' => 6358,
             'word' => 'retaliate',
             'part_of_speech' => 'vi.、vt.',
-            'pronunciation' => '/ɹɪˈtæliˌeɪt/',
+            'pronunciation' => '/ɹɪˈtæɫiˌeɪt/',
             'example_sentence' => 'The country promised not to retaliate after the border incident.',
         ],
         [
@@ -2679,7 +2679,7 @@ return [
             'id' => 6372,
             'word' => 'picturesque',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˌpɪktʃɚˈɛsk/',
+            'pronunciation' => '/ˌpɪktʃɝˈɛsk/',
             'example_sentence' => 'We stayed in a picturesque village surrounded by green mountains.',
         ],
         [
@@ -2772,7 +2772,7 @@ return [
             'id' => 6385,
             'word' => 'substitution',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˌsʌbstəˈtuʃən/',
+            'pronunciation' => '/ˌsəbstəˈtuʃən/',
             'example_sentence' => 'To reduce costs, the chef used yogurt as a substitution for cream.',
         ],
         [
@@ -2800,7 +2800,7 @@ return [
             'id' => 6389,
             'word' => 'binoculars',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/bəˈnɑkjəlɚz/',
+            'pronunciation' => '/bəˈnɑkjəɫɝz/',
             'example_sentence' => 'Using binoculars, we watched the eagles build a nest on the distant cliff.',
         ],
         [
@@ -2907,10 +2907,10 @@ return [
         ],
         [
             'id' => 6404,
-            'word' => 'congressman',
+            'word' => 'lobbyist',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈkɑŋɡɹəsmən/',
-            'example_sentence' => 'The congressman spoke about the need for better public transportation.',
+            'pronunciation' => '/ˈɫɑbiɪst/',
+            'example_sentence' => 'The lobbyist tried to persuade lawmakers to support the oil industry.',
         ],
         [
             'id' => 6405,
@@ -3067,7 +3067,7 @@ return [
             'id' => 6426,
             'word' => 'crumb',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈkɹʌm/',
+            'pronunciation' => '/ˈkɹəm/',
             'example_sentence' => 'A small crumb fell onto the table when I cut the bread.',
         ],
         [
@@ -3102,10 +3102,10 @@ return [
     'group_44' => [
         [
             'id' => 6431,
-            'word' => 'lunatic',
-            'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˈlunəˌtɪk/',
-            'example_sentence' => 'It was lunatic to drive so fast on such a dangerous mountain road.',
+            'word' => 'psychiatrist',
+            'part_of_speech' => 'n.',
+            'pronunciation' => '/səˈkaɪətɹɪst/',
+            'example_sentence' => 'She sees a psychiatrist to help her deal with depression.',
         ],
         [
             'id' => 6432,
@@ -3116,10 +3116,10 @@ return [
         ],
         [
             'id' => 6433,
-            'word' => 'barometer',
+            'word' => 'sensor',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/bəˈɹɑmətɚ/',
-            'example_sentence' => 'The sailor checked the barometer because a sudden storm might be approaching.',
+            'pronunciation' => '/ˈsɛnsɝ/',
+            'example_sentence' => 'The door opens automatically when the sensor detects a person.',
         ],
         [
             'id' => 6434,
@@ -3248,7 +3248,7 @@ return [
             'id' => 6451,
             'word' => 'cybersecurity',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˌsaɪbɚsɪˈkjʊɹəti/',
+            'pronunciation' => '/ˌsaɪbɝsɪˈkjʊɹəti/',
             'example_sentence' => 'Companies are investing heavily in cybersecurity to protect customer data from hackers.',
         ],
         [
@@ -3262,7 +3262,7 @@ return [
             'id' => 6453,
             'word' => 'hysterical',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/hɪˈstɛɹɪkəl/',
+            'pronunciation' => '/hɪˈstɛɹɪkəɫ/',
             'example_sentence' => 'The witness became hysterical after hearing the shocking news.',
         ],
         [
@@ -3348,7 +3348,7 @@ return [
             'id' => 6465,
             'word' => 'columnist',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈkɑləmnɪst/',
+            'pronunciation' => '/ˈkɑɫəmnɪst/',
             'example_sentence' => 'The newspaper\'s most popular columnist writes about social issues every week.',
         ],
         [
@@ -3374,10 +3374,10 @@ return [
         ],
         [
             'id' => 6469,
-            'word' => 'freak',
-            'part_of_speech' => 'n.、adj.',
-            'pronunciation' => '/ˈfɹik/',
-            'example_sentence' => 'His freak behavior at the formal dinner shocked everyone at the table.',
+            'word' => 'workaholic',
+            'part_of_speech' => 'n.',
+            'pronunciation' => '/ˌwɝkəˈhɑɫɪk/',
+            'example_sentence' => 'She is such a workaholic that she answered work emails at her own wedding.',
         ],
         [
             'id' => 6470,
@@ -3406,7 +3406,7 @@ return [
             'id' => 6473,
             'word' => 'devalue',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/diˈvælju/',
+            'pronunciation' => '/diˈvæɫju/',
             'example_sentence' => 'Constantly comparing yourself with others can devalue your own achievements.',
         ],
         [
@@ -3441,7 +3441,7 @@ return [
             'id' => 6478,
             'word' => 'charcoal',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈtʃɑɹˌkoʊl/',
+            'pronunciation' => '/ˈtʃɑɹˌkoʊɫ/',
             'example_sentence' => 'The artist used charcoal to draw a detailed portrait of the old man.',
         ],
         [
@@ -3543,14 +3543,14 @@ return [
             'id' => 6492,
             'word' => 'visualize',
             'part_of_speech' => 'vt.、vi.',
-            'pronunciation' => '/ˈvɪʒuəˌlaɪz/',
+            'pronunciation' => '/ˈvɪʒuəˌɫaɪz/',
             'example_sentence' => 'Before the competition, the swimmer tried to visualize herself touching the wall first.',
         ],
         [
             'id' => 6493,
             'word' => 'recur',
             'part_of_speech' => 'vi.',
-            'pronunciation' => '/ɹɪˈkɚ/',
+            'pronunciation' => '/ɹɪˈkɝ/',
             'example_sentence' => 'The same problem may recur if the company does not improve its safety procedures.',
         ],
         [
@@ -3615,7 +3615,7 @@ return [
             'id' => 6502,
             'word' => 'fling',
             'part_of_speech' => 'vt.、vi.、n.',
-            'pronunciation' => '/ˈflɪŋ/',
+            'pronunciation' => '/ˈfɫɪŋ/',
             'example_sentence' => 'In anger, he flung the papers across the room.',
         ],
         [
@@ -3629,7 +3629,7 @@ return [
             'id' => 6504,
             'word' => 'peddle',
             'part_of_speech' => 'vt.、vi.',
-            'pronunciation' => '/ˈpɛdəl/',
+            'pronunciation' => '/ˈpɛdəɫ/',
             'example_sentence' => 'Vendors peddle snacks and drinks outside the station.',
         ],
         [
@@ -3736,7 +3736,7 @@ return [
             'id' => 6519,
             'word' => 'mythology',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/mɪˈθɑlədʒi/',
+            'pronunciation' => '/mɪˈθɑɫədʒi/',
             'example_sentence' => 'Greek mythology contains many stories about gods, heroes, and monsters.',
         ],
         [
@@ -3801,7 +3801,7 @@ return [
             'id' => 6528,
             'word' => 'subsidy',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈsʌbsədi/',
+            'pronunciation' => '/ˈsəbsədi/',
             'example_sentence' => 'The government offered a subsidy to help farmers buy modern solar equipment.',
         ],
         [
@@ -3824,15 +3824,15 @@ return [
             'id' => 6531,
             'word' => 'materialism',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/məˈtɪɹiəˌlɪzəm/',
+            'pronunciation' => '/məˈtɪɹiəˌɫɪzəm/',
             'example_sentence' => 'The documentary criticized materialism and its effect on family life.',
         ],
         [
             'id' => 6532,
-            'word' => 'woo',
-            'part_of_speech' => 'vt.、vi.',
-            'pronunciation' => '/ˈwu/',
-            'example_sentence' => 'The candidate traveled across the country to woo undecided voters.',
+            'word' => 'captivate',
+            'part_of_speech' => 'vt.',
+            'pronunciation' => '/ˈkæptəˌveɪt/',
+            'example_sentence' => 'The magician’s tricks captivated the whole audience.',
         ],
         [
             'id' => 6533,
@@ -3852,7 +3852,7 @@ return [
             'id' => 6535,
             'word' => 'eruption',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ɪˈɹʌpʃən/',
+            'pronunciation' => '/ɪˈɹəpʃən/',
             'example_sentence' => 'The volcanic eruption forced nearby residents to leave their homes.',
         ],
         [
@@ -3880,7 +3880,7 @@ return [
             'id' => 6539,
             'word' => 'wildfire',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈwaɪɫdˌfaɪɚ/',
+            'pronunciation' => '/ˈwaɪɫdˌfaɪɝ/',
             'example_sentence' => 'Dry winds caused the wildfire to spread rapidly across the hillside.',
         ],
         [
@@ -3896,7 +3896,7 @@ return [
             'id' => 6541,
             'word' => 'disgraceful',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/dɪsˈɡɹeɪsfəl/',
+            'pronunciation' => '/dɪsˈɡɹeɪsfəɫ/',
             'example_sentence' => 'The athlete\'s disgraceful behavior brought shame to the entire team.',
         ],
         [
@@ -3980,10 +3980,10 @@ return [
         ],
         [
             'id' => 6553,
-            'word' => 'hereafter',
+            'word' => 'subsequently',
             'part_of_speech' => 'adv.',
-            'pronunciation' => '/hɪɹˈæftɚ/',
-            'example_sentence' => 'Hereafter, all visitors must sign in at the front desk.',
+            'pronunciation' => '/ˈsəbsəkwəntɫi/',
+            'example_sentence' => 'He was arrested and subsequently sent to prison.',
         ],
         [
             'id' => 6554,
@@ -4168,7 +4168,7 @@ return [
             'id' => 6579,
             'word' => 'acceleration',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ækˌsɛləˈɹeɪʃən/',
+            'pronunciation' => '/ækˌsɛɫəˈɹeɪʃən/',
             'example_sentence' => 'The car\'s sudden acceleration pushed the passengers back into their seats.',
         ],
         [
@@ -4203,10 +4203,10 @@ return [
         ],
         [
             'id' => 6584,
-            'word' => 'grocer',
+            'word' => 'retailer',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈɡɹoʊsɚ/',
-            'example_sentence' => 'The grocer keeps fresh vegetables near the entrance of his store.',
+            'pronunciation' => '/ˈɹiˌteɪɫɝ/',
+            'example_sentence' => 'The online retailer offers free delivery on orders over 500 dollars.',
         ],
         [
             'id' => 6585,
@@ -4217,10 +4217,10 @@ return [
         ],
         [
             'id' => 6586,
-            'word' => 'transistor',
+            'word' => 'semiconductor',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/tɹænˈzɪstɚ/',
-            'example_sentence' => 'The technician replaced the damaged transistor in the radio.',
+            'pronunciation' => '/ˈsɛmikənˌdəktɝ/',
+            'example_sentence' => 'Semiconductors are important parts of almost every electronic device.',
         ],
         [
             'id' => 6587,
@@ -4270,7 +4270,7 @@ return [
             'id' => 6593,
             'word' => 'displace',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/dɪsˈpleɪs/',
+            'pronunciation' => '/dɪsˈpɫeɪs/',
             'example_sentence' => 'The strong waves displaced several rocks along the shore.',
         ],
         [
@@ -4289,16 +4289,16 @@ return [
         ],
         [
             'id' => 6596,
-            'word' => 'truant',
-            'part_of_speech' => 'n.、adj.、vi.',
-            'pronunciation' => '/ˈtɹuənt/',
-            'example_sentence' => 'The school contacted the parents of a truant who had missed several classes.',
+            'word' => 'dropout',
+            'part_of_speech' => 'n.',
+            'pronunciation' => '/ˈdɹɑˌpaʊt/',
+            'example_sentence' => 'The program helps high school dropouts return to school and earn a diploma.',
         ],
         [
             'id' => 6597,
             'word' => 'elite',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/eɪˈlit/',
+            'pronunciation' => '/eɪˈɫit/',
             'example_sentence' => 'Only a small group of the country\'s elite attended the private meeting.',
         ],
         [
@@ -4391,7 +4391,7 @@ return [
             'id' => 6610,
             'word' => 'flicker',
             'part_of_speech' => 'vi.',
-            'pronunciation' => '/ˈflɪkɚ/',
+            'pronunciation' => '/ˈfɫɪkɝ/',
             'example_sentence' => 'The candle flame began to flicker when the wind entered the room.',
         ],
     ],
@@ -4400,7 +4400,7 @@ return [
             'id' => 6611,
             'word' => 'salvation',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/sælˈveɪʃən/',
+            'pronunciation' => '/sæɫˈveɪʃən/',
             'example_sentence' => 'For the hikers, finding a warm shelter was their salvation during the storm.',
         ],
         [
@@ -4472,7 +4472,7 @@ return [
             'id' => 6621,
             'word' => 'verge',
             'part_of_speech' => 'n.、vi.、vt.',
-            'pronunciation' => '/ˈvɚdʒ/',
+            'pronunciation' => '/ˈvɝdʒ/',
             'example_sentence' => 'The company was on the verge of bankruptcy after years of poor management.',
         ],
         [
@@ -4551,7 +4551,7 @@ return [
             'id' => 6632,
             'word' => 'blunder',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈblʌndɚ/',
+            'pronunciation' => '/ˈbɫəndɝ/',
             'example_sentence' => 'Sending the confidential email to the wrong person was a serious blunder.',
         ],
         [
@@ -4565,14 +4565,14 @@ return [
             'id' => 6634,
             'word' => 'silicon',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈsɪləkən/',
+            'pronunciation' => '/ˈsɪɫəkən/',
             'example_sentence' => 'Silicon is widely used to make computer chips and other electronic devices.',
         ],
         [
             'id' => 6635,
             'word' => 'collide',
             'part_of_speech' => 'vi.',
-            'pronunciation' => '/kəˈlaɪd/',
+            'pronunciation' => '/kəˈɫaɪd/',
             'example_sentence' => 'Two cyclists collided at the corner because neither saw the red light.',
         ],
         [
@@ -4760,7 +4760,7 @@ return [
             'id' => 6661,
             'word' => 'propeller',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/pɹəˈpɛlɚ/',
+            'pronunciation' => '/pɹəˈpɛɫɝ/',
             'example_sentence' => 'The boat\'s propeller was damaged by a piece of rope.',
         ],
         [
@@ -4809,7 +4809,7 @@ return [
             'id' => 6668,
             'word' => 'expel',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/ɪkˈspɛl/',
+            'pronunciation' => '/ɪkˈspɛɫ/',
             'example_sentence' => 'The school decided to expel the student for repeatedly breaking the rules.',
         ],
         [
@@ -4846,7 +4846,7 @@ return [
             'id' => 6673,
             'word' => 'utmost',
             'part_of_speech' => 'adj.、n.',
-            'pronunciation' => '/ˈʌtˌmoʊst/',
+            'pronunciation' => '/ˈətˌmoʊst/',
             'example_sentence' => 'The rescue team made the utmost effort to find the missing hikers.',
         ],
         [
@@ -5162,7 +5162,7 @@ return [
             'id' => 6717,
             'word' => 'linguist',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈlɪŋɡwɪst/',
+            'pronunciation' => '/ˈɫɪŋɡwɪst/',
             'example_sentence' => 'The linguist compared several languages to study how they developed.',
         ],
         [
@@ -5176,14 +5176,14 @@ return [
             'id' => 6719,
             'word' => 'nourish',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/ˈnɚɹɪʃ/',
+            'pronunciation' => '/ˈnɝɹɪʃ/',
             'example_sentence' => 'A balanced diet helps nourish the body and strengthen the immune system.',
         ],
         [
             'id' => 6720,
             'word' => 'quarrelsome',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˈkwɔɹəlsəm/',
+            'pronunciation' => '/ˈkwɔɹəɫsəm/',
             'example_sentence' => 'The quarrelsome neighbors often argued about small matters.',
         ],
     ],
@@ -5206,7 +5206,7 @@ return [
             'id' => 6723,
             'word' => 'militant',
             'part_of_speech' => 'adj.、n.',
-            'pronunciation' => '/ˈmɪlətənt/',
+            'pronunciation' => '/ˈmɪɫətənt/',
             'example_sentence' => 'The militant group threatened to attack the government.',
         ],
         [
@@ -5306,7 +5306,7 @@ return [
             'id' => 6737,
             'word' => 'dismantle',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/dɪsˈmæntəl/',
+            'pronunciation' => '/dɪsˈmæntəɫ/',
             'example_sentence' => 'Workers will dismantle the old bridge next month.',
         ],
         [
@@ -5350,7 +5350,7 @@ return [
             'id' => 6743,
             'word' => 'cleanse',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/ˈklɛnz/',
+            'pronunciation' => '/ˈkɫɛnz/',
             'example_sentence' => 'The filter is designed to cleanse the water of harmful chemicals.',
         ],
         [
@@ -5371,7 +5371,7 @@ return [
             'id' => 6746,
             'word' => 'buckle',
             'part_of_speech' => 'vt.、vi.',
-            'pronunciation' => '/ˈbʌkəl/',
+            'pronunciation' => '/ˈbəkəɫ/',
             'example_sentence' => 'Please buckle your seat belt before the bus begins to move.',
         ],
         [
@@ -5631,7 +5631,7 @@ return [
             'id' => 6782,
             'word' => 'prowl',
             'part_of_speech' => 'vi.、vt.',
-            'pronunciation' => '/ˈpɹaʊl/',
+            'pronunciation' => '/ˈpɹaʊɫ/',
             'example_sentence' => 'The stray dogs prowl through the alleys at night, searching for food.',
         ],
         [
@@ -5659,7 +5659,7 @@ return [
             'id' => 6786,
             'word' => 'cordial',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˈkɔɹdʒəl/',
+            'pronunciation' => '/ˈkɔɹdʒəɫ/',
             'example_sentence' => 'The two neighbors remained cordial despite their disagreement over the fence.',
         ],
         [
@@ -5773,10 +5773,10 @@ return [
         ],
         [
             'id' => 6802,
-            'word' => 'forsake',
+            'word' => 'forfeit',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/fɔɹˈseɪk/',
-            'example_sentence' => 'She promised never to forsake her family during difficult times.',
+            'pronunciation' => '/ˈfɔɹfɪt/',
+            'example_sentence' => 'The team had to forfeit the game because not enough players showed up.',
         ],
         [
             'id' => 6803,
@@ -5938,10 +5938,10 @@ return [
         ],
         [
             'id' => 6825,
-            'word' => 'vogue',
+            'word' => 'aesthetic',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈvoʊɡ/',
-            'example_sentence' => 'Bright colors came into vogue during the summer fashion season.',
+            'pronunciation' => '/ɛsˈθɛtɪk/',
+            'example_sentence' => 'The café has a minimalist aesthetic with white walls and wooden tables.',
         ],
         [
             'id' => 6826,
@@ -6012,7 +6012,7 @@ return [
             'id' => 6835,
             'word' => 'glassware',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈɡlæsˌwɛɹ/',
+            'pronunciation' => '/ˈɡɫæsˌwɛɹ/',
             'example_sentence' => 'The waiter carefully carried the glassware to the dining table.',
         ],
         [
@@ -6112,7 +6112,7 @@ return [
             'id' => 6849,
             'word' => 'cosmopolitan',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˌkɑzməˈpɑlətən/',
+            'pronunciation' => '/ˌkɑzməˈpɑɫətən/',
             'example_sentence' => 'Taipei is a cosmopolitan city with restaurants from many countries.',
         ],
         [
@@ -6191,7 +6191,7 @@ return [
             'id' => 6860,
             'word' => 'terminate',
             'part_of_speech' => 'vt.、vi.',
-            'pronunciation' => '/ˈtɚməˌneɪt/',
+            'pronunciation' => '/ˈtɝməˌneɪt/',
             'example_sentence' => 'The company decided to terminate the contract after repeated delays.',
         ],
     ],
@@ -6205,10 +6205,10 @@ return [
         ],
         [
             'id' => 6862,
-            'word' => 'feedback',
+            'word' => 'testimonial',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈfidˌbæk/',
-            'example_sentence' => 'The teacher gave me useful feedback on my presentation.',
+            'pronunciation' => '/ˌtɛstəˈmoʊniəɫ/',
+            'example_sentence' => 'The website shows a testimonial from a happy customer.',
         ],
         [
             'id' => 6863,
@@ -6261,10 +6261,10 @@ return [
         ],
         [
             'id' => 6870,
-            'word' => 'tranquilizer',
+            'word' => 'painkiller',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈtɹæŋkwəˌlaɪzɚ/',
-            'example_sentence' => 'The doctor gave the anxious patient a tranquilizer before the operation.',
+            'pronunciation' => '/ˈpeɪnˌkɪɫɝ/',
+            'example_sentence' => 'The doctor gave me a painkiller for my toothache.',
         ],
     ],
     'group_88' => [
@@ -6272,7 +6272,7 @@ return [
             'id' => 6871,
             'word' => 'newscaster',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈnuzˌkæstɚ/',
+            'pronunciation' => '/ˈnuzˌkæstɝ/',
             'example_sentence' => 'The newscaster reported the latest details of the typhoon.',
         ],
         [
@@ -6379,7 +6379,7 @@ return [
             'id' => 6886,
             'word' => 'generalize',
             'part_of_speech' => 'vi.、vt.',
-            'pronunciation' => '/ˈdʒɛnɚəˌlaɪz/',
+            'pronunciation' => '/ˈdʒɛnɝəˌɫaɪz/',
             'example_sentence' => 'It is unfair to generalize about an entire group based on one person’s behavior.',
         ],
         [
@@ -6400,7 +6400,7 @@ return [
             'id' => 6889,
             'word' => 'stalk',
             'part_of_speech' => 'vt.、vi.',
-            'pronunciation' => '/stɔːk/',
+            'pronunciation' => '/ˈstɔk/',
             'example_sentence' => 'The detective discovered that someone had been stalking the singer for weeks.',
         ],
         [
@@ -6416,7 +6416,7 @@ return [
             'id' => 6891,
             'word' => 'resolute',
             'part_of_speech' => 'adj.、n.',
-            'pronunciation' => '/ˈɹɛzəˌlut/',
+            'pronunciation' => '/ˈɹɛzəˌɫut/',
             'example_sentence' => 'The resolute leader refused to abandon the plan despite strong opposition.',
         ],
         [
@@ -6581,7 +6581,7 @@ return [
             'id' => 6914,
             'word' => 'algorithm',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈælɡəˌɹɪðəm/',
+            'pronunciation' => '/ˈæɫɡəˌɹɪðəm/',
             'example_sentence' => 'The app uses an algorithm to recommend videos that users may enjoy.',
         ],
         [
@@ -6602,7 +6602,7 @@ return [
             'id' => 6917,
             'word' => 'meticulous',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/məˈtɪkjələs/',
+            'pronunciation' => '/məˈtɪkjəɫəs/',
             'example_sentence' => 'The meticulous engineer checked every measurement before approving the design.',
         ],
         [
@@ -6632,7 +6632,7 @@ return [
             'id' => 6921,
             'word' => 'capitalize',
             'part_of_speech' => 'vi.',
-            'pronunciation' => '/ˈkæpətəˌlaɪz/',
+            'pronunciation' => '/ˈkæpətəˌɫaɪz/',
             'example_sentence' => 'Small businesses can capitalize on social media to reach new customers.',
         ],
         [
@@ -6667,7 +6667,7 @@ return [
             'id' => 6926,
             'word' => 'tentatively',
             'part_of_speech' => 'adv.',
-            'pronunciation' => '/ˈtɛntətɪvli/',
+            'pronunciation' => '/ˈtɛntətɪvɫi/',
             'example_sentence' => 'The committee tentatively agreed to launch the project next spring.',
         ],
         [
@@ -6695,7 +6695,7 @@ return [
             'id' => 6930,
             'word' => 'fluctuation',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˌflʌktʃuˈeɪʃən/',
+            'pronunciation' => '/ˌfɫəktʃuˈeɪʃən/',
             'example_sentence' => 'The company closely monitors fluctuations in exchange rates.',
         ],
     ],
@@ -6704,7 +6704,7 @@ return [
             'id' => 6931,
             'word' => 'deferral',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/dɪˈfɚəl/',
+            'pronunciation' => '/dɪˈfɝəɫ/',
             'example_sentence' => 'The bank approved a six-month deferral of her loan payments.',
         ],
         [
@@ -6746,7 +6746,7 @@ return [
             'id' => 6937,
             'word' => 'circumvent',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/ˌsɚkəmˈvɛnt/',
+            'pronunciation' => '/ˌsɝkəmˈvɛnt/',
             'example_sentence' => 'The company was fined for trying to circumvent environmental regulations.',
         ],
         [
@@ -6776,14 +6776,14 @@ return [
             'id' => 6941,
             'word' => 'obsolete',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˌɑbsəˈlit/',
+            'pronunciation' => '/ˌɑbsəˈɫit/',
             'example_sentence' => 'The company replaced its obsolete computer system with a faster and more secure one.',
         ],
         [
             'id' => 6942,
             'word' => 'fraudulent',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˈfɹɔdʒələnt/',
+            'pronunciation' => '/ˈfɹɔdʒəɫənt/',
             'example_sentence' => 'The bank froze the account after detecting several fraudulent transactions.',
         ],
         [
@@ -6797,7 +6797,7 @@ return [
             'id' => 6944,
             'word' => 'caliber',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈkæləbɚ/',
+            'pronunciation' => '/ˈkæɫəbɝ/',
             'example_sentence' => 'The university attracts professors of the highest caliber from around the world.',
         ],
         [
@@ -6818,7 +6818,7 @@ return [
             'id' => 6947,
             'word' => 'stipulate',
             'part_of_speech' => 'vt.、vi.',
-            'pronunciation' => '/ˈstɪpjəˌleɪt/',
+            'pronunciation' => '/ˈstɪpjəˌɫeɪt/',
             'example_sentence' => 'The contract stipulates that the tenant must give thirty days\' notice before moving out.',
         ],
         [
@@ -6832,14 +6832,14 @@ return [
             'id' => 6949,
             'word' => 'cumbersome',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˈkʌmbɚsəm/',
+            'pronunciation' => '/ˈkəmbɝsəm/',
             'example_sentence' => 'The old approval process was so cumbersome that simple requests took several weeks.',
         ],
         [
             'id' => 6950,
             'word' => 'clientele',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˌklaɪənˈtɛl/',
+            'pronunciation' => '/ˌkɫaɪənˈtɛɫ/',
             'example_sentence' => 'The restaurant has built a loyal clientele by offering excellent service and fresh seafood.',
         ],
     ],
@@ -6869,7 +6869,7 @@ return [
             'id' => 6954,
             'word' => 'bailout',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈbeɪlˌaʊt/',
+            'pronunciation' => '/ˈbeɪɫˌaʊt/',
             'example_sentence' => 'The government approved a bailout to prevent the bank from collapsing.',
         ],
         [
@@ -6920,14 +6920,14 @@ return [
             'id' => 6961,
             'word' => 'contractual',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/kənˈtɹæktʃuəl/',
+            'pronunciation' => '/kənˈtɹæktʃuəɫ/',
             'example_sentence' => 'The company fulfilled all of its contractual obligations to the client.',
         ],
         [
             'id' => 6962,
             'word' => 'deadlock',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈdɛdˌlɑk/',
+            'pronunciation' => '/ˈdɛdˌɫɑk/',
             'example_sentence' => 'The negotiations reached a deadlock after neither side agreed to compromise.',
         ],
         [
@@ -6955,14 +6955,14 @@ return [
             'id' => 6966,
             'word' => 'overhaul',
             'part_of_speech' => 'n.、vt.',
-            'pronunciation' => '/ˈoʊvɚˌhɔl/',
+            'pronunciation' => '/ˈoʊvɝˌhɔɫ/',
             'example_sentence' => 'The airline plans to overhaul its safety procedures after the investigation.',
         ],
         [
             'id' => 6967,
             'word' => 'garner',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/ˈɡɑɹnɚ/',
+            'pronunciation' => '/ˈɡɑɹnɝ/',
             'example_sentence' => 'The proposal garnered widespread support from environmental groups.',
         ],
         [
@@ -6983,7 +6983,7 @@ return [
             'id' => 6970,
             'word' => 'empower',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/ɪmˈpaʊɚ/',
+            'pronunciation' => '/ɪmˈpaʊɝ/',
             'example_sentence' => 'The training program aims to empower employees to make independent decisions.',
         ],
     ],
@@ -6992,7 +6992,7 @@ return [
             'id' => 6971,
             'word' => 'commensurate',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/kəˈmɛnsɚɹət/',
+            'pronunciation' => '/kəˈmɛnsɝɹət/',
             'example_sentence' => 'Employees should receive salaries commensurate with their experience and responsibilities.',
         ],
         [
@@ -7034,7 +7034,7 @@ return [
             'id' => 6977,
             'word' => 'concurrent',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/kənˈkɚɹənt/',
+            'pronunciation' => '/kənˈkɝɹənt/',
             'example_sentence' => 'The university is offering concurrent courses in business and computer science.',
         ],
         [
@@ -7071,14 +7071,14 @@ return [
             'id' => 6982,
             'word' => 'consolidate',
             'part_of_speech' => 'vt.、vi.',
-            'pronunciation' => '/kənˈsɑləˌdeɪt/',
+            'pronunciation' => '/kənˈsɑɫəˌdeɪt/',
             'example_sentence' => 'The company plans to consolidate its regional offices into one headquarters.',
         ],
         [
             'id' => 6983,
             'word' => 'chronological',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˌkɹɑnəˈlɑdʒɪkəl/',
+            'pronunciation' => '/ˌkɹɑnəˈɫɑdʒɪkəɫ/',
             'example_sentence' => 'The documentary presents the scientist’s discoveries in chronological order.',
         ],
         [
@@ -7106,7 +7106,7 @@ return [
             'id' => 6987,
             'word' => 'counterproposal',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˌkaʊntɚpɹəˈpoʊzəl/',
+            'pronunciation' => '/ˌkaʊntɝpɹəˈpoʊzəɫ/',
             'example_sentence' => 'The union rejected the company’s offer and submitted a counterproposal.',
         ],
         [
@@ -7127,7 +7127,7 @@ return [
             'id' => 6990,
             'word' => 'bolster',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/ˈboʊlstɚ/',
+            'pronunciation' => '/ˈboʊɫstɝ/',
             'example_sentence' => 'The new evidence will bolster the prosecutor’s case.',
         ],
     ],
@@ -7164,7 +7164,7 @@ return [
             'id' => 6995,
             'word' => 'deregulation',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/diˌɹɛɡjəˈleɪʃən/',
+            'pronunciation' => '/diˌɹɛɡjəˈɫeɪʃən/',
             'example_sentence' => 'Supporters argue that deregulation will encourage competition and lower prices.',
         ],
         [
@@ -7178,7 +7178,7 @@ return [
             'id' => 6997,
             'word' => 'decentralize',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/diˈsɛntɹəˌlaɪz/',
+            'pronunciation' => '/diˈsɛntɹəˌɫaɪz/',
             'example_sentence' => 'The reform aims to decentralize decision-making by giving more power to local governments.',
         ],
         [
@@ -7192,14 +7192,14 @@ return [
             'id' => 6999,
             'word' => 'counteroffer',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈkaʊntɚˌɔfɚ/',
+            'pronunciation' => '/ˈkaʊntɝˌɔfɝ/',
             'example_sentence' => 'After receiving the seller’s proposal, the buyer made a counteroffer with a lower price.',
         ],
         [
             'id' => 7000,
             'word' => 'conglomerate',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/kənˈɡlɑmɚɹət/',
+            'pronunciation' => '/kənˈɡɫɑmɝɹət/',
             'example_sentence' => 'The international conglomerate owns companies in technology, media, and finance.',
         ],
     ],

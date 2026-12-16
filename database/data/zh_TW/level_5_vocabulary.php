@@ -228,8 +228,8 @@ return [
         'example_translation' => '學生們在當地的動物收容所從事志願工作。',
     ],
     4057 => [
-        'definition' => '必要的',
-        'example_translation' => '乾淨的水對每個社區的健康都很重要。',
+        'definition' => '雙語的',
+        'example_translation' => '艾咪在加拿大長大，所以英語和法語都說得很流利。',
     ],
     4058 => [
         'definition' => '滿是灰塵的',
@@ -692,8 +692,8 @@ return [
         'example_translation' => '醫生讓病人臥床休息數天。',
     ],
     4173 => [
-        'definition' => '家庭主婦',
-        'example_translation' => '這位家庭主婦仔細規劃了全家每週的餐點。',
+        'definition' => '持家者',
+        'example_translation' => '身為持家者，我叔叔為全家人煮飯和打掃。',
     ],
     4174 => [
         'definition' => '使高興',
@@ -760,8 +760,8 @@ return [
         'example_translation' => '這支隊伍和球迷一起慶祝光榮的勝利。',
     ],
     4190 => [
-        'definition' => '女士',
-        'example_translation' => '店員禮貌地問：「女士，我可以幫您嗎？」',
+        'definition' => '營養師',
+        'example_translation' => '營養師要我多吃蔬菜、少吃糖。',
     ],
     4191 => [
         'definition' => '充足的',
@@ -1172,8 +1172,8 @@ return [
         'example_translation' => '提交申請的截止期限是星期五。',
     ],
     4293 => [
-        'definition' => '應試者',
-        'example_translation' => '每位應試者進入考場前都必須出示身分證件。',
+        'definition' => '課程大綱',
+        'example_translation' => '老師在第一堂課發下課程大綱。',
     ],
     4294 => [
         'definition' => '濃縮物',
@@ -1232,8 +1232,8 @@ return [
         'example_translation' => '丹尼爾毫不猶豫地幫助了受傷的自行車騎士。',
     ],
     4308 => [
-        'definition' => '音樂電視',
-        'example_translation' => '我姊姊以前放學後常看音樂電視。',
+        'definition' => '播放清單',
+        'example_translation' => '我為這趟公路旅行做了一份最愛歌曲的播放清單。',
     ],
     4309 => [
         'definition' => '近視的',
@@ -1284,8 +1284,8 @@ return [
         'example_translation' => '經過數個月的討論後，雙方開始認真進行談判。',
     ],
     4321 => [
-        'definition' => '可辯護的',
-        'example_translation' => '律師根據現有證據提出了一個可辯護的論點。',
+        'definition' => '有說服力的',
+        'example_translation' => '她的藉口非常有說服力，大家都相信了她。',
     ],
     4322 => [
         'definition' => '至關重要的',
@@ -1428,12 +1428,12 @@ return [
         'example_translation' => '那位著名作曲家為管弦樂團創作了一首優美的樂曲。',
     ],
     4357 => [
-        'definition' => '打字員',
-        'example_translation' => '那名打字員仔細地將資料輸入電腦。',
+        'definition' => '程式設計師',
+        'example_translation' => '那位程式設計師為新的應用程式寫了程式碼。',
     ],
     4358 => [
-        'definition' => '截止期限',
-        'example_translation' => '我們必須在星期五的截止期限前完成報告。',
+        'definition' => '時間軸',
+        'example_translation' => '老師畫了一條時間軸，標出這場戰爭的重要事件。',
     ],
     4359 => [
         'definition' => '磁鐵的',
@@ -2124,8 +2124,8 @@ return [
         'example_translation' => '這家公司推出的新產品獲得了正面的回應。',
     ],
     4531 => [
-        'definition' => '搬運工人',
-        'example_translation' => '我們請搬運工把沉重的行李箱搬到飯店房間。',
+        'definition' => '禮賓人員',
+        'example_translation' => '飯店的禮賓人員推薦了附近一家不錯的餐廳。',
     ],
     4532 => [
         'definition' => '衝擊',
@@ -2168,16 +2168,16 @@ return [
         'example_translation' => '醫生警告說病人正處於極大的危險之中。',
     ],
     4542 => [
-        'definition' => '該死',
-        'example_translation' => '當他發現自己弄丟鑰匙時，他大喊：「該死！」',
+        'definition' => '哎呀',
+        'example_translation' => '「哎呀！我把手機掉了。」湯姆說。',
     ],
     4543 => [
         'definition' => '普遍的',
         'example_translation' => '人們幾乎普遍都有對友誼的渴望。',
     ],
     4544 => [
-        'definition' => '住房率',
-        'example_translation' => '這家飯店在假日週末達到住房率百分之百。',
+        'definition' => '客房服務',
+        'example_translation' => '我們太累了不想出門，所以叫了客房服務。',
     ],
     4545 => [
         'definition' => '永久的',
@@ -2276,8 +2276,8 @@ return [
         'example_translation' => '這起事故為當地社區造成了多重問題。',
     ],
     4569 => [
-        'definition' => '女店員',
-        'example_translation' => '那位女店員幫我找到一件適合我尺寸的外套。',
+        'definition' => '接待員',
+        'example_translation' => '櫃檯的接待員接起了電話。',
     ],
     4570 => [
         'definition' => '去拿',
@@ -2288,8 +2288,8 @@ return [
         'example_translation' => '他的良心不允許他留下撿到的錢包。',
     ],
     4572 => [
-        'definition' => '可忍受的',
-        'example_translation' => '噪音很大，但短時間內還算可以忍受。',
+        'definition' => '無止盡的',
+        'example_translation' => '我受夠了這場下個不停的雨。',
     ],
     4573 => [
         'definition' => '航行',
@@ -2436,8 +2436,8 @@ return [
         'example_translation' => '她休了一個短假，以從職業倦怠中恢復過來。',
     ],
     4609 => [
-        'definition' => '使殘廢',
-        'example_translation' => '那場嚴重的意外使他的右腿殘廢。',
+        'definition' => '惡化',
+        'example_translation' => '如果你不休息，感冒可能會惡化。',
     ],
     4610 => [
         'definition' => '對付',
@@ -2824,8 +2824,8 @@ return [
         'example_translation' => '騎士在出發前小心地把馬鞍放到馬背上。',
     ],
     4706 => [
-        'definition' => '野蠻的',
-        'example_translation' => '探險家在森林裡遭到一隻野蠻兇猛的動物攻擊。',
+        'definition' => '冷酷無情的',
+        'example_translation' => '那位冷酷無情的國王懲罰所有反對他的人。',
     ],
     4707 => [
         'definition' => '槳',
@@ -2920,20 +2920,20 @@ return [
         'example_translation' => '我們在主菜上桌前點了酥脆的春捲當開胃菜。',
     ],
     4730 => [
-        'definition' => '歡欣',
-        'example_translation' => '失蹤的孩子平安回來時，村民們都欣喜萬分。',
+        'definition' => '欣喜若狂的',
+        'example_translation' => '聽到爺爺出院了，我們欣喜若狂。',
     ],
     4731 => [
         'definition' => '收割',
         'example_translation' => '農夫在初夏收割小麥。',
     ],
     4732 => [
-        'definition' => '白癡',
-        'example_translation' => '只有白癡才會忽視如此明顯的警告。',
+        'definition' => '新來者',
+        'example_translation' => '身為這座城市的新來者，她認識的人不多。',
     ],
     4733 => [
-        'definition' => '女主人',
-        'example_translation' => '女主人歡迎客人進入餐廳。',
+        'definition' => '室友',
+        'example_translation' => '我和室友合住一間小公寓。',
     ],
     4734 => [
         'definition' => '油脂',
@@ -3152,8 +3152,8 @@ return [
         'example_translation' => '那些馬每天早上都在田野裡安靜地吃草。',
     ],
     4788 => [
-        'definition' => '可允許的',
-        'example_translation' => '在測驗的這個部分使用計算機是可以允許的。',
+        'definition' => '負擔得起的',
+        'example_translation' => '這家餐廳以大家負擔得起的價格供應美味的食物。',
     ],
     4789 => [
         'definition' => '大腿',
@@ -3240,8 +3240,8 @@ return [
         'example_translation' => '身為攝影愛好者，Daniel 週末都在山上拍照。',
     ],
     4810 => [
-        'definition' => '異性戀的',
-        'example_translation' => '這份問卷詢問每位參與者是異性戀、同性戀還是雙性戀。',
+        'definition' => '包容',
+        'example_translation' => '學校提倡包容，讓每位學生都感到受歡迎。',
     ],
     4811 => [
         'definition' => '安全的',
@@ -3288,8 +3288,8 @@ return [
         'example_translation' => '設計師修改了這件洋裝，讓它穿起來更舒適。',
     ],
     4822 => [
-        'definition' => '中間',
-        'example_translation' => '在暴風雨當中，漁夫們回到了岸邊。',
+        'definition' => '期中考',
+        'example_translation' => '我為了數學期中考努力讀書。',
     ],
     4823 => [
         'definition' => '佈道',
@@ -3504,8 +3504,8 @@ return [
         'example_translation' => '農夫一大早就清理了馬廄。',
     ],
     4876 => [
-        'definition' => '支票簿',
-        'example_translation' => '他寄出支票前，先把這筆付款記在支票簿裡。',
+        'definition' => '信用卡',
+        'example_translation' => '我可以用信用卡付款嗎？',
     ],
     4877 => [
         'definition' => '動機',
@@ -3516,8 +3516,8 @@ return [
         'example_translation' => '全穀麵包含有豐富的纖維。',
     ],
     4879 => [
-        'definition' => '美化',
-        'example_translation' => '這座城市種植花卉來美化街道。',
+        'definition' => '使明亮',
+        'example_translation' => '黃色的窗簾能讓昏暗的房間變得明亮。',
     ],
     4880 => [
         'definition' => '快活的',
@@ -3528,8 +3528,8 @@ return [
         'example_translation' => '巨大的爆炸聲震懾了工人們，其中一人甚至因此暈倒。',
     ],
     4882 => [
-        'definition' => '流浪漢',
-        'example_translation' => '那名流浪漢提著一個小袋子，走在鄉間道路上。',
+        'definition' => '背包客',
+        'example_translation' => '那位背包客用很少的預算遊遍歐洲。',
     ],
     4883 => [
         'definition' => '太空船',
@@ -3540,8 +3540,8 @@ return [
         'example_translation' => '煮豆子之前，先浸泡一晚讓它們變柔軟。',
     ],
     4885 => [
-        'definition' => '學生宿舍',
-        'example_translation' => '我的學生宿舍離大學圖書館很近。',
+        'definition' => '校友',
+        'example_translation' => '許多校友在學校百年校慶時回來參觀。',
     ],
     4886 => [
         'definition' => '播種',
@@ -3668,8 +3668,8 @@ return [
         'example_translation' => '我們會努力按時完成這項計畫。',
     ],
     4917 => [
-        'definition' => '寂寞的',
-        'example_translation' => '那個寂寞的孩子靜靜地坐在窗邊。',
+        'definition' => '懷舊的',
+        'example_translation' => '聽老歌讓我懷念起學生時代。',
     ],
     4918 => [
         'definition' => '不朽的',
@@ -3680,8 +3680,8 @@ return [
         'example_translation' => '我打電話給那家飯店，詢問是否有空房。',
     ],
     4920 => [
-        'definition' => '頑固的',
-        'example_translation' => '那個頑固的男孩拒絕承認自己錯了。',
+        'definition' => '下定決心的',
+        'example_translation' => '即使下雨，她也下定決心要跑完馬拉松。',
     ],
     4921 => [
         'definition' => '獵犬',
@@ -3692,16 +3692,16 @@ return [
         'example_translation' => '這家店販售當地藝術家手工製作的器皿。',
     ],
     4923 => [
-        'definition' => '誇脫',
-        'example_translation' => '這份食譜需要一誇脫的牛奶。',
+        'definition' => '毫升',
+        'example_translation' => '在湯裡加入200毫升的水。',
     ],
     4924 => [
         'definition' => '酒窖',
         'example_translation' => '他們把老酒瓶存放在涼爽的酒窖裡。',
     ],
     4925 => [
-        'definition' => '王國',
-        'example_translation' => '在古老的故事中，勇敢的騎士保護王國免受危險。',
+        'definition' => '網域',
+        'example_translation' => '我們為公司網站買了一個新的網域名稱。',
     ],
     4926 => [
         'definition' => '鰭',
@@ -3796,8 +3796,8 @@ return [
         'example_translation' => '那位喜劇演員用一個有趣的故事逗得觀眾大笑。',
     ],
     4949 => [
-        'definition' => '咬',
-        'example_translation' => '老鼠在夜裡把木箱咬穿了。',
+        'definition' => '大口嚼',
+        'example_translation' => '孩子們一邊看電影一邊大口嚼著爆米花。',
     ],
     4950 => [
         'definition' => '門廊',
@@ -3832,8 +3832,8 @@ return [
         'example_translation' => '我每年去看一次醫生做體檢。',
     ],
     4958 => [
-        'definition' => '運動鞋',
-        'example_translation' => '他為受傷的腳買了一隻新的運動鞋。',
+        'definition' => '夾腳拖',
+        'example_translation' => '我去海邊時會穿夾腳拖。',
     ],
     4959 => [
         'definition' => '避難所',
@@ -3876,8 +3876,8 @@ return [
         'example_translation' => '我打電話時，請在這裡等片刻。',
     ],
     4969 => [
-        'definition' => '涼鞋',
-        'example_translation' => '她在海灘上散步時，其中一隻涼鞋壞了。',
+        'definition' => '高跟鞋',
+        'example_translation' => '穿高跟鞋很難走遠路。',
     ],
     4970 => [
         'definition' => '衰落',

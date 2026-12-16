@@ -572,8 +572,8 @@ return [
         'example_translation' => '你可以按下 Ctrl+Z 取消這項變更。',
     ],
     6143 => [
-        'definition' => '原住民',
-        'example_translation' => '這座博物館展出該島原住民的藝術與傳統。',
+        'definition' => '生物多樣性',
+        'example_translation' => '熱帶雨林擁有豐富的生物多樣性，有數千種動植物。',
     ],
     6144 => [
         'definition' => '壯觀的',
@@ -1616,8 +1616,8 @@ return [
         'example_translation' => '那名說話風趣的學生用機智的評論逗得大家哈哈大笑。',
     ],
     6404 => [
-        'definition' => '國會議員',
-        'example_translation' => '那位國會議員談到改善大眾運輸的必要性。',
+        'definition' => '遊說者',
+        'example_translation' => '那位遊說者試圖說服議員支持石油產業。',
     ],
     6405 => [
         'definition' => '善於表達的',
@@ -1724,16 +1724,16 @@ return [
         'example_translation' => '閱讀各種類型的書籍能豐富你對世界的理解。',
     ],
     6431 => [
-        'definition' => '瘋的',
-        'example_translation' => '在如此危險的山路上開得這麼快，真是瘋狂。',
+        'definition' => '精神科醫師',
+        'example_translation' => '她去看精神科醫師，幫助自己對抗憂鬱症。',
     ],
     6432 => [
         'definition' => '現代化',
         'example_translation' => '鐵路系統的現代化使旅行變得更快速、更安全。',
     ],
     6433 => [
-        'definition' => '氣壓計',
-        'example_translation' => '水手查看了氣壓計，因為一場突如其來的暴風雨可能正在接近。',
+        'definition' => '感應器',
+        'example_translation' => '感應器偵測到有人時，門就會自動打開。',
     ],
     6434 => [
         'definition' => '純淨',
@@ -1876,8 +1876,8 @@ return [
         'example_translation' => '會議開始前，我只有時間快速瀏覽那份報告。',
     ],
     6469 => [
-        'definition' => '怪誕的',
-        'example_translation' => '他在正式晚宴上的怪誕行為讓同桌的每個人都感到震驚。',
+        'definition' => '工作狂',
+        'example_translation' => '她是個工作狂，連在自己的婚禮上都在回工作郵件。',
     ],
     6470 => [
         'definition' => '狂喜',
@@ -2128,8 +2128,8 @@ return [
         'example_translation' => '這部紀錄片批評物質主義及其對家庭生活的影響。',
     ],
     6532 => [
-        'definition' => '爭取',
-        'example_translation' => '這位候選人走訪全國，爭取尚未決定投票對象的選民。',
+        'definition' => '迷住',
+        'example_translation' => '魔術師的把戲迷住了全場觀眾。',
     ],
     6533 => [
         'definition' => '會議',
@@ -2212,8 +2212,8 @@ return [
         'example_translation' => '吵鬧的施工已經成為附近居民嚴重的困擾。',
     ],
     6553 => [
-        'definition' => '此後',
-        'example_translation' => '此後，所有訪客都必須在櫃檯登記。',
+        'definition' => '隨後',
+        'example_translation' => '他被逮捕，隨後被送進監獄。',
     ],
     6554 => [
         'definition' => '天然的',
@@ -2336,16 +2336,16 @@ return [
         'example_translation' => '那位郵票收集者自豪地展示他的珍藏。',
     ],
     6584 => [
-        'definition' => '食品雜貨商',
-        'example_translation' => '那名食品雜貨商把新鮮蔬菜放在店門口附近。',
+        'definition' => '零售商',
+        'example_translation' => '這家網路零售商對超過五百元的訂單提供免運。',
     ],
     6585 => [
         'definition' => '威嚇',
         'example_translation' => '年長的學生試圖威嚇那名新生，但她仍然保持冷靜。',
     ],
     6586 => [
-        'definition' => '電晶體',
-        'example_translation' => '技師更換了收音機裡損壞的電晶體。',
+        'definition' => '半導體',
+        'example_translation' => '半導體幾乎是每一種電子裝置的重要零件。',
     ],
     6587 => [
         'definition' => '獸醫',
@@ -2384,8 +2384,8 @@ return [
         'example_translation' => '尖銳的刺刺穿了園丁的手套。',
     ],
     6596 => [
-        'definition' => '逃學者',
-        'example_translation' => '學校聯絡了一名逃學者的父母，因為他已經缺席好幾堂課。',
+        'definition' => '輟學生',
+        'example_translation' => '這個計畫幫助高中輟學生重返校園並取得文憑。',
     ],
     6597 => [
         'definition' => '精英',
@@ -3208,8 +3208,8 @@ return [
         'example_translation' => '他不顧天氣警報，仍去山裡健行。',
     ],
     6802 => [
-        'definition' => '遺棄',
-        'example_translation' => '她承諾在困難時期絕不遺棄家人。',
+        'definition' => '棄權',
+        'example_translation' => '因為到場的球員不夠，這支隊伍只好棄權。',
     ],
     6803 => [
         'definition' => '光譜',
@@ -3300,8 +3300,8 @@ return [
         'example_translation' => '北回歸線通過北半球的幾個國家。',
     ],
     6825 => [
-        'definition' => '流行',
-        'example_translation' => '鮮豔的色彩在夏季時尚季流行起來。',
+        'definition' => '美學風格',
+        'example_translation' => '這家咖啡館走極簡美學風格，有白色的牆和木桌。',
     ],
     6826 => [
         'definition' => '勸阻',
@@ -3448,8 +3448,8 @@ return [
         'example_translation' => '公司提供獎金，作為鼓勵員工提升工作表現的誘因。',
     ],
     6862 => [
-        'definition' => '回饋',
-        'example_translation' => '老師針對我的簡報給了我有用的回饋。',
+        'definition' => '推薦文',
+        'example_translation' => '這個網站展示了一位滿意顧客的推薦文。',
     ],
     6863 => [
         'definition' => '聯合抵制',
@@ -3480,8 +3480,8 @@ return [
         'example_translation' => '她在書桌上放著一個小型的城堡模型。',
     ],
     6870 => [
-        'definition' => '鎮定劑',
-        'example_translation' => '手術前，醫生給焦慮的病人服用了一劑鎮定劑。',
+        'definition' => '止痛藥',
+        'example_translation' => '醫生開了止痛藥給我治牙痛。',
     ],
     6871 => [
         'definition' => '新聞主播',

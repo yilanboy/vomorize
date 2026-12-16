@@ -124,8 +124,8 @@ return [
         'example_translation' => 'その一人旅の旅行者は、静かな湖のそばで読書を楽しみました。',
     ],
     5031 => [
-        'definition' => '住む',
-        'example_translation' => 'この谷は穏やかで肥沃なため、多くの家族がここに住んでいます。',
+        'definition' => '移転する',
+        'example_translation' => '会社はオフィスを台中に移転することにしました。',
     ],
     5032 => [
         'definition' => 'バス',
@@ -204,8 +204,8 @@ return [
         'example_translation' => '会衆は立ち上がり、一緒に賛美歌を歌いました。',
     ],
     5051 => [
-        'definition' => '退治する',
-        'example_translation' => '伝説によると、その騎士はドラゴンを退治するために派遣されました。',
+        'definition' => '取り押さえる',
+        'example_translation' => '2人の警備員が泥棒を取り押さえ、警察が来るまで捕まえていました。',
     ],
     5052 => [
         'definition' => 'かすかな光',
@@ -360,8 +360,8 @@ return [
         'example_translation' => '彼女は風味と食感を加えるために、刻んだセロリをスープに入れました。',
     ],
     5090 => [
-        'definition' => '住居',
-        'example_translation' => 'その古代の住居は、石と粘土で建てられていました。',
+        'definition' => 'タウンハウス',
+        'example_translation' => '私たちは小さな庭のある3階建てのタウンハウスに引っ越しました。',
     ],
     5091 => [
         'definition' => '女大家',
@@ -372,8 +372,8 @@ return [
         'example_translation' => 'その工場は、有毒な化学物質を川に投棄したとして罰金を科されました。',
     ],
     5093 => [
-        'definition' => 'コンピュータ化する',
-        'example_translation' => 'その病院は、来年患者の記録をコンピュータ化する予定です。',
+        'definition' => '自動化する',
+        'example_translation' => 'その工場はロボットを使って梱包作業を自動化しています。',
     ],
     5094 => [
         'definition' => 'ストライプ',
@@ -568,8 +568,8 @@ return [
         'example_translation' => '冷たい風で、私の鼻の穴がツンと痛みました。',
     ],
     5142 => [
-        'definition' => '女性客室乗務員',
-        'example_translation' => '女性客室乗務員は私が座席を見つけるのを手伝い、飲み物を出してくれました。',
+        'definition' => '客室乗務員',
+        'example_translation' => '飛行中、客室乗務員が毛布を持ってきてくれました。',
     ],
     5143 => [
         'definition' => 'さざ波',
@@ -620,8 +620,8 @@ return [
         'example_translation' => 'ブーツの下で雪がザクザクと鳴る音が聞こえました。',
     ],
     5155 => [
-        'definition' => '行商人',
-        'example_translation' => '果物の行商人が、駅の近くで新鮮なマンゴーを売っていました。',
+        'definition' => '店主',
+        'example_translation' => '嵐のため、店主は早めに店を閉めました。',
     ],
     5156 => [
         'definition' => '索引',
@@ -648,16 +648,16 @@ return [
         'example_translation' => '私たちは締め切り前に急いでプレゼンテーションをまとめました。',
     ],
     5162 => [
-        'definition' => 'ポケットブック',
-        'example_translation' => '彼女は役立つ旅行情報が載った小さなポケットブックを持ち歩いていました。',
+        'definition' => 'トートバッグ',
+        'example_translation' => '彼女は帆布のトートバッグに本を入れて持ち歩いています。',
     ],
     5163 => [
         'definition' => '男らしい',
         'example_translation' => 'その俳優は低い声と、たくましく男らしい外見をしていました。',
     ],
     5164 => [
-        'definition' => '少年',
-        'example_translation' => 'その少年は、祖父が箱を運ぶのを手伝いました。',
+        'definition' => '幼児',
+        'example_translation' => 'その幼児は歩き始めたばかりです。',
     ],
     5165 => [
         'definition' => '激怒',
@@ -716,8 +716,8 @@ return [
         'example_translation' => '彼女はコートに銀のブローチを着けていました。',
     ],
     5179 => [
-        'definition' => '親族',
-        'example_translation' => '彼は家族のお祝いに、最も近い親族を招待しました。',
+        'definition' => '家系',
+        'example_translation' => 'DNA検査で自分の家系がわかります。',
     ],
     5180 => [
         'definition' => 'ワニ',
@@ -972,8 +972,8 @@ return [
         'example_translation' => 'ダイバーたちは、澄んだ海の下で育つ色とりどりのサンゴを見ました。',
     ],
     5243 => [
-        'definition' => '応接室',
-        'example_translation' => '夕食後、客たちは応接室に集まって話し合いました。',
+        'definition' => 'ペントハウス',
+        'example_translation' => 'その裕福な実業家は、ビルの最上階にあるペントハウスに住んでいます。',
     ],
     5244 => [
         'definition' => 'タルト',
@@ -1024,8 +1024,8 @@ return [
         'example_translation' => '家族が集まり、愛する祖母の死を悼みました。',
     ],
     5256 => [
-        'definition' => '敵',
-        'example_translation' => '英雄は最後の戦いで、最も危険な敵に立ち向かいました。',
+        'definition' => '救急救命士',
+        'example_translation' => '救急救命士は、けがをした男性を病院に運ぶ前に診察しました。',
     ],
     5257 => [
         'definition' => '引き裂く',
@@ -1248,8 +1248,8 @@ return [
         'example_translation' => 'デザイナーは再利用可能なテンプレートを使ってスライドを素早く作成します。',
     ],
     5312 => [
-        'definition' => '居酒屋',
-        'example_translation' => '旅人たちは夕食と温かい飲み物を求めて、小さな居酒屋に立ち寄りました。',
+        'definition' => 'ダイナー',
+        'example_translation' => '私たちは高速道路沿いの小さなダイナーでハンバーガーとポテトを食べました。',
     ],
     5313 => [
         'definition' => '気道',
@@ -1372,8 +1372,8 @@ return [
         'example_translation' => '明るい舞台の照明が観客の目をくらませました。',
     ],
     5343 => [
-        'definition' => '～しないように',
-        'example_translation' => '彼女は忘れてしまわないように、住所を書き留めました。',
+        'definition' => '念のため',
+        'example_translation' => '雨が降るといけないので、念のため傘を持っていきなさい。',
     ],
     5344 => [
         'definition' => '腐敗した',
@@ -1384,8 +1384,8 @@ return [
         'example_translation' => 'その沿岸の漁場は、村の多くの家族に仕事を提供しています。',
     ],
     5346 => [
-        'definition' => '蒸し器',
-        'example_translation' => '私の祖母は今でも野菜を蒸すのに竹製の蒸し器を使っています。',
+        'definition' => 'スピードボート',
+        'example_translation' => 'スピードボートに乗って、10分で小さな島に着きました。',
     ],
     5347 => [
         'definition' => '予防措置',
@@ -1416,8 +1416,8 @@ return [
         'example_translation' => 'その芸術家は細部を描き加える前に、紙の上に長方形を描きました。',
     ],
     5354 => [
-        'definition' => '群衆',
-        'example_translation' => 'コンサートの前、大勢の群衆がスタジアムの外に集まりました。',
+        'definition' => '通行人',
+        'example_translation' => '事故を目撃した通行人が救急車を呼びました。',
     ],
     5355 => [
         'definition' => '髪型',
@@ -1428,8 +1428,8 @@ return [
         'example_translation' => 'その科学者は同僚たちから高く尊敬されています。',
     ],
     5357 => [
-        'definition' => '胸',
-        'example_translation' => '母親は泣いている赤ちゃんを胸にしっかりと抱き寄せました。',
+        'definition' => '胴体',
+        'example_translation' => 'その像は胴体だけで、腕も脚もありません。',
     ],
     5358 => [
         'definition' => '認める',
@@ -1720,8 +1720,8 @@ return [
         'example_translation' => '漁師たちは日の出前に桟橋に集まりました。',
     ],
     5430 => [
-        'definition' => '枯れる',
-        'example_translation' => '十分な水がなければ、若い植物は夏の暑さで枯れてしまいます。',
+        'definition' => '蒸発する',
+        'example_translation' => '暑い夏の日には、水がすぐに蒸発します。',
     ],
     5431 => [
         'definition' => 'ずさんな',
@@ -1784,12 +1784,12 @@ return [
         'example_translation' => 'ハイカーたちは急な山道を登り始めました。',
     ],
     5446 => [
-        'definition' => '外向きの',
-        'example_translation' => '部屋の中のスペースを広く確保するため、ドアは外側に開きます。',
+        'definition' => '下り坂の',
+        'example_translation' => '子どもたちはそりに乗って雪の上を坂の下へ滑っていきました。',
     ],
     5447 => [
-        'definition' => '上向きの',
-        'example_translation' => '風船は澄んだ青空へと舞い上がっていきました。',
+        'definition' => '上り坂の',
+        'example_translation' => '頂上に着くまで2時間上り坂を歩いたので、私たちは疲れました。',
     ],
     5448 => [
         'definition' => '代表団',
@@ -1812,8 +1812,8 @@ return [
         'example_translation' => '技術者は設計の中に小さな欠陥を見つけました。',
     ],
     5453 => [
-        'definition' => '少女',
-        'example_translation' => 'その若い娘は、花のかごを抱えて村を歩きました。',
+        'definition' => '手本',
+        'example_translation' => '姉は一生懸命働き、人を助けるので、私の手本です。',
     ],
     5454 => [
         'definition' => '見込み',
@@ -2016,8 +2016,8 @@ return [
         'example_translation' => '嵐が過ぎ去った後、作業員たちは損傷した橋の修理を再開しました。',
     ],
     5504 => [
-        'definition' => '小さく見せる',
-        'example_translation' => 'その巨大な新しい超高層ビルは、近くにある古い建物をすべて小さく見せています。',
+        'definition' => 'アップサイクルする',
+        'example_translation' => '彼女は古いジーンズをバッグにアップサイクルするのが好きです。',
     ],
     5505 => [
         'definition' => '言葉に詰まる',
@@ -2200,8 +2200,8 @@ return [
         'example_translation' => '私たちは町の古い通りを歩き回って午後を過ごしました。',
     ],
     5550 => [
-        'definition' => 'ドワーフ',
-        'example_translation' => 'そのファンタジー小説では、勇敢なドワーフが英雄を助けてドラゴンを倒します。',
+        'definition' => 'ユニコーン',
+        'example_translation' => '女の子は頭に長い角のあるユニコーンを描きました。',
     ],
     5551 => [
         'definition' => '母親であること',
@@ -2236,8 +2236,8 @@ return [
         'example_translation' => 'その農場では、ニワトリやアヒルなどの家禽を飼育しています。',
     ],
     5559 => [
-        'definition' => 'チェックアウト',
-        'example_translation' => 'チェックアウトは正午ですので、鍵はフロントにお渡しください。',
+        'definition' => 'フロント',
+        'example_translation' => 'チェックアウトの際は、部屋の鍵をフロントに返してください。',
     ],
     5560 => [
         'definition' => '大規模な',
@@ -2288,8 +2288,8 @@ return [
         'example_translation' => 'その博物館には先史時代の動物の化石があります。',
     ],
     5572 => [
-        'definition' => '足が不自由な',
-        'example_translation' => 'けがをした馬は左足が不自由になっていました。',
+        'definition' => '時差ぼけの',
+        'example_translation' => '長時間のフライトの後、3日間時差ぼけでした。',
     ],
     5573 => [
         'definition' => 'ばかげた',
@@ -2396,8 +2396,8 @@ return [
         'example_translation' => '定期的な会話の練習により、彼は英語を流暢に話せるようになりました。',
     ],
     5599 => [
-        'definition' => '深い悲しみ',
-        'example_translation' => 'その詩は、家を失った家族の深い悲しみを語っています。',
+        'definition' => '孤独',
+        'example_translation' => '一人暮らしの高齢者の多くが孤独に悩んでいます。',
     ],
     5600 => [
         'definition' => 'ボクサー',
@@ -2508,8 +2508,8 @@ return [
         'example_translation' => '夕暮れの空に、鮮やかな赤い筋が現れました。',
     ],
     5627 => [
-        'definition' => '人工妊娠中絶',
-        'example_translation' => 'そのドキュメンタリーは、中絶をめぐる困難な個人的・法的問題を取り上げました。',
+        'definition' => '嘆願書',
+        'example_translation' => '1万人以上が、古い公園を守るための嘆願書に署名しました。',
     ],
     5628 => [
         'definition' => '化合物',
@@ -2536,8 +2536,8 @@ return [
         'example_translation' => '寛大なご支援に対し、心からの感謝をお受け取りください。',
     ],
     5634 => [
-        'definition' => '男性乗務員',
-        'example_translation' => '列車の乗務員は、年配の乗客が席を見つけるのを手伝いました。',
+        'definition' => '搭乗券',
+        'example_translation' => '飛行機に乗る前に、ゲートで搭乗券を見せてください。',
     ],
     5635 => [
         'definition' => '野良の',
@@ -2616,8 +2616,8 @@ return [
         'example_translation' => '私は寝過ごしてしまい、学校行きの始発バスに乗り遅れました。',
     ],
     5654 => [
-        'definition' => '東洋の',
-        'example_translation' => 'そのレストランは、美しい東洋の絵画と提灯で飾られています。',
+        'definition' => 'アジアの',
+        'example_translation' => '多くのアジアの国々で旧正月が祝われます。',
     ],
     5655 => [
         'definition' => '解説者',
@@ -2628,8 +2628,8 @@ return [
         'example_translation' => 'その島は長い橋によって本土と結ばれています。',
     ],
     5657 => [
-        'definition' => '内面の',
-        'example_translation' => '彼女は落ち着いているように見えましたが、内心では大きな不安を感じていました。',
+        'definition' => '地下の',
+        'example_translation' => 'その都市では新しい地下鉄道が建設されています。',
     ],
     5658 => [
         'definition' => '独唱',
@@ -2668,8 +2668,8 @@ return [
         'example_translation' => 'すべての来館者は博物館の規則を守らなければなりません。',
     ],
     5667 => [
-        'definition' => '機関車',
-        'example_translation' => 'その力強い機関車は、長い列車を引いて急な坂を登りました。',
+        'definition' => '高速鉄道',
+        'example_translation' => '台北から高雄まで、高速鉄道ならわずか90分です。',
     ],
     5668 => [
         'definition' => 'ハス',
@@ -2716,8 +2716,8 @@ return [
         'example_translation' => 'ハイカーたちは森から聞こえてくる恐ろしい音に怯えました。',
     ],
     5679 => [
-        'definition' => '妨げる',
-        'example_translation' => '交通手段の不足は、地方に住む学生の妨げになることがあります。',
+        'definition' => 'バリアフリー',
+        'example_translation' => '博物館はスロープとエレベーターを設置して、バリアフリーを改善しました。',
     ],
     5680 => [
         'definition' => '無数の',
@@ -2732,8 +2732,8 @@ return [
         'example_translation' => 'その町は、みんなに愛された先生を称える式典を開きました。',
     ],
     5683 => [
-        'definition' => '些細なこと',
-        'example_translation' => '些細なことで私たちの友情を壊すべきではありません。',
+        'definition' => '便利グッズ',
+        'example_translation' => 'おじは最新のキッチン便利グッズを買うのが大好きです。',
     ],
     5684 => [
         'definition' => '元帥',
@@ -2744,12 +2744,12 @@ return [
         'example_translation' => 'その討論は、個人の自由対公共の安全に焦点を当てていました。',
     ],
     5686 => [
-        'definition' => 'ジプシー',
-        'example_translation' => 'その小説では一人の登場人物が「ジプシー」と表現されていますが、今日では多くの人がこの言葉を時代遅れで攻撃的だと見なしています。',
+        'definition' => '隊商',
+        'example_translation' => 'ラクダの隊商が砂漠を横断しました。',
     ],
     5687 => [
-        'definition' => '使者',
-        'example_translation' => '使者の到着は、王の知らせが村に届いたことを示しました。',
+        'definition' => '前触れとなる',
+        'example_translation' => '最初の場面の暗い雲は、映画の後半で起こる悲劇の前触れとなっています。',
     ],
     5688 => [
         'definition' => '倉庫',
@@ -2900,8 +2900,8 @@ return [
         'example_translation' => '雨の後、濡れたシャツが彼の背中にぴったりとくっついていました。',
     ],
     5725 => [
-        'definition' => '平和的な',
-        'example_translation' => '2人の指導者は、紛争を解決するために平和的な合意を結びました。',
+        'definition' => '太平洋',
+        'example_translation' => '太平洋は地球上で最も大きな海です。',
     ],
     5726 => [
         'definition' => '手工芸品',
@@ -3188,8 +3188,8 @@ return [
         'example_translation' => 'その島には豊富な日光と淡水があります。',
     ],
     5797 => [
-        'definition' => '同性愛の',
-        'example_translation' => 'その映画は、共に生活を築く同性愛のカップルの物語を描いています。',
+        'definition' => '自己肯定感',
+        'example_translation' => '先生からの褒め言葉は、子どもの自己肯定感を育てるのに役立ちます。',
     ],
     5798 => [
         'definition' => '生産量',
@@ -3204,8 +3204,8 @@ return [
         'example_translation' => 'その地図は、その地域の地理的特徴を示しています。',
     ],
     5801 => [
-        'definition' => '苦労',
-        'example_translation' => '長年の苦労の末、農家たちはついに豊かな作物を収穫しました。',
+        'definition' => '同時にこなす',
+        'example_translation' => '共働きの親は、夕食を作りながら宿題を見るなど、いくつものことを同時にこなさなければなりません。',
     ],
     5802 => [
         'definition' => 'やせた',
@@ -3240,8 +3240,8 @@ return [
         'example_translation' => 'その少年は法律に違反した後、少年裁判所へ送られました。',
     ],
     5810 => [
-        'definition' => '家禽',
-        'example_translation' => 'その農家はニワトリやアヒルなど、数種類の家禽を飼っています。',
+        'definition' => 'フラミンゴ',
+        'example_translation' => 'ピンク色のフラミンゴが水の中で片足で立っていました。',
     ],
     5811 => [
         'definition' => '忘れっぽい',
@@ -3864,8 +3864,8 @@ return [
         'example_translation' => '足が突然つってしまい、私は走るのをやめざるを得ませんでした。',
     ],
     5966 => [
-        'definition' => 'ヘロイン',
-        'example_translation' => 'そのドキュメンタリーは、ヘロイン依存症がいかに人の健康と人間関係を破壊するかを説明しました。',
+        'definition' => '脱水症状',
+        'example_translation' => '体から失われる水分が摂取する水分より多いと、脱水症状が起こります。',
     ],
     5967 => [
         'definition' => '販売する',
@@ -3960,8 +3960,8 @@ return [
         'example_translation' => '工事現場からの絶え間ない騒音は、大きな悩みの種でした。',
     ],
     5990 => [
-        'definition' => '奴隷状態',
-        'example_translation' => 'その小説は、奴隷状態から逃れようと奮闘する家族の物語を描いています。',
+        'definition' => '隔離',
+        'example_translation' => 'アメリカでは、学校における人種隔離が法律によって廃止されました。',
     ],
     5991 => [
         'definition' => '断言する',

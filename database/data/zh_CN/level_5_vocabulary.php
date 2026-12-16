@@ -228,8 +228,8 @@ return [
         'example_translation' => '学生们在当地的动物收容所从事志愿工作。',
     ],
     4057 => [
-        'definition' => '必要的',
-        'example_translation' => '干净的水对每个社区的健康都至关重要。',
+        'definition' => '双语的',
+        'example_translation' => '艾米在加拿大长大，所以英语和法语都说得很流利。',
     ],
     4058 => [
         'definition' => '满是灰尘的',
@@ -692,8 +692,8 @@ return [
         'example_translation' => '医生让病人卧床休息数天。',
     ],
     4173 => [
-        'definition' => '家庭主妇',
-        'example_translation' => '这位家庭主妇仔细规划了全家每周的餐点。',
+        'definition' => '持家者',
+        'example_translation' => '作为持家者，我叔叔为全家人做饭和打扫。',
     ],
     4174 => [
         'definition' => '使高兴',
@@ -760,8 +760,8 @@ return [
         'example_translation' => '这支队伍和球迷一起庆祝光荣的胜利。',
     ],
     4190 => [
-        'definition' => '女士',
-        'example_translation' => '店员礼貌地问道：“女士，我可以帮您吗？”',
+        'definition' => '营养师',
+        'example_translation' => '营养师让我多吃蔬菜、少吃糖。',
     ],
     4191 => [
         'definition' => '充足的',
@@ -1172,8 +1172,8 @@ return [
         'example_translation' => '提交申请的截止期限是星期五。',
     ],
     4293 => [
-        'definition' => '应试者',
-        'example_translation' => '每位应试者进入考场前都必须出示身份证件。',
+        'definition' => '课程大纲',
+        'example_translation' => '老师在第一节课发下课程大纲。',
     ],
     4294 => [
         'definition' => '浓缩物',
@@ -1232,8 +1232,8 @@ return [
         'example_translation' => '丹尼尔毫不犹豫地帮助了受伤的骑行者。',
     ],
     4308 => [
-        'definition' => '音乐电视',
-        'example_translation' => '我姐姐以前放学后常看音乐电视。',
+        'definition' => '播放列表',
+        'example_translation' => '我为这次自驾游做了一个最爱歌曲的播放列表。',
     ],
     4309 => [
         'definition' => '近视的',
@@ -1284,8 +1284,8 @@ return [
         'example_translation' => '经过几个月的讨论后，双方开始认真进行谈判。',
     ],
     4321 => [
-        'definition' => '可辩护的',
-        'example_translation' => '律师根据现有证据提出了一个可辩护的论点。',
+        'definition' => '有说服力的',
+        'example_translation' => '她的借口非常有说服力，大家都相信了她。',
     ],
     4322 => [
         'definition' => '至关重要的',
@@ -1428,12 +1428,12 @@ return [
         'example_translation' => '那位著名作曲家为管弦乐团创作了一首优美的乐曲。',
     ],
     4357 => [
-        'definition' => '打字员',
-        'example_translation' => '那名打字员仔细地将数据输入电脑。',
+        'definition' => '程序员',
+        'example_translation' => '那位程序员为新的应用程序编写了代码。',
     ],
     4358 => [
-        'definition' => '截止期限',
-        'example_translation' => '我们必须在星期五的截止期限前完成报告。',
+        'definition' => '时间轴',
+        'example_translation' => '老师画了一条时间轴，标出这场战争的重要事件。',
     ],
     4359 => [
         'definition' => '磁铁的',
@@ -2124,8 +2124,8 @@ return [
         'example_translation' => '这家公司推出的新产品获得了正面的回应。',
     ],
     4531 => [
-        'definition' => '搬运工人',
-        'example_translation' => '我们请搬运工把沉重的行李箱搬到酒店房间。',
+        'definition' => '礼宾员',
+        'example_translation' => '酒店的礼宾员推荐了附近一家不错的餐厅。',
     ],
     4532 => [
         'definition' => '冲击',
@@ -2168,16 +2168,16 @@ return [
         'example_translation' => '医生警告说病人正处于极大的危险之中。',
     ],
     4542 => [
-        'definition' => '该死',
-        'example_translation' => '当他发现自己弄丢钥匙时，他大喊：“该死！”',
+        'definition' => '哎呀',
+        'example_translation' => '“哎呀！我把手机掉了。”汤姆说。',
     ],
     4543 => [
         'definition' => '普遍的',
         'example_translation' => '人们几乎普遍都有对友谊的渴望。',
     ],
     4544 => [
-        'definition' => '入住率',
-        'example_translation' => '这家酒店在假日周末达到了百分之百的入住率。',
+        'definition' => '客房服务',
+        'example_translation' => '我们太累了不想出门，所以叫了客房服务。',
     ],
     4545 => [
         'definition' => '永久的',
@@ -2276,8 +2276,8 @@ return [
         'example_translation' => '这起事故为当地社区造成了多重问题。',
     ],
     4569 => [
-        'definition' => '女店员',
-        'example_translation' => '那位女店员帮我找到一件适合我尺寸的外套。',
+        'definition' => '接待员',
+        'example_translation' => '前台的接待员接起了电话。',
     ],
     4570 => [
         'definition' => '去拿',
@@ -2288,8 +2288,8 @@ return [
         'example_translation' => '他的良心不允许他留下捡到的钱包。',
     ],
     4572 => [
-        'definition' => '可忍受的',
-        'example_translation' => '噪音很大，但短时间内还算可以忍受。',
+        'definition' => '无止境的',
+        'example_translation' => '我受够了这场下个不停的雨。',
     ],
     4573 => [
         'definition' => '航行',
@@ -2436,8 +2436,8 @@ return [
         'example_translation' => '她休了一个短假，以从职业倦怠中恢复过来。',
     ],
     4609 => [
-        'definition' => '使残废',
-        'example_translation' => '那场严重的意外使他的右腿致残。',
+        'definition' => '恶化',
+        'example_translation' => '如果你不休息，感冒可能会恶化。',
     ],
     4610 => [
         'definition' => '对付',
@@ -2824,8 +2824,8 @@ return [
         'example_translation' => '骑士在出发前小心地把马鞍放到马背上。',
     ],
     4706 => [
-        'definition' => '野蛮的',
-        'example_translation' => '探险家在森林里遭到一只野蛮凶猛的动物攻击。',
+        'definition' => '冷酷无情的',
+        'example_translation' => '那位冷酷无情的国王惩罚所有反对他的人。',
     ],
     4707 => [
         'definition' => '桨',
@@ -2920,20 +2920,20 @@ return [
         'example_translation' => '我们在主菜上桌前点了酥脆的春卷作为开胃菜。',
     ],
     4730 => [
-        'definition' => '欢欣',
-        'example_translation' => '失踪的孩子平安回来时，村民们都欣喜万分。',
+        'definition' => '欣喜若狂的',
+        'example_translation' => '听到爷爷出院了，我们欣喜若狂。',
     ],
     4731 => [
         'definition' => '收割',
         'example_translation' => '农民在初夏收割小麦。',
     ],
     4732 => [
-        'definition' => '白痴',
-        'example_translation' => '只有白痴才会忽视如此明显的警告。',
+        'definition' => '新来者',
+        'example_translation' => '作为这座城市的新来者，她认识的人不多。',
     ],
     4733 => [
-        'definition' => '女主人',
-        'example_translation' => '女主人欢迎客人进入餐厅。',
+        'definition' => '室友',
+        'example_translation' => '我和室友合住一套小公寓。',
     ],
     4734 => [
         'definition' => '油脂',
@@ -3152,8 +3152,8 @@ return [
         'example_translation' => '那些马每天早上都在田野里安静地吃草。',
     ],
     4788 => [
-        'definition' => '可允许的',
-        'example_translation' => '在测验的这一部分使用计算器是被允许的。',
+        'definition' => '负担得起的',
+        'example_translation' => '这家餐厅以大家负担得起的价格供应美味的食物。',
     ],
     4789 => [
         'definition' => '大腿',
@@ -3240,8 +3240,8 @@ return [
         'example_translation' => '作为摄影爱好者，Daniel 周末都在山上拍照。',
     ],
     4810 => [
-        'definition' => '异性恋的',
-        'example_translation' => '这份问卷询问每位参与者是异性恋、同性恋还是双性恋。',
+        'definition' => '包容',
+        'example_translation' => '学校提倡包容，让每位学生都感到受欢迎。',
     ],
     4811 => [
         'definition' => '安全的',
@@ -3288,8 +3288,8 @@ return [
         'example_translation' => '设计师修改了这条连衣裙，让它穿起来更舒适。',
     ],
     4822 => [
-        'definition' => '中间',
-        'example_translation' => '在暴风雨当中，渔夫们回到了岸边。',
+        'definition' => '期中考试',
+        'example_translation' => '我为了数学期中考试努力学习。',
     ],
     4823 => [
         'definition' => '布道',
@@ -3504,8 +3504,8 @@ return [
         'example_translation' => '农民一大早就清理了马厩。',
     ],
     4876 => [
-        'definition' => '支票簿',
-        'example_translation' => '他寄出支票前，先把这笔付款记在支票簿里。',
+        'definition' => '信用卡',
+        'example_translation' => '我可以用信用卡付款吗？',
     ],
     4877 => [
         'definition' => '动机',
@@ -3516,8 +3516,8 @@ return [
         'example_translation' => '全谷面包含有丰富的纤维。',
     ],
     4879 => [
-        'definition' => '美化',
-        'example_translation' => '这座城市种植花卉来美化街道。',
+        'definition' => '使明亮',
+        'example_translation' => '黄色的窗帘能让昏暗的房间变得明亮。',
     ],
     4880 => [
         'definition' => '快活的',
@@ -3528,8 +3528,8 @@ return [
         'example_translation' => '巨大的爆炸声震慑了工人们，其中一人甚至因此晕倒。',
     ],
     4882 => [
-        'definition' => '流浪汉',
-        'example_translation' => '那名流浪汉提着一个小袋子，走在乡间道路上。',
+        'definition' => '背包客',
+        'example_translation' => '那位背包客用很少的预算游遍欧洲。',
     ],
     4883 => [
         'definition' => '宇宙飞船',
@@ -3540,8 +3540,8 @@ return [
         'example_translation' => '煮豆子之前，先浸泡一晚让它们变柔软。',
     ],
     4885 => [
-        'definition' => '学生宿舍',
-        'example_translation' => '我的学生宿舍离大学图书馆很近。',
+        'definition' => '校友',
+        'example_translation' => '许多校友在学校百年校庆时回来参观。',
     ],
     4886 => [
         'definition' => '播种',
@@ -3668,8 +3668,8 @@ return [
         'example_translation' => '我们会努力按时完成这个项目。',
     ],
     4917 => [
-        'definition' => '寂寞的',
-        'example_translation' => '那个寂寞的孩子静静地坐在窗边。',
+        'definition' => '怀旧的',
+        'example_translation' => '听老歌让我怀念起学生时代。',
     ],
     4918 => [
         'definition' => '不朽的',
@@ -3680,8 +3680,8 @@ return [
         'example_translation' => '我打电话给那家酒店，询问是否有空房。',
     ],
     4920 => [
-        'definition' => '顽固的',
-        'example_translation' => '那个顽固的男孩拒绝承认自己错了。',
+        'definition' => '下定决心的',
+        'example_translation' => '即使下雨，她也下定决心要跑完马拉松。',
     ],
     4921 => [
         'definition' => '猎犬',
@@ -3692,16 +3692,16 @@ return [
         'example_translation' => '这家店出售当地艺术家手工制作的器皿。',
     ],
     4923 => [
-        'definition' => '夸脱',
-        'example_translation' => '这份食谱需要一夸脱的牛奶。',
+        'definition' => '毫升',
+        'example_translation' => '在汤里加入200毫升的水。',
     ],
     4924 => [
         'definition' => '酒窖',
         'example_translation' => '他们把老酒瓶存放在凉爽的酒窖里。',
     ],
     4925 => [
-        'definition' => '王国',
-        'example_translation' => '在古老的故事中，勇敢的骑士保护王国免受危险。',
+        'definition' => '域名',
+        'example_translation' => '我们为公司网站买了一个新的域名。',
     ],
     4926 => [
         'definition' => '鳍',
@@ -3796,8 +3796,8 @@ return [
         'example_translation' => '那位喜剧演员用一个有趣的故事逗得观众大笑。',
     ],
     4949 => [
-        'definition' => '咬',
-        'example_translation' => '老鼠在夜里把木箱咬穿了。',
+        'definition' => '大口嚼',
+        'example_translation' => '孩子们一边看电影一边大口嚼着爆米花。',
     ],
     4950 => [
         'definition' => '门廊',
@@ -3832,8 +3832,8 @@ return [
         'example_translation' => '我每年去看一次医生做体检。',
     ],
     4958 => [
-        'definition' => '运动鞋',
-        'example_translation' => '他为受伤的脚买了一只新的运动鞋。',
+        'definition' => '人字拖',
+        'example_translation' => '我去海边时会穿人字拖。',
     ],
     4959 => [
         'definition' => '避难所',
@@ -3876,8 +3876,8 @@ return [
         'example_translation' => '我打电话时，请在这里等片刻。',
     ],
     4969 => [
-        'definition' => '凉鞋',
-        'example_translation' => '她在海滩上散步时，其中一只凉鞋坏了。',
+        'definition' => '高跟鞋',
+        'example_translation' => '穿高跟鞋很难走远路。',
     ],
     4970 => [
         'definition' => '衰落',

@@ -222,10 +222,10 @@ return [
     'group_4' => [
         [
             'id' => 5031,
-            'word' => 'dwell',
-            'part_of_speech' => 'vi.',
-            'pronunciation' => '/ˈdwɛɫ/',
-            'example_sentence' => 'Many families dwell in this valley because it is peaceful and fertile.',
+            'word' => 'relocate',
+            'part_of_speech' => 'vt.、vi.',
+            'pronunciation' => '/ˌɹiˈɫoʊˌkeɪt/',
+            'example_sentence' => 'The company decided to relocate its office to Taichung.',
         ],
         [
             'id' => 5032,
@@ -366,10 +366,10 @@ return [
     'group_6' => [
         [
             'id' => 5051,
-            'word' => 'slay',
-            'part_of_speech' => 'vt.、vi.',
-            'pronunciation' => '/ˈsɫeɪ/',
-            'example_sentence' => 'According to the legend, the knight was sent to slay the dragon.',
+            'word' => 'overpower',
+            'part_of_speech' => 'vt.',
+            'pronunciation' => '/ˌoʊvɝˈpaʊɝ/',
+            'example_sentence' => 'The two guards managed to overpower the thief and hold him until the police came.',
         ],
         [
             'id' => 5052,
@@ -396,7 +396,7 @@ return [
             'id' => 5055,
             'word' => 'gust',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈɡʌst/',
+            'pronunciation' => '/ˈɡəst/',
             'example_sentence' => 'A sudden gust of wind blew my hat into the river.',
         ],
         [
@@ -475,7 +475,7 @@ return [
             'id' => 5066,
             'word' => 'eyelash',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈaɪˌlæʃ/',
+            'pronunciation' => '/ˈaɪˌɫæʃ/',
             'example_sentence' => 'A tiny eyelash fell into my eye and made it water.',
         ],
         [
@@ -503,7 +503,7 @@ return [
             'id' => 5070,
             'word' => 'miser',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈmaɪzɚ/',
+            'pronunciation' => '/ˈmaɪzɝ/',
             'example_sentence' => 'The miser refused to spend money even on necessary repairs.',
         ],
     ],
@@ -645,10 +645,10 @@ return [
         ],
         [
             'id' => 5090,
-            'word' => 'dwelling',
+            'word' => 'townhouse',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈdwɛɫɪŋ/',
-            'example_sentence' => 'The ancient dwelling was built from stone and clay.',
+            'pronunciation' => '/ˈtaʊnˌhaʊs/',
+            'example_sentence' => 'We moved into a three-story townhouse with a small garden.',
         ],
     ],
     'group_10' => [
@@ -668,10 +668,10 @@ return [
         ],
         [
             'id' => 5093,
-            'word' => 'computerize',
+            'word' => 'automate',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/kəmˈpjutɝˌaɪz/',
-            'example_sentence' => 'The hospital plans to computerize its patient records next year.',
+            'pronunciation' => '/ˈɔtəˌmeɪt/',
+            'example_sentence' => 'The factory uses robots to automate the packing process.',
         ],
         [
             'id' => 5094,
@@ -698,7 +698,7 @@ return [
             'id' => 5097,
             'word' => 'counterclockwise',
             'part_of_speech' => 'adj.、adv.',
-            'pronunciation' => '/ˌkaʊntɚˈklɑkˌwaɪz/',
+            'pronunciation' => '/ˌkaʊntɝˈkɫɑkˌwaɪz/',
             'example_sentence' => 'Turn the handle counterclockwise to open the valve.',
         ],
         [
@@ -886,7 +886,7 @@ return [
             'id' => 5123,
             'word' => 'umpire',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈʌmˌpaɪɚ/',
+            'pronunciation' => '/ˈəmˌpaɪɝ/',
             'example_sentence' => 'The umpire declared that the ball was out.',
         ],
         [
@@ -965,7 +965,7 @@ return [
             'id' => 5134,
             'word' => 'coil',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈkɔɪl/',
+            'pronunciation' => '/ˈkɔɪɫ/',
             'example_sentence' => 'A coil of rope lay beside the fishing boat.',
         ],
         [
@@ -993,7 +993,7 @@ return [
             'id' => 5138,
             'word' => 'wail',
             'part_of_speech' => 'vi.、vt.、n.',
-            'pronunciation' => '/ˈweɪl/',
+            'pronunciation' => '/ˈweɪɫ/',
             'example_sentence' => 'The child began to wail when she could not find her mother.',
         ],
         [
@@ -1021,10 +1021,10 @@ return [
         ],
         [
             'id' => 5142,
-            'word' => 'stewardess',
+            'word' => 'flight attendant',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈstuɚdəs/',
-            'example_sentence' => 'The stewardess helped me find my seat and served me a drink.',
+            'pronunciation' => '/ˈfɫaɪt əˈtɛndənt/',
+            'example_sentence' => 'A flight attendant brought me a blanket during the flight.',
         ],
         [
             'id' => 5143,
@@ -1109,15 +1109,15 @@ return [
             'id' => 5154,
             'word' => 'crunch',
             'part_of_speech' => 'v.、n.',
-            'pronunciation' => '/ˈkɹʌntʃ/',
+            'pronunciation' => '/ˈkɹəntʃ/',
             'example_sentence' => 'I could hear the snow crunch under my boots.',
         ],
         [
             'id' => 5155,
-            'word' => 'peddler',
+            'word' => 'shopkeeper',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈpɛdlɚ/',
-            'example_sentence' => 'A fruit peddler sold fresh mangoes near the train station.',
+            'pronunciation' => '/ˈʃɑpˌkipɝ/',
+            'example_sentence' => 'The shopkeeper closed her store early because of the storm.',
         ],
         [
             'id' => 5156,
@@ -1137,7 +1137,7 @@ return [
             'id' => 5158,
             'word' => 'heavenly',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˈhɛvənli/',
+            'pronunciation' => '/ˈhɛvənɫi/',
             'example_sentence' => 'We enjoyed a heavenly view of the mountains from the balcony.',
         ],
         [
@@ -1165,10 +1165,10 @@ return [
         ],
         [
             'id' => 5162,
-            'word' => 'pocketbook',
+            'word' => 'tote bag',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈpɑkɪtˌbʊk/',
-            'example_sentence' => 'She carried a small pocketbook with useful travel information.',
+            'pronunciation' => '/ˈtoʊt ˈbæɡ/',
+            'example_sentence' => 'She carries her books in a canvas tote bag.',
         ],
         [
             'id' => 5163,
@@ -1179,10 +1179,10 @@ return [
         ],
         [
             'id' => 5164,
-            'word' => 'lad',
+            'word' => 'toddler',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈɫæd/',
-            'example_sentence' => 'The young lad helped his grandfather carry the boxes.',
+            'pronunciation' => '/ˈtɑdɫɝ/',
+            'example_sentence' => 'The toddler is just learning to walk.',
         ],
         [
             'id' => 5165,
@@ -1202,7 +1202,7 @@ return [
             'id' => 5167,
             'word' => 'inward',
             'part_of_speech' => 'adj.、adv.',
-            'pronunciation' => '/ˈɪnwɚd/',
+            'pronunciation' => '/ˈɪnwɝd/',
             'example_sentence' => 'The door opens inward to save space in the narrow hallway.',
         ],
         [
@@ -1246,7 +1246,7 @@ return [
             'id' => 5173,
             'word' => 'stern',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˈstɚn/',
+            'pronunciation' => '/ˈstɝn/',
             'example_sentence' => 'The stern teacher demanded that every student follow the rules.',
         ],
         [
@@ -1267,7 +1267,7 @@ return [
             'id' => 5176,
             'word' => 'pluck',
             'part_of_speech' => 'vt.、vi.、n.',
-            'pronunciation' => '/ˈplʌk/',
+            'pronunciation' => '/ˈpɫək/',
             'example_sentence' => 'She plucked a ripe strawberry from the garden plant.',
         ],
         [
@@ -1286,10 +1286,10 @@ return [
         ],
         [
             'id' => 5179,
-            'word' => 'kin',
+            'word' => 'ancestry',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈkɪn/',
-            'example_sentence' => 'He invited his closest kin to the family celebration.',
+            'pronunciation' => '/ˈænˌsɛstɹi/',
+            'example_sentence' => 'A DNA test can tell you about your ancestry.',
         ],
         [
             'id' => 5180,
@@ -1339,7 +1339,7 @@ return [
             'id' => 5186,
             'word' => 'glee',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈɡli/',
+            'pronunciation' => '/ˈɡɫi/',
             'example_sentence' => 'The children shouted with glee when they saw the surprise gifts.',
         ],
         [
@@ -1367,7 +1367,7 @@ return [
             'id' => 5190,
             'word' => 'rumble',
             'part_of_speech' => 'vi.、vt.、n.',
-            'pronunciation' => '/ˈɹʌmbəl/',
+            'pronunciation' => '/ˈɹəmbəɫ/',
             'example_sentence' => 'Thunder began to rumble in the distance.',
         ],
     ],
@@ -1497,7 +1497,7 @@ return [
             'id' => 5208,
             'word' => 'sulfur',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈsʌlfɚ/',
+            'pronunciation' => '/ˈsəɫfɝ/',
             'example_sentence' => 'The strong smell of sulfur filled the air near the volcano.',
         ],
         [
@@ -1655,7 +1655,7 @@ return [
             'id' => 5230,
             'word' => 'nonetheless',
             'part_of_speech' => 'adv.、conj.',
-            'pronunciation' => '/ˌnʌnðəˈlɛs/',
+            'pronunciation' => '/ˌnənðəˈɫɛs/',
             'example_sentence' => 'The journey was difficult; nonetheless, we reached the village before dark.',
         ],
     ],
@@ -1706,7 +1706,7 @@ return [
             'id' => 5237,
             'word' => 'hermit',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈhɚmɪt/',
+            'pronunciation' => '/ˈhɝmɪt/',
             'example_sentence' => 'The hermit lived alone in a small cabin deep in the forest.',
         ],
         [
@@ -1748,10 +1748,10 @@ return [
         ],
         [
             'id' => 5243,
-            'word' => 'parlor',
+            'word' => 'penthouse',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈpɑɹlɚ/',
-            'example_sentence' => 'The guests gathered in the parlor to talk after dinner.',
+            'pronunciation' => '/ˈpɛntˌhaʊs/',
+            'example_sentence' => 'The rich businessman lives in a penthouse on the top floor of the building.',
         ],
         [
             'id' => 5244,
@@ -1841,10 +1841,10 @@ return [
         ],
         [
             'id' => 5256,
-            'word' => 'foe',
+            'word' => 'paramedic',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈfoʊ/',
-            'example_sentence' => 'The hero faced his most dangerous foe in the final battle.',
+            'pronunciation' => '/ˌpɛɹəˈmɛdɪk/',
+            'example_sentence' => 'The paramedic checked the injured man before taking him to the hospital.',
         ],
         [
             'id' => 5257,
@@ -1987,7 +1987,7 @@ return [
             'id' => 5276,
             'word' => 'foil',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈfɔɪl/',
+            'pronunciation' => '/ˈfɔɪɫ/',
             'example_sentence' => 'Wrap the baked potatoes in foil to keep them warm.',
         ],
         [
@@ -2110,7 +2110,7 @@ return [
             'id' => 5293,
             'word' => 'advertiser',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈædvɚˌtaɪzɚ/',
+            'pronunciation' => '/ˈædvɝˌtaɪzɝ/',
             'example_sentence' => 'The advertiser placed a colorful banner on the front page of the website.',
         ],
         [
@@ -2145,7 +2145,7 @@ return [
             'id' => 5298,
             'word' => 'flap',
             'part_of_speech' => 'vt.、vi.、n.',
-            'pronunciation' => '/ˈflæp/',
+            'pronunciation' => '/ˈfɫæp/',
             'example_sentence' => 'The bird flapped its wings rapidly as it escaped from the cage.',
         ],
         [
@@ -2189,7 +2189,7 @@ return [
             'id' => 5304,
             'word' => 'lumber',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈlʌmbɚ/',
+            'pronunciation' => '/ˈɫəmbɝ/',
             'example_sentence' => 'The builders stored the lumber under a roof to protect it from the rain.',
         ],
         [
@@ -2245,10 +2245,10 @@ return [
         ],
         [
             'id' => 5312,
-            'word' => 'tavern',
+            'word' => 'diner',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈtævɚn/',
-            'example_sentence' => 'The travelers stopped at a small tavern for dinner and a warm drink.',
+            'pronunciation' => '/ˈdaɪnɝ/',
+            'example_sentence' => 'We ate burgers and fries at a small diner by the highway.',
         ],
         [
             'id' => 5313,
@@ -2391,7 +2391,7 @@ return [
             'id' => 5332,
             'word' => 'clover',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈkloʊvɚ/',
+            'pronunciation' => '/ˈkɫoʊvɝ/',
             'example_sentence' => 'The children searched the field for a four-leaf clover.',
         ],
         [
@@ -2468,10 +2468,10 @@ return [
         ],
         [
             'id' => 5343,
-            'word' => 'lest',
+            'word' => 'in case',
             'part_of_speech' => 'conj.',
-            'pronunciation' => '/ˈɫɛst/',
-            'example_sentence' => 'She wrote down the address lest she should forget it.',
+            'pronunciation' => '/ˈɪn ˈkeɪs/',
+            'example_sentence' => 'Take an umbrella in case it rains.',
         ],
         [
             'id' => 5344,
@@ -2489,10 +2489,10 @@ return [
         ],
         [
             'id' => 5346,
-            'word' => 'steamer',
+            'word' => 'speedboat',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈstimɚ/',
-            'example_sentence' => 'My grandmother still uses a bamboo steamer to cook vegetables.',
+            'pronunciation' => '/ˈspidˌboʊt/',
+            'example_sentence' => 'We took a speedboat to the small island in ten minutes.',
         ],
         [
             'id' => 5347,
@@ -2542,21 +2542,21 @@ return [
             'id' => 5353,
             'word' => 'oblong',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈɑbˌlɔŋ/',
+            'pronunciation' => '/ˈɑbˌɫɔŋ/',
             'example_sentence' => 'The artist drew an oblong on the page before adding the details.',
         ],
         [
             'id' => 5354,
-            'word' => 'throng',
+            'word' => 'passerby',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈθɹɔŋ/',
-            'example_sentence' => 'A large throng gathered outside the stadium before the concert.',
+            'pronunciation' => '/ˈpæsɝˈbaɪ/',
+            'example_sentence' => 'A passerby called an ambulance after seeing the accident.',
         ],
         [
             'id' => 5355,
             'word' => 'hairstyle',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈhɛɹˌstaɪl/',
+            'pronunciation' => '/ˈhɛɹˌstaɪɫ/',
             'example_sentence' => 'Her new hairstyle makes her look more confident.',
         ],
         [
@@ -2568,16 +2568,16 @@ return [
         ],
         [
             'id' => 5357,
-            'word' => 'bosom',
+            'word' => 'torso',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈbʊzəm/',
-            'example_sentence' => 'The mother held the crying baby close to her bosom.',
+            'pronunciation' => '/ˈtɔɹsoʊ/',
+            'example_sentence' => 'The statue shows only the torso, without arms or legs.',
         ],
         [
             'id' => 5358,
             'word' => 'acknowledge',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/əkˈnɑlɪdʒ/',
+            'pronunciation' => '/əkˈnɑɫɪdʒ/',
             'example_sentence' => 'The company acknowledged its mistake and promised to correct it.',
         ],
         [
@@ -3093,10 +3093,10 @@ return [
         ],
         [
             'id' => 5430,
-            'word' => 'perish',
-            'part_of_speech' => 'vi.、vt.',
-            'pronunciation' => '/ˈpɛɹɪʃ/',
-            'example_sentence' => 'Without enough water, the young plants will perish in the summer heat.',
+            'word' => 'evaporate',
+            'part_of_speech' => 'vi.',
+            'pronunciation' => '/ɪˈvæpɝˌeɪt/',
+            'example_sentence' => 'Water evaporates quickly on hot summer days.',
         ],
     ],
     'group_44' => [
@@ -3132,7 +3132,7 @@ return [
             'id' => 5435,
             'word' => 'whirl',
             'part_of_speech' => 'vi.、vt.、n.',
-            'pronunciation' => '/ˈwɚl/',
+            'pronunciation' => '/ˈwɝɫ/',
             'example_sentence' => 'The leaves began to whirl around the empty street.',
         ],
         [
@@ -3209,17 +3209,17 @@ return [
         ],
         [
             'id' => 5446,
-            'word' => 'outward',
+            'word' => 'downhill',
             'part_of_speech' => 'adj.、adv.',
-            'pronunciation' => '/ˈaʊtwɝd/',
-            'example_sentence' => 'The doors open outward to make more space inside the room.',
+            'pronunciation' => '/ˈdaʊnˈhɪɫ/',
+            'example_sentence' => 'The children rode their sleds downhill through the snow.',
         ],
         [
             'id' => 5447,
-            'word' => 'upward',
+            'word' => 'uphill',
             'part_of_speech' => 'adj.、adv.',
-            'pronunciation' => '/ˈəpwɝd/',
-            'example_sentence' => 'The balloon moved upward into the clear blue sky.',
+            'pronunciation' => '/ˈəpˈhɪɫ/',
+            'example_sentence' => 'We were tired after walking uphill for two hours to reach the top.',
         ],
         [
             'id' => 5448,
@@ -3260,10 +3260,10 @@ return [
         ],
         [
             'id' => 5453,
-            'word' => 'maiden',
+            'word' => 'role model',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈmeɪdən/',
-            'example_sentence' => 'The young maiden carried a basket of flowers through the village.',
+            'pronunciation' => '/ˈɹoʊɫ ˈmɑdəɫ/',
+            'example_sentence' => 'My older sister is my role model because she works hard and helps others.',
         ],
         [
             'id' => 5454,
@@ -3311,7 +3311,7 @@ return [
             'id' => 5460,
             'word' => 'mutter',
             'part_of_speech' => 'vi.、vt.、n.',
-            'pronunciation' => '/ˈmʌtɚ/',
+            'pronunciation' => '/ˈmətɝ/',
             'example_sentence' => 'He began to mutter angrily when the bus arrived late.',
         ],
     ],
@@ -3320,7 +3320,7 @@ return [
             'id' => 5461,
             'word' => 'blues',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈbluz/',
+            'pronunciation' => '/ˈbɫuz/',
             'example_sentence' => 'After losing the competition, Mia had the blues for several days.',
         ],
         [
@@ -3383,7 +3383,7 @@ return [
             'id' => 5470,
             'word' => 'auxiliary',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ɔːɡˈzɪljəɹi/',
+            'pronunciation' => '/ɔɡˈzɪɫjəɹi/',
             'example_sentence' => 'An auxiliary helped the nurses move the patients to the new ward.',
         ],
     ],
@@ -3585,7 +3585,7 @@ return [
             'id' => 5498,
             'word' => 'hurl',
             'part_of_speech' => 'vt.、vi.、n.',
-            'pronunciation' => '/ˈhɚl/',
+            'pronunciation' => '/ˈhɝɫ/',
             'example_sentence' => 'The angry player hurled the ball across the field.',
         ],
         [
@@ -3627,10 +3627,10 @@ return [
         ],
         [
             'id' => 5504,
-            'word' => 'dwarf',
+            'word' => 'upcycle',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/ˈdwɔɹf/',
-            'example_sentence' => 'The massive new skyscraper dwarfs all the older buildings nearby.',
+            'pronunciation' => '/ˈəpˌsaɪkəɫ/',
+            'example_sentence' => 'She likes to upcycle old jeans into bags.',
         ],
         [
             'id' => 5505,
@@ -3852,7 +3852,7 @@ return [
             'id' => 5535,
             'word' => 'bulge',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈbʌldʒ/',
+            'pronunciation' => '/ˈbəɫdʒ/',
             'example_sentence' => 'There was a strange bulge in the wall.',
         ],
         [
@@ -3957,10 +3957,10 @@ return [
         ],
         [
             'id' => 5550,
-            'word' => 'dwarf',
+            'word' => 'unicorn',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈdwɔɹf/',
-            'example_sentence' => 'In the fantasy novel, a brave dwarf helps the hero defeat the dragon.',
+            'pronunciation' => '/ˈjunəˌkɔɹn/',
+            'example_sentence' => 'The little girl drew a unicorn with a long horn on its head.',
         ],
     ],
     'group_56' => [
@@ -4010,7 +4010,7 @@ return [
             'id' => 5557,
             'word' => 'shudder',
             'part_of_speech' => 'vi.、n.',
-            'pronunciation' => '/ˈʃʌdɚ/',
+            'pronunciation' => '/ˈʃədɝ/',
             'example_sentence' => 'A sudden shudder passed through him as the cold wind blew.',
         ],
         [
@@ -4022,10 +4022,10 @@ return [
         ],
         [
             'id' => 5559,
-            'word' => 'check-out',
+            'word' => 'front desk',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈtʃɛk ˌaʊt/',
-            'example_sentence' => 'Check-out is at noon, so please leave your key at the front desk.',
+            'pronunciation' => '/ˈfɹənt ˈdɛsk/',
+            'example_sentence' => 'Please leave your room key at the front desk when you check out.',
         ],
         [
             'id' => 5560,
@@ -4040,7 +4040,7 @@ return [
             'id' => 5561,
             'word' => 'trample',
             'part_of_speech' => 'v.、n.',
-            'pronunciation' => '/ˈtɹæmpəl/',
+            'pronunciation' => '/ˈtɹæmpəɫ/',
             'example_sentence' => 'Please do not trample the flowers in the garden.',
         ],
         [
@@ -4054,14 +4054,14 @@ return [
             'id' => 5563,
             'word' => 'reel',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈɹil/',
+            'pronunciation' => '/ˈɹiɫ/',
             'example_sentence' => 'Grandpa stored a reel of fishing line in the shed.',
         ],
         [
             'id' => 5564,
             'word' => 'stump',
             'part_of_speech' => 'n.、vi.',
-            'pronunciation' => '/ˈstʌmp/',
+            'pronunciation' => '/ˈstəmp/',
             'example_sentence' => 'After the long hike, I stumped home through the rain.',
         ],
         [
@@ -4117,10 +4117,10 @@ return [
         ],
         [
             'id' => 5572,
-            'word' => 'lame',
-            'part_of_speech' => 'adj.、vt.',
-            'pronunciation' => '/ˈleɪm/',
-            'example_sentence' => 'The injured horse was lame in its left leg.',
+            'word' => 'jet-lagged',
+            'part_of_speech' => 'adj.',
+            'pronunciation' => '/ˈdʒɛtˌɫæɡd/',
+            'example_sentence' => 'After the long flight, I felt jet-lagged for three days.',
         ],
         [
             'id' => 5573,
@@ -4226,7 +4226,7 @@ return [
             'id' => 5587,
             'word' => 'armor',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈɑɹmɚ/',
+            'pronunciation' => '/ˈɑɹmɝ/',
             'example_sentence' => 'The knight wore heavy armor before entering the battle.',
         ],
         [
@@ -4310,10 +4310,10 @@ return [
         ],
         [
             'id' => 5599,
-            'word' => 'woe',
-            'part_of_speech' => 'n.、int.',
-            'pronunciation' => '/ˈwoʊ/',
-            'example_sentence' => 'The poem tells of a family\'s woe after losing their home.',
+            'word' => 'loneliness',
+            'part_of_speech' => 'n.',
+            'pronunciation' => '/ˈɫoʊnɫinəs/',
+            'example_sentence' => 'Many elderly people who live alone suffer from loneliness.',
         ],
         [
             'id' => 5600,
@@ -4328,21 +4328,21 @@ return [
             'id' => 5601,
             'word' => 'clan',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈklæn/',
+            'pronunciation' => '/ˈkɫæn/',
             'example_sentence' => 'The entire clan gathered to celebrate the wedding in their mountain village.',
         ],
         [
             'id' => 5602,
             'word' => 'clutch',
             'part_of_speech' => 'vt.、vi.',
-            'pronunciation' => '/klʌtʃ/',
+            'pronunciation' => '/ˈkɫətʃ/',
             'example_sentence' => 'She clutched her bag tightly when she noticed someone following her.',
         ],
         [
             'id' => 5603,
             'word' => 'mower',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈmoʊɚ/',
+            'pronunciation' => '/ˈmoʊɝ/',
             'example_sentence' => 'My father used the mower to cut the tall grass in the backyard.',
         ],
         [
@@ -4384,14 +4384,14 @@ return [
             'id' => 5609,
             'word' => 'understandable',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˌʌndɚˈstændəbəl/',
+            'pronunciation' => '/ˌəndɝˈstændəbəɫ/',
             'example_sentence' => 'It is understandable that she feels nervous before her first performance.',
         ],
         [
             'id' => 5610,
             'word' => 'rustle',
             'part_of_speech' => 'vi.、vt.、n.',
-            'pronunciation' => '/ˈɹʌsəl/',
+            'pronunciation' => '/ˈɹəsəɫ/',
             'example_sentence' => 'The dry leaves rustled as the wind moved through the trees.',
         ],
     ],
@@ -4512,10 +4512,10 @@ return [
         ],
         [
             'id' => 5627,
-            'word' => 'abortion',
+            'word' => 'petition',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/əˈbɔɹʃən/',
-            'example_sentence' => 'The documentary examined the difficult personal and legal issues surrounding abortion.',
+            'pronunciation' => '/pəˈtɪʃən/',
+            'example_sentence' => 'More than ten thousand people signed the petition to save the old park.',
         ],
         [
             'id' => 5628,
@@ -4563,10 +4563,10 @@ return [
         ],
         [
             'id' => 5634,
-            'word' => 'steward',
+            'word' => 'boarding pass',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈstuɚd/',
-            'example_sentence' => 'The train steward helped an elderly passenger find her seat.',
+            'pronunciation' => '/ˈbɔɹdɪŋ ˈpæs/',
+            'example_sentence' => 'Show your boarding pass at the gate before you get on the plane.',
         ],
         [
             'id' => 5635,
@@ -4600,7 +4600,7 @@ return [
             'id' => 5639,
             'word' => 'mold',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈmoʊld/',
+            'pronunciation' => '/ˈmoʊɫd/',
             'example_sentence' => 'The artist pressed wet clay into a mold to make the statue.',
         ],
         [
@@ -4702,15 +4702,15 @@ return [
             'id' => 5653,
             'word' => 'oversleep',
             'part_of_speech' => 'vi.、vt.',
-            'pronunciation' => '/ˌoʊvɚˈslip/',
+            'pronunciation' => '/ˌoʊvɝˈsɫip/',
             'example_sentence' => 'I overslept and missed the first bus to school.',
         ],
         [
             'id' => 5654,
-            'word' => 'oriental',
+            'word' => 'Asian',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˌɔɹiˈɛnəɫ/',
-            'example_sentence' => 'The restaurant is decorated with beautiful oriental paintings and lanterns.',
+            'pronunciation' => '/ˈeɪʒən/',
+            'example_sentence' => 'Many Asian countries celebrate the Lunar New Year.',
         ],
         [
             'id' => 5655,
@@ -4728,10 +4728,10 @@ return [
         ],
         [
             'id' => 5657,
-            'word' => 'inward',
-            'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˈɪnwɚd/',
-            'example_sentence' => 'Although she looked calm, she felt a great deal of inward anxiety.',
+            'word' => 'underground',
+            'part_of_speech' => 'adj.、adv.',
+            'pronunciation' => '/ˈəndɝˌɡɹaʊnd/',
+            'example_sentence' => 'The city is building a new underground railway.',
         ],
         [
             'id' => 5658,
@@ -4800,10 +4800,10 @@ return [
         ],
         [
             'id' => 5667,
-            'word' => 'locomotive',
+            'word' => 'high-speed rail',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˌloʊkəˈmoʊtɪv/',
-            'example_sentence' => 'The powerful locomotive pulled the long train up the steep hill.',
+            'pronunciation' => '/ˈhaɪˈspid ˈɹeɪɫ/',
+            'example_sentence' => 'The high-speed rail takes only ninety minutes from Taipei to Kaohsiung.',
         ],
         [
             'id' => 5668,
@@ -4886,10 +4886,10 @@ return [
         ],
         [
             'id' => 5679,
-            'word' => 'handicap',
-            'part_of_speech' => 'n.、vt.',
-            'pronunciation' => '/ˈhændiˌkæp/',
-            'example_sentence' => 'A lack of transportation can handicap students who live in rural areas.',
+            'word' => 'accessibility',
+            'part_of_speech' => 'n.',
+            'pronunciation' => '/ækˌsɛsəˈbɪɫəti/',
+            'example_sentence' => 'The museum improved accessibility by adding ramps and elevators.',
         ],
         [
             'id' => 5680,
@@ -4916,16 +4916,16 @@ return [
         ],
         [
             'id' => 5683,
-            'word' => 'trifle',
+            'word' => 'gadget',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈtɹaɪfəɫ/',
-            'example_sentence' => 'We should not allow a trifle to ruin our friendship.',
+            'pronunciation' => '/ˈɡædʒət/',
+            'example_sentence' => 'My uncle loves buying the newest kitchen gadgets.',
         ],
         [
             'id' => 5684,
             'word' => 'marshal',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈmɑɹʃəl/',
+            'pronunciation' => '/ˈmɑɹʃəɫ/',
             'example_sentence' => 'The marshal led the army during the difficult campaign.',
         ],
         [
@@ -4937,17 +4937,17 @@ return [
         ],
         [
             'id' => 5686,
-            'word' => 'gypsy',
+            'word' => 'caravan',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈdʒɪpsi/',
-            'example_sentence' => 'In the novel, a character is described as a gypsy, a term that many people now consider outdated and offensive.',
+            'pronunciation' => '/ˈkɛɹəˌvæn/',
+            'example_sentence' => 'A caravan of camels crossed the desert.',
         ],
         [
             'id' => 5687,
-            'word' => 'herald',
-            'part_of_speech' => 'n.、vt.',
-            'pronunciation' => '/ˈhɛɹəld/',
-            'example_sentence' => 'The arrival of the herald signaled that the king\'s message had reached the village.',
+            'word' => 'foreshadow',
+            'part_of_speech' => 'vt.',
+            'pronunciation' => '/fɔɹˈʃædoʊ/',
+            'example_sentence' => 'The dark clouds in the first scene foreshadow the tragedy later in the movie.',
         ],
         [
             'id' => 5688,
@@ -5069,7 +5069,7 @@ return [
             'id' => 5704,
             'word' => 'prune',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/pɹuːn/',
+            'pronunciation' => '/ˈpɹun/',
             'example_sentence' => 'My grandmother eats a prune every morning to stay healthy.',
         ],
         [
@@ -5206,7 +5206,7 @@ return [
             'id' => 5723,
             'word' => 'simmer',
             'part_of_speech' => 'vi.、vt.、n.',
-            'pronunciation' => '/ˈsɪmɚ/',
+            'pronunciation' => '/ˈsɪmɝ/',
             'example_sentence' => 'Let the soup simmer for twenty minutes before serving it.',
         ],
         [
@@ -5218,10 +5218,10 @@ return [
         ],
         [
             'id' => 5725,
-            'word' => 'pacific',
-            'part_of_speech' => 'adj.',
+            'word' => 'Pacific',
+            'part_of_speech' => 'n.',
             'pronunciation' => '/pəˈsɪfɪk/',
-            'example_sentence' => 'The two leaders made a pacific agreement to settle the dispute.',
+            'example_sentence' => 'The Pacific is the largest ocean on Earth.',
         ],
         [
             'id' => 5726,
@@ -5241,7 +5241,7 @@ return [
             'id' => 5728,
             'word' => 'nonviolent',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/nɑnˈvaɪələnt/',
+            'pronunciation' => '/nɑnˈvaɪəɫənt/',
             'example_sentence' => 'The students organized a nonviolent protest for equal rights.',
         ],
         [
@@ -5343,7 +5343,7 @@ return [
             'id' => 5742,
             'word' => 'snarl',
             'part_of_speech' => 'vi.、vt.、n.',
-            'pronunciation' => '/ˈsnɑɹl/',
+            'pronunciation' => '/ˈsnɑɹɫ/',
             'example_sentence' => 'The dog began to snarl when the stranger came too close.',
         ],
         [
@@ -5399,7 +5399,7 @@ return [
             'id' => 5750,
             'word' => 'enroll',
             'part_of_speech' => 'vt.、vi.',
-            'pronunciation' => '/ɪnˈɹoʊl/',
+            'pronunciation' => '/ɪnˈɹoʊɫ/',
             'example_sentence' => 'Many students enroll in extra courses to improve their skills.',
         ],
     ],
@@ -5422,7 +5422,7 @@ return [
             'id' => 5753,
             'word' => 'rascal',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈɹæskəl/',
+            'pronunciation' => '/ˈɹæskəɫ/',
             'example_sentence' => 'That little rascal hid my keys as a joke.',
         ],
         [
@@ -5508,7 +5508,7 @@ return [
             'id' => 5765,
             'word' => 'pistol',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈpɪstəl/',
+            'pronunciation' => '/ˈpɪstəɫ/',
             'example_sentence' => 'The police officer carefully placed the pistol in a secure case.',
         ],
         [
@@ -5608,7 +5608,7 @@ return [
             'id' => 5779,
             'word' => 'coil',
             'part_of_speech' => 'vt.、vi.',
-            'pronunciation' => '/ˈkɔɪl/',
+            'pronunciation' => '/ˈkɔɪɫ/',
             'example_sentence' => 'She coiled the rope neatly beside the boat.',
         ],
         [
@@ -5736,10 +5736,10 @@ return [
         ],
         [
             'id' => 5797,
-            'word' => 'homosexual',
-            'part_of_speech' => 'adj.、n.',
-            'pronunciation' => '/ˌhoʊmoʊˈsɛkˌʃəwəɫ/',
-            'example_sentence' => 'The film tells the story of a homosexual couple who build a life together.',
+            'word' => 'self-esteem',
+            'part_of_speech' => 'n.',
+            'pronunciation' => '/ˈsɛɫf ɪˈstim/',
+            'example_sentence' => 'Praise from teachers can help build a child’s self-esteem.',
         ],
         [
             'id' => 5798,
@@ -5766,10 +5766,10 @@ return [
     'group_81' => [
         [
             'id' => 5801,
-            'word' => 'toil',
-            'part_of_speech' => 'n.、vi.',
-            'pronunciation' => '/ˈtɔɪl/',
-            'example_sentence' => 'After years of toil, the farmers finally harvested a rich crop.',
+            'word' => 'multitask',
+            'part_of_speech' => 'vi.',
+            'pronunciation' => '/ˌməɫtiˈtæsk/',
+            'example_sentence' => 'Working parents often have to multitask, cooking dinner while helping with homework.',
         ],
         [
             'id' => 5802,
@@ -5829,10 +5829,10 @@ return [
         ],
         [
             'id' => 5810,
-            'word' => 'fowl',
+            'word' => 'flamingo',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈfaʊɫ/',
-            'example_sentence' => 'The farmer keeps several kinds of fowl, including chickens and ducks.',
+            'pronunciation' => '/fɫəˈmɪŋɡoʊ/',
+            'example_sentence' => 'The pink flamingo stood on one leg in the water.',
         ],
     ],
     'group_82' => [
@@ -5840,7 +5840,7 @@ return [
             'id' => 5811,
             'word' => 'forgetful',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/fɚˈɡɛtfəl/',
+            'pronunciation' => '/fɝˈɡɛtfəɫ/',
             'example_sentence' => 'My forgetful brother often leaves his keys on the kitchen table.',
         ],
         [
@@ -5933,7 +5933,7 @@ return [
             'id' => 5824,
             'word' => 'confer',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/kənˈfɚ/',
+            'pronunciation' => '/kənˈfɝ/',
             'example_sentence' => 'The university will confer an honorary degree on the distinguished scientist.',
         ],
         [
@@ -5968,7 +5968,7 @@ return [
             'id' => 5829,
             'word' => 'zeal',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈzil/',
+            'pronunciation' => '/ˈziɫ/',
             'example_sentence' => 'The volunteers worked with great zeal to clean up the beach.',
         ],
         [
@@ -5984,7 +5984,7 @@ return [
             'id' => 5831,
             'word' => 'distrust',
             'part_of_speech' => 'vt.、n.',
-            'pronunciation' => '/dɪsˈtɹʌst/',
+            'pronunciation' => '/dɪsˈtɹəst/',
             'example_sentence' => 'Many residents distrust the company because it has repeatedly ignored environmental regulations.',
         ],
         [
@@ -5998,14 +5998,14 @@ return [
             'id' => 5833,
             'word' => 'limousine',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˌlɪməˈzin/',
+            'pronunciation' => '/ˌɫɪməˈzin/',
             'example_sentence' => 'A black limousine arrived to take the award-winning actor to the ceremony.',
         ],
         [
             'id' => 5834,
             'word' => 'delinquent',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/dɪˈlɪŋkwənt/',
+            'pronunciation' => '/dɪˈɫɪŋkwənt/',
             'example_sentence' => 'The manager dismissed the delinquent employee for repeatedly failing to complete essential tasks.',
         ],
         [
@@ -6128,14 +6128,14 @@ return [
             'id' => 5851,
             'word' => 'redundant',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ɹɪˈdʌndənt/',
+            'pronunciation' => '/ɹɪˈdəndənt/',
             'example_sentence' => 'The final paragraph was redundant because it repeated the main idea several times.',
         ],
         [
             'id' => 5852,
             'word' => 'glisten',
             'part_of_speech' => 'vi.、n.',
-            'pronunciation' => '/ˈɡlɪsən/',
+            'pronunciation' => '/ˈɡɫɪsən/',
             'example_sentence' => 'The wet leaves glistened in the morning sunlight.',
         ],
         [
@@ -6170,7 +6170,7 @@ return [
             'id' => 5857,
             'word' => 'sewer',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈsuɚ/',
+            'pronunciation' => '/ˈsuɝ/',
             'example_sentence' => 'The city replaced the old sewer beneath the busy street.',
         ],
         [
@@ -6221,14 +6221,14 @@ return [
             'id' => 5864,
             'word' => 'drizzle',
             'part_of_speech' => 'vi.、n.',
-            'pronunciation' => '/ˈdɹɪzəl/',
+            'pronunciation' => '/ˈdɹɪzəɫ/',
             'example_sentence' => 'It began to drizzle just as we left the house.',
         ],
         [
             'id' => 5865,
             'word' => 'ridicule',
             'part_of_speech' => 'n.、vt.',
-            'pronunciation' => '/ˈɹɪdɪˌkjul/',
+            'pronunciation' => '/ˈɹɪdɪˌkjuɫ/',
             'example_sentence' => 'The other students ridiculed him for asking a simple question.',
         ],
         [
@@ -6263,7 +6263,7 @@ return [
             'id' => 5870,
             'word' => 'triumphant',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/tɹaɪˈʌmfənt/',
+            'pronunciation' => '/tɹaɪˈəmfənt/',
             'example_sentence' => 'The triumphant team proudly lifted the championship trophy.',
         ],
     ],
@@ -6293,7 +6293,7 @@ return [
             'id' => 5874,
             'word' => 'amiable',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˈeɪmiəbəl/',
+            'pronunciation' => '/ˈeɪmiəbəɫ/',
             'example_sentence' => 'Our new neighbor is so amiable that everyone enjoys talking with her.',
         ],
         [
@@ -6307,7 +6307,7 @@ return [
             'id' => 5876,
             'word' => 'stammer',
             'part_of_speech' => 'vi.、vt.、n.',
-            'pronunciation' => '/ˈstæmɚ/',
+            'pronunciation' => '/ˈstæmɝ/',
             'example_sentence' => 'He began to stammer when the interviewer asked him a difficult question.',
         ],
         [
@@ -6321,14 +6321,14 @@ return [
             'id' => 5878,
             'word' => 'valiant',
             'part_of_speech' => 'adj.、n.',
-            'pronunciation' => '/ˈvæljənt/',
+            'pronunciation' => '/ˈvæɫjənt/',
             'example_sentence' => 'The valiant firefighter rescued two children from the burning building.',
         ],
         [
             'id' => 5879,
             'word' => 'radiator',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈɹeɪdiˌeɪtɚ/',
+            'pronunciation' => '/ˈɹeɪdiˌeɪtɝ/',
             'example_sentence' => 'The mechanic replaced the damaged radiator in the car.',
         ],
         [
@@ -6458,7 +6458,7 @@ return [
             'id' => 5897,
             'word' => 'covet',
             'part_of_speech' => 'vt.',
-            'pronunciation' => '/ˈkʌvət/',
+            'pronunciation' => '/ˈkəvət/',
             'example_sentence' => 'The young musician coveted the famous violinist’s rare instrument.',
         ],
         [
@@ -6488,7 +6488,7 @@ return [
             'id' => 5901,
             'word' => 'contemplation',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˌkɑntəmˈpleɪʃən/',
+            'pronunciation' => '/ˌkɑntəmˈpɫeɪʃən/',
             'example_sentence' => 'After several minutes of quiet contemplation, Maya decided to accept the new position.',
         ],
         [
@@ -6530,7 +6530,7 @@ return [
             'id' => 5907,
             'word' => 'crust',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈkɹʌst/',
+            'pronunciation' => '/ˈkɹəst/',
             'example_sentence' => 'The baker brushed the pie crust with butter before putting it in the oven.',
         ],
         [
@@ -6725,14 +6725,14 @@ return [
             'id' => 5934,
             'word' => 'validity',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/vəˈlɪdəti/',
+            'pronunciation' => '/vəˈɫɪdəti/',
             'example_sentence' => 'The researchers questioned the validity of the survey because too few people responded.',
         ],
         [
             'id' => 5935,
             'word' => 'electron',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ɪˈlɛkˌtɹɑn/',
+            'pronunciation' => '/ɪˈɫɛkˌtɹɑn/',
             'example_sentence' => 'An electron carries a negative electric charge.',
         ],
         [
@@ -6753,7 +6753,7 @@ return [
             'id' => 5938,
             'word' => 'newlywed',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈnuliˌwɛd/',
+            'pronunciation' => '/ˈnuɫiˌwɛd/',
             'example_sentence' => 'The newlywed moved to a small apartment near her husband\'s workplace.',
         ],
         [
@@ -6767,7 +6767,7 @@ return [
             'id' => 5940,
             'word' => 'blunder',
             'part_of_speech' => 'vi.',
-            'pronunciation' => '/ˈblʌndɚ/',
+            'pronunciation' => '/ˈbɫəndɝ/',
             'example_sentence' => 'He blundered into the wrong room while looking for the meeting hall.',
         ],
     ],
@@ -6848,7 +6848,7 @@ return [
             'id' => 5951,
             'word' => 'mellow',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˈmɛloʊ/',
+            'pronunciation' => '/ˈmɛɫoʊ/',
             'example_sentence' => 'The musician\'s mellow voice made the quiet evening feel warm and peaceful.',
         ],
         [
@@ -6934,7 +6934,7 @@ return [
             'id' => 5963,
             'word' => 'carol',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈkæɹəl/',
+            'pronunciation' => '/ˈkæɹəɫ/',
             'example_sentence' => 'The children sang a traditional Christmas carol outside the church.',
         ],
         [
@@ -6953,10 +6953,10 @@ return [
         ],
         [
             'id' => 5966,
-            'word' => 'heroin',
+            'word' => 'dehydration',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈhɛɹoʊən/',
-            'example_sentence' => 'The documentary explained how heroin addiction can destroy a person’s health and relationships.',
+            'pronunciation' => '/ˌdihaɪˈdɹeɪʃən/',
+            'example_sentence' => 'Dehydration happens when your body loses more water than it takes in.',
         ],
         [
             'id' => 5967,
@@ -7020,7 +7020,7 @@ return [
             'id' => 5975,
             'word' => 'buckle',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈbʌkəl/',
+            'pronunciation' => '/ˈbəkəɫ/',
             'example_sentence' => 'The buckle on my belt broke while I was getting dressed.',
         ],
         [
@@ -7106,7 +7106,7 @@ return [
             'id' => 5987,
             'word' => 'cruiser',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈkɹuzɚ/',
+            'pronunciation' => '/ˈkɹuzɝ/',
             'example_sentence' => 'They rented a small cruiser to explore the islands.',
         ],
         [
@@ -7125,10 +7125,10 @@ return [
         ],
         [
             'id' => 5990,
-            'word' => 'bondage',
+            'word' => 'segregation',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ˈbɑndɪdʒ/',
-            'example_sentence' => 'The novel tells the story of a family struggling to escape bondage.',
+            'pronunciation' => '/ˌsɛɡɹəˈɡeɪʃən/',
+            'example_sentence' => 'Racial segregation in schools was ended by law in the United States.',
         ],
     ],
     'group_100' => [
@@ -7157,7 +7157,7 @@ return [
             'id' => 5994,
             'word' => 'bleak',
             'part_of_speech' => 'adj.',
-            'pronunciation' => '/ˈblik/',
+            'pronunciation' => '/ˈbɫik/',
             'example_sentence' => 'The explorers faced a bleak landscape of ice and rocks.',
         ],
         [
@@ -7192,7 +7192,7 @@ return [
             'id' => 5999,
             'word' => 'guerrilla',
             'part_of_speech' => 'n.',
-            'pronunciation' => '/ɡəˈɹɪlə/',
+            'pronunciation' => '/ɡəˈɹɪɫə/',
             'example_sentence' => 'The guerrilla fighters used the forest to hide from the army.',
         ],
         [

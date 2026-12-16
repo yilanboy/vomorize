@@ -124,8 +124,8 @@ return [
         'example_translation' => '那名獨自旅行的人喜歡坐在安靜的湖邊閱讀。',
     ],
     5031 => [
-        'definition' => '居住',
-        'example_translation' => '許多家庭居住在這座山谷，因為這裡既寧靜又肥沃。',
+        'definition' => '搬遷',
+        'example_translation' => '公司決定把辦公室搬遷到台中。',
     ],
     5032 => [
         'definition' => '鱸魚',
@@ -204,8 +204,8 @@ return [
         'example_translation' => '會眾起立，一同唱了一首聖歌。',
     ],
     5051 => [
-        'definition' => '殺害',
-        'example_translation' => '根據傳說，這名騎士受命去殺死那條龍。',
+        'definition' => '制伏',
+        'example_translation' => '兩名警衛成功制伏小偷，並把他抓住直到警察趕到。',
     ],
     5052 => [
         'definition' => '閃爍',
@@ -360,8 +360,8 @@ return [
         'example_translation' => '她在湯裡加入切碎的芹菜，增添風味和口感。',
     ],
     5090 => [
-        'definition' => '住處',
-        'example_translation' => '這座古老的住處是用石頭和黏土建造的。',
+        'definition' => '連棟住宅',
+        'example_translation' => '我們搬進了一棟附有小花園的三層樓連棟住宅。',
     ],
     5091 => [
         'definition' => '女房東',
@@ -372,8 +372,8 @@ return [
         'example_translation' => '那家工廠因將有毒化學物質傾倒進河裡而被處以罰款。',
     ],
     5093 => [
-        'definition' => '使電腦化',
-        'example_translation' => '這家醫院計畫明年將病患紀錄電腦化。',
+        'definition' => '使自動化',
+        'example_translation' => '這間工廠用機器人讓包裝流程自動化。',
     ],
     5094 => [
         'definition' => '條紋',
@@ -568,8 +568,8 @@ return [
         'example_translation' => '冷風吹得我的鼻孔刺痛。',
     ],
     5142 => [
-        'definition' => '女服務員',
-        'example_translation' => '女服務員幫我找到座位，並端了一杯飲料給我。',
+        'definition' => '空服員',
+        'example_translation' => '飛行途中，一位空服員拿了一條毯子給我。',
     ],
     5143 => [
         'definition' => '漣漪',
@@ -620,8 +620,8 @@ return [
         'example_translation' => '我可以聽到靴子踩在雪地上發出的嘎吱聲。',
     ],
     5155 => [
-        'definition' => '小販',
-        'example_translation' => '一名水果小販在火車站附近販賣新鮮芒果。',
+        'definition' => '店主',
+        'example_translation' => '因為暴風雨，店主提早關店了。',
     ],
     5156 => [
         'definition' => '索引',
@@ -648,16 +648,16 @@ return [
         'example_translation' => '我們急忙在截止期限前湊出一份簡報。',
     ],
     5162 => [
-        'definition' => '袖珍書',
-        'example_translation' => '她帶著一本小巧的旅遊資訊手冊。',
+        'definition' => '托特包',
+        'example_translation' => '她用帆布托特包裝書。',
     ],
     5163 => [
         'definition' => '男子氣概的',
         'example_translation' => '那位演員有低沉的嗓音和強烈的男子氣概。',
     ],
     5164 => [
-        'definition' => '少年',
-        'example_translation' => '那名少年幫助祖父搬箱子。',
+        'definition' => '幼兒',
+        'example_translation' => '這個幼兒才剛開始學走路。',
     ],
     5165 => [
         'definition' => '盛怒',
@@ -716,8 +716,8 @@ return [
         'example_translation' => '她在外套上別了一枚銀色胸針。',
     ],
     5179 => [
-        'definition' => '親屬',
-        'example_translation' => '他邀請最親近的親屬參加家庭慶祝活動。',
+        'definition' => '血統',
+        'example_translation' => 'DNA檢測可以告訴你自己的血統。',
     ],
     5180 => [
         'definition' => '鱷魚',
@@ -972,8 +972,8 @@ return [
         'example_translation' => '潛水員看見五彩繽紛的珊瑚生長在清澈的海水下。',
     ],
     5243 => [
-        'definition' => '起居室',
-        'example_translation' => '晚餐後，客人們聚集在起居室聊天。',
+        'definition' => '頂樓豪華公寓',
+        'example_translation' => '那位富商住在大樓頂層的豪華公寓裡。',
     ],
     5244 => [
         'definition' => '水果塔',
@@ -1024,8 +1024,8 @@ return [
         'example_translation' => '這家人聚在一起哀悼他們深愛的祖母。',
     ],
     5256 => [
-        'definition' => '敵人',
-        'example_translation' => '英雄在最後一場戰鬥中面對他最危險的敵人。',
+        'definition' => '急救員',
+        'example_translation' => '急救員在送受傷的男子去醫院前先幫他做了檢查。',
     ],
     5257 => [
         'definition' => '撕扯',
@@ -1248,8 +1248,8 @@ return [
         'example_translation' => '設計師使用可重複利用的範本來快速製作簡報。',
     ],
     5312 => [
-        'definition' => '酒館',
-        'example_translation' => '旅客在一家小酒館停下來吃晚餐、喝熱飲。',
+        'definition' => '小餐館',
+        'example_translation' => '我們在公路旁的一家小餐館吃了漢堡和薯條。',
     ],
     5313 => [
         'definition' => '呼吸道',
@@ -1372,8 +1372,8 @@ return [
         'example_translation' => '明亮的舞台燈光使觀眾目眩。',
     ],
     5343 => [
-        'definition' => '以免',
-        'example_translation' => '她把地址寫下來，以免忘記。',
+        'definition' => '以防',
+        'example_translation' => '帶把傘以防下雨。',
     ],
     5344 => [
         'definition' => '腐敗',
@@ -1384,8 +1384,8 @@ return [
         'example_translation' => '這座沿海漁場為村裡許多家庭提供工作機會。',
     ],
     5346 => [
-        'definition' => '蒸鍋',
-        'example_translation' => '我祖母仍然使用竹製蒸鍋來蒸煮蔬菜。',
+        'definition' => '快艇',
+        'example_translation' => '我們搭快艇，十分鐘就到了小島。',
     ],
     5347 => [
         'definition' => '預防',
@@ -1416,8 +1416,8 @@ return [
         'example_translation' => '藝術家先在紙上畫了一個矩形，然後再加上細節。',
     ],
     5354 => [
-        'definition' => '群眾',
-        'example_translation' => '演唱會開始前，一大群人聚集在體育場外。',
+        'definition' => '路人',
+        'example_translation' => '一位路人看到車禍後叫了救護車。',
     ],
     5355 => [
         'definition' => '髮型',
@@ -1428,8 +1428,8 @@ return [
         'example_translation' => '這位科學家深受同事們的敬重。',
     ],
     5357 => [
-        'definition' => '胸',
-        'example_translation' => '母親把哭泣的嬰兒緊緊抱在胸前。',
+        'definition' => '軀幹',
+        'example_translation' => '這座雕像只有軀幹，沒有手臂和腿。',
     ],
     5358 => [
         'definition' => '承認',
@@ -1720,8 +1720,8 @@ return [
         'example_translation' => '漁夫們在日出前聚集在碼頭上。',
     ],
     5430 => [
-        'definition' => '死亡',
-        'example_translation' => '沒有足夠的水，這些幼苗會在夏日高溫中死亡。',
+        'definition' => '蒸發',
+        'example_translation' => '炎熱的夏天，水會很快蒸發。',
     ],
     5431 => [
         'definition' => '草率的',
@@ -1784,12 +1784,12 @@ return [
         'example_translation' => '登山客開始攀登陡峭的山路。',
     ],
     5446 => [
-        'definition' => '往外去的',
-        'example_translation' => '這些門向外開，以便在房間內留出更多空間。',
+        'definition' => '下坡',
+        'example_translation' => '孩子們坐著雪橇在雪地裡往下坡滑。',
     ],
     5447 => [
-        'definition' => '向上的',
-        'example_translation' => '氣球向上升入晴朗的藍天。',
+        'definition' => '上坡',
+        'example_translation' => '我們往上坡走了兩個小時才到達山頂，累壞了。',
     ],
     5448 => [
         'definition' => '代表團',
@@ -1812,8 +1812,8 @@ return [
         'example_translation' => '工程師發現設計中有一個小瑕疵。',
     ],
     5453 => [
-        'definition' => '少女',
-        'example_translation' => '那名少女提著一籃鮮花走過村莊。',
+        'definition' => '榜樣',
+        'example_translation' => '我姊姊是我的榜樣，因為她努力工作又樂於助人。',
     ],
     5454 => [
         'definition' => '機會',
@@ -2016,8 +2016,8 @@ return [
         'example_translation' => '暴風雨過後，工人們恢復修理受損的橋梁。',
     ],
     5504 => [
-        'definition' => '使相形見絀',
-        'example_translation' => '那座巨大的新摩天大樓使附近所有較老的建築物都相形見絀。',
+        'definition' => '升級再造',
+        'example_translation' => '她喜歡把舊牛仔褲升級再造成包包。',
     ],
     5505 => [
         'definition' => '結巴',
@@ -2200,8 +2200,8 @@ return [
         'example_translation' => '我們花了一個下午漫遊在這座城鎮的老街上。',
     ],
     5550 => [
-        'definition' => '矮人',
-        'example_translation' => '在那本奇幻小說中，一名勇敢的矮人幫助英雄打敗了龍。',
+        'definition' => '獨角獸',
+        'example_translation' => '小女孩畫了一隻頭上有長角的獨角獸。',
     ],
     5551 => [
         'definition' => '母親身分',
@@ -2236,8 +2236,8 @@ return [
         'example_translation' => '這座農場飼養雞、鴨等家禽。',
     ],
     5559 => [
-        'definition' => '退房',
-        'example_translation' => '退房時間是中午，所以請將鑰匙留在櫃檯。',
+        'definition' => '櫃檯',
+        'example_translation' => '退房時請把房間鑰匙交到櫃檯。',
     ],
     5560 => [
         'definition' => '巨大的',
@@ -2288,8 +2288,8 @@ return [
         'example_translation' => '這座博物館收藏著史前動物的化石。',
     ],
     5572 => [
-        'definition' => '跛腳',
-        'example_translation' => '那匹受傷的馬左腿跛了。',
+        'definition' => '受時差影響的',
+        'example_translation' => '長途飛行後，我受時差影響了三天。',
     ],
     5573 => [
         'definition' => '荒謬的',
@@ -2396,8 +2396,8 @@ return [
         'example_translation' => '定期練習對話幫助他達到英語流利的程度。',
     ],
     5599 => [
-        'definition' => '悲痛',
-        'example_translation' => '這首詩描述了一家人在失去家園後的悲痛。',
+        'definition' => '孤獨',
+        'example_translation' => '許多獨居的長者飽受孤獨之苦。',
     ],
     5600 => [
         'definition' => '拳擊手',
@@ -2508,8 +2508,8 @@ return [
         'example_translation' => '一道鮮紅色的條紋出現在傍晚的天空中。',
     ],
     5627 => [
-        'definition' => '墮胎',
-        'example_translation' => '這部紀錄片探討了墮胎所涉及的艱難個人與法律問題。',
+        'definition' => '請願書',
+        'example_translation' => '超過一萬人在請願書上連署，要求保留這座老公園。',
     ],
     5628 => [
         'definition' => '混合物',
@@ -2536,8 +2536,8 @@ return [
         'example_translation' => '請接受我對你慷慨協助的誠摯謝意。',
     ],
     5634 => [
-        'definition' => '男服務員',
-        'example_translation' => '火車上的男服務員幫助一位年長乘客找到座位。',
+        'definition' => '登機證',
+        'example_translation' => '登機前請在登機門出示你的登機證。',
     ],
     5635 => [
         'definition' => '流浪',
@@ -2616,8 +2616,8 @@ return [
         'example_translation' => '我睡過頭了，錯過了第一班上學的公車。',
     ],
     5654 => [
-        'definition' => '東方的',
-        'example_translation' => '這間餐廳以美麗的東方畫作和燈籠裝飾。',
+        'definition' => '亞洲的',
+        'example_translation' => '許多亞洲國家都會慶祝農曆新年。',
     ],
     5655 => [
         'definition' => '評論家',
@@ -2628,8 +2628,8 @@ return [
         'example_translation' => '這座島嶼由一座長橋與大陸相連。',
     ],
     5657 => [
-        'definition' => '內部的',
-        'example_translation' => '雖然她看起來很鎮定，但內心感到非常焦慮。',
+        'definition' => '地下的',
+        'example_translation' => '這座城市正在興建一條新的地下鐵路。',
     ],
     5658 => [
         'definition' => '獨唱',
@@ -2668,8 +2668,8 @@ return [
         'example_translation' => '所有訪客都必須遵守博物館的規定。',
     ],
     5667 => [
-        'definition' => '火車頭',
-        'example_translation' => '那輛強力的火車頭拉著長長的列車爬上陡峭的山坡。',
+        'definition' => '高鐵',
+        'example_translation' => '從台北搭高鐵到高雄只要九十分鐘。',
     ],
     5668 => [
         'definition' => '蓮花',
@@ -2716,8 +2716,8 @@ return [
         'example_translation' => '健行者被森林裡傳來的可怕聲音嚇到了。',
     ],
     5679 => [
-        'definition' => '妨礙',
-        'example_translation' => '交通不足可能會妨礙居住在偏鄉的學生。',
+        'definition' => '無障礙',
+        'example_translation' => '博物館增設了坡道和電梯，改善無障礙環境。',
     ],
     5680 => [
         'definition' => '數不清的',
@@ -2732,8 +2732,8 @@ return [
         'example_translation' => '這座城鎮舉行了一場典禮，以紀念大家心愛的老師。',
     ],
     5683 => [
-        'definition' => '瑣事',
-        'example_translation' => '我們不該讓一件瑣事破壞彼此的友誼。',
+        'definition' => '小器具',
+        'example_translation' => '我叔叔很喜歡買最新的廚房小器具。',
     ],
     5684 => [
         'definition' => '元帥',
@@ -2744,12 +2744,12 @@ return [
         'example_translation' => '這場辯論聚焦於個人自由與公共安全之間的對立。',
     ],
     5686 => [
-        'definition' => '吉普賽人',
-        'example_translation' => '在這部小說中，有個角色被描述為吉普賽人；如今許多人認為這個詞已過時且具有冒犯性。',
+        'definition' => '商隊',
+        'example_translation' => '一支駱駝商隊穿越了沙漠。',
     ],
     5687 => [
-        'definition' => '傳達',
-        'example_translation' => '使者的到來表示國王的訊息已傳達到村子裡。',
+        'definition' => '預示',
+        'example_translation' => '第一幕的烏雲預示了電影後段的悲劇。',
     ],
     5688 => [
         'definition' => '倉庫',
@@ -2900,8 +2900,8 @@ return [
         'example_translation' => '下雨後，濕透的襯衫緊貼著他的背。',
     ],
     5725 => [
-        'definition' => '和平的',
-        'example_translation' => '兩位領袖達成和平協議，以解決這場爭端。',
+        'definition' => '太平洋',
+        'example_translation' => '太平洋是地球上最大的海洋。',
     ],
     5726 => [
         'definition' => '手工藝品',
@@ -3188,8 +3188,8 @@ return [
         'example_translation' => '這座島嶼有充足的陽光和淡水。',
     ],
     5797 => [
-        'definition' => '同性戀',
-        'example_translation' => '這部電影講述一對同性戀伴侶共同建立生活的故事。',
+        'definition' => '自尊心',
+        'example_translation' => '老師的稱讚有助於建立孩子的自尊心。',
     ],
     5798 => [
         'definition' => '產量',
@@ -3204,8 +3204,8 @@ return [
         'example_translation' => '這張地圖顯示了該地區的地理特徵。',
     ],
     5801 => [
-        'definition' => '辛勞',
-        'example_translation' => '經過多年的辛勞，農夫們終於收成了豐碩的作物。',
+        'definition' => '一心多用',
+        'example_translation' => '職業父母常常得一心多用，一邊煮晚餐一邊陪孩子寫作業。',
     ],
     5802 => [
         'definition' => '貧瘠的',
@@ -3240,8 +3240,8 @@ return [
         'example_translation' => '那名少年違法後被送往少年法庭。',
     ],
     5810 => [
-        'definition' => '家禽',
-        'example_translation' => '那位農夫飼養好幾種家禽，包括雞和鴨。',
+        'definition' => '紅鶴',
+        'example_translation' => '粉紅色的紅鶴單腳站在水中。',
     ],
     5811 => [
         'definition' => '健忘的',
@@ -3864,8 +3864,8 @@ return [
         'example_translation' => '我的腿突然抽筋，迫使我停止跑步。',
     ],
     5966 => [
-        'definition' => '海洛因',
-        'example_translation' => '這部紀錄片說明了海洛因成癮如何摧毀一個人的健康與人際關係。',
+        'definition' => '脫水',
+        'example_translation' => '當身體流失的水分比攝取的還多時，就會發生脫水。',
     ],
     5967 => [
         'definition' => '出售',
@@ -3960,8 +3960,8 @@ return [
         'example_translation' => '工地持續不斷的噪音令人非常惱怒。',
     ],
     5990 => [
-        'definition' => '奴役',
-        'example_translation' => '這部小說描述一個家庭努力逃離奴役的故事。',
+        'definition' => '隔離',
+        'example_translation' => '美國透過法律終結了學校裡的種族隔離。',
     ],
     5991 => [
         'definition' => '斷言',

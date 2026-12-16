@@ -1599,7 +1599,7 @@ return [
             'distractors' => [
                 ['vocabulary_id' => 3133, 'word' => 'meanwhile'],
                 ['vocabulary_id' => 3137, 'word' => 'rug'],
-                ['vocabulary_id' => 3138, 'word' => 'peep'],
+                ['vocabulary_id' => 3138, 'word' => 'squint'],
                 ['vocabulary_id' => 3140, 'word' => 'seal'],
             ],
         ],
@@ -1610,7 +1610,7 @@ return [
             'distractors' => [
                 ['vocabulary_id' => 3132, 'word' => 'feature'],
                 ['vocabulary_id' => 3137, 'word' => 'rug'],
-                ['vocabulary_id' => 3138, 'word' => 'peep'],
+                ['vocabulary_id' => 3138, 'word' => 'squint'],
                 ['vocabulary_id' => 3140, 'word' => 'seal'],
             ],
         ],
@@ -1621,7 +1621,7 @@ return [
             'distractors' => [
                 ['vocabulary_id' => 3135, 'word' => 'loosened'],
                 ['vocabulary_id' => 3136, 'word' => 'seized'],
-                ['vocabulary_id' => 3138, 'word' => 'peeped'],
+                ['vocabulary_id' => 3138, 'word' => 'squint'],
             ],
         ],
         [
@@ -1631,7 +1631,7 @@ return [
             'distractors' => [
                 ['vocabulary_id' => 3134, 'word' => 'recovered'],
                 ['vocabulary_id' => 3136, 'word' => 'seized'],
-                ['vocabulary_id' => 3138, 'word' => 'peeped'],
+                ['vocabulary_id' => 3138, 'word' => 'squint'],
             ],
         ],
         [
@@ -1641,7 +1641,7 @@ return [
             'distractors' => [
                 ['vocabulary_id' => 3134, 'word' => 'recovered'],
                 ['vocabulary_id' => 3135, 'word' => 'loosened'],
-                ['vocabulary_id' => 3138, 'word' => 'peeped'],
+                ['vocabulary_id' => 3138, 'word' => 'squint'],
             ],
         ],
         [
@@ -1651,14 +1651,14 @@ return [
             'distractors' => [
                 ['vocabulary_id' => 3132, 'word' => 'feature'],
                 ['vocabulary_id' => 3133, 'word' => 'meanwhile'],
-                ['vocabulary_id' => 3138, 'word' => 'peep'],
+                ['vocabulary_id' => 3138, 'word' => 'squint'],
                 ['vocabulary_id' => 3140, 'word' => 'seal'],
             ],
         ],
         [
             'vocabulary_id' => 3138,
-            'sentence' => 'The curious child {{blank}} through the partly open door.',
-            'blank_word' => 'peeped',
+            'sentence' => 'I had to {{blank}} because the sun was so bright.',
+            'blank_word' => 'squint',
             'distractors' => [
                 ['vocabulary_id' => 3134, 'word' => 'recovered'],
                 ['vocabulary_id' => 3135, 'word' => 'loosened'],
@@ -1685,7 +1685,7 @@ return [
                 ['vocabulary_id' => 3132, 'word' => 'feature'],
                 ['vocabulary_id' => 3133, 'word' => 'meanwhile'],
                 ['vocabulary_id' => 3137, 'word' => 'rug'],
-                ['vocabulary_id' => 3138, 'word' => 'peep'],
+                ['vocabulary_id' => 3138, 'word' => 'squint'],
             ],
         ],
     ],
@@ -1747,7 +1747,7 @@ return [
             'blank_word' => 'adopt',
             'distractors' => [
                 ['vocabulary_id' => 3144, 'word' => 'suicide'],
-                ['vocabulary_id' => 3149, 'word' => 'mend'],
+                ['vocabulary_id' => 3149, 'word' => 'customize'],
                 ['vocabulary_id' => 3141, 'word' => 'strip'],
                 ['vocabulary_id' => 3142, 'word' => 'pop'],
                 ['vocabulary_id' => 3143, 'word' => 'wander'],
@@ -1794,8 +1794,8 @@ return [
         ],
         [
             'vocabulary_id' => 3149,
-            'sentence' => 'My grandmother helped me {{blank}} the hole in my shirt.',
-            'blank_word' => 'mend',
+            'sentence' => 'You can {{blank}} your sneakers with your own design.',
+            'blank_word' => 'customize',
             'distractors' => [
                 ['vocabulary_id' => 3144, 'word' => 'suicide'],
                 ['vocabulary_id' => 3145, 'word' => 'adopt'],
@@ -2080,7 +2080,7 @@ return [
                 ['vocabulary_id' => 3174, 'word' => 'swear'],
                 ['vocabulary_id' => 3177, 'word' => 'rent'],
                 ['vocabulary_id' => 3172, 'word' => 'liver'],
-                ['vocabulary_id' => 3173, 'word' => 'weep'],
+                ['vocabulary_id' => 3173, 'word' => 'eye contact'],
                 ['vocabulary_id' => 3175, 'word' => 'activity'],
             ],
         ],
@@ -2089,7 +2089,7 @@ return [
             'sentence' => 'The doctor said that drinking too much alcohol can hurt the {{blank}}.',
             'blank_word' => 'liver',
             'distractors' => [
-                ['vocabulary_id' => 3173, 'word' => 'weep'],
+                ['vocabulary_id' => 3173, 'word' => 'eye contact'],
                 ['vocabulary_id' => 3175, 'word' => 'activity'],
                 ['vocabulary_id' => 3178, 'word' => 'designer'],
                 ['vocabulary_id' => 3179, 'word' => 'saucer'],
@@ -2097,8 +2097,8 @@ return [
         ],
         [
             'vocabulary_id' => 3173,
-            'sentence' => 'A quiet {{blank}} came from the child after she lost her toy.',
-            'blank_word' => 'weep',
+            'sentence' => 'Make {{blank}} with the interviewer to show confidence.',
+            'blank_word' => 'eye contact',
             'distractors' => [
                 ['vocabulary_id' => 3172, 'word' => 'liver'],
                 ['vocabulary_id' => 3175, 'word' => 'activity'],
@@ -2114,7 +2114,7 @@ return [
                 ['vocabulary_id' => 3171, 'word' => 'blame'],
                 ['vocabulary_id' => 3177, 'word' => 'rent'],
                 ['vocabulary_id' => 3172, 'word' => 'liver'],
-                ['vocabulary_id' => 3173, 'word' => 'weep'],
+                ['vocabulary_id' => 3173, 'word' => 'eye contact'],
                 ['vocabulary_id' => 3175, 'word' => 'activity'],
             ],
         ],
@@ -2124,7 +2124,7 @@ return [
             'blank_word' => 'activity',
             'distractors' => [
                 ['vocabulary_id' => 3172, 'word' => 'liver'],
-                ['vocabulary_id' => 3173, 'word' => 'weep'],
+                ['vocabulary_id' => 3173, 'word' => 'eye contact'],
                 ['vocabulary_id' => 3178, 'word' => 'designer'],
                 ['vocabulary_id' => 3179, 'word' => 'saucer'],
             ],
@@ -2136,7 +2136,7 @@ return [
             'distractors' => [
                 ['vocabulary_id' => 3171, 'word' => 'blame'],
                 ['vocabulary_id' => 3172, 'word' => 'liver'],
-                ['vocabulary_id' => 3173, 'word' => 'weep'],
+                ['vocabulary_id' => 3173, 'word' => 'eye contact'],
                 ['vocabulary_id' => 3174, 'word' => 'swear'],
                 ['vocabulary_id' => 3175, 'word' => 'activity'],
             ],
@@ -2149,7 +2149,7 @@ return [
                 ['vocabulary_id' => 3171, 'word' => 'blame'],
                 ['vocabulary_id' => 3174, 'word' => 'swear'],
                 ['vocabulary_id' => 3172, 'word' => 'liver'],
-                ['vocabulary_id' => 3173, 'word' => 'weep'],
+                ['vocabulary_id' => 3173, 'word' => 'eye contact'],
                 ['vocabulary_id' => 3175, 'word' => 'activity'],
             ],
         ],
@@ -2159,7 +2159,7 @@ return [
             'blank_word' => 'designer',
             'distractors' => [
                 ['vocabulary_id' => 3172, 'word' => 'liver'],
-                ['vocabulary_id' => 3173, 'word' => 'weep'],
+                ['vocabulary_id' => 3173, 'word' => 'eye contact'],
                 ['vocabulary_id' => 3175, 'word' => 'activity'],
                 ['vocabulary_id' => 3179, 'word' => 'saucer'],
             ],
@@ -2170,7 +2170,7 @@ return [
             'blank_word' => 'saucer',
             'distractors' => [
                 ['vocabulary_id' => 3172, 'word' => 'liver'],
-                ['vocabulary_id' => 3173, 'word' => 'weep'],
+                ['vocabulary_id' => 3173, 'word' => 'eye contact'],
                 ['vocabulary_id' => 3175, 'word' => 'activity'],
                 ['vocabulary_id' => 3178, 'word' => 'designer'],
             ],
@@ -2182,7 +2182,7 @@ return [
             'distractors' => [
                 ['vocabulary_id' => 3171, 'word' => 'blame'],
                 ['vocabulary_id' => 3172, 'word' => 'liver'],
-                ['vocabulary_id' => 3173, 'word' => 'weep'],
+                ['vocabulary_id' => 3173, 'word' => 'eye contact'],
                 ['vocabulary_id' => 3174, 'word' => 'swear'],
                 ['vocabulary_id' => 3175, 'word' => 'activity'],
             ],
@@ -2191,8 +2191,8 @@ return [
     'group_19' => [
         [
             'vocabulary_id' => 3181,
-            'sentence' => 'Please stay on the {{blank}} when you walk beside the busy road.',
-            'blank_word' => 'pavement',
+            'sentence' => 'The car slowed down at the {{blank}} in front of the school.',
+            'blank_word' => 'speed bump',
             'distractors' => [
                 ['vocabulary_id' => 3183, 'word' => 'cheese'],
                 ['vocabulary_id' => 3184, 'word' => 'tug'],
@@ -2207,7 +2207,7 @@ return [
             'blank_word' => 'splashed',
             'distractors' => [
                 ['vocabulary_id' => 3190, 'word' => 'trailed'],
-                ['vocabulary_id' => 3181, 'word' => 'pavement'],
+                ['vocabulary_id' => 3181, 'word' => 'speed bump'],
                 ['vocabulary_id' => 3183, 'word' => 'cheese'],
                 ['vocabulary_id' => 3184, 'word' => 'tug'],
                 ['vocabulary_id' => 3185, 'word' => 'tap'],
@@ -2218,7 +2218,7 @@ return [
             'sentence' => 'I added some {{blank}} to my sandwich for extra flavor.',
             'blank_word' => 'cheese',
             'distractors' => [
-                ['vocabulary_id' => 3181, 'word' => 'pavement'],
+                ['vocabulary_id' => 3181, 'word' => 'speed bump'],
                 ['vocabulary_id' => 3184, 'word' => 'tug'],
                 ['vocabulary_id' => 3185, 'word' => 'tap'],
                 ['vocabulary_id' => 3186, 'word' => 'fare'],
@@ -2230,7 +2230,7 @@ return [
             'sentence' => 'With one strong {{blank}}, the boy pulled the door open.',
             'blank_word' => 'tug',
             'distractors' => [
-                ['vocabulary_id' => 3181, 'word' => 'pavement'],
+                ['vocabulary_id' => 3181, 'word' => 'speed bump'],
                 ['vocabulary_id' => 3183, 'word' => 'cheese'],
                 ['vocabulary_id' => 3185, 'word' => 'tap'],
                 ['vocabulary_id' => 3186, 'word' => 'fare'],
@@ -2242,7 +2242,7 @@ return [
             'sentence' => 'Please turn off the {{blank}} after washing your hands.',
             'blank_word' => 'tap',
             'distractors' => [
-                ['vocabulary_id' => 3181, 'word' => 'pavement'],
+                ['vocabulary_id' => 3181, 'word' => 'speed bump'],
                 ['vocabulary_id' => 3183, 'word' => 'cheese'],
                 ['vocabulary_id' => 3184, 'word' => 'tug'],
                 ['vocabulary_id' => 3186, 'word' => 'fare'],
@@ -2254,7 +2254,7 @@ return [
             'sentence' => 'The bus {{blank}} is cheaper if you use a travel card.',
             'blank_word' => 'fare',
             'distractors' => [
-                ['vocabulary_id' => 3181, 'word' => 'pavement'],
+                ['vocabulary_id' => 3181, 'word' => 'speed bump'],
                 ['vocabulary_id' => 3183, 'word' => 'cheese'],
                 ['vocabulary_id' => 3184, 'word' => 'tug'],
                 ['vocabulary_id' => 3185, 'word' => 'tap'],
@@ -2267,7 +2267,7 @@ return [
             'blank_word' => 'tricky',
             'distractors' => [
                 ['vocabulary_id' => 3189, 'word' => 'stale'],
-                ['vocabulary_id' => 3181, 'word' => 'pavement'],
+                ['vocabulary_id' => 3181, 'word' => 'speed bump'],
                 ['vocabulary_id' => 3182, 'word' => 'splash'],
                 ['vocabulary_id' => 3183, 'word' => 'cheese'],
                 ['vocabulary_id' => 3184, 'word' => 'tug'],
@@ -2278,7 +2278,7 @@ return [
             'sentence' => 'The principal made an {{blank}} about the school festival.',
             'blank_word' => 'announcement',
             'distractors' => [
-                ['vocabulary_id' => 3181, 'word' => 'pavement'],
+                ['vocabulary_id' => 3181, 'word' => 'speed bump'],
                 ['vocabulary_id' => 3183, 'word' => 'cheese'],
                 ['vocabulary_id' => 3184, 'word' => 'tug'],
                 ['vocabulary_id' => 3185, 'word' => 'tap'],
@@ -2291,7 +2291,7 @@ return [
             'blank_word' => 'stale',
             'distractors' => [
                 ['vocabulary_id' => 3187, 'word' => 'tricky'],
-                ['vocabulary_id' => 3181, 'word' => 'pavement'],
+                ['vocabulary_id' => 3181, 'word' => 'speed bump'],
                 ['vocabulary_id' => 3182, 'word' => 'splash'],
                 ['vocabulary_id' => 3183, 'word' => 'cheese'],
                 ['vocabulary_id' => 3184, 'word' => 'tug'],
@@ -2303,7 +2303,7 @@ return [
             'blank_word' => 'trail',
             'distractors' => [
                 ['vocabulary_id' => 3182, 'word' => 'splash'],
-                ['vocabulary_id' => 3181, 'word' => 'pavement'],
+                ['vocabulary_id' => 3181, 'word' => 'speed bump'],
                 ['vocabulary_id' => 3183, 'word' => 'cheese'],
                 ['vocabulary_id' => 3184, 'word' => 'tug'],
                 ['vocabulary_id' => 3185, 'word' => 'tap'],
@@ -2316,7 +2316,7 @@ return [
             'sentence' => 'My favorite {{blank}} shows nature programs every evening.',
             'blank_word' => 'channel',
             'distractors' => [
-                ['vocabulary_id' => 3193, 'word' => 'stocking'],
+                ['vocabulary_id' => 3193, 'word' => 'tights'],
                 ['vocabulary_id' => 3194, 'word' => 'flock'],
                 ['vocabulary_id' => 3197, 'word' => 'sweat'],
                 ['vocabulary_id' => 3198, 'word' => 'stool'],
@@ -2330,14 +2330,14 @@ return [
                 ['vocabulary_id' => 3194, 'word' => 'Flock'],
                 ['vocabulary_id' => 3199, 'word' => 'Scatter'],
                 ['vocabulary_id' => 3191, 'word' => 'Channel'],
-                ['vocabulary_id' => 3193, 'word' => 'Stocking'],
+                ['vocabulary_id' => 3193, 'word' => 'tights'],
                 ['vocabulary_id' => 3195, 'word' => 'Changeable'],
             ],
         ],
         [
             'vocabulary_id' => 3193,
-            'sentence' => 'She wore a warm {{blank}} on each leg during the cold morning.',
-            'blank_word' => 'stocking',
+            'sentence' => 'She wore black {{blank}} under her skirt.',
+            'blank_word' => 'tights',
             'distractors' => [
                 ['vocabulary_id' => 3191, 'word' => 'channel'],
                 ['vocabulary_id' => 3194, 'word' => 'flock'],
@@ -2352,7 +2352,7 @@ return [
             'distractors' => [
                 ['vocabulary_id' => 3191, 'word' => 'channel'],
                 ['vocabulary_id' => 3192, 'word' => 'stir'],
-                ['vocabulary_id' => 3193, 'word' => 'stocking'],
+                ['vocabulary_id' => 3193, 'word' => 'tights'],
                 ['vocabulary_id' => 3197, 'word' => 'sweat'],
                 ['vocabulary_id' => 3198, 'word' => 'stool'],
                 ['vocabulary_id' => 3199, 'word' => 'scatter'],
@@ -2367,7 +2367,7 @@ return [
                 ['vocabulary_id' => 3200, 'word' => 'reasonable'],
                 ['vocabulary_id' => 3191, 'word' => 'channel'],
                 ['vocabulary_id' => 3192, 'word' => 'stir'],
-                ['vocabulary_id' => 3193, 'word' => 'stocking'],
+                ['vocabulary_id' => 3193, 'word' => 'tights'],
             ],
         ],
         [
@@ -2379,7 +2379,7 @@ return [
                 ['vocabulary_id' => 3200, 'word' => 'reasonable'],
                 ['vocabulary_id' => 3191, 'word' => 'channel'],
                 ['vocabulary_id' => 3192, 'word' => 'stir'],
-                ['vocabulary_id' => 3193, 'word' => 'stocking'],
+                ['vocabulary_id' => 3193, 'word' => 'tights'],
             ],
         ],
         [
@@ -2388,7 +2388,7 @@ return [
             'blank_word' => 'Sweat',
             'distractors' => [
                 ['vocabulary_id' => 3191, 'word' => 'Channel'],
-                ['vocabulary_id' => 3193, 'word' => 'Stocking'],
+                ['vocabulary_id' => 3193, 'word' => 'tights'],
                 ['vocabulary_id' => 3194, 'word' => 'Flock'],
                 ['vocabulary_id' => 3198, 'word' => 'Stool'],
             ],
@@ -2399,7 +2399,7 @@ return [
             'blank_word' => 'stool',
             'distractors' => [
                 ['vocabulary_id' => 3191, 'word' => 'channel'],
-                ['vocabulary_id' => 3193, 'word' => 'stocking'],
+                ['vocabulary_id' => 3193, 'word' => 'tights'],
                 ['vocabulary_id' => 3194, 'word' => 'flock'],
                 ['vocabulary_id' => 3197, 'word' => 'sweat'],
             ],
@@ -2412,7 +2412,7 @@ return [
                 ['vocabulary_id' => 3192, 'word' => 'stirred'],
                 ['vocabulary_id' => 3194, 'word' => 'flocked'],
                 ['vocabulary_id' => 3191, 'word' => 'channel'],
-                ['vocabulary_id' => 3193, 'word' => 'stocking'],
+                ['vocabulary_id' => 3193, 'word' => 'tights'],
                 ['vocabulary_id' => 3195, 'word' => 'changeable'],
             ],
         ],
@@ -2425,7 +2425,7 @@ return [
                 ['vocabulary_id' => 3196, 'word' => 'rusty'],
                 ['vocabulary_id' => 3191, 'word' => 'channel'],
                 ['vocabulary_id' => 3192, 'word' => 'stir'],
-                ['vocabulary_id' => 3193, 'word' => 'stocking'],
+                ['vocabulary_id' => 3193, 'word' => 'tights'],
             ],
         ],
     ],
@@ -2435,7 +2435,7 @@ return [
             'sentence' => 'The {{blank}} walls of the old castle are made of thick stone.',
             'blank_word' => 'outer',
             'distractors' => [
-                ['vocabulary_id' => 3202, 'word' => 'parcel'],
+                ['vocabulary_id' => 3202, 'word' => 'mailbox'],
                 ['vocabulary_id' => 3203, 'word' => 'tulip'],
                 ['vocabulary_id' => 3204, 'word' => 'conclude'],
                 ['vocabulary_id' => 3205, 'word' => 'knot'],
@@ -2444,15 +2444,15 @@ return [
         ],
         [
             'vocabulary_id' => 3202,
-            'sentence' => 'A {{blank}} arrived at my house this morning.',
-            'blank_word' => 'parcel',
+            'sentence' => 'I checked the {{blank}} for letters this morning.',
+            'blank_word' => 'mailbox',
             'distractors' => [
                 ['vocabulary_id' => 3203, 'word' => 'tulip'],
                 ['vocabulary_id' => 3206, 'word' => 'merchant'],
                 ['vocabulary_id' => 3207, 'word' => 'barn'],
                 ['vocabulary_id' => 3208, 'word' => 'pill'],
                 ['vocabulary_id' => 3209, 'word' => 'robber'],
-                ['vocabulary_id' => 3210, 'word' => 'automobile'],
+                ['vocabulary_id' => 3210, 'word' => 'traffic jam'],
             ],
         ],
         [
@@ -2460,12 +2460,12 @@ return [
             'sentence' => 'She planted a red {{blank}} in her garden.',
             'blank_word' => 'tulip',
             'distractors' => [
-                ['vocabulary_id' => 3202, 'word' => 'parcel'],
+                ['vocabulary_id' => 3202, 'word' => 'mailbox'],
                 ['vocabulary_id' => 3206, 'word' => 'merchant'],
                 ['vocabulary_id' => 3207, 'word' => 'barn'],
                 ['vocabulary_id' => 3208, 'word' => 'pill'],
                 ['vocabulary_id' => 3209, 'word' => 'robber'],
-                ['vocabulary_id' => 3210, 'word' => 'automobile'],
+                ['vocabulary_id' => 3210, 'word' => 'traffic jam'],
             ],
         ],
         [
@@ -2475,7 +2475,7 @@ return [
             'distractors' => [
                 ['vocabulary_id' => 3205, 'word' => 'knotted'],
                 ['vocabulary_id' => 3201, 'word' => 'outer'],
-                ['vocabulary_id' => 3202, 'word' => 'parcel'],
+                ['vocabulary_id' => 3202, 'word' => 'mailbox'],
                 ['vocabulary_id' => 3203, 'word' => 'tulip'],
                 ['vocabulary_id' => 3206, 'word' => 'merchant'],
             ],
@@ -2487,7 +2487,7 @@ return [
             'distractors' => [
                 ['vocabulary_id' => 3204, 'word' => 'conclude'],
                 ['vocabulary_id' => 3201, 'word' => 'outer'],
-                ['vocabulary_id' => 3202, 'word' => 'parcel'],
+                ['vocabulary_id' => 3202, 'word' => 'mailbox'],
                 ['vocabulary_id' => 3203, 'word' => 'tulip'],
                 ['vocabulary_id' => 3206, 'word' => 'merchant'],
             ],
@@ -2497,12 +2497,12 @@ return [
             'sentence' => 'The {{blank}} sold fresh fruit at the busy market.',
             'blank_word' => 'merchant',
             'distractors' => [
-                ['vocabulary_id' => 3202, 'word' => 'parcel'],
+                ['vocabulary_id' => 3202, 'word' => 'mailbox'],
                 ['vocabulary_id' => 3203, 'word' => 'tulip'],
                 ['vocabulary_id' => 3207, 'word' => 'barn'],
                 ['vocabulary_id' => 3208, 'word' => 'pill'],
                 ['vocabulary_id' => 3209, 'word' => 'robber'],
-                ['vocabulary_id' => 3210, 'word' => 'automobile'],
+                ['vocabulary_id' => 3210, 'word' => 'traffic jam'],
             ],
         ],
         [
@@ -2510,12 +2510,12 @@ return [
             'sentence' => 'The farmer keeps hay and tools in the {{blank}}.',
             'blank_word' => 'barn',
             'distractors' => [
-                ['vocabulary_id' => 3202, 'word' => 'parcel'],
+                ['vocabulary_id' => 3202, 'word' => 'mailbox'],
                 ['vocabulary_id' => 3203, 'word' => 'tulip'],
                 ['vocabulary_id' => 3206, 'word' => 'merchant'],
                 ['vocabulary_id' => 3208, 'word' => 'pill'],
                 ['vocabulary_id' => 3209, 'word' => 'robber'],
-                ['vocabulary_id' => 3210, 'word' => 'automobile'],
+                ['vocabulary_id' => 3210, 'word' => 'traffic jam'],
             ],
         ],
         [
@@ -2523,12 +2523,12 @@ return [
             'sentence' => 'The doctor told me to take one {{blank}} after dinner.',
             'blank_word' => 'pill',
             'distractors' => [
-                ['vocabulary_id' => 3202, 'word' => 'parcel'],
+                ['vocabulary_id' => 3202, 'word' => 'mailbox'],
                 ['vocabulary_id' => 3203, 'word' => 'tulip'],
                 ['vocabulary_id' => 3206, 'word' => 'merchant'],
                 ['vocabulary_id' => 3207, 'word' => 'barn'],
                 ['vocabulary_id' => 3209, 'word' => 'robber'],
-                ['vocabulary_id' => 3210, 'word' => 'automobile'],
+                ['vocabulary_id' => 3210, 'word' => 'traffic jam'],
             ],
         ],
         [
@@ -2536,20 +2536,20 @@ return [
             'sentence' => 'The {{blank}} ran away before the police arrived.',
             'blank_word' => 'robber',
             'distractors' => [
-                ['vocabulary_id' => 3202, 'word' => 'parcel'],
+                ['vocabulary_id' => 3202, 'word' => 'mailbox'],
                 ['vocabulary_id' => 3203, 'word' => 'tulip'],
                 ['vocabulary_id' => 3206, 'word' => 'merchant'],
                 ['vocabulary_id' => 3207, 'word' => 'barn'],
                 ['vocabulary_id' => 3208, 'word' => 'pill'],
-                ['vocabulary_id' => 3210, 'word' => 'automobile'],
+                ['vocabulary_id' => 3210, 'word' => 'traffic jam'],
             ],
         ],
         [
             'vocabulary_id' => 3210,
-            'sentence' => 'My father bought a used {{blank}} last year.',
-            'blank_word' => 'automobile',
+            'sentence' => 'There was a {{blank}} on the highway, so we were late.',
+            'blank_word' => 'traffic jam',
             'distractors' => [
-                ['vocabulary_id' => 3202, 'word' => 'parcel'],
+                ['vocabulary_id' => 3202, 'word' => 'mailbox'],
                 ['vocabulary_id' => 3203, 'word' => 'tulip'],
                 ['vocabulary_id' => 3206, 'word' => 'merchant'],
                 ['vocabulary_id' => 3207, 'word' => 'barn'],
@@ -2915,8 +2915,8 @@ return [
     'group_25' => [
         [
             'vocabulary_id' => 3241,
-            'sentence' => 'She packed a {{blank}} in her lunch box.',
-            'blank_word' => 'biscuit',
+            'sentence' => 'I had a blueberry {{blank}} and coffee for breakfast.',
+            'blank_word' => 'muffin',
             'distractors' => [
                 ['vocabulary_id' => 3242, 'word' => 'gym'],
                 ['vocabulary_id' => 3243, 'word' => 'gown'],
@@ -2931,7 +2931,7 @@ return [
             'sentence' => 'The students play basketball in the {{blank}} after school.',
             'blank_word' => 'gym',
             'distractors' => [
-                ['vocabulary_id' => 3241, 'word' => 'biscuit'],
+                ['vocabulary_id' => 3241, 'word' => 'muffin'],
                 ['vocabulary_id' => 3243, 'word' => 'gown'],
                 ['vocabulary_id' => 3244, 'word' => 'ton'],
                 ['vocabulary_id' => 3245, 'word' => 'summit'],
@@ -2944,7 +2944,7 @@ return [
             'sentence' => 'She wore a beautiful blue {{blank}} to the formal dinner.',
             'blank_word' => 'gown',
             'distractors' => [
-                ['vocabulary_id' => 3241, 'word' => 'biscuit'],
+                ['vocabulary_id' => 3241, 'word' => 'muffin'],
                 ['vocabulary_id' => 3242, 'word' => 'gym'],
                 ['vocabulary_id' => 3244, 'word' => 'ton'],
                 ['vocabulary_id' => 3245, 'word' => 'summit'],
@@ -2957,7 +2957,7 @@ return [
             'sentence' => 'There were a {{blank}} of books in the old library.',
             'blank_word' => 'ton',
             'distractors' => [
-                ['vocabulary_id' => 3241, 'word' => 'biscuit'],
+                ['vocabulary_id' => 3241, 'word' => 'muffin'],
                 ['vocabulary_id' => 3242, 'word' => 'gym'],
                 ['vocabulary_id' => 3243, 'word' => 'gown'],
                 ['vocabulary_id' => 3245, 'word' => 'summit'],
@@ -2970,7 +2970,7 @@ return [
             'sentence' => 'After a long climb, we finally reached the mountain {{blank}}.',
             'blank_word' => 'summit',
             'distractors' => [
-                ['vocabulary_id' => 3241, 'word' => 'biscuit'],
+                ['vocabulary_id' => 3241, 'word' => 'muffin'],
                 ['vocabulary_id' => 3242, 'word' => 'gym'],
                 ['vocabulary_id' => 3243, 'word' => 'gown'],
                 ['vocabulary_id' => 3244, 'word' => 'ton'],
@@ -2983,7 +2983,7 @@ return [
             'sentence' => 'A {{blank}} circled above the fields looking for food.',
             'blank_word' => 'hawk',
             'distractors' => [
-                ['vocabulary_id' => 3241, 'word' => 'biscuit'],
+                ['vocabulary_id' => 3241, 'word' => 'muffin'],
                 ['vocabulary_id' => 3242, 'word' => 'gym'],
                 ['vocabulary_id' => 3243, 'word' => 'gown'],
                 ['vocabulary_id' => 3244, 'word' => 'ton'],
@@ -2996,7 +2996,7 @@ return [
             'sentence' => 'The nurse {{blank}} the child after he fell.',
             'blank_word' => 'comforted',
             'distractors' => [
-                ['vocabulary_id' => 3241, 'word' => 'biscuit'],
+                ['vocabulary_id' => 3241, 'word' => 'muffin'],
                 ['vocabulary_id' => 3242, 'word' => 'gym'],
                 ['vocabulary_id' => 3243, 'word' => 'gown'],
                 ['vocabulary_id' => 3244, 'word' => 'ton'],
@@ -3008,7 +3008,7 @@ return [
             'sentence' => 'The narrow street led us to a {{blank}}.',
             'blank_word' => 'dead end',
             'distractors' => [
-                ['vocabulary_id' => 3241, 'word' => 'biscuit'],
+                ['vocabulary_id' => 3241, 'word' => 'muffin'],
                 ['vocabulary_id' => 3242, 'word' => 'gym'],
                 ['vocabulary_id' => 3243, 'word' => 'gown'],
                 ['vocabulary_id' => 3244, 'word' => 'ton'],
@@ -3021,7 +3021,7 @@ return [
             'sentence' => 'As an {{blank}}, Mia enjoys reading quietly by herself.',
             'blank_word' => 'introvert',
             'distractors' => [
-                ['vocabulary_id' => 3241, 'word' => 'biscuit'],
+                ['vocabulary_id' => 3241, 'word' => 'muffin'],
                 ['vocabulary_id' => 3242, 'word' => 'gym'],
                 ['vocabulary_id' => 3243, 'word' => 'gown'],
                 ['vocabulary_id' => 3244, 'word' => 'ton'],
@@ -3034,7 +3034,7 @@ return [
             'sentence' => 'The teacher gave us an {{blank}} to Japanese culture.',
             'blank_word' => 'introduction',
             'distractors' => [
-                ['vocabulary_id' => 3241, 'word' => 'biscuit'],
+                ['vocabulary_id' => 3241, 'word' => 'muffin'],
                 ['vocabulary_id' => 3242, 'word' => 'gym'],
                 ['vocabulary_id' => 3243, 'word' => 'gown'],
                 ['vocabulary_id' => 3244, 'word' => 'ton'],
@@ -3541,7 +3541,7 @@ return [
             'sentence' => 'The child began to {{blank}} when her toy broke.',
             'blank_word' => 'weep',
             'distractors' => [
-                ['vocabulary_id' => 3292, 'word' => 'deafen'],
+                ['vocabulary_id' => 3292, 'word' => 'hearing'],
                 ['vocabulary_id' => 3293, 'word' => 'breeze'],
                 ['vocabulary_id' => 3294, 'word' => 'scoop'],
                 ['vocabulary_id' => 3296, 'word' => 'promote'],
@@ -3550,8 +3550,8 @@ return [
         ],
         [
             'vocabulary_id' => 3292,
-            'sentence' => 'The loud explosion nearly {{blank}} everyone in the room.',
-            'blank_word' => 'deafened',
+            'sentence' => 'Loud music can damage your {{blank}}.',
+            'blank_word' => 'hearing',
             'distractors' => [
                 ['vocabulary_id' => 3291, 'word' => 'wept'],
                 ['vocabulary_id' => 3293, 'word' => 'breezed'],
@@ -3566,7 +3566,7 @@ return [
             'blank_word' => 'breezed',
             'distractors' => [
                 ['vocabulary_id' => 3291, 'word' => 'wept'],
-                ['vocabulary_id' => 3292, 'word' => 'deafened'],
+                ['vocabulary_id' => 3292, 'word' => 'hearing'],
                 ['vocabulary_id' => 3294, 'word' => 'scooped'],
                 ['vocabulary_id' => 3296, 'word' => 'promoted'],
                 ['vocabulary_id' => 3299, 'word' => 'disappointed'],
@@ -3578,7 +3578,7 @@ return [
             'blank_word' => 'scoop',
             'distractors' => [
                 ['vocabulary_id' => 3291, 'word' => 'weep'],
-                ['vocabulary_id' => 3292, 'word' => 'deafen'],
+                ['vocabulary_id' => 3292, 'word' => 'hearing'],
                 ['vocabulary_id' => 3293, 'word' => 'breeze'],
                 ['vocabulary_id' => 3296, 'word' => 'promote'],
                 ['vocabulary_id' => 3299, 'word' => 'disappoint'],
@@ -3592,7 +3592,7 @@ return [
                 ['vocabulary_id' => 3297, 'word' => 'universe'],
                 ['vocabulary_id' => 3298, 'word' => 'protection'],
                 ['vocabulary_id' => 3291, 'word' => 'weep'],
-                ['vocabulary_id' => 3292, 'word' => 'deafen'],
+                ['vocabulary_id' => 3292, 'word' => 'hearing'],
                 ['vocabulary_id' => 3293, 'word' => 'breeze'],
             ],
         ],
@@ -3602,7 +3602,7 @@ return [
             'blank_word' => 'promoted',
             'distractors' => [
                 ['vocabulary_id' => 3291, 'word' => 'wept'],
-                ['vocabulary_id' => 3292, 'word' => 'deafened'],
+                ['vocabulary_id' => 3292, 'word' => 'hearing'],
                 ['vocabulary_id' => 3293, 'word' => 'breezed'],
                 ['vocabulary_id' => 3294, 'word' => 'scooped'],
                 ['vocabulary_id' => 3299, 'word' => 'disappointed'],
@@ -3616,7 +3616,7 @@ return [
                 ['vocabulary_id' => 3295, 'word' => 'slope'],
                 ['vocabulary_id' => 3298, 'word' => 'protection'],
                 ['vocabulary_id' => 3291, 'word' => 'weep'],
-                ['vocabulary_id' => 3292, 'word' => 'deafen'],
+                ['vocabulary_id' => 3292, 'word' => 'hearing'],
                 ['vocabulary_id' => 3293, 'word' => 'breeze'],
             ],
         ],
@@ -3628,7 +3628,7 @@ return [
                 ['vocabulary_id' => 3295, 'word' => 'slope'],
                 ['vocabulary_id' => 3297, 'word' => 'universe'],
                 ['vocabulary_id' => 3291, 'word' => 'weep'],
-                ['vocabulary_id' => 3292, 'word' => 'deafen'],
+                ['vocabulary_id' => 3292, 'word' => 'hearing'],
                 ['vocabulary_id' => 3293, 'word' => 'breeze'],
             ],
         ],
@@ -3638,7 +3638,7 @@ return [
             'blank_word' => 'disappoint',
             'distractors' => [
                 ['vocabulary_id' => 3291, 'word' => 'weep'],
-                ['vocabulary_id' => 3292, 'word' => 'deafen'],
+                ['vocabulary_id' => 3292, 'word' => 'hearing'],
                 ['vocabulary_id' => 3293, 'word' => 'breeze'],
                 ['vocabulary_id' => 3294, 'word' => 'scoop'],
                 ['vocabulary_id' => 3296, 'word' => 'promote'],
@@ -3650,7 +3650,7 @@ return [
             'blank_word' => 'racial',
             'distractors' => [
                 ['vocabulary_id' => 3291, 'word' => 'weep'],
-                ['vocabulary_id' => 3292, 'word' => 'deafen'],
+                ['vocabulary_id' => 3292, 'word' => 'hearing'],
                 ['vocabulary_id' => 3293, 'word' => 'breeze'],
                 ['vocabulary_id' => 3294, 'word' => 'scoop'],
                 ['vocabulary_id' => 3295, 'word' => 'slope'],
@@ -3821,7 +3821,7 @@ return [
                 ['vocabulary_id' => 3316, 'word' => 'scrub'],
                 ['vocabulary_id' => 3317, 'word' => 'attitude'],
                 ['vocabulary_id' => 3318, 'word' => 'lung'],
-                ['vocabulary_id' => 3319, 'word' => 'vice-president'],
+                ['vocabulary_id' => 3319, 'word' => 'vice president'],
                 ['vocabulary_id' => 3320, 'word' => 'comma'],
             ],
         ],
@@ -3834,7 +3834,7 @@ return [
                 ['vocabulary_id' => 3316, 'word' => 'scrub'],
                 ['vocabulary_id' => 3317, 'word' => 'attitude'],
                 ['vocabulary_id' => 3318, 'word' => 'lung'],
-                ['vocabulary_id' => 3319, 'word' => 'vice-president'],
+                ['vocabulary_id' => 3319, 'word' => 'vice president'],
                 ['vocabulary_id' => 3320, 'word' => 'comma'],
             ],
         ],
@@ -3859,7 +3859,7 @@ return [
                 ['vocabulary_id' => 3314, 'word' => 'grain'],
                 ['vocabulary_id' => 3317, 'word' => 'attitude'],
                 ['vocabulary_id' => 3318, 'word' => 'lung'],
-                ['vocabulary_id' => 3319, 'word' => 'vice-president'],
+                ['vocabulary_id' => 3319, 'word' => 'vice president'],
                 ['vocabulary_id' => 3320, 'word' => 'comma'],
             ],
         ],
@@ -3872,7 +3872,7 @@ return [
                 ['vocabulary_id' => 3314, 'word' => 'grain'],
                 ['vocabulary_id' => 3316, 'word' => 'scrub'],
                 ['vocabulary_id' => 3318, 'word' => 'lung'],
-                ['vocabulary_id' => 3319, 'word' => 'vice-president'],
+                ['vocabulary_id' => 3319, 'word' => 'vice president'],
                 ['vocabulary_id' => 3320, 'word' => 'comma'],
             ],
         ],
@@ -3885,14 +3885,14 @@ return [
                 ['vocabulary_id' => 3314, 'word' => 'grain'],
                 ['vocabulary_id' => 3316, 'word' => 'scrub'],
                 ['vocabulary_id' => 3317, 'word' => 'attitude'],
-                ['vocabulary_id' => 3319, 'word' => 'vice-president'],
+                ['vocabulary_id' => 3319, 'word' => 'vice president'],
                 ['vocabulary_id' => 3320, 'word' => 'comma'],
             ],
         ],
         [
             'vocabulary_id' => 3319,
             'sentence' => 'The {{blank}} attended the meeting with the president.',
-            'blank_word' => 'vice-president',
+            'blank_word' => 'vice president',
             'distractors' => [
                 ['vocabulary_id' => 3313, 'word' => 'billion'],
                 ['vocabulary_id' => 3314, 'word' => 'grain'],
@@ -3912,7 +3912,7 @@ return [
                 ['vocabulary_id' => 3316, 'word' => 'scrub'],
                 ['vocabulary_id' => 3317, 'word' => 'attitude'],
                 ['vocabulary_id' => 3318, 'word' => 'lung'],
-                ['vocabulary_id' => 3319, 'word' => 'vice-president'],
+                ['vocabulary_id' => 3319, 'word' => 'vice president'],
             ],
         ],
     ],
@@ -5104,8 +5104,8 @@ return [
     'group_43' => [
         [
             'vocabulary_id' => 3421,
-            'sentence' => 'I usually {{blank}} before my alarm rings.',
-            'blank_word' => 'waken',
+            'sentence' => 'After work, I {{blank}} by playing the guitar.',
+            'blank_word' => 'unwind',
             'distractors' => [
                 ['vocabulary_id' => 3423, 'word' => 'tend'],
                 ['vocabulary_id' => 3427, 'word' => 'postpone'],
@@ -5130,7 +5130,7 @@ return [
             'sentence' => 'Young children {{blank}} to ask many questions.',
             'blank_word' => 'tend',
             'distractors' => [
-                ['vocabulary_id' => 3421, 'word' => 'waken'],
+                ['vocabulary_id' => 3421, 'word' => 'unwind'],
                 ['vocabulary_id' => 3427, 'word' => 'postpone'],
                 ['vocabulary_id' => 3422, 'word' => 'collection'],
                 ['vocabulary_id' => 3424, 'word' => 'sprain'],
@@ -5177,7 +5177,7 @@ return [
             'sentence' => 'Because of the heavy rain, we decided to {{blank}} the picnic.',
             'blank_word' => 'postpone',
             'distractors' => [
-                ['vocabulary_id' => 3421, 'word' => 'waken'],
+                ['vocabulary_id' => 3421, 'word' => 'unwind'],
                 ['vocabulary_id' => 3423, 'word' => 'tend'],
                 ['vocabulary_id' => 3422, 'word' => 'collection'],
                 ['vocabulary_id' => 3424, 'word' => 'sprain'],
@@ -5202,7 +5202,7 @@ return [
             'distractors' => [
                 ['vocabulary_id' => 3426, 'word' => 'criminal'],
                 ['vocabulary_id' => 3430, 'word' => 'manageable'],
-                ['vocabulary_id' => 3421, 'word' => 'waken'],
+                ['vocabulary_id' => 3421, 'word' => 'unwind'],
                 ['vocabulary_id' => 3422, 'word' => 'collection'],
                 ['vocabulary_id' => 3423, 'word' => 'tend'],
             ],
@@ -5214,7 +5214,7 @@ return [
             'distractors' => [
                 ['vocabulary_id' => 3426, 'word' => 'criminal'],
                 ['vocabulary_id' => 3429, 'word' => 'meaningful'],
-                ['vocabulary_id' => 3421, 'word' => 'waken'],
+                ['vocabulary_id' => 3421, 'word' => 'unwind'],
                 ['vocabulary_id' => 3422, 'word' => 'collection'],
                 ['vocabulary_id' => 3423, 'word' => 'tend'],
             ],
@@ -6204,7 +6204,7 @@ return [
         [
             'vocabulary_id' => 3511,
             'sentence' => 'I used the {{blank}} to find information for my report.',
-            'blank_word' => 'Internet',
+            'blank_word' => 'internet',
             'distractors' => [
                 ['vocabulary_id' => 3512, 'word' => 'mercy'],
                 ['vocabulary_id' => 3513, 'word' => 'facial'],
@@ -6219,7 +6219,7 @@ return [
             'sentence' => 'The judge showed {{blank}} and gave the young man a lighter punishment.',
             'blank_word' => 'mercy',
             'distractors' => [
-                ['vocabulary_id' => 3511, 'word' => 'Internet'],
+                ['vocabulary_id' => 3511, 'word' => 'internet'],
                 ['vocabulary_id' => 3513, 'word' => 'facial'],
                 ['vocabulary_id' => 3514, 'word' => 'split'],
                 ['vocabulary_id' => 3515, 'word' => 'scold'],
@@ -6232,7 +6232,7 @@ return [
             'sentence' => 'The doctor carefully examined the patient\'s {{blank}} injuries.',
             'blank_word' => 'facial',
             'distractors' => [
-                ['vocabulary_id' => 3511, 'word' => 'Internet'],
+                ['vocabulary_id' => 3511, 'word' => 'internet'],
                 ['vocabulary_id' => 3512, 'word' => 'mercy'],
                 ['vocabulary_id' => 3514, 'word' => 'split'],
                 ['vocabulary_id' => 3515, 'word' => 'scold'],
@@ -6245,7 +6245,7 @@ return [
             'sentence' => 'The heavy box caused a {{blank}} in the wooden table.',
             'blank_word' => 'split',
             'distractors' => [
-                ['vocabulary_id' => 3511, 'word' => 'Internet'],
+                ['vocabulary_id' => 3511, 'word' => 'internet'],
                 ['vocabulary_id' => 3512, 'word' => 'mercy'],
                 ['vocabulary_id' => 3513, 'word' => 'facial'],
                 ['vocabulary_id' => 3515, 'word' => 'scold'],
@@ -6260,7 +6260,7 @@ return [
             'distractors' => [
                 ['vocabulary_id' => 3514, 'word' => 'split'],
                 ['vocabulary_id' => 3520, 'word' => 'terrified'],
-                ['vocabulary_id' => 3511, 'word' => 'Internet'],
+                ['vocabulary_id' => 3511, 'word' => 'internet'],
                 ['vocabulary_id' => 3512, 'word' => 'mercy'],
                 ['vocabulary_id' => 3513, 'word' => 'facial'],
             ],
@@ -6270,7 +6270,7 @@ return [
             'sentence' => 'The volunteers showed great {{blank}} by helping people affected by the flood.',
             'blank_word' => 'humanity',
             'distractors' => [
-                ['vocabulary_id' => 3511, 'word' => 'Internet'],
+                ['vocabulary_id' => 3511, 'word' => 'internet'],
                 ['vocabulary_id' => 3512, 'word' => 'mercy'],
                 ['vocabulary_id' => 3513, 'word' => 'facial'],
                 ['vocabulary_id' => 3514, 'word' => 'split'],
@@ -6283,7 +6283,7 @@ return [
             'sentence' => 'The doctor said that the patient had a sleep {{blank}}.',
             'blank_word' => 'disorder',
             'distractors' => [
-                ['vocabulary_id' => 3511, 'word' => 'Internet'],
+                ['vocabulary_id' => 3511, 'word' => 'internet'],
                 ['vocabulary_id' => 3512, 'word' => 'mercy'],
                 ['vocabulary_id' => 3513, 'word' => 'facial'],
                 ['vocabulary_id' => 3514, 'word' => 'split'],
@@ -6297,7 +6297,7 @@ return [
             'blank_word' => 'honorable',
             'distractors' => [
                 ['vocabulary_id' => 3513, 'word' => 'facial'],
-                ['vocabulary_id' => 3511, 'word' => 'Internet'],
+                ['vocabulary_id' => 3511, 'word' => 'internet'],
                 ['vocabulary_id' => 3512, 'word' => 'mercy'],
                 ['vocabulary_id' => 3514, 'word' => 'split'],
                 ['vocabulary_id' => 3515, 'word' => 'scold'],
@@ -6308,7 +6308,7 @@ return [
             'sentence' => 'The scientist discovered a dinosaur {{blank}} in the desert.',
             'blank_word' => 'fossil',
             'distractors' => [
-                ['vocabulary_id' => 3511, 'word' => 'Internet'],
+                ['vocabulary_id' => 3511, 'word' => 'internet'],
                 ['vocabulary_id' => 3512, 'word' => 'mercy'],
                 ['vocabulary_id' => 3513, 'word' => 'facial'],
                 ['vocabulary_id' => 3514, 'word' => 'split'],
@@ -6323,7 +6323,7 @@ return [
             'distractors' => [
                 ['vocabulary_id' => 3514, 'word' => 'split'],
                 ['vocabulary_id' => 3515, 'word' => 'scolded'],
-                ['vocabulary_id' => 3511, 'word' => 'Internet'],
+                ['vocabulary_id' => 3511, 'word' => 'internet'],
                 ['vocabulary_id' => 3512, 'word' => 'mercy'],
                 ['vocabulary_id' => 3513, 'word' => 'facial'],
             ],
@@ -7385,7 +7385,7 @@ return [
             'blank_word' => 'await',
             'distractors' => [
                 ['vocabulary_id' => 3606, 'word' => 'disorder'],
-                ['vocabulary_id' => 3607, 'word' => 'furnish'],
+                ['vocabulary_id' => 3607, 'word' => 'redecorate'],
                 ['vocabulary_id' => 3608, 'word' => 'interpret'],
             ],
         ],
@@ -7395,14 +7395,14 @@ return [
             'blank_word' => 'disordered',
             'distractors' => [
                 ['vocabulary_id' => 3605, 'word' => 'awaited'],
-                ['vocabulary_id' => 3607, 'word' => 'furnished'],
+                ['vocabulary_id' => 3607, 'word' => 'redecorate'],
                 ['vocabulary_id' => 3608, 'word' => 'interpreted'],
             ],
         ],
         [
             'vocabulary_id' => 3607,
-            'sentence' => 'They {{blank}} the new apartment with simple wooden furniture.',
-            'blank_word' => 'furnished',
+            'sentence' => 'We plan to {{blank}} the living room with new curtains.',
+            'blank_word' => 'redecorate',
             'distractors' => [
                 ['vocabulary_id' => 3605, 'word' => 'awaited'],
                 ['vocabulary_id' => 3606, 'word' => 'disordered'],
@@ -7416,7 +7416,7 @@ return [
             'distractors' => [
                 ['vocabulary_id' => 3605, 'word' => 'awaited'],
                 ['vocabulary_id' => 3606, 'word' => 'disordered'],
-                ['vocabulary_id' => 3607, 'word' => 'furnished'],
+                ['vocabulary_id' => 3607, 'word' => 'redecorate'],
             ],
         ],
         [
@@ -7724,11 +7724,11 @@ return [
         ],
         [
             'vocabulary_id' => 3633,
-            'sentence' => 'The {{blank}} woman looked at the old photograph in silence.',
-            'blank_word' => 'sorrowful',
+            'sentence' => 'She was {{blank}} when her cat died.',
+            'blank_word' => 'heartbroken',
             'distractors' => [
                 ['vocabulary_id' => 3635, 'word' => 'signature'],
-                ['vocabulary_id' => 3637, 'word' => 'consequent'],
+                ['vocabulary_id' => 3637, 'word' => 'upcoming'],
                 ['vocabulary_id' => 3638, 'word' => 'hopeful'],
                 ['vocabulary_id' => 3640, 'word' => 'genuine'],
             ],
@@ -7752,10 +7752,10 @@ return [
             'distractors' => [
                 ['vocabulary_id' => 3631, 'word' => 'construct'],
                 ['vocabulary_id' => 3632, 'word' => 'measure'],
-                ['vocabulary_id' => 3633, 'word' => 'sorrowful'],
+                ['vocabulary_id' => 3633, 'word' => 'heartbroken'],
                 ['vocabulary_id' => 3634, 'word' => 'ministry'],
                 ['vocabulary_id' => 3636, 'word' => 'stroke'],
-                ['vocabulary_id' => 3637, 'word' => 'consequent'],
+                ['vocabulary_id' => 3637, 'word' => 'upcoming'],
             ],
         ],
         [
@@ -7765,17 +7765,17 @@ return [
             'distractors' => [
                 ['vocabulary_id' => 3631, 'word' => 'construct'],
                 ['vocabulary_id' => 3632, 'word' => 'measure'],
-                ['vocabulary_id' => 3633, 'word' => 'sorrowful'],
+                ['vocabulary_id' => 3633, 'word' => 'heartbroken'],
                 ['vocabulary_id' => 3634, 'word' => 'ministry'],
                 ['vocabulary_id' => 3635, 'word' => 'signature'],
             ],
         ],
         [
             'vocabulary_id' => 3637,
-            'sentence' => 'The storm caused a power failure and the {{blank}} closure of the school.',
-            'blank_word' => 'consequent',
+            'sentence' => 'Are you ready for the {{blank}} exam next week?',
+            'blank_word' => 'upcoming',
             'distractors' => [
-                ['vocabulary_id' => 3633, 'word' => 'sorrowful'],
+                ['vocabulary_id' => 3633, 'word' => 'heartbroken'],
                 ['vocabulary_id' => 3635, 'word' => 'signature'],
                 ['vocabulary_id' => 3638, 'word' => 'hopeful'],
                 ['vocabulary_id' => 3640, 'word' => 'genuine'],
@@ -7786,9 +7786,9 @@ return [
             'sentence' => 'The young athlete is {{blank}} about winning a medal next year.',
             'blank_word' => 'hopeful',
             'distractors' => [
-                ['vocabulary_id' => 3633, 'word' => 'sorrowful'],
+                ['vocabulary_id' => 3633, 'word' => 'heartbroken'],
                 ['vocabulary_id' => 3635, 'word' => 'signature'],
-                ['vocabulary_id' => 3637, 'word' => 'consequent'],
+                ['vocabulary_id' => 3637, 'word' => 'upcoming'],
                 ['vocabulary_id' => 3640, 'word' => 'genuine'],
             ],
         ],
@@ -7809,9 +7809,9 @@ return [
             'sentence' => 'Her {{blank}} smile made everyone feel welcome.',
             'blank_word' => 'genuine',
             'distractors' => [
-                ['vocabulary_id' => 3633, 'word' => 'sorrowful'],
+                ['vocabulary_id' => 3633, 'word' => 'heartbroken'],
                 ['vocabulary_id' => 3635, 'word' => 'signature'],
-                ['vocabulary_id' => 3637, 'word' => 'consequent'],
+                ['vocabulary_id' => 3637, 'word' => 'upcoming'],
                 ['vocabulary_id' => 3638, 'word' => 'hopeful'],
             ],
         ],
@@ -7857,7 +7857,7 @@ return [
                 ['vocabulary_id' => 3641, 'word' => 'oral'],
                 ['vocabulary_id' => 3642, 'word' => 'lean'],
                 ['vocabulary_id' => 3646, 'word' => 'accuracy'],
-                ['vocabulary_id' => 3647, 'word' => 'sportsman'],
+                ['vocabulary_id' => 3647, 'word' => 'teammate'],
                 ['vocabulary_id' => 3648, 'word' => 'cement'],
                 ['vocabulary_id' => 3649, 'word' => 'intelligent'],
             ],
@@ -7880,15 +7880,15 @@ return [
             'blank_word' => 'accuracy',
             'distractors' => [
                 ['vocabulary_id' => 3644, 'word' => 'weekly'],
-                ['vocabulary_id' => 3647, 'word' => 'sportsman'],
+                ['vocabulary_id' => 3647, 'word' => 'teammate'],
                 ['vocabulary_id' => 3648, 'word' => 'cement'],
                 ['vocabulary_id' => 3650, 'word' => 'recall'],
             ],
         ],
         [
             'vocabulary_id' => 3647,
-            'sentence' => 'The {{blank}} trained every morning for the international competition.',
-            'blank_word' => 'sportsman',
+            'sentence' => 'My {{blank}} passed me the ball, and I scored a goal.',
+            'blank_word' => 'teammate',
             'distractors' => [
                 ['vocabulary_id' => 3644, 'word' => 'weekly'],
                 ['vocabulary_id' => 3646, 'word' => 'accuracy'],
@@ -7903,7 +7903,7 @@ return [
             'distractors' => [
                 ['vocabulary_id' => 3644, 'word' => 'weekly'],
                 ['vocabulary_id' => 3646, 'word' => 'accuracy'],
-                ['vocabulary_id' => 3647, 'word' => 'sportsman'],
+                ['vocabulary_id' => 3647, 'word' => 'teammate'],
                 ['vocabulary_id' => 3650, 'word' => 'recall'],
             ],
         ],
@@ -7926,7 +7926,7 @@ return [
                 ['vocabulary_id' => 3644, 'word' => 'weekly'],
                 ['vocabulary_id' => 3645, 'word' => 'grind'],
                 ['vocabulary_id' => 3646, 'word' => 'accuracy'],
-                ['vocabulary_id' => 3647, 'word' => 'sportsman'],
+                ['vocabulary_id' => 3647, 'word' => 'teammate'],
                 ['vocabulary_id' => 3648, 'word' => 'cement'],
             ],
         ],
@@ -8173,7 +8173,7 @@ return [
             'blank_word' => 'primitive',
             'distractors' => [
                 ['vocabulary_id' => 3673, 'word' => 'urban'],
-                ['vocabulary_id' => 3676, 'word' => 'healthful'],
+                ['vocabulary_id' => 3676, 'word' => 'balanced'],
                 ['vocabulary_id' => 3672, 'word' => 'state'],
                 ['vocabulary_id' => 3674, 'word' => 'atmosphere'],
                 ['vocabulary_id' => 3675, 'word' => 'significance'],
@@ -8197,7 +8197,7 @@ return [
             'blank_word' => 'urban',
             'distractors' => [
                 ['vocabulary_id' => 3671, 'word' => 'primitive'],
-                ['vocabulary_id' => 3676, 'word' => 'healthful'],
+                ['vocabulary_id' => 3676, 'word' => 'balanced'],
                 ['vocabulary_id' => 3672, 'word' => 'state'],
                 ['vocabulary_id' => 3674, 'word' => 'atmosphere'],
                 ['vocabulary_id' => 3675, 'word' => 'significance'],
@@ -8227,8 +8227,8 @@ return [
         ],
         [
             'vocabulary_id' => 3676,
-            'sentence' => 'Eating a {{blank}} breakfast can give you energy for the whole morning.',
-            'blank_word' => 'healthful',
+            'sentence' => 'A {{blank}} breakfast gives you energy for the whole morning.',
+            'blank_word' => 'balanced',
             'distractors' => [
                 ['vocabulary_id' => 3671, 'word' => 'primitive'],
                 ['vocabulary_id' => 3673, 'word' => 'urban'],
@@ -8576,7 +8576,7 @@ return [
             'distractors' => [
                 ['vocabulary_id' => 3705, 'word' => 'imaginative'],
                 ['vocabulary_id' => 3707, 'word' => 'concrete'],
-                ['vocabulary_id' => 3709, 'word' => 'learned'],
+                ['vocabulary_id' => 3709, 'word' => 'lightweight'],
             ],
         ],
         [
@@ -8598,7 +8598,7 @@ return [
             'distractors' => [
                 ['vocabulary_id' => 3703, 'word' => 'rural'],
                 ['vocabulary_id' => 3707, 'word' => 'concrete'],
-                ['vocabulary_id' => 3709, 'word' => 'learned'],
+                ['vocabulary_id' => 3709, 'word' => 'lightweight'],
             ],
         ],
         [
@@ -8620,7 +8620,7 @@ return [
             'distractors' => [
                 ['vocabulary_id' => 3703, 'word' => 'rural'],
                 ['vocabulary_id' => 3705, 'word' => 'imaginative'],
-                ['vocabulary_id' => 3709, 'word' => 'learned'],
+                ['vocabulary_id' => 3709, 'word' => 'lightweight'],
             ],
         ],
         [
@@ -8637,8 +8637,8 @@ return [
         ],
         [
             'vocabulary_id' => 3709,
-            'sentence' => 'The {{blank}} professor gave a talk about ancient history.',
-            'blank_word' => 'learned',
+            'sentence' => 'This {{blank}} jacket is easy to carry when I travel.',
+            'blank_word' => 'lightweight',
             'distractors' => [
                 ['vocabulary_id' => 3703, 'word' => 'rural'],
                 ['vocabulary_id' => 3705, 'word' => 'imaginative'],
@@ -8664,7 +8664,7 @@ return [
             'sentence' => 'I put {{blank}} on my hands because the air is dry.',
             'blank_word' => 'lotion',
             'distractors' => [
-                ['vocabulary_id' => 3713, 'word' => 'sportsmanship'],
+                ['vocabulary_id' => 3713, 'word' => 'teamwork'],
                 ['vocabulary_id' => 3715, 'word' => 'inspection'],
                 ['vocabulary_id' => 3716, 'word' => 'luxury'],
                 ['vocabulary_id' => 3717, 'word' => 'cruelty'],
@@ -8679,15 +8679,15 @@ return [
             'distractors' => [
                 ['vocabulary_id' => 3719, 'word' => 'flee'],
                 ['vocabulary_id' => 3711, 'word' => 'lotion'],
-                ['vocabulary_id' => 3713, 'word' => 'sportsmanship'],
+                ['vocabulary_id' => 3713, 'word' => 'teamwork'],
                 ['vocabulary_id' => 3714, 'word' => 'mild'],
                 ['vocabulary_id' => 3715, 'word' => 'inspection'],
             ],
         ],
         [
             'vocabulary_id' => 3713,
-            'sentence' => 'The captain showed excellent {{blank}} by congratulating the other team.',
-            'blank_word' => 'sportsmanship',
+            'sentence' => 'No one can win alone, because soccer needs {{blank}}.',
+            'blank_word' => 'teamwork',
             'distractors' => [
                 ['vocabulary_id' => 3711, 'word' => 'lotion'],
                 ['vocabulary_id' => 3715, 'word' => 'inspection'],
@@ -8704,7 +8704,7 @@ return [
             'distractors' => [
                 ['vocabulary_id' => 3711, 'word' => 'lotion'],
                 ['vocabulary_id' => 3712, 'word' => 'criticize'],
-                ['vocabulary_id' => 3713, 'word' => 'sportsmanship'],
+                ['vocabulary_id' => 3713, 'word' => 'teamwork'],
                 ['vocabulary_id' => 3715, 'word' => 'inspection'],
                 ['vocabulary_id' => 3716, 'word' => 'luxury'],
             ],
@@ -8715,7 +8715,7 @@ return [
             'blank_word' => 'inspection',
             'distractors' => [
                 ['vocabulary_id' => 3711, 'word' => 'lotion'],
-                ['vocabulary_id' => 3713, 'word' => 'sportsmanship'],
+                ['vocabulary_id' => 3713, 'word' => 'teamwork'],
                 ['vocabulary_id' => 3716, 'word' => 'luxury'],
                 ['vocabulary_id' => 3717, 'word' => 'cruelty'],
                 ['vocabulary_id' => 3718, 'word' => 'coworking'],
@@ -8728,7 +8728,7 @@ return [
             'blank_word' => 'luxury',
             'distractors' => [
                 ['vocabulary_id' => 3711, 'word' => 'lotion'],
-                ['vocabulary_id' => 3713, 'word' => 'sportsmanship'],
+                ['vocabulary_id' => 3713, 'word' => 'teamwork'],
                 ['vocabulary_id' => 3715, 'word' => 'inspection'],
                 ['vocabulary_id' => 3717, 'word' => 'cruelty'],
                 ['vocabulary_id' => 3718, 'word' => 'coworking'],
@@ -8741,7 +8741,7 @@ return [
             'blank_word' => 'cruelty',
             'distractors' => [
                 ['vocabulary_id' => 3711, 'word' => 'lotion'],
-                ['vocabulary_id' => 3713, 'word' => 'sportsmanship'],
+                ['vocabulary_id' => 3713, 'word' => 'teamwork'],
                 ['vocabulary_id' => 3715, 'word' => 'inspection'],
                 ['vocabulary_id' => 3716, 'word' => 'luxury'],
                 ['vocabulary_id' => 3718, 'word' => 'coworking'],
@@ -8754,7 +8754,7 @@ return [
             'blank_word' => 'Coworking',
             'distractors' => [
                 ['vocabulary_id' => 3711, 'word' => 'Lotion'],
-                ['vocabulary_id' => 3713, 'word' => 'Sportsmanship'],
+                ['vocabulary_id' => 3713, 'word' => 'teamwork'],
                 ['vocabulary_id' => 3715, 'word' => 'Inspection'],
                 ['vocabulary_id' => 3716, 'word' => 'Luxury'],
                 ['vocabulary_id' => 3717, 'word' => 'Cruelty'],
@@ -8768,7 +8768,7 @@ return [
             'distractors' => [
                 ['vocabulary_id' => 3712, 'word' => 'criticize'],
                 ['vocabulary_id' => 3711, 'word' => 'lotion'],
-                ['vocabulary_id' => 3713, 'word' => 'sportsmanship'],
+                ['vocabulary_id' => 3713, 'word' => 'teamwork'],
                 ['vocabulary_id' => 3714, 'word' => 'mild'],
                 ['vocabulary_id' => 3715, 'word' => 'inspection'],
             ],
@@ -8779,7 +8779,7 @@ return [
             'blank_word' => 'cinema',
             'distractors' => [
                 ['vocabulary_id' => 3711, 'word' => 'lotion'],
-                ['vocabulary_id' => 3713, 'word' => 'sportsmanship'],
+                ['vocabulary_id' => 3713, 'word' => 'teamwork'],
                 ['vocabulary_id' => 3715, 'word' => 'inspection'],
                 ['vocabulary_id' => 3716, 'word' => 'luxury'],
                 ['vocabulary_id' => 3717, 'word' => 'cruelty'],
@@ -9263,7 +9263,7 @@ return [
                 ['vocabulary_id' => 3764, 'word' => 'tense'],
                 ['vocabulary_id' => 3766, 'word' => 'tap'],
                 ['vocabulary_id' => 3767, 'word' => 'goods'],
-                ['vocabulary_id' => 3769, 'word' => 'headphone'],
+                ['vocabulary_id' => 3769, 'word' => 'headphones'],
             ],
         ],
         [
@@ -9322,7 +9322,7 @@ return [
                 ['vocabulary_id' => 3764, 'word' => 'tense'],
                 ['vocabulary_id' => 3765, 'word' => 'absorb'],
                 ['vocabulary_id' => 3767, 'word' => 'goods'],
-                ['vocabulary_id' => 3769, 'word' => 'headphone'],
+                ['vocabulary_id' => 3769, 'word' => 'headphones'],
             ],
         ],
         [
@@ -9333,7 +9333,7 @@ return [
                 ['vocabulary_id' => 3761, 'word' => 'recreation'],
                 ['vocabulary_id' => 3764, 'word' => 'tense'],
                 ['vocabulary_id' => 3766, 'word' => 'tap'],
-                ['vocabulary_id' => 3769, 'word' => 'headphone'],
+                ['vocabulary_id' => 3769, 'word' => 'headphones'],
             ],
         ],
         [
@@ -9350,7 +9350,7 @@ return [
         [
             'vocabulary_id' => 3769,
             'sentence' => 'Please plug your {{blank}} into the audio system before the lesson begins.',
-            'blank_word' => 'headphone',
+            'blank_word' => 'headphones',
             'distractors' => [
                 ['vocabulary_id' => 3761, 'word' => 'recreation'],
                 ['vocabulary_id' => 3764, 'word' => 'tense'],
@@ -10238,7 +10238,7 @@ return [
             'distractors' => [
                 ['vocabulary_id' => 3842, 'word' => 'exhaust'],
                 ['vocabulary_id' => 3843, 'word' => 'emphasis'],
-                ['vocabulary_id' => 3844, 'word' => 'hasten'],
+                ['vocabulary_id' => 3844, 'word' => 'procrastinate'],
                 ['vocabulary_id' => 3846, 'word' => 'chemistry'],
                 ['vocabulary_id' => 3848, 'word' => 'proverb'],
                 ['vocabulary_id' => 3849, 'word' => 'pollution'],
@@ -10272,8 +10272,8 @@ return [
         ],
         [
             'vocabulary_id' => 3844,
-            'sentence' => 'We must {{blank}} our efforts to finish the project on time.',
-            'blank_word' => 'hasten',
+            'sentence' => 'If you {{blank}}, you will not finish your homework on time.',
+            'blank_word' => 'procrastinate',
             'distractors' => [
                 ['vocabulary_id' => 3841, 'word' => 'witness'],
                 ['vocabulary_id' => 3842, 'word' => 'exhaust'],
@@ -10291,7 +10291,7 @@ return [
                 ['vocabulary_id' => 3841, 'word' => 'witness'],
                 ['vocabulary_id' => 3842, 'word' => 'exhaust'],
                 ['vocabulary_id' => 3843, 'word' => 'emphasis'],
-                ['vocabulary_id' => 3844, 'word' => 'hasten'],
+                ['vocabulary_id' => 3844, 'word' => 'procrastinate'],
             ],
         ],
         [
@@ -10316,7 +10316,7 @@ return [
                 ['vocabulary_id' => 3841, 'word' => 'witness'],
                 ['vocabulary_id' => 3842, 'word' => 'exhaust'],
                 ['vocabulary_id' => 3843, 'word' => 'emphasis'],
-                ['vocabulary_id' => 3844, 'word' => 'hasten'],
+                ['vocabulary_id' => 3844, 'word' => 'procrastinate'],
             ],
         ],
         [
@@ -11425,8 +11425,8 @@ return [
         ],
         [
             'vocabulary_id' => 3937,
-            'sentence' => 'The long and repetitive meeting was {{blank}}.',
-            'blank_word' => 'tiresome',
+            'sentence' => 'Moving to a new house was a {{blank}} job.',
+            'blank_word' => 'tiring',
             'distractors' => [
                 ['vocabulary_id' => 3940, 'word' => 'courteous'],
                 ['vocabulary_id' => 3931, 'word' => 'greeting'],
@@ -11466,7 +11466,7 @@ return [
             'sentence' => 'The {{blank}} waiter showed us to our table.',
             'blank_word' => 'courteous',
             'distractors' => [
-                ['vocabulary_id' => 3937, 'word' => 'tiresome'],
+                ['vocabulary_id' => 3937, 'word' => 'tiring'],
                 ['vocabulary_id' => 3931, 'word' => 'greeting'],
                 ['vocabulary_id' => 3932, 'word' => 'digestion'],
                 ['vocabulary_id' => 3933, 'word' => 'cord'],
