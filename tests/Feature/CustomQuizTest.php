@@ -256,7 +256,7 @@ test('quiz play receives canDisableListening according to quiz mode', function (
     'sentence_cloze' => [QuizMode::SentenceCloze, false],
 ]);
 
-test('completing custom quiz updates daily streak for logged in user and redirects back', function () {
+test('completing custom quiz updates daily streak for logged in user and returns no content', function () {
     $this->travelTo('2026-11-09 10:00:00');
 
     $user = User::factory()->create([
@@ -267,10 +267,9 @@ test('completing custom quiz updates daily streak for logged in user and redirec
 
     $response = $this
         ->actingAs($user)
-        ->from(route('quiz.play'))
-        ->post(route('quiz.complete'));
+        ->postJson(route('quiz.complete'));
 
-    $response->assertRedirect(route('quiz.play'));
+    $response->assertNoContent();
 
     $user->refresh();
     expect($user->current_streak)
@@ -279,10 +278,10 @@ test('completing custom quiz updates daily streak for logged in user and redirec
         ->toBe(1)
         ->and($user->last_studied_date?->toDateString())
         ->toBe('2026-11-09');
+});
 
-    // Guest completing also redirects back without errors
-    $guestResponse = $this->from(route('quiz.play'))->post(route('quiz.complete'));
-    $guestResponse->assertRedirect(route('quiz.play'));
+test('guest cannot complete custom quiz endpoint', function () {
+    $this->postJson(route('quiz.complete'))->assertUnauthorized();
 });
 
 test('completing custom quiz uses timezone cookie for midnight check-in boundary', function () {
@@ -296,10 +295,10 @@ test('completing custom quiz uses timezone cookie for midnight check-in boundary
     ]);
 
     $this->actingAs($user)
+        ->withCredentials()
         ->withUnencryptedCookie('timezone', 'Asia/Taipei')
-        ->from(route('quiz.play'))
-        ->post(route('quiz.complete'))
-        ->assertRedirect(route('quiz.play'));
+        ->postJson(route('quiz.complete'))
+        ->assertNoContent();
 
     $user->refresh();
     expect($user->current_streak)->toBe(3)

@@ -12,6 +12,7 @@ use App\Http\Requests\CustomQuizRequest;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 
 class CustomQuizSessionController extends Controller
 {
@@ -57,15 +58,12 @@ class CustomQuizSessionController extends Controller
         Request $request,
         RecordTodayCheckIn $recordTodayCheckIn,
         NormalizeTimeZone $normalizeTimeZone,
-    ): RedirectResponse {
-        /** @var User|null $user */
+    ): Response {
+        /** @var User $user */
         $user = $request->user();
+        $timezone = $normalizeTimeZone->handle($request->cookie('timezone'));
+        $recordTodayCheckIn->handle($user, now(), $timezone);
 
-        if ($user instanceof User) {
-            $timezone = $normalizeTimeZone->handle($request->cookie('timezone'));
-            $recordTodayCheckIn->handle($user, now(), $timezone);
-        }
-
-        return back();
+        return response()->noContent();
     }
 }

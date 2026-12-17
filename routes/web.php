@@ -35,7 +35,9 @@ Route::post('/progress/sync', [ProgressSyncController::class, 'store'])
 Route::get('/quiz', [QuizController::class, 'index'])->name('quiz.index');
 Route::post('/quiz/start', [CustomQuizSessionController::class, 'store'])->name('quiz.start');
 Route::get('/quiz/play', [QuizPlayController::class, 'show'])->name('quiz.play');
-Route::post('/quiz/complete', [CustomQuizSessionController::class, 'destroy'])->name('quiz.complete');
+Route::post('/quiz/complete', [CustomQuizSessionController::class, 'destroy'])
+    ->middleware('auth')
+    ->name('quiz.complete');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');

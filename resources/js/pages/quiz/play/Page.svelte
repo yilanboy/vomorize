@@ -1,6 +1,6 @@
 <script lang="ts">
     import { onMount } from 'svelte';
-    import { page, router } from '@inertiajs/svelte';
+    import { page, useHttp } from '@inertiajs/svelte';
     import { destroy as complete } from '@/actions/App/Http/Controllers/CustomQuizSessionController';
     import { index as levelsIndex } from '@/actions/App/Http/Controllers/LevelController';
     import { index as quizIndex } from '@/actions/App/Http/Controllers/QuizController';
@@ -35,6 +35,8 @@
     let timeSpentSeconds = $state(0);
     let runner = $state<QuizStepRunner | null>(null);
 
+    const completeQuizHttp = useHttp();
+
     const quizSession = createQuizSession({
         getSource: () => session,
         fallbackTotalSteps: () => questionCount,
@@ -42,22 +44,16 @@
         onComplete: handleQuizCompletion,
     });
 
-    function handleQuizCompletion(): void {
+    const isAuthenticated = $derived(page.props.auth.user !== null);
+
+    async function handleQuizCompletion(): Promise<void> {
         timeSpentSeconds = Math.max(
             1,
             Math.round((Date.now() - startTime) / 1000),
         );
 
-        if (page.props.auth?.user) {
-            router.post(
-                complete.url(),
-                {},
-                {
-                    preserveState: true,
-                    preserveScroll: true,
-                    only: ['auth'],
-                },
-            );
+        if (isAuthenticated) {
+            await completeQuizHttp.submit(complete());
         }
     }
 
