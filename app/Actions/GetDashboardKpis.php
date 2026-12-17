@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Collection;
 readonly class GetDashboardKpis
 {
     public function __construct(
-        private readonly GetUserStreak $getUserStreak,
+        private GetUserStreak $getUserStreak,
     ) {}
 
     /**
@@ -48,7 +48,11 @@ readonly class GetDashboardKpis
 
             if ($stage >= LearningProgress::STAGE_MASTERED) {
                 $masteredGroupsCount++;
-            } elseif ($stage > LearningProgress::STAGE_UNSTARTED) {
+
+                continue;
+            }
+
+            if ($stage > LearningProgress::STAGE_UNSTARTED) {
                 $learningGroupsCount++;
             }
         }

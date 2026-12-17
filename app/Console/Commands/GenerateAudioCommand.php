@@ -41,7 +41,7 @@ class GenerateAudioCommand extends Command
 
         $ids = $parseIdRange->handle($id);
 
-        if (empty($ids)) {
+        if ($ids === []) {
             $this->error('No valid vocabulary IDs found in the provided parameter.');
 
             return Command::FAILURE;
@@ -52,20 +52,20 @@ class GenerateAudioCommand extends Command
         Vocabulary::query()
             ->whereIn('id', $ids)
             ->lazyById()
-            ->each(function ($vocabulary) use (&$processedIds) {
-                $wordPath = "vocabulary/$vocabulary->id/word.mp3";
-                $sentencePath = "vocabulary/$vocabulary->id/sentence.mp3";
+            ->each(function ($vocabulary) use (&$processedIds): void {
+                $wordPath = "vocabulary/{$vocabulary->id}/word.mp3";
+                $sentencePath = "vocabulary/{$vocabulary->id}/sentence.mp3";
 
-                $this->info("Generating audio for vocabulary ID: $vocabulary->id");
-                $this->info("Generating word audio for $vocabulary->word (ID: $vocabulary->id)...");
+                $this->info("Generating audio for vocabulary ID: {$vocabulary->id}");
+                $this->info("Generating word audio for {$vocabulary->word} (ID: {$vocabulary->id})...");
 
                 retry(
                     5,
-                    function () use ($vocabulary, $wordPath, $sentencePath) {
+                    static function () use ($vocabulary, $wordPath, $sentencePath): void {
                         Audio::of($vocabulary->word)
                             ->female()
                             ->instructions(
-                                "Read this word as a native speaker. the example sentence is: $vocabulary->example_sentence",
+                                "Read this word as a native speaker. the example sentence is: {$vocabulary->example_sentence}",
                             )
                             ->generate()
                             ->storePubliclyAs($wordPath, disk: 'r2');
@@ -84,7 +84,7 @@ class GenerateAudioCommand extends Command
                 $this->info('Done!');
             });
 
-        if (! empty($processedIds)) {
+        if ($processedIds !== []) {
             $this->info('Purging Cloudflare CDN cache...');
 
             try {

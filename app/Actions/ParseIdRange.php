@@ -33,6 +33,12 @@ class ParseIdRange
                 continue;
             }
 
+            if (ctype_digit($trimmed)) {
+                $ids[] = (int) $trimmed;
+
+                continue;
+            }
+
             if (str_contains($trimmed, '-')) {
                 $range = explode('-', $trimmed);
 
@@ -52,8 +58,6 @@ class ParseIdRange
                         }
                     }
                 }
-            } elseif (ctype_digit($trimmed)) {
-                $ids[] = (int) $trimmed;
             }
         }
 

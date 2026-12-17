@@ -19,30 +19,26 @@ readonly class ResolveAvailableQuizGroupIds
     public function handle(?User $user, array $passedGroupIds = []): array
     {
         if ($user instanceof User) {
-            /** @var array<int, int> $availableGroupIds */
-            $availableGroupIds = LearningProgress::query()
+            /** @var array<int, int> */
+            return LearningProgress::query()
                 ->where('user_id', $user->id)
                 ->where('stage', '>', LearningProgress::STAGE_UNSTARTED)
                 ->pluck('group_id')
-                ->map(fn ($id): int => (int) $id)
+                ->map(static fn ($id): int => (int) $id)
                 ->values()
                 ->all();
-
-            return $availableGroupIds;
         }
 
         if ($passedGroupIds === []) {
             return [];
         }
 
-        /** @var array<int, int> $availableGroupIds */
-        $availableGroupIds = Group::query()
+        /** @var array<int, int> */
+        return Group::query()
             ->whereIn('id', $passedGroupIds)
             ->pluck('id')
-            ->map(fn ($id): int => (int) $id)
+            ->map(static fn ($id): int => (int) $id)
             ->values()
             ->all();
-
-        return $availableGroupIds;
     }
 }

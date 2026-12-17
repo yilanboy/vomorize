@@ -84,13 +84,13 @@ class HandleInertiaRequests extends Middleware
 
         return [
             ...parent::shareOnce($request),
-            'locale' => Inertia::once(fn (): string => $locale)->as("locale:{$locale}"),
-            'supportedLocales' => Inertia::once(fn (): array => Locale::values()),
-            'defaultLocale' => Inertia::once(fn (): string => Locale::default()->value),
-            'translations' => Inertia::once(fn (): array => $this->loadUiTranslations())
+            'locale' => Inertia::once(static fn (): string => $locale)->as("locale:{$locale}"),
+            'supportedLocales' => Inertia::once(Locale::values(...)),
+            'defaultLocale' => Inertia::once(static fn (): string => Locale::default()->value),
+            'translations' => Inertia::once($this->loadUiTranslations(...))
                 ->as("translations:{$locale}"),
-            'vocabularyPerGroup' => fn (): int => Group::VOCABULARY_PER_GROUP,
-            'srsRules' => fn (): array => LearningProgress::srsRules(),
+            'vocabularyPerGroup' => static fn (): int => Group::VOCABULARY_PER_GROUP,
+            'srsRules' => LearningProgress::srsRules(...),
         ];
     }
 

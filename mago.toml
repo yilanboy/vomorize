@@ -23,6 +23,9 @@ integrations = ["laravel", "pest"]
 ambiguous-function-call = { enabled = false }
 literal-named-argument = { enabled = false }
 halstead = { effort-threshold = 7000 }
+excessive-parameter-list = { threshold = 8, constructor-threshold = 10 }
+too-many-methods = { threshold = 12 }
+no-isset = { allow-array-checks = true }
 
 [analyzer]
 plugins = []

@@ -17,7 +17,7 @@ use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
-class LevelController extends Controller
+final class LevelController extends Controller
 {
     /**
      * Display the vocabulary levels overview page.

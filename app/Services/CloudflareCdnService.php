@@ -16,7 +16,12 @@ readonly class CloudflareCdnService
 
     public static function assetsBaseUrl(): string
     {
-        return rtrim((string) (config('filesystems.disks.r2.url') ?: self::DEFAULT_ASSETS_URL), '/');
+        $configuredUrl = config('filesystems.disks.r2.url');
+        $baseUrl = is_string($configuredUrl) && $configuredUrl !== ''
+            ? $configuredUrl
+            : self::DEFAULT_ASSETS_URL;
+
+        return rtrim($baseUrl, '/');
     }
 
     /**
@@ -78,15 +83,15 @@ readonly class CloudflareCdnService
         $key = config('services.cloudflare.key');
         $zoneId = config('services.cloudflare.zone_id');
 
-        if (empty($key)) {
+        if (! is_string($key) || $key === '') {
             throw new RuntimeException('Cloudflare API key is not configured (CLOUDFLARE_KEY).');
         }
 
-        if (empty($zoneId)) {
+        if (! is_string($zoneId) || $zoneId === '') {
             throw new RuntimeException('Cloudflare Zone ID is not configured (CLOUDFLARE_ZONE_ID).');
         }
 
-        return [(string) $key, (string) $zoneId];
+        return [$key, $zoneId];
     }
 
     /**
@@ -96,17 +101,13 @@ readonly class CloudflareCdnService
      */
     private function handleFailure(Response $response): never
     {
-        /** @var array<int, array<string, mixed>>|null $errors */
         $errors = $response->json('errors');
-        $messages = [];
-
-        if (is_array($errors)) {
-            foreach ($errors as $error) {
-                if (isset($error['message']) && is_string($error['message'])) {
-                    $messages[] = $error['message'];
-                }
-            }
-        }
+        /** @var array<int, string> $messages */
+        $messages = collect(is_array($errors) ? $errors : [])
+            ->pluck('message')
+            ->filter(static fn (mixed $message): bool => is_string($message))
+            ->values()
+            ->all();
 
         $summary = $messages !== [] ? implode('; ', $messages) : $response->body();
 

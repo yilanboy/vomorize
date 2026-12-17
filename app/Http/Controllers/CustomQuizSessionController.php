@@ -14,7 +14,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
-class CustomQuizSessionController extends Controller
+final class CustomQuizSessionController extends Controller
 {
     /**
      * Store custom quiz configuration in session and redirect to the quiz room.

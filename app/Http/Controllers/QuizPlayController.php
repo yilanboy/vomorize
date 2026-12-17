@@ -15,7 +15,7 @@ use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
-class QuizPlayController extends Controller
+final class QuizPlayController extends Controller
 {
     /**
      * Display the custom quiz room using session configuration.

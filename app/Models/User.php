@@ -49,6 +49,7 @@ class User extends Authenticatable implements PasskeyUser
     {
         return [
             'email_verified_at' => 'datetime',
+            // @mago-expect lint:no-literal-password
             'password' => 'hashed',
             'two_factor_confirmed_at' => 'datetime',
             'current_streak' => 'integer',

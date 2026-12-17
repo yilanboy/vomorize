@@ -76,13 +76,15 @@ class CustomQuizRequest extends FormRequest
                     ->all();
 
                 foreach ($integerIdsByIndex as $index => $groupId) {
-                    if (! isset($existingIds[$groupId])) {
-                        $attribute = "passed_group_ids.{$index}";
-                        $validator->errors()->add(
-                            $attribute,
-                            __('validation.exists', ['attribute' => $attribute]),
-                        );
+                    if (isset($existingIds[$groupId])) {
+                        continue;
                     }
+
+                    $attribute = "passed_group_ids.{$index}";
+                    $validator->errors()->add(
+                        $attribute,
+                        __('validation.exists', ['attribute' => $attribute]),
+                    );
                 }
             },
         ];

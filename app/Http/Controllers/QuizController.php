@@ -12,7 +12,7 @@ use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
-class QuizController extends Controller
+final class QuizController extends Controller
 {
     /**
      * Display the custom quiz setup page.

@@ -15,7 +15,7 @@ use App\Models\Group;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 
-class GroupProgressController extends Controller
+final class GroupProgressController extends Controller
 {
     /**
      * Save group quiz progress for the authenticated user.

@@ -18,29 +18,28 @@ use Inertia\Response;
 
 final class GroupController extends Controller
 {
-    public function __construct(
-        private readonly GetGroupDetail $getGroupDetail,
-        private readonly GetAdjacentGroupIds $getAdjacentGroupIds,
-        private readonly GetGroupVocabularies $getGroupVocabularies,
-        private readonly GetGroupProgress $getGroupProgress,
-    ) {}
-
     /**
      * Display the group vocabulary list page.
      */
-    public function show(Request $request, Group $group): Response|RedirectResponse
-    {
+    public function show(
+        Request $request,
+        Group $group,
+        GetGroupDetail $getGroupDetail,
+        GetAdjacentGroupIds $getAdjacentGroupIds,
+        GetGroupVocabularies $getGroupVocabularies,
+        GetGroupProgress $getGroupProgress,
+    ): Response|RedirectResponse {
         /** @var User|null $user */
         $user = $request->user();
-        $progress = $user instanceof User ? $this->getGroupProgress->handle($group, $user) : null;
+        $progress = $user instanceof User ? $getGroupProgress->handle($group, $user) : null;
 
         if ($progress !== null && $progress->isUnstarted()) {
             return redirect()->route('groups.intro', $group);
         }
 
-        $group = $this->getGroupDetail->handle($group);
-        $adjacentGroupIds = $this->getAdjacentGroupIds->handle($group);
-        $vocabularies = $this->getGroupVocabularies->handle($group);
+        $group = $getGroupDetail->handle($group);
+        $adjacentGroupIds = $getAdjacentGroupIds->handle($group);
+        $vocabularies = $getGroupVocabularies->handle($group);
 
         return Inertia::render('groups/show/Page', [
             'group' => GroupResource::make($group)

@@ -21,10 +21,7 @@ class FortifyServiceProvider extends ServiceProvider
     /**
      * Register any application services.
      */
-    public function register(): void
-    {
-        //
-    }
+    public function register(): void {}
 
     /**
      * Bootstrap any application services.
@@ -50,32 +47,32 @@ class FortifyServiceProvider extends ServiceProvider
      */
     private function configureViews(): void
     {
-        Fortify::loginView(fn (Request $request) => Inertia::render('login/Page', [
+        Fortify::loginView(static fn (Request $request) => Inertia::render('login/Page', [
             'canResetPassword' => Features::enabled(Features::resetPasswords()),
             'status' => $request->session()->get('status'),
         ]));
 
-        Fortify::resetPasswordView(fn (Request $request) => Inertia::render('reset-password/Page', [
+        Fortify::resetPasswordView(static fn (Request $request) => Inertia::render('reset-password/Page', [
             'email' => $request->email,
             'token' => $request->route('token'),
             'passwordRules' => Password::defaults()->toPasswordRulesString(),
         ]));
 
-        Fortify::requestPasswordResetLinkView(fn (Request $request) => Inertia::render('forgot-password/Page', [
+        Fortify::requestPasswordResetLinkView(static fn (Request $request) => Inertia::render('forgot-password/Page', [
             'status' => $request->session()->get('status'),
         ]));
 
-        Fortify::verifyEmailView(fn (Request $request) => Inertia::render('verify-email/Page', [
+        Fortify::verifyEmailView(static fn (Request $request) => Inertia::render('verify-email/Page', [
             'status' => $request->session()->get('status'),
         ]));
 
-        Fortify::registerView(fn () => Inertia::render('register/Page', [
+        Fortify::registerView(static fn () => Inertia::render('register/Page', [
             'passwordRules' => Password::defaults()->toPasswordRulesString(),
         ]));
 
-        Fortify::twoFactorChallengeView(fn () => Inertia::render('two-factor-challenge/Page'));
+        Fortify::twoFactorChallengeView(static fn () => Inertia::render('two-factor-challenge/Page'));
 
-        Fortify::confirmPasswordView(fn () => Inertia::render('confirm-password/Page'));
+        Fortify::confirmPasswordView(static fn () => Inertia::render('confirm-password/Page'));
     }
 
     /**
@@ -83,20 +80,23 @@ class FortifyServiceProvider extends ServiceProvider
      */
     private function configureRateLimiting(): void
     {
-        RateLimiter::for('two-factor', function (Request $request) {
-            return Limit::perMinute(5)->by($request->session()->get('login.id'));
-        });
+        RateLimiter::for('two-factor', static fn (Request $request) => Limit::perMinute(5)->by(
+            $request->session()->get('login.id'),
+        ));
 
-        RateLimiter::for('login', function (Request $request) {
+        RateLimiter::for('login', static function (Request $request) {
             $throttleKey = Str::transliterate(Str::lower($request->input(Fortify::username())).'|'.$request->ip());
 
             return Limit::perMinute(5)->by($throttleKey);
         });
 
-        RateLimiter::for('passkeys', function (Request $request) {
-            return Limit::perMinute(10)->by(
-                ($request->input('credential.id') ?: $request->session()->getId()).'|'.$request->ip(),
-            );
+        RateLimiter::for('passkeys', static function (Request $request) {
+            $credentialId = $request->input('credential.id');
+            $identifier = is_string($credentialId) && $credentialId !== ''
+                ? $credentialId
+                : $request->session()->getId();
+
+            return Limit::perMinute(10)->by($identifier.'|'.$request->ip());
         });
     }
 }

@@ -74,9 +74,11 @@ readonly class SampleVocabulariesWithGroupPools
 
         $targets = [];
         foreach ($targetIds as $targetId) {
-            if (isset($vocabDataById[$targetId])) {
-                $targets[] = $vocabDataById[$targetId];
+            if (! isset($vocabDataById[$targetId])) {
+                continue;
             }
+
+            $targets[] = $vocabDataById[$targetId];
         }
 
         return [

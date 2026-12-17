@@ -11,7 +11,7 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
 
-class ProgressSyncController extends Controller
+final class ProgressSyncController extends Controller
 {
     /**
      * Sync guest learning progress from local storage into the authenticated user's account.

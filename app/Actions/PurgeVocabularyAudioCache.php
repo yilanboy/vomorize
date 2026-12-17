@@ -34,7 +34,7 @@ readonly class PurgeVocabularyAudioCache
         }
 
         $prefixes = array_map(
-            fn (int|string $id): string => "{$host}/vocabulary/{$id}/",
+            static fn (int|string $id): string => "{$host}/vocabulary/{$id}/",
             $vocabularyIds,
         );
 

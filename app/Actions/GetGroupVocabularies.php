@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Cache;
 
 readonly class GetGroupVocabularies
 {
-    private const int CACHE_TTL_SECONDS = 86400;
+    private const int CACHE_TTL_SECONDS = 86_400;
 
     /**
      * Retrieve the ordered vocabularies with localized translations for a group.
@@ -29,7 +29,7 @@ readonly class GetGroupVocabularies
 
         if (is_array($cached) && $cached !== []) {
             return array_map(
-                static fn (array $item): VocabularyData => VocabularyData::fromArray($item),
+                VocabularyData::fromArray(...),
                 $cached,
             );
         }
@@ -45,7 +45,7 @@ readonly class GetGroupVocabularies
         }
 
         $items = $vocabularies
-            ->map(static fn (Vocabulary $vocabulary): VocabularyData => VocabularyData::fromModel($vocabulary))
+            ->map(VocabularyData::fromModel(...))
             ->values()
             ->all();
 
