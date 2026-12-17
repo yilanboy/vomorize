@@ -13,16 +13,38 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('sentence_cloze_questions', function (Blueprint $table): void {
-            $table->foreignId('group_id')
-                ->nullable()
-                ->after('vocabulary_id')
-                ->constrained('groups')
-                ->cascadeOnDelete();
-            $table->unsignedSmallInteger('sequence')->default(1)->after('group_id');
-            $table->dropUnique(['vocabulary_id']);
-            $table->unique(['vocabulary_id', 'sequence'], 'sentence_cloze_vocab_sequence_unique');
-            $table->index(['group_id', 'vocabulary_id'], 'sentence_cloze_group_vocab_index');
-        });
+        if (! Schema::hasColumn('sentence_cloze_questions', 'group_id')) {
+            Schema::table('sentence_cloze_questions', function (Blueprint $table): void {
+                $table->foreignId('group_id')
+                    ->nullable()
+                    ->after('vocabulary_id')
+                    ->constrained('groups')
+                    ->cascadeOnDelete();
+            });
+        }
+
+        if (! Schema::hasColumn('sentence_cloze_questions', 'sequence')) {
+            Schema::table('sentence_cloze_questions', function (Blueprint $table): void {
+                $table->unsignedSmallInteger('sequence')->default(1)->after('group_id');
+            });
+        }
+
+        if (! Schema::hasIndex('sentence_cloze_questions', 'sentence_cloze_vocab_sequence_unique')) {
+            Schema::table('sentence_cloze_questions', function (Blueprint $table): void {
+                $table->unique(['vocabulary_id', 'sequence'], 'sentence_cloze_vocab_sequence_unique');
+            });
+        }
+
+        if (Schema::hasIndex('sentence_cloze_questions', ['vocabulary_id'], 'unique')) {
+            Schema::table('sentence_cloze_questions', function (Blueprint $table): void {
+                $table->dropUnique(['vocabulary_id']);
+            });
+        }
+
+        if (! Schema::hasIndex('sentence_cloze_questions', 'sentence_cloze_group_vocab_index')) {
+            Schema::table('sentence_cloze_questions', function (Blueprint $table): void {
+                $table->index(['group_id', 'vocabulary_id'], 'sentence_cloze_group_vocab_index');
+            });
+        }
     }
 };
