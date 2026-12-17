@@ -166,3 +166,35 @@ test('appearance settings switches between dark, light, and system themes', func
         ->assertScript("document.cookie.includes('appearance=system')", true)
         ->assertNoSmoke();
 });
+
+test('dashboard cleared due reviews shows single custom quiz cta without recommending lower levels', function () {
+    $level1 = Level::factory()->withTranslation('zh_TW', '基礎入門')->create();
+    Group::factory()->create(['level_id' => $level1->id, 'sequence' => 1]);
+
+    $level7 = Level::factory()->withTranslation('zh_TW', '額外補充')->create();
+    $level7Group = Group::factory()->create(['level_id' => $level7->id, 'sequence' => 1]);
+
+    $user = User::factory()->create();
+
+    LearningProgress::factory()->create([
+        'user_id' => $user->id,
+        'level_id' => $level7->id,
+        'group_id' => $level7Group->id,
+        'stage' => 1,
+        'last_score' => 90,
+        'last_reviewed_at' => now()->subHour(),
+        'next_review_at' => now()->addDay(),
+    ]);
+
+    $this->actingAs($user);
+
+    visit('/dashboard')
+        ->assertNoSmoke()
+        ->assertSee(__('ui/dashboard.action_center.due_cleared_title'))
+        ->assertSee(__('ui/dashboard.action_center.due_cleared_desc'))
+        ->assertSee(__('ui/dashboard.action_center.go_custom_quiz'))
+        ->assertDontSee('基礎入門')
+        ->click(__('ui/dashboard.action_center.go_custom_quiz'))
+        ->assertPathIs('/quiz')
+        ->assertNoSmoke();
+});

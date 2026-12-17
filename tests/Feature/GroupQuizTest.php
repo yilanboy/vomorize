@@ -120,7 +120,7 @@ test('member can progress through stages 2 to 6 and mark group as completed', fu
         );
 
     // Complete Stage 2 -> 3 -> 4 -> 5
-    $cooldownHours = [2 => 72, 3 => 168, 4 => 336, 5 => 720];
+    $cooldownHours = [2 => 48, 3 => 96, 4 => 192, 5 => 384];
 
     foreach ($cooldownHours as $expectedStage => $hours) {
         $this->actingAs($user)
@@ -135,7 +135,7 @@ test('member can progress through stages 2 to 6 and mark group as completed', fu
         $this->travelTo(now()->addHours($hours)->addMinute());
     }
 
-    // Now at Stage 5, ready for Stage 6 final review: fail with 85 (< 90) -> 7 day (168h) stepped cooldown
+    // Now at Stage 5, ready for Stage 6 final review: fail with 85 (< 90) -> 4 day (96h) stepped cooldown
     $this->actingAs($user)
         ->from(route('groups.quiz', $group))
         ->post(route('groups.progress.save', $group), ['score' => 85])
@@ -143,16 +143,16 @@ test('member can progress through stages 2 to 6 and mark group as completed', fu
 
     $progressAfterFail = LearningProgress::where('user_id', $user->id)->where('group_id', $group->id)->firstOrFail();
     expect($progressAfterFail->stage)->toBe(5)
-        ->and($progressAfterFail->next_review_at?->toDateTimeString())->toBe(now()->addHours(168)->toDateTimeString());
+        ->and($progressAfterFail->next_review_at?->toDateTimeString())->toBe(now()->addHours(96)->toDateTimeString());
 
-    // During 7-day failure cooldown, visiting quiz redirects back to group show (consume flashed quiz_completed first like Inertia back())
+    // During 4-day failure cooldown, visiting quiz redirects back to group show (consume flashed quiz_completed first like Inertia back())
     session()->forget('quiz_completed');
     $this->actingAs($user)
         ->get(route('groups.quiz', $group))
         ->assertRedirect(route('groups.show', $group));
 
-    // Advance past 7-day failure cooldown
-    $this->travelTo(now()->addHours(168)->addMinute());
+    // Advance past 4-day failure cooldown
+    $this->travelTo(now()->addHours(96)->addMinute());
 
     // Pass Stage 6 with 95 (>= 90) -> group is marked completed!
     $this->actingAs($user)
@@ -232,4 +232,129 @@ test('saving group progress uses timezone cookie for midnight check-in boundary'
     expect($user->current_streak)->toBe(3)
         ->and($user->longest_streak)->toBe(5)
         ->and($user->last_studied_date?->utc()->toDateTimeString())->toBe('2026-10-25 16:30:00');
+});
+
+test('group review quiz includes highest-priority nextReadyGroup excluding current, cooldown, completed, and unstarted groups', function () {
+    $user = User::factory()->create();
+    $level = Level::factory()->withTranslation('zh_TW', '基礎入門')->create();
+    $groups = Group::factory()->count(6)->sequence(
+        ['level_id' => $level->id, 'sequence' => 1],
+        ['level_id' => $level->id, 'sequence' => 2],
+        ['level_id' => $level->id, 'sequence' => 3],
+        ['level_id' => $level->id, 'sequence' => 4],
+        ['level_id' => $level->id, 'sequence' => 5],
+        ['level_id' => $level->id, 'sequence' => 6],
+    )->create();
+
+    foreach ($groups as $g) {
+        Vocabulary::factory()->count(10)->create([
+            'level_id' => $level->id,
+            'group_id' => $g->id,
+        ]);
+    }
+
+    // Current group (ready)
+    LearningProgress::factory()->readyForReview()->create([
+        'user_id' => $user->id,
+        'level_id' => $level->id,
+        'group_id' => $groups[0]->id,
+    ]);
+
+    // Group 2: ready, passed earlier (due 30 mins ago)
+    LearningProgress::factory()->create([
+        'user_id' => $user->id,
+        'level_id' => $level->id,
+        'group_id' => $groups[1]->id,
+        'stage' => 2,
+        'last_score' => 90,
+        'last_reviewed_at' => now()->subDays(2),
+        'next_review_at' => now()->subMinutes(30),
+    ]);
+
+    // Group 3: ready, failed Stage 2 (due 5 mins ago) -> should sort FIRST (failed before passed)
+    LearningProgress::factory()->create([
+        'user_id' => $user->id,
+        'level_id' => $level->id,
+        'group_id' => $groups[2]->id,
+        'stage' => 1,
+        'last_score' => 70,
+        'last_reviewed_at' => now()->subDay(),
+        'next_review_at' => now()->subMinutes(5),
+    ]);
+
+    // Group 4: in cooldown -> excluded
+    LearningProgress::factory()->create([
+        'user_id' => $user->id,
+        'level_id' => $level->id,
+        'group_id' => $groups[3]->id,
+        'stage' => 2,
+        'last_score' => 85,
+        'next_review_at' => now()->addHours(4),
+    ]);
+
+    // Group 5: completed (Stage 6) -> excluded
+    LearningProgress::factory()->create([
+        'user_id' => $user->id,
+        'level_id' => $level->id,
+        'group_id' => $groups[4]->id,
+        'stage' => 6,
+        'last_score' => 95,
+        'next_review_at' => null,
+    ]);
+
+    // Group 6: stage 0 (unstarted / stage 1 failed) -> excluded
+    LearningProgress::factory()->create([
+        'user_id' => $user->id,
+        'level_id' => $level->id,
+        'group_id' => $groups[5]->id,
+        'stage' => 0,
+        'last_score' => 60,
+        'next_review_at' => null,
+    ]);
+
+    $this->actingAs($user)
+        ->get(route('groups.quiz', $groups[0]))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('groups/quiz/Page')
+            ->where('nextReadyGroup.group_id', $groups[2]->id)
+            ->where('nextReadyGroup.target_stage', 2)
+            ->where('nextReadyGroup.review_url', "/groups/{$groups[2]->id}/quiz")
+            ->where('nextReadyGroup.remaining_count', 2)
+        );
+});
+
+test('group review quiz returns null nextReadyGroup when no other groups are ready', function () {
+    $user = User::factory()->create();
+    $level = Level::factory()->withTranslation('zh_TW', '基礎入門')->create();
+    $group = Group::factory()->create(['level_id' => $level->id, 'sequence' => 1]);
+    $cooldownGroup = Group::factory()->create(['level_id' => $level->id, 'sequence' => 2]);
+
+    Vocabulary::factory()->count(10)->create([
+        'level_id' => $level->id,
+        'group_id' => $group->id,
+    ]);
+
+    LearningProgress::factory()->readyForReview()->create([
+        'user_id' => $user->id,
+        'level_id' => $level->id,
+        'group_id' => $group->id,
+    ]);
+
+    LearningProgress::factory()->create([
+        'user_id' => $user->id,
+        'level_id' => $level->id,
+        'group_id' => $cooldownGroup->id,
+        'stage' => 2,
+        'last_score' => 90,
+        'next_review_at' => now()->addHours(12),
+    ]);
+
+    $this->actingAs($user)
+        ->get(route('groups.quiz', $group))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('groups/quiz/Page')
+            ->where('nextReadyGroup', null)
+        );
 });

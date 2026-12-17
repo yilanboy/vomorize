@@ -3,7 +3,7 @@
     import ArrowRight from '@lucide/svelte/icons/arrow-right';
     import CheckCircle2 from '@lucide/svelte/icons/check-circle-2';
     import { t } from '@/lib/i18n';
-    import { index as levelsIndex } from '@/routes/levels';
+    import { index as quizIndex } from '@/routes/quiz';
     import type { DashboardStats } from '@/types';
     import DueReviewQueue from './DueReviewQueue.svelte';
     import OnboardingActionCard from './OnboardingActionCard.svelte';
@@ -60,36 +60,18 @@
                     <p
                         class="text-muted-foreground max-w-[65ch] text-sm leading-relaxed"
                     >
-                        {recommendedGroup
-                            ? t('dashboard.action_center.due_cleared_desc')
-                            : t(
-                                  'dashboard.action_center.due_cleared_all_started',
-                              )}
+                        {t('dashboard.action_center.due_cleared_desc')}
                     </p>
                 </div>
             </div>
 
-            {#if recommendedGroup}
-                <Link
-                    href={recommendedGroup.start_url}
-                    class="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 text-sm font-semibold text-white shadow-2xs transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-blue-700 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none active:scale-[0.98] motion-reduce:transition-none dark:bg-blue-600 dark:hover:bg-blue-500"
-                >
-                    <span>
-                        {t('dashboard.action_center.start_group', {
-                            group: recommendedGroup.group_title,
-                        })}
-                    </span>
-                    <ArrowRight class="size-4 shrink-0" />
-                </Link>
-            {:else}
-                <Link
-                    href={levelsIndex.url()}
-                    class="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 text-sm font-semibold text-white shadow-2xs transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-blue-700 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none active:scale-[0.98] motion-reduce:transition-none dark:bg-blue-600 dark:hover:bg-blue-500"
-                >
-                    <span>{t('dashboard.browse_levels')}</span>
-                    <ArrowRight class="size-4 shrink-0" />
-                </Link>
-            {/if}
+            <Link
+                href={quizIndex.url()}
+                class="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 text-sm font-semibold text-white shadow-2xs transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-blue-700 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none active:scale-[0.98] motion-reduce:transition-none dark:bg-blue-600 dark:hover:bg-blue-500"
+            >
+                <span>{t('dashboard.action_center.go_custom_quiz')}</span>
+                <ArrowRight class="size-4 shrink-0" />
+            </Link>
         </div>
     {/if}
 </section>

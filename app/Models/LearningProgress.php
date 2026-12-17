@@ -38,10 +38,10 @@ class LearningProgress extends Model
      */
     public const array STAGE_COOLDOWN_HOURS = [
         1 => 24,
-        2 => 72,
-        3 => 168,
-        4 => 336,
-        5 => 720,
+        2 => 48,
+        3 => 96,
+        4 => 192,
+        5 => 384,
         6 => null,
     ];
 
@@ -55,9 +55,9 @@ class LearningProgress extends Model
         1 => null,
         2 => 24,
         3 => 24,
-        4 => 72,
-        5 => 72,
-        6 => 168,
+        4 => 48,
+        5 => 48,
+        6 => 96,
     ];
 
     protected $table = 'learning_progress';

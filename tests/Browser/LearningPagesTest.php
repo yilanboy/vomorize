@@ -426,3 +426,41 @@ test('disable listening dialog converts audio questions into text fallback quest
 
     expect($foundAudio)->toBeTrue();
 });
+
+test('completing a review quiz navigates directly to the next ready review group when clicked', function () {
+    $user = loginAsUser();
+    $level = Level::factory()->withTranslation('zh_TW', '額外補充')->create();
+    $currentGroup = Group::factory()->withVocabularies()->create(['level_id' => $level->id, 'sequence' => 1]);
+    $nextGroup = Group::factory()->withVocabularies()->create(['level_id' => $level->id, 'sequence' => 2]);
+
+    LearningProgress::factory()->readyForReview()->create([
+        'user_id' => $user->id,
+        'level_id' => $level->id,
+        'group_id' => $currentGroup->id,
+    ]);
+
+    LearningProgress::factory()->readyForReview()->create([
+        'user_id' => $user->id,
+        'level_id' => $level->id,
+        'group_id' => $nextGroup->id,
+    ]);
+
+    $page = visit(route('groups.quiz', ['group' => $currentGroup->id]));
+    $page->assertNoSmoke();
+
+    $this->completeReviewQuizSession($page);
+
+    $nextGroupTitle = __('ui/learning.group.title', [
+        'level_name' => $level->name,
+        'level_id' => $level->id,
+        'sequence' => $nextGroup->sequence,
+    ]);
+
+    $page
+        ->assertPresent('[data-progress-saved="true"]')
+        ->assertPresent('@next-ready-group-button')
+        ->assertSee(__('ui/quiz.result.btn_next_ready_group', ['group' => $nextGroupTitle]))
+        ->click('@next-ready-group-button')
+        ->assertPathIs("/groups/{$nextGroup->id}/quiz")
+        ->assertNoSmoke();
+});

@@ -7,6 +7,7 @@ namespace App\Http\Controllers;
 use App\Actions\GenerateReviewQuizSession;
 use App\Actions\GetGroupDetail;
 use App\Actions\GetGroupProgress;
+use App\Actions\GetNextReadyReviewGroup;
 use App\Http\Resources\GroupResource;
 use App\Http\Resources\VocabularyResource;
 use App\Models\Group;
@@ -27,6 +28,7 @@ class GroupQuizController extends Controller
         GetGroupDetail $getGroupDetail,
         GenerateReviewQuizSession $generateReviewQuizSession,
         GetGroupProgress $getGroupProgress,
+        GetNextReadyReviewGroup $getNextReadyReviewGroup,
     ): Response|RedirectResponse {
         /** @var User|null $user */
         $user = $request->user();
@@ -53,6 +55,7 @@ class GroupQuizController extends Controller
                 return $session;
             },
             'progress' => $user instanceof User ? $getGroupProgress->handle($group, $user) : null,
+            'nextReadyGroup' => $user instanceof User ? $getNextReadyReviewGroup->handle($user, $group) : null,
         ]);
     }
 }

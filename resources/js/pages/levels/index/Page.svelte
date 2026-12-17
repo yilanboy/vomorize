@@ -1,5 +1,6 @@
 <script lang="ts">
     import { onMount } from 'svelte';
+    import CalendarClock from '@lucide/svelte/icons/calendar-clock';
     import CheckCircle2 from '@lucide/svelte/icons/check-circle-2';
     import AppHead from '@/components/AppHead.svelte';
     import TactileTile from '@/components/TactileTile.svelte';
@@ -97,6 +98,32 @@
             </span>
         </div>
     </header>
+
+    <!-- Weekly Pace Recommendation Strip -->
+    <div
+        class="flex items-start gap-3.5 rounded-xl border border-blue-200/80 bg-blue-50/70 px-4 py-3.5 sm:items-center sm:px-5 dark:border-blue-900/60 dark:bg-blue-950/35"
+    >
+        <div
+            aria-hidden="true"
+            class="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg bg-blue-600/12 text-blue-700 sm:mt-0 dark:bg-blue-500/20 dark:text-blue-300"
+        >
+            <CalendarClock class="size-5" />
+        </div>
+        <div
+            class="flex flex-col gap-0.5 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-2.5"
+        >
+            <p
+                class="text-sm font-bold text-blue-950 sm:text-base dark:text-blue-100"
+            >
+                {t('learning.levels.weekly_pace_title')}
+            </p>
+            <p
+                class="text-sm leading-relaxed text-blue-900/80 dark:text-blue-200/80"
+            >
+                {t('learning.levels.weekly_pace_desc')}
+            </p>
+        </div>
+    </div>
 
     <!-- Level Cards Grid -->
     <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">

@@ -7,6 +7,7 @@ namespace App\Http\Controllers;
 use App\Actions\GenerateStage1Session;
 use App\Actions\GetGroupDetail;
 use App\Actions\GetGroupProgress;
+use App\Actions\GetNextReadyReviewGroup;
 use App\Http\Resources\GroupResource;
 use App\Http\Resources\VocabularyResource;
 use App\Models\Group;
@@ -27,6 +28,7 @@ class GroupIntroController extends Controller
         GetGroupDetail $getGroupDetail,
         GenerateStage1Session $generateStage1Session,
         GetGroupProgress $getGroupProgress,
+        GetNextReadyReviewGroup $getNextReadyReviewGroup,
     ): Response|RedirectResponse {
         /** @var User|null $user */
         $user = $request->user();
@@ -49,6 +51,7 @@ class GroupIntroController extends Controller
                 return $session;
             },
             'progress' => $user instanceof User ? $getGroupProgress->handle($group, $user) : null,
+            'nextReadyGroup' => $user instanceof User ? $getNextReadyReviewGroup->handle($user, $group) : null,
         ]);
     }
 }

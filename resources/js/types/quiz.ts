@@ -85,3 +85,11 @@ export interface CustomQuizSessionData {
 }
 
 export type MistakeReviewItem = VocabularyPayload;
+
+export interface NextReadyGroupItem {
+    group_id: number;
+    group_title?: string | null;
+    target_stage: number;
+    review_url: string;
+    remaining_count: number;
+}

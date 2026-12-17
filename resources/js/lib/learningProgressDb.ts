@@ -3,6 +3,8 @@ import {
     computeLevelProgressData,
     computeLevelsProgressMap,
     determineLocalGroupStatus,
+    findNextReadyReviewGroup,
+    type NextReadyReviewGroupMatch,
     type QuizResultInput,
 } from '@/lib/srsProgress';
 import type {
@@ -216,6 +218,21 @@ export const learningProgressDb = {
             }
         }
         return ids;
+    },
+
+    async getNextReadyReviewGroup(
+        excludeGroupId: number,
+        now: Date = new Date(),
+    ): Promise<NextReadyReviewGroupMatch | null> {
+        const state = await hydrateCache();
+        if (!state || state.size === 0) {
+            return null;
+        }
+        return findNextReadyReviewGroup(
+            Array.from(state.values()),
+            excludeGroupId,
+            now,
+        );
     },
 
     async recordQuizResult(

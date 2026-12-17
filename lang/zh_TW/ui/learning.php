@@ -13,6 +13,8 @@ return [
     'levels' => [
         'title' => '單字等級',
         'subtitle' => '循序漸進的分級與多元主題單字庫，依你的目標自由挑選練習。',
+        'weekly_pace_title' => '建議節奏：每週新開 3–5 組（30–50 字）',
+        'weekly_pace_desc' => '每日複習約 10 分鐘，維持穩定記憶節奏並避免後續待複習堆積。',
         'level_badge' => '等級 :id',
         'stats' => ':words 字 · :groups 組',
         'mastery' => '已掌握 :rate%',

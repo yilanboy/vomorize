@@ -18,10 +18,10 @@ const HOUR_MS = 3_600_000;
 
 export const STAGE_COOLDOWN_HOURS: Readonly<Record<number, number | null>> = {
     1: 24,
-    2: 72,
-    3: 168,
-    4: 336,
-    5: 720,
+    2: 48,
+    3: 96,
+    4: 192,
+    5: 384,
     6: null,
 };
 
@@ -31,9 +31,9 @@ export const STAGE_FAILURE_COOLDOWN_HOURS: Readonly<
     1: null,
     2: 24,
     3: 24,
-    4: 72,
-    5: 72,
-    6: 168,
+    4: 48,
+    5: 48,
+    6: 96,
 };
 
 function clampStage(stage: number | undefined): number {
@@ -184,5 +184,93 @@ export function calculateNextQuizProgress(
             hours !== null
                 ? new Date(now.getTime() + hours * HOUR_MS).toISOString()
                 : null,
+    };
+}
+
+export interface NextReadyReviewGroupMatch {
+    groupId: number;
+    targetStage: number;
+    remainingCount: number;
+}
+
+/** Find the highest-priority ready review group excluding the given group ID (mirrors App\Actions\GetNextReadyReviewGroup). */
+export function findNextReadyReviewGroup(
+    records: LocalLearningProgress[],
+    excludeGroupId: number,
+    now: Date = new Date(),
+): NextReadyReviewGroupMatch | null {
+    const deduped = new Map<number, LocalLearningProgress>();
+    for (const record of records) {
+        deduped.set(record.group_id, record);
+    }
+
+    const stage6RetryHours = STAGE_FAILURE_COOLDOWN_HOURS[6] ?? 96;
+    const ready: {
+        groupId: number;
+        stage: number;
+        isFailed: boolean;
+        nextReviewTimestamp: number;
+    }[] = [];
+
+    for (const record of deduped.values()) {
+        if (record.group_id === excludeGroupId) {
+            continue;
+        }
+
+        const stage = clampStage(record.stage);
+        if (stage < 1 || stage >= 6) {
+            continue;
+        }
+
+        if (determineLocalGroupStatus(record, now).status !== 'ready') {
+            continue;
+        }
+
+        const nextReviewMs = record.next_review_at
+            ? Date.parse(record.next_review_at)
+            : NaN;
+        const lastReviewedMs = record.last_reviewed_at
+            ? Date.parse(record.last_reviewed_at)
+            : NaN;
+
+        const isStage6RetryWindow =
+            record.next_review_at === null ||
+            (Number.isFinite(nextReviewMs) &&
+                Number.isFinite(lastReviewedMs) &&
+                (nextReviewMs - lastReviewedMs) / HOUR_MS <= stage6RetryHours);
+
+        const isStage6Failed =
+            stage === 5 && record.last_score < 90 && isStage6RetryWindow;
+        const isFailed = record.last_score < 80 || isStage6Failed;
+
+        ready.push({
+            groupId: record.group_id,
+            stage,
+            isFailed,
+            nextReviewTimestamp: Number.isFinite(nextReviewMs)
+                ? nextReviewMs
+                : 0,
+        });
+    }
+
+    if (ready.length === 0) {
+        return null;
+    }
+
+    ready.sort((a, b) => {
+        if (a.isFailed !== b.isFailed) {
+            return a.isFailed ? -1 : 1;
+        }
+        if (a.nextReviewTimestamp !== b.nextReviewTimestamp) {
+            return a.nextReviewTimestamp - b.nextReviewTimestamp;
+        }
+        return a.groupId - b.groupId;
+    });
+
+    const first = ready[0];
+    return {
+        groupId: first.groupId,
+        targetStage: Math.min(6, first.stage + 1),
+        remainingCount: ready.length,
     };
 }

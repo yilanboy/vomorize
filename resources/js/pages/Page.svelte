@@ -2,6 +2,7 @@
     import { Link, setLayoutProps } from '@inertiajs/svelte';
     import ArrowRight from '@lucide/svelte/icons/arrow-right';
     import Brain from '@lucide/svelte/icons/brain';
+    import CalendarClock from '@lucide/svelte/icons/calendar-clock';
     import Cloud from '@lucide/svelte/icons/cloud';
     import Layers from '@lucide/svelte/icons/layers';
     import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
@@ -43,11 +44,11 @@
 
     const srsNodes: SrsStageNode[] = [
         { stage: 1, cx: 120, cy: 43, dayLabel: '1d' },
-        { stage: 2, cx: 196, cy: 40, dayLabel: '3d' },
-        { stage: 3, cx: 288, cy: 38, dayLabel: '7d' },
-        { stage: 4, cx: 402, cy: 38, dayLabel: '14d' },
-        { stage: 5, cx: 526, cy: 35, dayLabel: '30d' },
-        { stage: 6, cx: 644, cy: 33, dayLabel: '55d+' },
+        { stage: 2, cx: 196, cy: 40, dayLabel: '2d' },
+        { stage: 3, cx: 288, cy: 38, dayLabel: '4d' },
+        { stage: 4, cx: 402, cy: 38, dayLabel: '8d' },
+        { stage: 5, cx: 526, cy: 35, dayLabel: '16d' },
+        { stage: 6, cx: 644, cy: 33, dayLabel: '31d+' },
     ];
 
     // Sawtooth SRS retention curve: slight dip right before each scheduled review, then snapped back up
@@ -632,6 +633,30 @@
                                         `welcome.srs.stages.${activeSrsStage}.retention`,
                                     )}
                                 </span>
+                            </div>
+                        </div>
+
+                        <!-- Weekly Pacing Callout Strip -->
+                        <div
+                            class="mt-6 flex items-start gap-3.5 rounded-xl border border-blue-200/80 bg-blue-50/70 px-4 py-4 sm:items-center sm:px-5 dark:border-blue-900/60 dark:bg-blue-950/35"
+                        >
+                            <div
+                                aria-hidden="true"
+                                class="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg bg-blue-600/12 text-blue-700 sm:mt-0 dark:bg-blue-500/20 dark:text-blue-300"
+                            >
+                                <CalendarClock class="size-5" />
+                            </div>
+                            <div class="space-y-0.5">
+                                <p
+                                    class="text-sm font-bold text-blue-950 sm:text-base dark:text-blue-100"
+                                >
+                                    {t('welcome.srs.pace_title')}
+                                </p>
+                                <p
+                                    class="text-sm leading-relaxed text-blue-900/80 dark:text-blue-200/80"
+                                >
+                                    {t('welcome.srs.pace_desc')}
+                                </p>
                             </div>
                         </div>
                     </div>

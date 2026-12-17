@@ -62,7 +62,7 @@ test('subsequent quiz updates existing learning progress record instead of creat
         ->and($final->last_score)->toBe(90);
 });
 
-test('stages 2 through 5 advance with 72h, 168h, 336h, and 720h cooldowns at 80 threshold', function () {
+test('stages 2 through 5 advance with 48h, 96h, 192h, and 384h cooldowns at 80 threshold', function () {
     $this->travelTo('2026-10-25 10:00:00');
 
     $user = User::factory()->create();
@@ -80,28 +80,28 @@ test('stages 2 through 5 advance with 72h, 168h, 336h, and 720h cooldowns at 80 
 
     $action = app(SaveGroupQuizProgress::class);
 
-    // Stage 1 -> 2 (72 hours / 3 days)
+    // Stage 1 -> 2 (48 hours / 2 days)
     $p2 = $action->handle($user, $group, 80);
     expect($p2->stage)->toBe(2)
-        ->and($p2->next_review_at?->toDateTimeString())->toBe('2026-10-28 10:00:00');
+        ->and($p2->next_review_at?->toDateTimeString())->toBe('2026-10-27 10:00:00');
 
-    // Stage 2 -> 3 (168 hours / 7 days)
-    $this->travelTo('2026-10-28 11:00:00');
+    // Stage 2 -> 3 (96 hours / 4 days)
+    $this->travelTo('2026-10-27 11:00:00');
     $p3 = $action->handle($user, $group, 80);
     expect($p3->stage)->toBe(3)
-        ->and($p3->next_review_at?->toDateTimeString())->toBe('2026-11-04 11:00:00');
+        ->and($p3->next_review_at?->toDateTimeString())->toBe('2026-10-31 11:00:00');
 
-    // Stage 3 -> 4 (336 hours / 14 days)
-    $this->travelTo('2026-11-04 12:00:00');
+    // Stage 3 -> 4 (192 hours / 8 days)
+    $this->travelTo('2026-10-31 12:00:00');
     $p4 = $action->handle($user, $group, 80);
     expect($p4->stage)->toBe(4)
-        ->and($p4->next_review_at?->toDateTimeString())->toBe('2026-11-18 12:00:00');
+        ->and($p4->next_review_at?->toDateTimeString())->toBe('2026-11-08 12:00:00');
 
-    // Stage 4 -> 5 (720 hours / 30 days)
-    $this->travelTo('2026-11-18 13:00:00');
+    // Stage 4 -> 5 (384 hours / 16 days)
+    $this->travelTo('2026-11-08 13:00:00');
     $p5 = $action->handle($user, $group, 85);
     expect($p5->stage)->toBe(5)
-        ->and($p5->next_review_at?->toDateTimeString())->toBe('2026-12-18 13:00:00');
+        ->and($p5->next_review_at?->toDateTimeString())->toBe('2026-11-24 13:00:00');
 });
 
 test('failing review stages 2 through 6 retains stage and applies stepped cooldowns', function (int $currentStage, int $score, int $expectedCooldownHours) {
@@ -131,9 +131,9 @@ test('failing review stages 2 through 6 retains stage and applies stepped cooldo
 })->with([
     'stage 2 failure (24h)' => [1, 75, 24],
     'stage 3 failure (24h)' => [2, 75, 24],
-    'stage 4 failure (72h)' => [3, 75, 72],
-    'stage 5 failure (72h)' => [4, 75, 72],
-    'stage 6 failure (168h)' => [5, 85, 168],
+    'stage 4 failure (48h)' => [3, 75, 48],
+    'stage 5 failure (48h)' => [4, 75, 48],
+    'stage 6 failure (96h)' => [5, 85, 96],
 ]);
 
 test('stage 6 requires 90 points to complete and retains stage 6 permanently on subsequent self-tests', function () {
@@ -154,14 +154,14 @@ test('stage 6 requires 90 points to complete and retains stage 6 permanently on 
 
     $action = app(SaveGroupQuizProgress::class);
 
-    // 85 points is below Stage 6 threshold (90): stays at stage 5 with 168h cooldown
+    // 85 points is below Stage 6 threshold (90): stays at stage 5 with 96h cooldown
     $failedFinal = $action->handle($user, $group, 85);
     expect($failedFinal->stage)->toBe(5)
         ->and($failedFinal->last_score)->toBe(85)
-        ->and($failedFinal->next_review_at?->toDateTimeString())->toBe('2026-11-17 10:00:00');
+        ->and($failedFinal->next_review_at?->toDateTimeString())->toBe('2026-11-14 10:00:00');
 
     // 90 points passes Stage 6: reaches stage 6 with null cooldown (permanent completion)
-    $this->travelTo('2026-11-17 10:05:00');
+    $this->travelTo('2026-11-14 10:05:00');
     $passedFinal = $action->handle($user, $group, 90);
     expect($passedFinal->stage)->toBe(6)
         ->and($passedFinal->last_score)->toBe(90)

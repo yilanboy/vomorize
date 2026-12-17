@@ -13,6 +13,8 @@ return [
     'levels' => [
         'title' => '单词等级',
         'subtitle' => '循序渐进的分级与多元主题单词库，按你的目标自由挑选练习。',
+        'weekly_pace_title' => '建议节奏：每周新开 3–5 组（30–50 词）',
+        'weekly_pace_desc' => '每日复习约 10 分钟，维持稳定记忆节奏并避免后续待复习堆积。',
         'level_badge' => '等级 :id',
         'stats' => ':words 词 · :groups 组',
         'mastery' => '已掌握 :rate%',

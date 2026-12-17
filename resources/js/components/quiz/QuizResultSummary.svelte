@@ -1,5 +1,6 @@
 <script lang="ts">
     import { Link, page } from '@inertiajs/svelte';
+    import ArrowRight from '@lucide/svelte/icons/arrow-right';
     import Award from '@lucide/svelte/icons/award';
     import CheckCircle2 from '@lucide/svelte/icons/check-circle-2';
     import Clock from '@lucide/svelte/icons/clock';
@@ -13,7 +14,7 @@
         STAGE_COOLDOWN_HOURS,
         STAGE_FAILURE_COOLDOWN_HOURS,
     } from '@/lib/srsProgress';
-    import type { MistakeReviewItem } from '@/types/quiz';
+    import type { MistakeReviewItem, NextReadyGroupItem } from '@/types/quiz';
 
     let {
         mode = 'group',
@@ -27,8 +28,10 @@
         stage = 1,
         isMasteredRetake = false,
         mistakes = [],
+        nextReadyGroup = null,
         onRetry,
         onDone,
+        onNextReadyGroup,
         onSettings,
         onLevels,
     }: {
@@ -43,8 +46,10 @@
         stage?: number;
         isMasteredRetake?: boolean;
         mistakes?: MistakeReviewItem[];
+        nextReadyGroup?: NextReadyGroupItem | null;
         onRetry: () => void;
         onDone?: () => void;
+        onNextReadyGroup?: () => void;
         onSettings?: () => void;
         onLevels?: () => void;
     } = $props();
@@ -373,13 +378,48 @@
                 {t('quiz.result.btn_done')}
             </button>
         {:else}
-            <button
-                type="button"
-                class="bg-primary hover:bg-primary/90 text-primary-foreground flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl text-base font-semibold shadow-sm transition-all active:scale-[0.99]"
-                onclick={onDone}
-            >
-                {t('quiz.result.btn_done')}
-            </button>
+            {#if nextReadyGroup && onNextReadyGroup}
+                <button
+                    type="button"
+                    data-test="next-ready-group-button"
+                    class="bg-primary hover:bg-primary/90 text-primary-foreground flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-4 text-base font-semibold shadow-sm transition-all active:scale-[0.99]"
+                    onclick={onNextReadyGroup}
+                >
+                    <span>
+                        {nextReadyGroup.group_title
+                            ? t('quiz.result.btn_next_ready_group', {
+                                  group: nextReadyGroup.group_title,
+                              })
+                            : t('quiz.result.btn_next_ready')}
+                    </span>
+                    {#if nextReadyGroup.remaining_count > 1}
+                        <span
+                            class="bg-primary-foreground/15 rounded-full px-2.5 py-0.5 text-sm font-medium tabular-nums"
+                        >
+                            {t('quiz.result.next_ready_remaining', {
+                                count: nextReadyGroup.remaining_count,
+                            })}
+                        </span>
+                    {/if}
+                    <ArrowRight class="size-4.5 shrink-0" />
+                </button>
+
+                <button
+                    type="button"
+                    class="hover:bg-muted text-foreground border-border/80 flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-xl border text-sm font-semibold transition-colors"
+                    onclick={onDone}
+                >
+                    {t('quiz.result.btn_done')}
+                </button>
+            {:else}
+                <button
+                    type="button"
+                    class="bg-primary hover:bg-primary/90 text-primary-foreground flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl text-base font-semibold shadow-sm transition-all active:scale-[0.99]"
+                    onclick={onDone}
+                >
+                    {t('quiz.result.btn_done')}
+                </button>
+            {/if}
 
             {#if isAuthenticated || !levelId}
                 <Link

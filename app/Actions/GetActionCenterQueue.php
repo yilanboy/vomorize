@@ -124,12 +124,27 @@ readonly class GetActionCenterQueue
             return $item;
         }, $dueReviews);
 
-        // Find next unstarted group
+        // Find next unstarted group (anchor to the user's most recently active level without falling back to lower levels)
         $startedGroupIds = $userProgress->pluck('group_id')->all();
+        $activeLevelId = null;
+
+        if ($userProgress->isNotEmpty()) {
+            $latestProgress = $userProgress
+                ->sortByDesc(fn (LearningProgress $progress): array => [
+                    $progress->last_reviewed_at->timestamp,
+                    $progress->id,
+                ])
+                ->first();
+
+            if ($latestProgress instanceof LearningProgress) {
+                $activeLevelId = $latestProgress->level_id;
+            }
+        }
 
         /** @var Group|null $nextGroup */
         $nextGroup = Group::query()
             ->with('level.translation')
+            ->when($activeLevelId !== null, fn ($query) => $query->where('level_id', '>=', $activeLevelId))
             ->when(! empty($startedGroupIds), fn ($query) => $query->whereNotIn('id', $startedGroupIds))
             ->orderBy('level_id')
             ->orderBy('sequence')

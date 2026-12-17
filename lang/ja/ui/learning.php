@@ -13,6 +13,8 @@ return [
     'levels' => [
         'title' => '単語レベル',
         'subtitle' => '段階別の基礎レベルからテーマ別まで、目的に合わせて学べる単語カリキュラム。',
+        'weekly_pace_title' => 'おすすめペース：週に 3〜5 グループ（30〜50語）',
+        'weekly_pace_desc' => '1日約10分の復習で無理なく定着させ、復習の溜まりすぎを防ぎます。',
         'level_badge' => 'レベル :id',
         'stats' => ':words 語 · :groups グループ',
         'mastery' => '習得率 :rate%',

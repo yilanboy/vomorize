@@ -50,7 +50,7 @@ test('guest header displays navigation links and navigates to home via logo and 
         ->assertNoSmoke();
 });
 
-test('landing page displays unified header, hero cta, and minimal footer', function () {
+test('landing page displays unified header, hero cta, weekly pace hint, and minimal footer', function () {
     SentenceClozeQuestion::factory()->create();
 
     visit('/')
@@ -58,8 +58,12 @@ test('landing page displays unified header, hero cta, and minimal footer', funct
         ->assertSeeIn('@app-header', __('ui/common.nav.levels'))
         ->assertSeeIn('@app-header', __('ui/common.nav.login'))
         ->assertSeeIn('@app-footer', __('ui/common.footer.github'))
+        ->assertSee(__('ui/welcome.srs.pace_title'))
+        ->assertSee(__('ui/welcome.srs.pace_desc'))
         ->click('a:has-text("'.__('ui/welcome.hero.start_learning').'")')
         ->assertPathIs('/levels')
+        ->assertSee(__('ui/learning.levels.weekly_pace_title'))
+        ->assertSee(__('ui/learning.levels.weekly_pace_desc'))
         ->assertNoSmoke();
 });
 

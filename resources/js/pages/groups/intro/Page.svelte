@@ -1,6 +1,7 @@
 <script lang="ts">
     import { onMount } from 'svelte';
     import { router } from '@inertiajs/svelte';
+    import { show as quizGroup } from '@/actions/App/Http/Controllers/GroupQuizController';
     import { store as saveProgress } from '@/actions/App/Http/Controllers/GroupProgressController';
     import AppHead from '@/components/AppHead.svelte';
     import QuizResultSummary from '@/components/quiz/QuizResultSummary.svelte';
@@ -13,7 +14,7 @@
         type QuizSessionResult,
     } from '@/lib/quizSession.svelte';
     import type { GroupProgressSummary } from '@/types';
-    import type { Stage1SessionData } from '@/types/quiz';
+    import type { NextReadyGroupItem, Stage1SessionData } from '@/types/quiz';
 
     interface GroupData {
         id: number;
@@ -27,12 +28,15 @@
         group,
         session,
         progress = null,
+        nextReadyGroup = null,
     }: {
         group: GroupData;
         session: Stage1SessionData;
         progress?: GroupProgressSummary | null;
+        nextReadyGroup?: NextReadyGroupItem | null;
     } = $props();
 
+    let localNextReadyGroup = $state<NextReadyGroupItem | null>(null);
     let isSavingProgress = $state(false);
     let isRetrying = $state(false);
     let runner = $state<QuizStepRunner | null>(null);
@@ -44,6 +48,9 @@
     });
 
     const isPassed = $derived(quizSession.finalScore >= 80);
+    const resolvedNextReadyGroup = $derived(
+        progress !== null ? nextReadyGroup : localNextReadyGroup,
+    );
 
     async function handleQuizCompletion(
         result: QuizSessionResult,
@@ -57,7 +64,7 @@
                 {
                     preserveState: true,
                     preserveScroll: true,
-                    only: ['progress'],
+                    only: ['progress', 'nextReadyGroup'],
                     onFinish: () => {
                         isSavingProgress = false;
                     },
@@ -72,6 +79,18 @@
                 levelId: group.level_id,
                 score: result.score,
             });
+            const next = await learningProgressDb.getNextReadyReviewGroup(
+                group.id,
+            );
+            localNextReadyGroup = next
+                ? {
+                      group_id: next.groupId,
+                      group_title: null,
+                      target_stage: next.targetStage,
+                      review_url: quizGroup.url(next.groupId),
+                      remaining_count: next.remainingCount,
+                  }
+                : null;
         } finally {
             isSavingProgress = false;
         }
@@ -99,6 +118,12 @@
 
     function handleDone(): void {
         runner?.navigateWithoutGuard(`/groups/${group.id}`);
+    }
+
+    function handleNextReadyGroup(): void {
+        if (resolvedNextReadyGroup) {
+            runner?.navigateWithoutGuard(resolvedNextReadyGroup.review_url);
+        }
     }
 
     onMount(() => {
@@ -141,8 +166,10 @@
                 groupId={group.id}
                 levelId={group.level_id}
                 mistakes={quizSession.mistakes}
+                nextReadyGroup={resolvedNextReadyGroup}
                 onRetry={handleRetry}
                 onDone={handleDone}
+                onNextReadyGroup={handleNextReadyGroup}
             />
         {/snippet}
     </QuizStepRunner>

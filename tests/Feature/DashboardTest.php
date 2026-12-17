@@ -144,14 +144,14 @@ test('action center provides ordered due reviews and next recommendation without
         'next_review_at' => now()->subMinutes(5),
     ]);
 
-    // Group 3: Stage 5 passed (score 85, 30-day cooldown finished 20 mins ago) -> target stage 6 mastery
+    // Group 3: Stage 5 passed (score 85, 16-day cooldown finished 20 mins ago) -> target stage 6 mastery
     LearningProgress::factory()->create([
         'user_id' => $user->id,
         'level_id' => $level->id,
         'group_id' => $groups[2]->id,
         'stage' => 5,
         'last_score' => 85,
-        'last_reviewed_at' => now()->subDays(31),
+        'last_reviewed_at' => now()->subDays(17),
         'next_review_at' => now()->subMinutes(20),
     ]);
 
@@ -177,14 +177,14 @@ test('action center provides ordered due reviews and next recommendation without
         'next_review_at' => null,
     ]);
 
-    // Group 6: Stage 6 failed (score 85, 7-day failure cooldown elapsed) -> due as failed retake Stage 6
+    // Group 6: Stage 6 failed (score 85, 4-day failure cooldown elapsed) -> due as failed retake Stage 6
     LearningProgress::factory()->create([
         'user_id' => $user->id,
         'level_id' => $level->id,
         'group_id' => $groups[5]->id,
         'stage' => 5,
         'last_score' => 85,
-        'last_reviewed_at' => now()->subDays(7)->subMinutes(30),
+        'last_reviewed_at' => now()->subDays(4)->subMinutes(30),
         'next_review_at' => now()->subMinutes(30),
     ]);
 
@@ -228,7 +228,7 @@ test('action center provides ordered due reviews and next recommendation without
         ->where('stats.action_center.due_reviews.2.is_failed', true)
         ->where('stats.action_center.due_reviews.2.last_score', 85)
         ->where('stats.action_center.due_reviews.2.review_url', "/groups/{$groups[5]->id}/quiz")
-        // Item 3: Group 3 (Stage 5 passed 30-day cooldown finished 20 min ago, earlier than Group 2)
+        // Item 3: Group 3 (Stage 5 passed 16-day cooldown finished 20 min ago, earlier than Group 2)
         ->where('stats.action_center.due_reviews.3.group_id', $groups[2]->id)
         ->where('stats.action_center.due_reviews.3.badge_text', '終極驗收 Stage 6')
         ->where('stats.action_center.due_reviews.3.badge_variant', 'success')
@@ -298,3 +298,59 @@ test('dashboard evaluates daily streak at midnight according to timezone cookie 
     'Asia/Tokyo' => ['Asia/Tokyo', 0, false],
     'invalid falls back to UTC' => ['Mars/Olympus_Mons', 5, false],
 ]);
+
+test('recommended next group anchors to the user most recently active level and never falls back to lower levels', function () {
+    $level1 = Level::factory()->withTranslation('zh_TW', '基礎入門')->create();
+    Group::factory()->create([
+        'level_id' => $level1->id,
+        'sequence' => 1,
+    ]);
+
+    $level7 = Level::factory()->withTranslation('zh_TW', '額外補充')->create();
+    $level7Group1 = Group::factory()->create([
+        'level_id' => $level7->id,
+        'sequence' => 1,
+    ]);
+    $level7Group2 = Group::factory()->create([
+        'level_id' => $level7->id,
+        'sequence' => 2,
+    ]);
+
+    $user = User::factory()->create();
+
+    LearningProgress::factory()->create([
+        'user_id' => $user->id,
+        'level_id' => $level7->id,
+        'group_id' => $level7Group1->id,
+        'stage' => 1,
+        'last_reviewed_at' => now()->subHour(),
+        'next_review_at' => now()->addDay(),
+    ]);
+
+    // While Level 7 has an unstarted group, recommend Level 7 Group 2 (not Level 1 Group 1)
+    $this->actingAs($user)
+        ->get(route('dashboard'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('stats.action_center.recommended_next_group.group_id', $level7Group2->id)
+            ->where('stats.action_center.recommended_next_group.level_id', $level7->id)
+            ->where('stats.action_center.recommended_next_group.start_url', "/groups/{$level7Group2->id}/intro")
+        );
+
+    // Once all groups in Level 7 (and higher) are started, return null instead of falling back to Level 1
+    LearningProgress::factory()->create([
+        'user_id' => $user->id,
+        'level_id' => $level7->id,
+        'group_id' => $level7Group2->id,
+        'stage' => 1,
+        'last_reviewed_at' => now(),
+        'next_review_at' => now()->addDay(),
+    ]);
+
+    $this->actingAs($user)
+        ->get(route('dashboard'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('stats.action_center.recommended_next_group', null)
+        );
+});

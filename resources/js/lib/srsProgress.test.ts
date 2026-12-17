@@ -6,6 +6,7 @@ import {
     computeLevelProgressData,
     computeLevelsProgressMap,
     determineLocalGroupStatus,
+    findNextReadyReviewGroup,
     getPassThreshold,
 } from '@/lib/srsProgress';
 import type { LocalLearningProgress } from '@/types/learning';
@@ -180,10 +181,10 @@ describe('calculateNextQuizProgress', () => {
     });
 
     it.each([
-        { fromStage: 1, toStage: 2, cooldownHours: 72 },
-        { fromStage: 2, toStage: 3, cooldownHours: 168 },
-        { fromStage: 3, toStage: 4, cooldownHours: 336 },
-        { fromStage: 4, toStage: 5, cooldownHours: 720 },
+        { fromStage: 1, toStage: 2, cooldownHours: 48 },
+        { fromStage: 2, toStage: 3, cooldownHours: 96 },
+        { fromStage: 3, toStage: 4, cooldownHours: 192 },
+        { fromStage: 4, toStage: 5, cooldownHours: 384 },
     ])(
         'advances from stage $fromStage to stage $toStage with $cooldownHours h cooldown at score 80',
         ({ fromStage, toStage, cooldownHours }) => {
@@ -208,8 +209,8 @@ describe('calculateNextQuizProgress', () => {
     it.each([
         { currentStage: 1, targetStage: 2, cooldownHours: 24 },
         { currentStage: 2, targetStage: 3, cooldownHours: 24 },
-        { currentStage: 3, targetStage: 4, cooldownHours: 72 },
-        { currentStage: 4, targetStage: 5, cooldownHours: 72 },
+        { currentStage: 3, targetStage: 4, cooldownHours: 48 },
+        { currentStage: 4, targetStage: 5, cooldownHours: 48 },
     ])(
         'retains stage $currentStage with $cooldownHours h stepped cooldown when failing target stage $targetStage',
         ({ currentStage, cooldownHours }) => {
@@ -238,7 +239,7 @@ describe('calculateNextQuizProgress', () => {
         },
     );
 
-    it('requires 90 points to advance from stage 5 to stage 6 and applies 168h cooldown on failure', () => {
+    it('requires 90 points to advance from stage 5 to stage 6 and applies 96h cooldown on failure', () => {
         const current = makeRecord({ stage: 5, last_score: 90 });
 
         const failed = calculateNextQuizProgress(current, {
@@ -254,7 +255,7 @@ describe('calculateNextQuizProgress', () => {
             last_score: 89,
             last_reviewed_at: NOW.toISOString(),
             next_review_at: new Date(
-                NOW.getTime() + 168 * 3_600_000,
+                NOW.getTime() + 96 * 3_600_000,
             ).toISOString(),
         });
 
@@ -448,9 +449,9 @@ describe('SRS historical bug regression property tests', () => {
         }
     });
 
-    it('e03c25e (ALL-29): enforces 55-day pass intervals, stepped failure cooldowns, and exact thresholds', () => {
+    it('e03c25e (ALL-29): enforces 31-day pass intervals, stepped failure cooldowns, and exact thresholds', () => {
         const passHours = [1, 2, 3, 4, 5].map((s) => STAGE_COOLDOWN_HOURS[s]!);
-        expect(passHours.reduce((a, b) => a + b, 0)).toBe(1320);
+        expect(passHours.reduce((a, b) => a + b, 0)).toBe(744);
         for (let i = 1; i < passHours.length; i++) {
             expect(passHours[i]).toBeGreaterThan(passHours[i - 1]);
         }
@@ -694,5 +695,107 @@ describe('formal pure SRS state-machine invariants', () => {
             next_review_at: subSecond.next_review_at,
             cooldown_remaining_seconds: 0,
         });
+    });
+});
+
+describe('findNextReadyReviewGroup', () => {
+    it('excludes current, cooldown, completed, and stage-0 records and prioritizes failed then earliest due', () => {
+        const records: LocalLearningProgress[] = [
+            // Excluded: current group
+            makeRecord({
+                group_id: 1,
+                stage: 2,
+                next_review_at: '2026-11-19T10:00:00.000Z',
+            }),
+            // Excluded: cooldown
+            makeRecord({
+                group_id: 2,
+                stage: 2,
+                next_review_at: '2026-11-19T14:00:00.000Z',
+            }),
+            // Excluded: completed
+            makeRecord({
+                group_id: 3,
+                stage: 6,
+                last_score: 95,
+                next_review_at: null,
+            }),
+            // Excluded: stage 0
+            makeRecord({
+                group_id: 4,
+                stage: 0,
+                last_score: 60,
+                next_review_at: null,
+            }),
+            // Eligible: passed earlier
+            makeRecord({
+                group_id: 5,
+                stage: 3,
+                last_score: 90,
+                next_review_at: '2026-11-19T09:00:00.000Z',
+            }),
+            // Eligible: failed Stage 2 (due later, but failed sorts first)
+            makeRecord({
+                group_id: 6,
+                stage: 1,
+                last_score: 75,
+                next_review_at: '2026-11-19T11:30:00.000Z',
+            }),
+        ];
+
+        expect(findNextReadyReviewGroup(records, 1, NOW)).toEqual({
+            groupId: 6,
+            targetStage: 2,
+            remainingCount: 2,
+        });
+    });
+
+    it('treats Stage 6 failure within 96h window as failed priority and deduplicates last-write-wins', () => {
+        const records: LocalLearningProgress[] = [
+            makeRecord({
+                group_id: 10,
+                stage: 5,
+                last_score: 85,
+                last_reviewed_at: '2026-11-15T10:00:00.000Z',
+                next_review_at: '2026-11-19T10:00:00.000Z',
+            }),
+            makeRecord({
+                group_id: 11,
+                stage: 2,
+                last_score: 95,
+                next_review_at: '2026-11-19T08:00:00.000Z',
+            }),
+            // Duplicate group_id 10 overwritten as cooldown
+            makeRecord({
+                group_id: 10,
+                stage: 5,
+                last_score: 85,
+                last_reviewed_at: '2026-11-19T11:00:00.000Z',
+                next_review_at: '2026-11-23T11:00:00.000Z',
+            }),
+        ];
+
+        expect(findNextReadyReviewGroup(records, 99, NOW)).toEqual({
+            groupId: 11,
+            targetStage: 3,
+            remainingCount: 1,
+        });
+    });
+
+    it('returns null when no other groups are ready', () => {
+        const records: LocalLearningProgress[] = [
+            makeRecord({
+                group_id: 1,
+                stage: 2,
+                next_review_at: '2026-11-19T10:00:00.000Z',
+            }),
+            makeRecord({
+                group_id: 2,
+                stage: 2,
+                next_review_at: '2026-11-19T15:00:00.000Z',
+            }),
+        ];
+
+        expect(findNextReadyReviewGroup(records, 1, NOW)).toBeNull();
     });
 });
