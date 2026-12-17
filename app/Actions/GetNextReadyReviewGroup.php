@@ -26,67 +26,40 @@ readonly class GetNextReadyReviewGroup
     {
         $now ??= now();
 
-        $candidates = $user->learningProgress()
-            ->with('group.level.translation')
+        $baseQuery = $user->learningProgress()
             ->where('group_id', '!=', $excludeGroup->id)
-            ->where('stage', '>', LearningProgress::STAGE_UNSTARTED)
-            ->where('stage', '<', LearningProgress::STAGE_MASTERED)
-            ->get();
+            ->readyForReview($now);
 
-        $ready = [];
+        $remainingCount = (clone $baseQuery)->count();
 
-        foreach ($candidates as $progress) {
-            $isCooldownElapsed = $progress->next_review_at === null || $progress->next_review_at->lte($now);
-
-            if (! $isCooldownElapsed) {
-                continue;
-            }
-
-            $isFailed = $progress->isLastAttemptFailed();
-
-            $ready[] = [
-                'progress' => $progress,
-                'is_failed' => $isFailed,
-                'next_review_timestamp' => $progress->next_review_at !== null
-                    ? $progress->next_review_at->timestamp
-                    : 0,
-            ];
-        }
-
-        if ($ready === []) {
+        if ($remainingCount === 0) {
             return null;
         }
 
-        usort($ready, static function (array $a, array $b): int {
-            if ($a['is_failed'] !== $b['is_failed']) {
-                return $a['is_failed'] ? -1 : 1;
-            }
+        /** @var LearningProgress|null $first */
+        $first = $baseQuery
+            ->with('group.level.translation')
+            ->orderByReviewPriority()
+            ->first();
 
-            if ($a['next_review_timestamp'] !== $b['next_review_timestamp']) {
-                return $a['next_review_timestamp'] <=> $b['next_review_timestamp'];
-            }
+        if (! $first instanceof LearningProgress) {
+            return null;
+        }
 
-            return $a['progress']->group_id <=> $b['progress']->group_id;
-        });
-
-        /** @var LearningProgress $first */
-        $first = $ready[0]['progress'];
-        $levelId = $first->level_id;
-        $levelName = $first->group !== null
-            ? $first->group->level->name
-            : (string) __('ui/learning.levels.level_badge', ['id' => $levelId]);
-        $sequence = $first->group !== null ? $first->group->sequence : $first->group_id;
+        $groupTitle = $first->group !== null
+            ? $first->group->displayTitle()
+            : (string) __('ui/learning.group.title', [
+                'level_name' => (string) __('ui/learning.levels.level_badge', ['id' => $first->level_id]),
+                'level_id' => $first->level_id,
+                'sequence' => $first->group_id,
+            ]);
 
         return [
             'group_id' => $first->group_id,
-            'group_title' => (string) __('ui/learning.group.title', [
-                'level_name' => $levelName,
-                'level_id' => $levelId,
-                'sequence' => $sequence,
-            ]),
+            'group_title' => $groupTitle,
             'target_stage' => min(LearningProgress::STAGE_MASTERED, $first->stage + 1),
             'review_url' => route('groups.quiz', ['group' => $first->group_id], false),
-            'remaining_count' => count($ready),
+            'remaining_count' => $remainingCount,
         ];
     }
 }

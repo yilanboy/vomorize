@@ -55,15 +55,13 @@ readonly class GetActionCenterQueue
             $isFailed = $progress->isLastAttemptFailed();
 
             $levelId = $progress->level_id;
-            $levelName = $progress->group !== null
-                ? $progress->group->level->name
-                : (string) __('ui/learning.levels.level_badge', ['id' => $levelId]);
-            $sequence = $progress->group !== null ? $progress->group->sequence : $progress->group_id;
-            $groupTitle = (string) __('ui/learning.group.title', [
-                'level_name' => $levelName,
-                'level_id' => $levelId,
-                'sequence' => $sequence,
-            ]);
+            $groupTitle = $progress->group !== null
+                ? $progress->group->displayTitle()
+                : (string) __('ui/learning.group.title', [
+                    'level_name' => (string) __('ui/learning.levels.level_badge', ['id' => $levelId]),
+                    'level_id' => $levelId,
+                    'sequence' => $progress->group_id,
+                ]);
 
             $targetStage = min(LearningProgress::STAGE_MASTERED, $stage + 1);
 
@@ -97,7 +95,7 @@ readonly class GetActionCenterQueue
             ];
         }
 
-        // Sort due reviews: failed first, then next_review_at asc (null treated as earliest)
+        // Sort due reviews: failed first, then next_review_at asc (null treated as earliest), then group_id asc
         usort($dueReviews, function ($a, $b) {
             if ($a['is_failed'] !== $b['is_failed']) {
                 return $a['is_failed'] ? -1 : 1;
@@ -106,7 +104,11 @@ readonly class GetActionCenterQueue
             $aTime = $a['next_review_at'] !== null ? $a['next_review_at']->timestamp : 0;
             $bTime = $b['next_review_at'] !== null ? $b['next_review_at']->timestamp : 0;
 
-            return $aTime <=> $bTime;
+            if ($aTime !== $bTime) {
+                return $aTime <=> $bTime;
+            }
+
+            return $a['group_id'] <=> $b['group_id'];
         });
 
         // Strip helper key from dueReviews
@@ -145,16 +147,11 @@ readonly class GetActionCenterQueue
         $recommendedNextGroup = null;
 
         if ($nextGroup !== null) {
-            $nextGroupLevelName = $nextGroup->level->name;
             $recommendedNextGroup = [
                 'group_id' => $nextGroup->id,
                 'level_id' => $nextGroup->level_id,
                 'group_sequence' => $nextGroup->sequence,
-                'group_title' => (string) __('ui/learning.group.title', [
-                    'level_name' => $nextGroupLevelName,
-                    'level_id' => $nextGroup->level_id,
-                    'sequence' => $nextGroup->sequence,
-                ]),
+                'group_title' => $nextGroup->displayTitle(),
                 'start_url' => route('groups.intro', ['group' => $nextGroup->id], false),
             ];
         }

@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use Carbon\CarbonInterface;
 use Database\Factories\LearningProgressFactory;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -17,6 +20,7 @@ use Illuminate\Support\Carbon;
  * @property int $group_id
  * @property int $stage
  * @property int $last_score
+ * @property bool $last_passed
  * @property Carbon $last_reviewed_at
  * @property Carbon|null $next_review_at
  * @property Carbon|null $created_at
@@ -66,12 +70,20 @@ class LearningProgress extends Model
 
     protected $table = 'learning_progress';
 
+    /**
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'last_passed' => true,
+    ];
+
     protected $fillable = [
         'user_id',
         'level_id',
         'group_id',
         'stage',
         'last_score',
+        'last_passed',
         'last_reviewed_at',
         'next_review_at',
     ];
@@ -122,17 +134,77 @@ class LearningProgress extends Model
         ];
     }
 
+    public static function inferLastPassed(
+        int $stage,
+        int $lastScore,
+        CarbonInterface $lastReviewedAt,
+        ?CarbonInterface $nextReviewAt,
+    ): bool {
+        if ($lastScore < self::PASS_THRESHOLD_DEFAULT) {
+            return false;
+        }
+
+        $masteredRetryHours = self::STAGE_FAILURE_COOLDOWN_HOURS[self::STAGE_MASTERED];
+        $isMasteredRetryWindow = $nextReviewAt === null
+            || $lastReviewedAt->diffInSeconds($nextReviewAt) <= ($masteredRetryHours * 3600) + 60;
+
+        if ($stage === (self::STAGE_MASTERED - 1)
+            && $lastScore < self::PASS_THRESHOLD_MASTERED
+            && $isMasteredRetryWindow) {
+            return false;
+        }
+
+        return true;
+    }
+
     public function isLastAttemptFailed(): bool
     {
-        $masteredRetryHours = self::STAGE_FAILURE_COOLDOWN_HOURS[self::STAGE_MASTERED];
-        $isMasteredRetryWindow = $this->next_review_at === null
-            || $this->last_reviewed_at->diffInHours($this->next_review_at, false) <= $masteredRetryHours;
+        return ! $this->last_passed;
+    }
 
-        $isMasteredFailed = $this->stage === (self::STAGE_MASTERED - 1)
-            && $this->last_score < self::PASS_THRESHOLD_MASTERED
-            && $isMasteredRetryWindow;
+    public function isInCooldown(?CarbonInterface $now = null): bool
+    {
+        $now ??= now();
 
-        return $this->last_score < self::PASS_THRESHOLD_DEFAULT || $isMasteredFailed;
+        return $this->stage > self::STAGE_UNSTARTED
+            && $this->stage < self::STAGE_MASTERED
+            && $this->next_review_at !== null
+            && $this->next_review_at->isAfter($now);
+    }
+
+    /**
+     * Scope records whose review cooldown has elapsed and have not reached mastery.
+     *
+     * @param  Builder<LearningProgress>  $query
+     */
+    #[Scope]
+    protected function readyForReview(Builder $query, CarbonInterface $now, bool $includeUnstarted = false): void
+    {
+        if ($includeUnstarted) {
+            $query->where('stage', '<', self::STAGE_MASTERED);
+        } else {
+            $query->where('stage', '>', self::STAGE_UNSTARTED)
+                ->where('stage', '<', self::STAGE_MASTERED);
+        }
+
+        $query->where(function (Builder $subQuery) use ($now): void {
+            $subQuery->whereNull('next_review_at')
+                ->orWhere('next_review_at', '<=', $now);
+        });
+    }
+
+    /**
+     * Order ready review records: failed attempts first, then earliest due date (null first), then group ID.
+     *
+     * @param  Builder<LearningProgress>  $query
+     */
+    #[Scope]
+    protected function orderByReviewPriority(Builder $query): void
+    {
+        $query->orderBy('last_passed')
+            ->orderByRaw('CASE WHEN next_review_at IS NULL THEN 0 ELSE 1 END')
+            ->oldest('next_review_at')
+            ->orderBy('group_id');
     }
 
     protected function casts(): array
@@ -140,6 +212,7 @@ class LearningProgress extends Model
         return [
             'stage' => 'integer',
             'last_score' => 'integer',
+            'last_passed' => 'boolean',
             'last_reviewed_at' => 'datetime',
             'next_review_at' => 'datetime',
         ];

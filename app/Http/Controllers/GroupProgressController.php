@@ -4,13 +4,16 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Actions\DetermineGroupStatus;
+use App\Actions\GetNextReadyReviewGroup;
 use App\Actions\NormalizeTimeZone;
 use App\Actions\RecordTodayCheckIn;
 use App\Actions\SaveGroupQuizProgress;
+use App\Data\GroupProgressData;
 use App\Http\Requests\SaveGroupProgressRequest;
 use App\Models\Group;
 use App\Models\User;
-use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\JsonResponse;
 
 class GroupProgressController extends Controller
 {
@@ -23,7 +26,9 @@ class GroupProgressController extends Controller
         SaveGroupQuizProgress $saveGroupQuizProgress,
         RecordTodayCheckIn $recordTodayCheckIn,
         NormalizeTimeZone $normalizeTimeZone,
-    ): RedirectResponse {
+        DetermineGroupStatus $determineGroupStatus,
+        GetNextReadyReviewGroup $getNextReadyReviewGroup,
+    ): JsonResponse {
         /** @var User $user */
         $user = $request->user();
         $validated = $request->validated();
@@ -31,11 +36,18 @@ class GroupProgressController extends Controller
         $now = now();
         $timezone = $normalizeTimeZone->handle($request->cookie('timezone'));
 
-        $saveGroupQuizProgress->handle($user, $group, $score, $now);
-        $recordTodayCheckIn->handle($user, $now, $timezone);
+        $learningProgress = $saveGroupQuizProgress->handle($user, $group, $score, $now);
 
-        $request->session()->flash('quiz_completed', true);
+        if ($learningProgress->wasRecentlyCreated || $learningProgress->wasChanged()) {
+            $recordTodayCheckIn->handle($user, $now, $timezone);
+        }
 
-        return back();
+        $progress = GroupProgressData::fromModel($learningProgress, $determineGroupStatus, $now);
+        $nextReadyGroup = $getNextReadyReviewGroup->handle($user, $group, $now);
+
+        return response()->json([
+            'progress' => $progress->toArray(),
+            'next_ready_group' => $nextReadyGroup,
+        ]);
     }
 }

@@ -82,7 +82,7 @@ test('member who already passed stage 1 accessing group intro is redirected to g
     $response->assertRedirect(route('groups.show', $group));
 });
 
-test('member can save quiz progress via inertia post and stays on intro for result summary', function () {
+test('member can save quiz progress via json post without leaving intro summary', function () {
     $user = User::factory()->create();
     $level = Level::factory()->create();
     $group = Group::factory()->create(['level_id' => $level->id]);
@@ -92,29 +92,31 @@ test('member can save quiz progress via inertia post and stays on intro for resu
         'group_id' => $group->id,
     ]);
 
+    $this->actingAs($user)
+        ->get(route('groups.intro', $group))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('groups/intro/Page')
+            ->missing('nextReadyGroup')
+        );
+
     $response = $this->actingAs($user)
-        ->from(route('groups.intro', $group))
-        ->post(route('groups.progress.save', $group), [
+        ->postJson(route('groups.progress.save', $group), [
             'score' => 90,
         ]);
 
-    $response->assertRedirect(route('groups.intro', $group));
+    $response->assertOk()
+        ->assertJsonPath('progress.stage', 1)
+        ->assertJsonPath('progress.status', 'cooldown')
+        ->assertJsonPath('next_ready_group', null);
 
     $this->assertDatabaseHas('learning_progress', [
         'user_id' => $user->id,
         'group_id' => $group->id,
         'stage' => 1,
         'last_score' => 90,
+        'last_passed' => true,
     ]);
-
-    // Following the redirect with flashed quiz_completed renders groups/Intro with updated progress
-    $followUp = $this->actingAs($user)->get(route('groups.intro', $group));
-    $followUp->assertOk()
-        ->assertInertia(fn (Assert $page) => $page
-            ->component('groups/intro/Page')
-            ->where('progress.stage', 1)
-            ->where('progress.status', 'cooldown')
-        );
 });
 
 test('guests cannot save group quiz progress', function () {

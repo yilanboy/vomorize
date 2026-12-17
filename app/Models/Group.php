@@ -45,4 +45,20 @@ class Group extends Model
     {
         return $this->hasMany(LearningProgress::class);
     }
+
+    /**
+     * Format the localized display title for this group.
+     */
+    public function displayTitle(): string
+    {
+        $levelName = $this->relationLoaded('level') && $this->level !== null
+            ? $this->level->name
+            : (string) __('ui/learning.levels.level_badge', ['id' => $this->level_id]);
+
+        return (string) __('ui/learning.group.title', [
+            'level_name' => $levelName,
+            'level_id' => $this->level_id,
+            'sequence' => $this->sequence,
+        ]);
+    }
 }

@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
-use App\Enums\QuizType;
 use App\Models\Group;
 use App\Models\Vocabulary;
 use App\Services\CloudflareCdnService;
+use Illuminate\Support\Collection;
 
 /**
  * @phpstan-import-type StandardQuizQuestionPayload from BuildStandardQuizQuestion
@@ -33,7 +33,7 @@ readonly class GenerateReviewQuizSession
 
     public function __construct(
         private GetGroupVocabularies $getGroupVocabularies,
-        private BuildStandardQuizQuestion $buildStandardQuizQuestion,
+        private BuildDistinctQuizQuestionPair $buildDistinctQuizQuestionPair,
     ) {}
 
     /**
@@ -58,6 +58,21 @@ readonly class GenerateReviewQuizSession
             ];
         }
 
+        [$round1Raw, $round2Raw] = $this->buildQuestionRounds($vocabularies);
+        $rawSteps = $this->scheduleWithMinSeparation($round1Raw, $round2Raw);
+
+        return [
+            'steps' => $this->numberSteps($rawSteps),
+            ...CloudflareCdnService::quizAudioUrls(),
+        ];
+    }
+
+    /**
+     * @param  Collection<int, Vocabulary>  $vocabularies
+     * @return array{0: array<int, RawQuizStep>, 1: array<int, RawQuizStep>}
+     */
+    private function buildQuestionRounds(Collection $vocabularies): array
+    {
         /** @var array<int, RawQuizStep> $round1Raw */
         $round1Raw = [];
 
@@ -65,38 +80,33 @@ readonly class GenerateReviewQuizSession
         $round2Raw = [];
 
         foreach ($vocabularies as $vocab) {
-            $cases = QuizType::coreTypes();
-            /** @var array<int, QuizType> $selectedTypes */
-            $selectedTypes = collect($cases)->shuffle()->take(2)->values()->all();
-            $remainingType = collect($cases)->first(fn (QuizType $t): bool => ! in_array($t, $selectedTypes, true));
-
-            $round1Quiz = $this->buildStandardQuizQuestion->buildForType($vocab, $vocabularies, $selectedTypes[0]);
-            $round1Fallback =
-                $selectedTypes[0] === QuizType::AudioToDefinition && $remainingType instanceof QuizType
-                    ? $this->buildStandardQuizQuestion->buildForType($vocab, $vocabularies, $remainingType)
-                    : null;
-
-            $round2Quiz = $this->buildStandardQuizQuestion->buildForType($vocab, $vocabularies, $selectedTypes[1]);
-            $round2Fallback =
-                $selectedTypes[1] === QuizType::AudioToDefinition && $remainingType instanceof QuizType
-                    ? $this->buildStandardQuizQuestion->buildForType($vocab, $vocabularies, $remainingType)
-                    : null;
+            [$first, $second] = $this->buildDistinctQuizQuestionPair->handle($vocab, $vocabularies);
 
             $round1Raw[] = [
                 'kind' => 'quiz',
                 'vocabulary' => $vocab,
-                'quiz' => $round1Quiz,
-                'fallback_quiz' => $round1Fallback,
+                'quiz' => $first['quiz'],
+                'fallback_quiz' => $first['fallback_quiz'],
             ];
 
             $round2Raw[] = [
                 'kind' => 'quiz',
                 'vocabulary' => $vocab,
-                'quiz' => $round2Quiz,
-                'fallback_quiz' => $round2Fallback,
+                'quiz' => $second['quiz'],
+                'fallback_quiz' => $second['fallback_quiz'],
             ];
         }
 
+        return [$round1Raw, $round2Raw];
+    }
+
+    /**
+     * @param  array<int, RawQuizStep>  $round1Raw
+     * @param  array<int, RawQuizStep>  $round2Raw
+     * @return array<int, RawQuizStep>
+     */
+    private function scheduleWithMinSeparation(array $round1Raw, array $round2Raw): array
+    {
         /** @var array<int, RawQuizStep> $firstHalf */
         $firstHalf = collect($round1Raw)->shuffle()->values()->all();
 
@@ -126,10 +136,17 @@ readonly class GenerateReviewQuizSession
             ->values()
             ->all();
 
-        /** @var array<int, RawQuizStep> $rawSteps */
-        $rawSteps = array_merge($firstHalf, $secondHalfPrefix, $secondHalfSuffix);
+        return array_merge($firstHalf, $secondHalfPrefix, $secondHalfSuffix);
+    }
 
+    /**
+     * @param  array<int, RawQuizStep>  $rawSteps
+     * @return array<int, SessionStep>
+     */
+    private function numberSteps(array $rawSteps): array
+    {
         $steps = [];
+
         foreach ($rawSteps as $index => $step) {
             $stepIndex = $index + 1;
             $vocabId = $step['vocabulary']->id;
@@ -143,9 +160,6 @@ readonly class GenerateReviewQuizSession
             ];
         }
 
-        return [
-            'steps' => $steps,
-            ...CloudflareCdnService::quizAudioUrls(),
-        ];
+        return $steps;
     }
 }

@@ -1,6 +1,6 @@
 <script lang="ts">
     import { onMount } from 'svelte';
-    import { page, router } from '@inertiajs/svelte';
+    import { page, router, useHttp } from '@inertiajs/svelte';
     import { show as showGroup } from '@/actions/App/Http/Controllers/GroupController';
     import { show as introGroup } from '@/actions/App/Http/Controllers/GroupIntroController';
     import { show as quizGroup } from '@/actions/App/Http/Controllers/GroupQuizController';
@@ -20,6 +20,7 @@
         GroupDetail,
         GroupProgressSummary,
         NextReadyGroupItem,
+        SaveGroupProgressResponse,
         Stage1SessionData,
     } from '@/types';
 
@@ -27,21 +28,26 @@
         group,
         session,
         progress = null,
-        nextReadyGroup = null,
     }: {
         group: GroupDetail;
         session: Stage1SessionData;
         progress?: GroupProgressSummary | null;
-        nextReadyGroup?: NextReadyGroupItem | null;
     } = $props();
 
     let localProgress = $state<GroupProgressSummary | null>(null);
+    let savedProgress = $state<GroupProgressSummary | null>(null);
     let localNextReadyGroup = $state<NextReadyGroupItem | null>(null);
+    let savedNextReadyGroup = $state<NextReadyGroupItem | null>(null);
     let isSavingProgress = $state(false);
     let isRetrying = $state(false);
     let completedTargetStage = $state(2);
     let completedIsMasteredRetake = $state(false);
     let runner = $state<QuizStepRunner | null>(null);
+
+    const saveProgressHttp = useHttp<
+        { score: number },
+        SaveGroupProgressResponse
+    >({ score: 0 });
 
     const quizSession = createQuizSession({
         getSource: () => session,
@@ -49,8 +55,12 @@
         onComplete: handleQuizCompletion,
     });
 
+    const isAuthenticated = $derived(page.props.auth.user !== null);
     const srsRules = $derived(page.props.srsRules);
-    const activeStage = $derived((progress ?? localProgress)?.stage ?? 1);
+    const resolvedProgress = $derived(
+        savedProgress ?? progress ?? localProgress,
+    );
+    const activeStage = $derived(resolvedProgress?.stage ?? 1);
     const activeIsMasteredRetake = $derived(
         activeStage >= srsRules.stage_mastered,
     );
@@ -64,7 +74,7 @@
         completedIsMasteredRetake || quizSession.finalScore >= passThreshold,
     );
     const resolvedNextReadyGroup = $derived(
-        progress !== null ? nextReadyGroup : localNextReadyGroup,
+        isAuthenticated ? savedNextReadyGroup : localNextReadyGroup,
     );
 
     async function handleQuizCompletion(
@@ -74,19 +84,21 @@
         completedIsMasteredRetake = activeIsMasteredRetake;
         isSavingProgress = true;
 
-        if (progress !== null) {
-            router.post(
-                saveProgress.url(group.id),
-                { score: result.score },
-                {
-                    preserveState: true,
-                    preserveScroll: true,
-                    only: ['progress', 'nextReadyGroup'],
-                    onFinish: () => {
-                        isSavingProgress = false;
-                    },
-                },
-            );
+        if (isAuthenticated) {
+            saveProgressHttp.score = result.score;
+
+            try {
+                const response = await saveProgressHttp.submit(
+                    saveProgress(group.id),
+                );
+                if (response) {
+                    savedProgress = response.progress;
+                    savedNextReadyGroup = response.next_ready_group;
+                }
+            } finally {
+                isSavingProgress = false;
+            }
+
             return;
         }
 
@@ -123,6 +135,8 @@
         router.reload({
             only: ['session', 'progress'],
             onSuccess: () => {
+                savedProgress = null;
+                savedNextReadyGroup = null;
                 quizSession.reset();
                 isSavingProgress = false;
                 runner?.preloadCurrentWindow(true);
@@ -144,7 +158,7 @@
     }
 
     onMount(() => {
-        if (!progress) {
+        if (!isAuthenticated) {
             void learningProgressDb
                 .getGroupSummary(group.id)
                 .then((resolved) => {
@@ -179,9 +193,7 @@
 
 <div
     class="flex w-full flex-col items-center"
-    data-progress-ready={progress !== null || localProgress !== null
-        ? 'true'
-        : 'false'}
+    data-progress-ready={resolvedProgress !== null ? 'true' : 'false'}
     data-progress-saved={quizSession.completed && !isSavingProgress
         ? 'true'
         : 'false'}

@@ -1,3 +1,5 @@
+import type { GroupProgressSummary } from './learning';
+
 export interface VocabularyPayload {
     id: number;
     word: string;
@@ -92,4 +94,9 @@ export interface NextReadyGroupItem {
     target_stage: number;
     review_url: string;
     remaining_count: number;
+}
+
+export interface SaveGroupProgressResponse {
+    progress: GroupProgressSummary;
+    next_ready_group: NextReadyGroupItem | null;
 }

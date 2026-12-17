@@ -10,3 +10,14 @@ arch('app')
     ->expect('App')
     ->toUseStrictTypes()
     ->not->toUse(['die', 'dd', 'dump']);
+
+arch('actions')
+    ->expect('App\Actions')
+    ->toBeClasses()
+    ->toHaveMethod('handle')
+    ->ignoring('App\Actions\Fortify');
+
+arch('data')
+    ->expect('App\Data')
+    ->toBeClasses()
+    ->toBeReadonly();

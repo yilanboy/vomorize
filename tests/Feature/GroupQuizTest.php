@@ -8,6 +8,7 @@ use App\Models\Level;
 use App\Models\User;
 use App\Models\Vocabulary;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 use Inertia\Testing\AssertableInertia as Assert;
 
 test('guest can access group review quiz page and receives 20-step session payload', function () {
@@ -116,6 +117,7 @@ test('member can progress through stages 2 to 6 and mark group as completed', fu
             ->component('groups/quiz/Page')
             ->where('progress.stage', 1)
             ->where('progress.status', 'ready')
+            ->missing('nextReadyGroup')
             ->has('session.steps', 20)
         );
 
@@ -124,12 +126,14 @@ test('member can progress through stages 2 to 6 and mark group as completed', fu
 
     foreach ($cooldownHours as $expectedStage => $hours) {
         $this->actingAs($user)
-            ->from(route('groups.quiz', $group))
-            ->post(route('groups.progress.save', $group), ['score' => 80])
-            ->assertRedirect(route('groups.quiz', $group));
+            ->postJson(route('groups.progress.save', $group), ['score' => 80])
+            ->assertOk()
+            ->assertJsonPath('progress.stage', $expectedStage)
+            ->assertJsonPath('progress.status', 'cooldown');
 
         $progress = LearningProgress::where('user_id', $user->id)->where('group_id', $group->id)->firstOrFail();
-        expect($progress->stage)->toBe($expectedStage);
+        expect($progress->stage)->toBe($expectedStage)
+            ->and($progress->last_passed)->toBeTrue();
 
         // Advance time past cooldown
         $this->travelTo(now()->addHours($hours)->addMinute());
@@ -137,16 +141,17 @@ test('member can progress through stages 2 to 6 and mark group as completed', fu
 
     // Now at Stage 5, ready for Stage 6 final review: fail with 85 (< 90) -> 4 day (96h) stepped cooldown
     $this->actingAs($user)
-        ->from(route('groups.quiz', $group))
-        ->post(route('groups.progress.save', $group), ['score' => 85])
-        ->assertRedirect(route('groups.quiz', $group));
+        ->postJson(route('groups.progress.save', $group), ['score' => 85])
+        ->assertOk()
+        ->assertJsonPath('progress.stage', 5)
+        ->assertJsonPath('progress.status', 'cooldown');
 
     $progressAfterFail = LearningProgress::where('user_id', $user->id)->where('group_id', $group->id)->firstOrFail();
     expect($progressAfterFail->stage)->toBe(5)
+        ->and($progressAfterFail->last_passed)->toBeFalse()
         ->and($progressAfterFail->next_review_at?->toDateTimeString())->toBe(now()->addHours(96)->toDateTimeString());
 
-    // During 4-day failure cooldown, visiting quiz redirects back to group show (consume flashed quiz_completed first like Inertia back())
-    session()->forget('quiz_completed');
+    // During 4-day failure cooldown, visiting quiz redirects back to group show
     $this->actingAs($user)
         ->get(route('groups.quiz', $group))
         ->assertRedirect(route('groups.show', $group));
@@ -156,12 +161,14 @@ test('member can progress through stages 2 to 6 and mark group as completed', fu
 
     // Pass Stage 6 with 95 (>= 90) -> group is marked completed!
     $this->actingAs($user)
-        ->from(route('groups.quiz', $group))
-        ->post(route('groups.progress.save', $group), ['score' => 95])
-        ->assertRedirect(route('groups.quiz', $group));
+        ->postJson(route('groups.progress.save', $group), ['score' => 95])
+        ->assertOk()
+        ->assertJsonPath('progress.stage', 6)
+        ->assertJsonPath('progress.status', 'completed');
 
     $completedProgress = LearningProgress::where('user_id', $user->id)->where('group_id', $group->id)->firstOrFail();
     expect($completedProgress->stage)->toBe(6)
+        ->and($completedProgress->last_passed)->toBeTrue()
         ->and($completedProgress->next_review_at)->toBeNull();
 
     // Verify group show reports status = completed
@@ -180,13 +187,15 @@ test('member can progress through stages 2 to 6 and mark group as completed', fu
         ->assertOk();
 
     $this->actingAs($user)
-        ->from(route('groups.quiz', $group))
-        ->post(route('groups.progress.save', $group), ['score' => 50])
-        ->assertRedirect(route('groups.quiz', $group));
+        ->postJson(route('groups.progress.save', $group), ['score' => 50])
+        ->assertOk()
+        ->assertJsonPath('progress.stage', 6)
+        ->assertJsonPath('progress.status', 'completed');
 
     $afterSelfTest = LearningProgress::where('user_id', $user->id)->where('group_id', $group->id)->firstOrFail();
     expect($afterSelfTest->stage)->toBe(6)
         ->and($afterSelfTest->last_score)->toBe(95)
+        ->and($afterSelfTest->last_passed)->toBeTrue()
         ->and($afterSelfTest->next_review_at)->toBeNull();
 });
 
@@ -202,8 +211,8 @@ test('saving group progress records study check-in and updates user streak', fun
     $group = Group::factory()->create(['level_id' => $level->id]);
 
     $this->actingAs($user)
-        ->post(route('groups.progress.save', $group), ['score' => 85])
-        ->assertRedirect();
+        ->postJson(route('groups.progress.save', $group), ['score' => 85])
+        ->assertOk();
 
     $user->refresh();
     expect($user->current_streak)->toBe(1)
@@ -224,9 +233,10 @@ test('saving group progress uses timezone cookie for midnight check-in boundary'
     $group = Group::factory()->create(['level_id' => $level->id]);
 
     $this->actingAs($user)
+        ->withCredentials()
         ->withUnencryptedCookie('timezone', 'Asia/Taipei')
-        ->post(route('groups.progress.save', $group), ['score' => 85])
-        ->assertRedirect();
+        ->postJson(route('groups.progress.save', $group), ['score' => 85])
+        ->assertOk();
 
     $user->refresh();
     expect($user->current_streak)->toBe(3)
@@ -317,14 +327,19 @@ test('group review quiz includes highest-priority nextReadyGroup excluding curre
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('groups/quiz/Page')
-            ->where('nextReadyGroup.group_id', $groups[2]->id)
-            ->where('nextReadyGroup.target_stage', 2)
-            ->where('nextReadyGroup.review_url', "/groups/{$groups[2]->id}/quiz")
-            ->where('nextReadyGroup.remaining_count', 2)
+            ->missing('nextReadyGroup')
         );
+
+    $this->actingAs($user)
+        ->postJson(route('groups.progress.save', $groups[0]), ['score' => 90])
+        ->assertOk()
+        ->assertJsonPath('next_ready_group.group_id', $groups[2]->id)
+        ->assertJsonPath('next_ready_group.target_stage', 2)
+        ->assertJsonPath('next_ready_group.review_url', "/groups/{$groups[2]->id}/quiz")
+        ->assertJsonPath('next_ready_group.remaining_count', 2);
 });
 
-test('group review quiz returns null nextReadyGroup when no other groups are ready', function () {
+test('saving group progress returns null next_ready_group when no other groups are ready', function () {
     $user = User::factory()->create();
     $level = Level::factory()->withTranslation('zh_TW', '基礎入門')->create();
     $group = Group::factory()->create(['level_id' => $level->id, 'sequence' => 1]);
@@ -355,6 +370,77 @@ test('group review quiz returns null nextReadyGroup when no other groups are rea
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('groups/quiz/Page')
-            ->where('nextReadyGroup', null)
+            ->missing('nextReadyGroup')
         );
+
+    $this->actingAs($user)
+        ->postJson(route('groups.progress.save', $group), ['score' => 90])
+        ->assertOk()
+        ->assertJsonPath('next_ready_group', null);
+});
+
+test('posting group progress while group is in cooldown does not advance stage or increment streak', function () {
+    $this->travelTo('2026-10-25 10:00:00');
+
+    $user = User::factory()->create([
+        'current_streak' => 0,
+        'longest_streak' => 0,
+        'last_studied_date' => null,
+    ]);
+    $level = Level::factory()->create();
+    $group = Group::factory()->create(['level_id' => $level->id]);
+
+    $existingNextReviewAt = now()->addHours(12);
+    LearningProgress::factory()->create([
+        'user_id' => $user->id,
+        'level_id' => $level->id,
+        'group_id' => $group->id,
+        'stage' => 2,
+        'last_score' => 85,
+        'next_review_at' => $existingNextReviewAt,
+    ]);
+
+    $this->actingAs($user)
+        ->postJson(route('groups.progress.save', $group), ['score' => 100])
+        ->assertOk()
+        ->assertJsonPath('progress.stage', 2)
+        ->assertJsonPath('progress.status', 'cooldown');
+
+    $progress = LearningProgress::where('user_id', $user->id)->where('group_id', $group->id)->firstOrFail();
+    expect($progress->stage)->toBe(2)
+        ->and($progress->last_score)->toBe(85)
+        ->and($progress->next_review_at?->toDateTimeString())->toBe($existingNextReviewAt->toDateTimeString());
+
+    expect($user->fresh()->current_streak)->toBe(0);
+});
+
+test('group review quiz page queries learning_progress only once for an authenticated user', function () {
+    $user = User::factory()->create();
+    $level = Level::factory()->withTranslation('zh_TW', '基礎入門')->create();
+    $group = Group::factory()->create(['level_id' => $level->id, 'sequence' => 1]);
+
+    Vocabulary::factory()->count(10)->create([
+        'level_id' => $level->id,
+        'group_id' => $group->id,
+    ]);
+
+    LearningProgress::factory()->readyForReview()->create([
+        'user_id' => $user->id,
+        'level_id' => $level->id,
+        'group_id' => $group->id,
+    ]);
+
+    DB::flushQueryLog();
+    DB::enableQueryLog();
+
+    $this->actingAs($user)
+        ->get(route('groups.quiz', $group))
+        ->assertOk();
+
+    $learningProgressQueries = collect(DB::getQueryLog())
+        ->filter(fn (array $entry): bool => str_contains($entry['query'], 'learning_progress'));
+
+    DB::disableQueryLog();
+
+    expect($learningProgressQueries)->toHaveCount(1);
 });

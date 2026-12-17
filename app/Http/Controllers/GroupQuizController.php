@@ -7,12 +7,9 @@ namespace App\Http\Controllers;
 use App\Actions\GenerateReviewQuizSession;
 use App\Actions\GetGroupDetail;
 use App\Actions\GetGroupProgress;
-use App\Actions\GetNextReadyReviewGroup;
-use App\Enums\GroupStatus;
 use App\Http\Resources\GroupResource;
 use App\Http\Resources\VocabularyResource;
 use App\Models\Group;
-use App\Models\LearningProgress;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -30,34 +27,30 @@ class GroupQuizController extends Controller
         GetGroupDetail $getGroupDetail,
         GenerateReviewQuizSession $generateReviewQuizSession,
         GetGroupProgress $getGroupProgress,
-        GetNextReadyReviewGroup $getNextReadyReviewGroup,
     ): Response|RedirectResponse {
         /** @var User|null $user */
         $user = $request->user();
+        $progress = $user instanceof User ? $getGroupProgress->handle($group, $user) : null;
 
-        if ($user instanceof User && ! $request->session()->get('quiz_completed')) {
-            $progress = $getGroupProgress->handle($group, $user);
-            if ($progress['stage'] <= LearningProgress::STAGE_UNSTARTED) {
+        if ($progress !== null) {
+            if ($progress->isUnstarted()) {
                 return redirect()->route('groups.intro', $group);
             }
 
-            if ($progress['status'] === GroupStatus::Cooldown->value) {
+            if ($progress->isInCooldown()) {
                 return redirect()->route('groups.show', $group);
             }
         }
 
-        $detail = $getGroupDetail->handle($group);
-
         return Inertia::render('groups/quiz/Page', [
-            'group' => GroupResource::make($detail['group']),
+            'group' => fn (): GroupResource => GroupResource::make($getGroupDetail->handle($group)['group']),
             'session' => function () use ($generateReviewQuizSession, $group): array {
                 $session = $generateReviewQuizSession->handle($group);
                 $session['steps'] = VocabularyResource::mapSessionSteps($session['steps']);
 
                 return $session;
             },
-            'progress' => $user instanceof User ? $getGroupProgress->handle($group, $user) : null,
-            'nextReadyGroup' => $user instanceof User ? $getNextReadyReviewGroup->handle($user, $group) : null,
+            'progress' => $progress,
         ]);
     }
 }

@@ -79,6 +79,13 @@ readonly class SyncLearningProgress
                     ? Carbon::parse($item['next_review_at'])->toImmutable()->utc()
                     : null;
 
+                $lastPassed = LearningProgress::inferLastPassed(
+                    $localStage,
+                    $lastScore,
+                    $lastReviewedAt,
+                    $nextReviewAt,
+                );
+
                 /** @var LearningProgress|null $remote */
                 $remote = $existingProgress->get($groupId);
 
@@ -88,6 +95,7 @@ readonly class SyncLearningProgress
                         'group_id' => $groupId,
                         'stage' => $localStage,
                         'last_score' => $lastScore,
+                        'last_passed' => $lastPassed,
                         'last_reviewed_at' => $lastReviewedAt,
                         'next_review_at' => $nextReviewAt,
                     ]);
@@ -103,6 +111,7 @@ readonly class SyncLearningProgress
                         'level_id' => $levelId,
                         'stage' => $localStage,
                         'last_score' => $lastScore,
+                        'last_passed' => $lastPassed,
                         'last_reviewed_at' => $lastReviewedAt,
                         'next_review_at' => $nextReviewAt,
                     ]);

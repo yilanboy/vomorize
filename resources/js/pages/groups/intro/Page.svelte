@@ -1,6 +1,6 @@
 <script lang="ts">
     import { onMount } from 'svelte';
-    import { page, router } from '@inertiajs/svelte';
+    import { page, router, useHttp } from '@inertiajs/svelte';
     import { show as quizGroup } from '@/actions/App/Http/Controllers/GroupQuizController';
     import { store as saveProgress } from '@/actions/App/Http/Controllers/GroupProgressController';
     import AppHead from '@/components/AppHead.svelte';
@@ -18,6 +18,7 @@
         GroupDetail,
         GroupProgressSummary,
         NextReadyGroupItem,
+        SaveGroupProgressResponse,
         Stage1SessionData,
     } from '@/types';
 
@@ -25,18 +26,22 @@
         group,
         session,
         progress = null,
-        nextReadyGroup = null,
     }: {
         group: GroupDetail;
         session: Stage1SessionData;
         progress?: GroupProgressSummary | null;
-        nextReadyGroup?: NextReadyGroupItem | null;
     } = $props();
 
     let localNextReadyGroup = $state<NextReadyGroupItem | null>(null);
+    let savedNextReadyGroup = $state<NextReadyGroupItem | null>(null);
     let isSavingProgress = $state(false);
     let isRetrying = $state(false);
     let runner = $state<QuizStepRunner | null>(null);
+
+    const saveProgressHttp = useHttp<
+        { score: number },
+        SaveGroupProgressResponse
+    >({ score: 0 });
 
     const quizSession = createQuizSession({
         getSource: () => session,
@@ -44,12 +49,13 @@
         onComplete: handleQuizCompletion,
     });
 
+    const isAuthenticated = $derived(page.props.auth.user !== null);
     const srsRules = $derived(page.props.srsRules);
     const isPassed = $derived(
         quizSession.finalScore >= getPassThreshold(1, srsRules),
     );
     const resolvedNextReadyGroup = $derived(
-        progress !== null ? nextReadyGroup : localNextReadyGroup,
+        isAuthenticated ? savedNextReadyGroup : localNextReadyGroup,
     );
 
     async function handleQuizCompletion(
@@ -57,19 +63,20 @@
     ): Promise<void> {
         isSavingProgress = true;
 
-        if (progress !== null) {
-            router.post(
-                saveProgress.url(group.id),
-                { score: result.score },
-                {
-                    preserveState: true,
-                    preserveScroll: true,
-                    only: ['progress', 'nextReadyGroup'],
-                    onFinish: () => {
-                        isSavingProgress = false;
-                    },
-                },
-            );
+        if (isAuthenticated) {
+            saveProgressHttp.score = result.score;
+
+            try {
+                const response = await saveProgressHttp.submit(
+                    saveProgress(group.id),
+                );
+                if (response) {
+                    savedNextReadyGroup = response.next_ready_group;
+                }
+            } finally {
+                isSavingProgress = false;
+            }
+
             return;
         }
 
@@ -106,6 +113,7 @@
         router.reload({
             only: ['session', 'progress'],
             onSuccess: () => {
+                savedNextReadyGroup = null;
                 quizSession.reset();
                 isSavingProgress = false;
                 runner?.preloadCurrentWindow(true);
@@ -128,7 +136,7 @@
 
     onMount(() => {
         // Guest check: if stage > unstarted in local IndexedDB, redirect to groups.show
-        if (!progress) {
+        if (!isAuthenticated) {
             void learningProgressDb.getGroupSummary(group.id).then((local) => {
                 if (local.stage > srsRules.stage_unstarted) {
                     runner?.navigateWithoutGuard(`/groups/${group.id}`, {

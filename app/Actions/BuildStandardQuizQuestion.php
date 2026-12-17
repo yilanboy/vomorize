@@ -61,7 +61,7 @@ readonly class BuildStandardQuizQuestion
      * @param  Collection<int, Vocabulary>  $groupVocabularies
      * @return StandardQuizQuestionPayload
      */
-    public function buildForType(Vocabulary $target, Collection $groupVocabularies, QuizType $type): array
+    private function buildForType(Vocabulary $target, Collection $groupVocabularies, QuizType $type): array
     {
         $distractors = $groupVocabularies
             ->filter(static fn (Vocabulary $v): bool => $v->id !== $target->id)

@@ -20,13 +20,19 @@ readonly class SaveGroupQuizProgress
             /** @var LearningProgress|null $existing */
             $existing = $user->learningProgress()
                 ->where('group_id', $group->id)
+                ->lockForUpdate()
                 ->first();
+
+            if ($existing instanceof LearningProgress && $existing->isInCooldown($now)) {
+                return $existing;
+            }
 
             $currentStage = $existing instanceof LearningProgress ? $existing->stage : LearningProgress::STAGE_UNSTARTED;
 
             if ($existing instanceof LearningProgress && $currentStage >= LearningProgress::STAGE_MASTERED) {
                 $existing->update([
                     'last_score' => max($existing->last_score, $score),
+                    'last_passed' => true,
                     'last_reviewed_at' => $now,
                     'next_review_at' => null,
                 ]);
@@ -54,6 +60,7 @@ readonly class SaveGroupQuizProgress
                     'level_id' => $group->level_id,
                     'stage' => $newStage,
                     'last_score' => $score,
+                    'last_passed' => $isPassed,
                     'last_reviewed_at' => $now,
                     'next_review_at' => $nextReviewAt,
                 ]

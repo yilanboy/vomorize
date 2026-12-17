@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
-use App\Enums\QuizType;
 use App\Models\Group;
 use App\Models\Vocabulary;
 use App\Services\CloudflareCdnService;
@@ -31,7 +30,7 @@ readonly class GenerateStage1Session
 {
     public function __construct(
         private GetGroupVocabularies $getGroupVocabularies,
-        private BuildStandardQuizQuestion $buildStandardQuizQuestion,
+        private BuildDistinctQuizQuestionPair $buildDistinctQuizQuestionPair,
     ) {}
 
     /**
@@ -58,25 +57,7 @@ readonly class GenerateStage1Session
         $quizzesByWordIndex = [];
 
         foreach ($vocabularies as $i => $vocab) {
-            $cases = QuizType::coreTypes();
-            /** @var array<int, QuizType> $selectedTypes */
-            $selectedTypes = collect($cases)->shuffle()->take(2)->values()->all();
-            $remainingType = collect($cases)->first(fn (QuizType $t): bool => ! in_array($t, $selectedTypes, true));
-
-            $quizzes = [];
-            foreach ($selectedTypes as $type) {
-                $quizPayload = $this->buildStandardQuizQuestion->buildForType($vocab, $vocabularies, $type);
-                $fallbackPayload = ($type === QuizType::AudioToDefinition && $remainingType instanceof QuizType)
-                    ? $this->buildStandardQuizQuestion->buildForType($vocab, $vocabularies, $remainingType)
-                    : null;
-
-                $quizzes[] = [
-                    'quiz' => $quizPayload,
-                    'fallback_quiz' => $fallbackPayload,
-                ];
-            }
-
-            $quizzesByWordIndex[$i] = [$quizzes[0], $quizzes[1]];
+            $quizzesByWordIndex[$i] = $this->buildDistinctQuizQuestionPair->handle($vocab, $vocabularies);
         }
 
         /** @var array<int, RawStep> $rawSteps */
