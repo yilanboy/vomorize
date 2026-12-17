@@ -22,7 +22,7 @@ return [
     ],
     'level' => [
         'title' => ':name',
-        'subtitle' => '核心常用 :words 單字，共 :groups 個學習單元（每組 10 字）。',
+        'subtitle' => '核心常用 :words 單字，共 :groups 個學習單元（每組 :per_group 字）。',
         'breadcrumb_levels' => '單字等級',
         'filters' => [
             'all' => '全部 (:count)',
@@ -46,8 +46,8 @@ return [
         'play_sentence_audio' => '播放例句發音',
         'prev_group' => '上一組',
         'next_group' => '下一組',
-        'stage_indicator' => '第 :stage / 6 階段',
-        'stage_completed' => '已完成全部 6 階段',
+        'stage_indicator' => '第 :stage / :total 階段',
+        'stage_completed' => '已完成全部 :total 階段',
         'sticky_bar' => [
             'summary' => '第 :sequence 組 · :count 個核心單字',
             'start_stage_1' => '開始第一階段測驗 (Stage 1)',

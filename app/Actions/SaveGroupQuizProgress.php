@@ -22,7 +22,7 @@ readonly class SaveGroupQuizProgress
                 ->where('group_id', $group->id)
                 ->first();
 
-            $currentStage = $existing instanceof LearningProgress ? $existing->stage : 0;
+            $currentStage = $existing instanceof LearningProgress ? $existing->stage : LearningProgress::STAGE_UNSTARTED;
 
             if ($existing instanceof LearningProgress && $currentStage >= LearningProgress::STAGE_MASTERED) {
                 $existing->update([
@@ -35,13 +35,11 @@ readonly class SaveGroupQuizProgress
             }
 
             $targetStage = min(LearningProgress::STAGE_MASTERED, $currentStage + 1);
-            $passThreshold = $targetStage >= LearningProgress::STAGE_MASTERED ? 90 : 80;
+            $passThreshold = LearningProgress::passThresholdForStage($targetStage);
             $isPassed = $score >= $passThreshold;
 
             $newStage = $isPassed ? $targetStage : $currentStage;
-            $cooldownHours = $isPassed
-                ? (LearningProgress::STAGE_COOLDOWN_HOURS[$newStage] ?? null)
-                : (LearningProgress::STAGE_FAILURE_COOLDOWN_HOURS[$targetStage] ?? null);
+            $cooldownHours = LearningProgress::cooldownHoursForResult($targetStage, $isPassed);
 
             $nextReviewAt = $cooldownHours !== null
                 ? $now->copy()->addHours($cooldownHours)

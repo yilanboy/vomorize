@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
+use App\Models\LearningProgress;
 use App\Models\Level;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
@@ -32,7 +33,7 @@ readonly class GetLevelsProgress
         foreach ($levels as $level) {
             $totalStages = (int) $progressByLevel->get($level->id, 0);
             $groupsCount = (int) $level->groups_count;
-            $maxStages = $groupsCount * 6;
+            $maxStages = $groupsCount * LearningProgress::STAGE_MASTERED;
             $masteryPercentage = $maxStages > 0 ? min(100, round(($totalStages / $maxStages) * 100, 2)) : 0;
 
             $result[$level->id] = [

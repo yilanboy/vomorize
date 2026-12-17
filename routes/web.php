@@ -29,7 +29,7 @@ Route::post('/groups/{group}/progress', [GroupProgressController::class, 'store'
     ->middleware('auth')
     ->name('groups.progress.save');
 Route::post('/progress/sync', [ProgressSyncController::class, 'store'])
-    ->middleware('auth')
+    ->middleware(['auth', 'throttle:10,1'])
     ->name('progress.sync');
 
 Route::get('/quiz', [QuizController::class, 'index'])->name('quiz.index');

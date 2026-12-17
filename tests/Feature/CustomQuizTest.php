@@ -153,6 +153,7 @@ test('member can start custom quiz and receives session with same-group distract
         fn (Assert $page) => $page
             ->component('quiz/play/Page')
             ->where('questionCount', 10)
+            ->where('canDisableListening', true)
             ->has('session.steps', 10)
             ->has('session.correct_audio_url')
             ->has('session.wrong_audio_url'),
@@ -209,9 +210,48 @@ test('guest can start custom quiz by providing passed_group_ids', function () {
         fn (Assert $page) => $page
             ->component('quiz/play/Page')
             ->where('questionCount', 10)
+            ->where('canDisableListening', true)
             ->has('session.steps', 10),
     );
 });
+
+test('quiz play receives canDisableListening according to quiz mode', function (QuizMode $mode, bool $expected) {
+    $user = User::factory()->create();
+    $level = Level::factory()->create();
+    $group = Group::factory()->withVocabularies()->create(['level_id' => $level->id]);
+
+    foreach ($group->vocabularies as $vocabulary) {
+        SentenceClozeQuestion::factory()->create(['vocabulary_id' => $vocabulary->id]);
+    }
+
+    LearningProgress::factory()->create([
+        'user_id' => $user->id,
+        'level_id' => $level->id,
+        'group_id' => $group->id,
+        'stage' => 1,
+    ]);
+
+    $this->actingAs($user)
+        ->post(route('quiz.start'), [
+            'question_count' => 10,
+            'quiz_mode' => $mode->value,
+        ])
+        ->assertRedirect(route('quiz.play'));
+
+    $this->get(route('quiz.play'))
+        ->assertOk()
+        ->assertInertia(
+            fn (Assert $page) => $page
+                ->component('quiz/play/Page')
+                ->where('quizMode', $mode->value)
+                ->where('canDisableListening', $expected),
+        );
+})->with([
+    'standard' => [QuizMode::Standard, true],
+    'spelling' => [QuizMode::Spelling, true],
+    'listening' => [QuizMode::Listening, false],
+    'sentence_cloze' => [QuizMode::SentenceCloze, false],
+]);
 
 test('completing custom quiz updates daily streak for logged in user and redirects back', function () {
     $this->travelTo('2026-11-09 10:00:00');

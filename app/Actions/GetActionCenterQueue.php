@@ -52,15 +52,7 @@ readonly class GetActionCenterQueue
                 continue;
             }
 
-            $stage6RetryHours = LearningProgress::STAGE_FAILURE_COOLDOWN_HOURS[LearningProgress::STAGE_MASTERED];
-            $isStage6RetryWindow = $progress->next_review_at === null
-                || $progress->last_reviewed_at->diffInHours($progress->next_review_at, false) <= $stage6RetryHours;
-
-            $isStage6Failed = $stage === (LearningProgress::STAGE_MASTERED - 1)
-                && $progress->last_score < 90
-                && $isStage6RetryWindow;
-
-            $isFailed = $progress->last_score < 80 || $isStage6Failed;
+            $isFailed = $progress->isLastAttemptFailed();
 
             $levelId = $progress->level_id;
             $levelName = $progress->group !== null

@@ -18,24 +18,13 @@
     import type {
         BreadcrumbItem,
         GroupProgressSummary,
+        GroupStatusValue,
+        GroupSummary,
         LevelGroupsProgressData,
+        LevelItem,
     } from '@/types';
 
-    interface LevelData {
-        id: number;
-        name: string;
-        description: string;
-        vocabularies_count: number;
-        groups_count: number;
-    }
-
-    interface GroupData {
-        id: number;
-        sequence: number;
-        vocabularies_count: number;
-    }
-
-    type FilterKey = 'all' | 'ready' | 'cooldown' | 'not_started' | 'completed';
+    type FilterKey = 'all' | GroupStatusValue;
 
     const statusVariants: Record<
         GroupProgressSummary['status'],
@@ -52,8 +41,8 @@
         groups = [],
         progress = null,
     }: {
-        level: LevelData;
-        groups?: GroupData[];
+        level: LevelItem;
+        groups?: GroupSummary[];
         progress?: LevelGroupsProgressData | null;
     } = $props();
 
@@ -154,6 +143,7 @@
                         level.groups_count * page.props.vocabularyPerGroup
                     ).toLocaleString(),
                     groups: level.groups_count,
+                    per_group: page.props.vocabularyPerGroup,
                 })}
             </p>
         </div>

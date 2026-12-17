@@ -8,18 +8,12 @@ return [
     'unlocked_stat' => '已解锁题库：:words 个单词（共 :groups 个分组）',
     'empty_state' => [
         'title' => '尚未解锁自定义测验',
-        'description' => '自定义测验会从您已通过第一阶段（Stage 1）测验的单词中随机出题。只要先完成任意 1 个分组（10 个单词），即可开启自定义测验。',
+        'description' => '自定义测验会从您已通过第一阶段（Stage 1）测验的单词中随机出题。只要先完成任意 1 个分组（:words 个单词），即可开启自定义测验。',
         'action' => '前往单词等级开始学习',
         'guest_hint' => '免注册即可体验 · 学习进度自动安全保存在本地',
     ],
     'select_count_label' => '选择测验题数',
-    'count_options' => [
-        10 => '10 题',
-        20 => '20 题',
-        30 => '30 题',
-        50 => '50 题',
-        100 => '100 题',
-    ],
+    'count_option' => ':count 题',
     'requires_unlock' => '还差 :diff 题解锁',
     'select_mode_label' => '测验题型模式',
     'modes' => [

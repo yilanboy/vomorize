@@ -1,10 +1,11 @@
-import { createInertiaApp } from '@inertiajs/svelte';
+import { createInertiaApp, page } from '@inertiajs/svelte';
 import AppLayout from '@/layouts/AppLayout.svelte';
 import AuthLayout from '@/layouts/AuthLayout.svelte';
 import QuizLayout from '@/layouts/QuizLayout.svelte';
 import SettingsLayout from '@/layouts/settings/Layout.svelte';
 import { initializeFlashToast } from '@/lib/flashToast';
 import { initializeProgressSync } from '@/lib/progressSync';
+import { registerSrsRulesResolver } from '@/lib/srsProgress';
 import { initializeTheme } from '@/lib/theme.svelte';
 import { initializeTimezone } from '@/lib/timezone';
 
@@ -25,6 +26,8 @@ const quizPages = new Set([
     'groups/quiz/Page',
     'quiz/play/Page',
 ]);
+
+registerSrsRulesResolver(() => page.props?.srsRules);
 
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),

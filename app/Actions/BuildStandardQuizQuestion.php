@@ -9,7 +9,20 @@ use App\Models\Vocabulary;
 use Illuminate\Support\Collection;
 
 /**
- * @phpstan-import-type QuizQuestionPayload from GenerateCustomQuizSession
+ * @phpstan-type StandardQuizOptionPayload array{
+ *     id: int,
+ *     text: string,
+ *     part_of_speech: string,
+ *     word: string,
+ *     definition: string,
+ * }
+ * @phpstan-type StandardQuizQuestionPayload array{
+ *     quiz_type: string,
+ *     stem: string,
+ *     audio_url: string,
+ *     options: array<int, StandardQuizOptionPayload>,
+ *     correct_option_id: int,
+ * }
  */
 readonly class BuildStandardQuizQuestion
 {
@@ -19,21 +32,21 @@ readonly class BuildStandardQuizQuestion
      *
      * @param  Collection<int, Vocabulary>  $groupVocabularies
      * @return array{
-     *     quiz: QuizQuestionPayload,
-     *     fallback_quiz: QuizQuestionPayload|null,
+     *     quiz: StandardQuizQuestionPayload,
+     *     fallback_quiz: StandardQuizQuestionPayload|null,
      * }
      */
     public function handle(Vocabulary $target, Collection $groupVocabularies, ?QuizType $fixedType = null): array
     {
         $standardQuizTypes = QuizType::coreTypes();
         $selectedType = $fixedType ?? $standardQuizTypes[random_int(0, count($standardQuizTypes) - 1)];
-        $quiz = $this->buildQuestion($target, $groupVocabularies, $selectedType);
+        $quiz = $this->buildForType($target, $groupVocabularies, $selectedType);
 
         $fallbackQuiz = null;
         if ($fixedType === null && $selectedType === QuizType::AudioToDefinition) {
             $nonAudioTypes = [QuizType::WordToDefinition, QuizType::DefinitionToWord];
             $fallbackType = $nonAudioTypes[random_int(0, 1)];
-            $fallbackQuiz = $this->buildQuestion($target, $groupVocabularies, $fallbackType);
+            $fallbackQuiz = $this->buildForType($target, $groupVocabularies, $fallbackType);
         }
 
         return [
@@ -43,17 +56,17 @@ readonly class BuildStandardQuizQuestion
     }
 
     /**
-     * Build a multiple-choice quiz question with 3 distractors chosen from the same group.
+     * Build a multiple-choice quiz question with distractors chosen from the same group.
      *
      * @param  Collection<int, Vocabulary>  $groupVocabularies
-     * @return QuizQuestionPayload
+     * @return StandardQuizQuestionPayload
      */
-    private function buildQuestion(Vocabulary $target, Collection $groupVocabularies, QuizType $type): array
+    public function buildForType(Vocabulary $target, Collection $groupVocabularies, QuizType $type): array
     {
         $distractors = $groupVocabularies
             ->filter(static fn (Vocabulary $v): bool => $v->id !== $target->id)
             ->shuffle()
-            ->take(3)
+            ->take(QuizType::DISTRACTOR_COUNT)
             ->values();
 
         $options = $distractors

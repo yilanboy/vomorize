@@ -22,7 +22,7 @@ return [
     ],
     'level' => [
         'title' => ':name',
-        'subtitle' => '重要単語 :words 語を全 :groups ユニット（1グループ10語）で学習します。',
+        'subtitle' => '重要単語 :words 語を全 :groups ユニット（1グループ:per_group語）で学習します。',
         'breadcrumb_levels' => '単語レベル',
         'filters' => [
             'all' => 'すべて (:count)',
@@ -46,8 +46,8 @@ return [
         'play_sentence_audio' => '例文の発音を再生',
         'prev_group' => '前のグループ',
         'next_group' => '次のグループ',
-        'stage_indicator' => 'ステージ :stage / 6',
-        'stage_completed' => '全6ステージ完了済み',
+        'stage_indicator' => 'ステージ :stage / :total',
+        'stage_completed' => '全:totalステージ完了済み',
         'sticky_bar' => [
             'summary' => 'グループ :sequence · 重要単語 :count 語',
             'start_stage_1' => '第1ステージテストを開始 (Stage 1)',

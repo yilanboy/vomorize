@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Actions\SyncLearningProgress;
 use App\Models\Group;
 use App\Models\LearningProgress;
 use App\Models\Level;
@@ -416,46 +417,40 @@ test('handles duplicate group_id entries in the same sync payload without unique
 
     $reviewedAt = now()->subHour()->startOfSecond();
 
-    $response = $this->actingAs($user)
-        ->from(route('dashboard'))
-        ->post(route('progress.sync'), [
-            'local_progress' => [
-                [
-                    'group_id' => $group1->id,
-                    'level_id' => $level->id,
-                    'stage' => 1,
-                    'last_score' => 80,
-                    'last_reviewed_at' => $reviewedAt->toIso8601String(),
-                    'next_review_at' => $reviewedAt->copy()->addDay()->toIso8601String(),
-                ],
-                [
-                    'group_id' => $group1->id,
-                    'level_id' => $level->id,
-                    'stage' => 3,
-                    'last_score' => 95,
-                    'last_reviewed_at' => $reviewedAt->toIso8601String(),
-                    'next_review_at' => $reviewedAt->copy()->addDays(7)->toIso8601String(),
-                ],
-                [
-                    'group_id' => $group2->id,
-                    'level_id' => $level->id,
-                    'stage' => 3,
-                    'last_score' => 90,
-                    'last_reviewed_at' => $reviewedAt->toIso8601String(),
-                    'next_review_at' => $reviewedAt->copy()->addDays(7)->toIso8601String(),
-                ],
-                [
-                    'group_id' => $group2->id,
-                    'level_id' => $level->id,
-                    'stage' => 1,
-                    'last_score' => 85,
-                    'last_reviewed_at' => $reviewedAt->toIso8601String(),
-                    'next_review_at' => $reviewedAt->copy()->addDay()->toIso8601String(),
-                ],
-            ],
-        ]);
-
-    $response->assertRedirect(route('dashboard'));
+    app(SyncLearningProgress::class)->handle($user, [
+        [
+            'group_id' => $group1->id,
+            'level_id' => $level->id,
+            'stage' => 1,
+            'last_score' => 80,
+            'last_reviewed_at' => $reviewedAt->toIso8601String(),
+            'next_review_at' => $reviewedAt->copy()->addDay()->toIso8601String(),
+        ],
+        [
+            'group_id' => $group1->id,
+            'level_id' => $level->id,
+            'stage' => 3,
+            'last_score' => 95,
+            'last_reviewed_at' => $reviewedAt->toIso8601String(),
+            'next_review_at' => $reviewedAt->copy()->addDays(7)->toIso8601String(),
+        ],
+        [
+            'group_id' => $group2->id,
+            'level_id' => $level->id,
+            'stage' => 3,
+            'last_score' => 90,
+            'last_reviewed_at' => $reviewedAt->toIso8601String(),
+            'next_review_at' => $reviewedAt->copy()->addDays(7)->toIso8601String(),
+        ],
+        [
+            'group_id' => $group2->id,
+            'level_id' => $level->id,
+            'stage' => 1,
+            'last_score' => 85,
+            'last_reviewed_at' => $reviewedAt->toIso8601String(),
+            'next_review_at' => $reviewedAt->copy()->addDay()->toIso8601String(),
+        ],
+    ]);
 
     expect($user->learningProgress()->count())->toBe(2)
         ->and($user->learningProgress()->where('group_id', $group1->id)->first()?->stage)->toBe(3)
@@ -464,22 +459,34 @@ test('handles duplicate group_id entries in the same sync payload without unique
         ->and($user->learningProgress()->where('group_id', $group2->id)->first()?->last_score)->toBe(90);
 });
 
-test('rejects sync payload exceeding maximum of 700 records', function () {
+test('rejects sync payload with duplicate group_id entries', function () {
     $user = User::factory()->create();
     $level = Level::factory()->create();
     $group = Group::factory()->create(['level_id' => $level->id, 'sequence' => 1]);
 
-    $payload = array_fill(0, 701, [
-        'group_id' => $group->id,
-        'level_id' => $level->id,
-        'stage' => 1,
-        'last_score' => 90,
-        'last_reviewed_at' => now()->toIso8601String(),
-        'next_review_at' => null,
-    ]);
+    $reviewedAt = now()->subHour()->startOfSecond();
 
     $this->actingAs($user)
-        ->postJson(route('progress.sync'), ['local_progress' => $payload])
+        ->postJson(route('progress.sync'), [
+            'local_progress' => [
+                [
+                    'group_id' => $group->id,
+                    'level_id' => $level->id,
+                    'stage' => 1,
+                    'last_score' => 90,
+                    'last_reviewed_at' => $reviewedAt->toIso8601String(),
+                    'next_review_at' => null,
+                ],
+                [
+                    'group_id' => $group->id,
+                    'level_id' => $level->id,
+                    'stage' => 2,
+                    'last_score' => 95,
+                    'last_reviewed_at' => $reviewedAt->toIso8601String(),
+                    'next_review_at' => null,
+                ],
+            ],
+        ])
         ->assertUnprocessable()
-        ->assertJsonValidationErrors(['local_progress']);
+        ->assertJsonValidationErrors(['local_progress.1.group_id']);
 });

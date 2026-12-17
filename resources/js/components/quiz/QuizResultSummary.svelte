@@ -11,8 +11,8 @@
     import { t } from '@/lib/i18n';
     import {
         getPassThreshold,
-        STAGE_COOLDOWN_HOURS,
-        STAGE_FAILURE_COOLDOWN_HOURS,
+        getStageCooldownHours,
+        getStageFailureCooldownHours,
     } from '@/lib/srsProgress';
     import type { MistakeReviewItem, NextReadyGroupItem } from '@/types/quiz';
 
@@ -55,9 +55,10 @@
     } = $props();
 
     const isAuthenticated = $derived(Boolean(page.props.auth?.user));
-    const passThresholdScore = $derived(getPassThreshold(stage));
+    const srsRules = $derived(page.props.srsRules);
+    const passThresholdScore = $derived(getPassThreshold(stage, srsRules));
     const failureCooldownHours = $derived(
-        STAGE_FAILURE_COOLDOWN_HOURS[stage] ?? null,
+        getStageFailureCooldownHours(stage, srsRules),
     );
 
     const computedScore = $derived.by(() => {
@@ -78,7 +79,7 @@
         if (passed !== undefined) {
             return passed;
         }
-        return computedScore >= 80;
+        return computedScore >= passThresholdScore;
     });
 
     const formattedTime = $derived.by(() => {
@@ -104,7 +105,7 @@
         if (!isPassed) {
             return t('quiz.result.title_failed');
         }
-        if (stage >= 6) {
+        if (stage >= srsRules.stage_mastered) {
             return t('quiz.result.title_mastered');
         }
         if (stage === 1) {
@@ -119,9 +120,6 @@
         }
         if (isMasteredRetake) {
             return t('quiz.result.self_test_subtitle');
-        }
-        if (stage === 1) {
-            return t('quiz.result.pass_threshold');
         }
         return t('quiz.result.pass_threshold_score', {
             score: passThresholdScore,
@@ -142,26 +140,30 @@
             return t('quiz.result.self_test_notice');
         }
         if (isPassed) {
-            if (stage >= 6) {
-                return t('quiz.result.mastered_notice');
+            if (stage >= srsRules.stage_mastered) {
+                return t('quiz.result.mastered_notice', {
+                    stage: srsRules.stage_mastered,
+                });
             }
             if (stage === 1) {
                 return t('quiz.result.cooldown_notice', {
                     cooldown: formatCooldownHours(
-                        STAGE_COOLDOWN_HOURS[1] ?? null,
+                        getStageCooldownHours(1, srsRules),
                     ),
                 });
             }
             return t('quiz.result.cooldown_notice_stage', {
                 stage,
                 cooldown: formatCooldownHours(
-                    STAGE_COOLDOWN_HOURS[stage] ?? null,
+                    getStageCooldownHours(stage, srsRules),
                 ),
                 next_stage: stage + 1,
             });
         }
         if (stage === 1) {
-            return t('quiz.result.failed_notice');
+            return t('quiz.result.failed_notice', {
+                threshold: passThresholdScore,
+            });
         }
         return t('quiz.result.failed_notice_stage', {
             stage,
@@ -182,7 +184,9 @@
     const allCorrectMessage = $derived(
         mode === 'custom'
             ? t('custom_quiz.result.all_correct')
-            : t('quiz.result.all_correct'),
+            : t('quiz.result.all_correct', {
+                  count: totalCount ?? page.props.vocabularyPerGroup * 2,
+              }),
     );
 
     const mistakesTitle = $derived(

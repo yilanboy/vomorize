@@ -1,18 +1,18 @@
-import { router } from '@inertiajs/svelte';
+import { page, router } from '@inertiajs/svelte';
+import type { SupportedLocale } from '@/types/ui';
 
-export type SupportedLocale = 'zh_TW' | 'ja' | 'zh_CN';
+export type { SupportedLocale };
 
-export const SUPPORTED_LOCALES: readonly SupportedLocale[] = [
-    'zh_TW',
-    'ja',
-    'zh_CN',
-] as const;
+export function getSupportedLocales(): readonly SupportedLocale[] {
+    return page.props.supportedLocales ?? [];
+}
+
+export function getDefaultLocale(): SupportedLocale {
+    return page.props.defaultLocale ?? page.props.locale ?? '';
+}
 
 export function isSupportedLocale(value: unknown): value is SupportedLocale {
-    return (
-        typeof value === 'string' &&
-        (SUPPORTED_LOCALES as readonly string[]).includes(value)
-    );
+    return typeof value === 'string' && getSupportedLocales().includes(value);
 }
 
 export function setLocale(locale: SupportedLocale): void {

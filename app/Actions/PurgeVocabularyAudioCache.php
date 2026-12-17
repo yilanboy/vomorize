@@ -26,11 +26,11 @@ readonly class PurgeVocabularyAudioCache
             return;
         }
 
-        $baseUrl = (string) (config('filesystems.disks.r2.url') ?: 'https://assets.vomorize.com');
+        $baseUrl = CloudflareCdnService::assetsBaseUrl();
         $host = (string) parse_url($baseUrl, PHP_URL_HOST);
 
         if ($host === '') {
-            $host = preg_replace('#^https?://#', '', rtrim($baseUrl, '/')) ?? 'assets.vomorize.com';
+            $host = preg_replace('#^https?://#', '', $baseUrl) ?? 'assets.vomorize.com';
         }
 
         $prefixes = array_map(

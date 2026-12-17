@@ -10,16 +10,13 @@
     } from '@/components/ui/dropdown-menu';
     import { t } from '@/lib/i18n';
     import {
+        getDefaultLocale,
+        getSupportedLocales,
         isSupportedLocale,
         setLocale,
         type SupportedLocale,
     } from '@/lib/locale';
     import { cn } from '@/lib/utils';
-
-    interface SiteOption {
-        id: SupportedLocale;
-        labelKey: string;
-    }
 
     let {
         class: className = '',
@@ -27,24 +24,13 @@
         class?: string;
     } = $props();
 
-    const currentLocale = $derived<SupportedLocale>(
-        isSupportedLocale(page.props.locale) ? page.props.locale : 'zh_TW',
-    );
+    const supportedLocales = $derived(getSupportedLocales());
 
-    const sites: SiteOption[] = [
-        {
-            id: 'zh_TW',
-            labelKey: 'common.sites.zh_TW',
-        },
-        {
-            id: 'ja',
-            labelKey: 'common.sites.ja',
-        },
-        {
-            id: 'zh_CN',
-            labelKey: 'common.sites.zh_CN',
-        },
-    ];
+    const currentLocale = $derived<SupportedLocale>(
+        isSupportedLocale(page.props.locale)
+            ? page.props.locale
+            : getDefaultLocale(),
+    );
 
     function handleSwitch(locale: SupportedLocale) {
         if (locale !== currentLocale) {
@@ -74,7 +60,7 @@
         {/snippet}
     </DropdownMenuTrigger>
     <DropdownMenuContent align="end" class="w-44">
-        {#each sites as site (site.id)}
+        {#each supportedLocales as locale (locale)}
             <DropdownMenuItem asChild>
                 {#snippet children(props)}
                     <button
@@ -85,11 +71,11 @@
                         )}
                         onclick={() => {
                             props.onClick?.();
-                            handleSwitch(site.id);
+                            handleSwitch(locale);
                         }}
                     >
-                        <span>{t(site.labelKey)}</span>
-                        {#if site.id === currentLocale}
+                        <span>{t(`common.sites.${locale}`)}</span>
+                        {#if locale === currentLocale}
                             <Check class="text-primary size-4" />
                         {/if}
                     </button>

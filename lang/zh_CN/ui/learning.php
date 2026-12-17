@@ -22,7 +22,7 @@ return [
     ],
     'level' => [
         'title' => ':name',
-        'subtitle' => '核心常用 :words 个单词，共 :groups 个学习单元（每组 10 词）。',
+        'subtitle' => '核心常用 :words 个单词，共 :groups 个学习单元（每组 :per_group 词）。',
         'breadcrumb_levels' => '单词等级',
         'filters' => [
             'all' => '全部 (:count)',
@@ -46,8 +46,8 @@ return [
         'play_sentence_audio' => '播放例句发音',
         'prev_group' => '上一组',
         'next_group' => '下一组',
-        'stage_indicator' => '第 :stage / 6 阶段',
-        'stage_completed' => '已完成全部 6 阶段',
+        'stage_indicator' => '第 :stage / :total 阶段',
+        'stage_completed' => '已完成全部 :total 阶段',
         'sticky_bar' => [
             'summary' => '第 :sequence 组 · :count 个核心单词',
             'start_stage_1' => '开始第一阶段测验 (Stage 1)',

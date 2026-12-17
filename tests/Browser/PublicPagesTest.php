@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Models\Group;
+use App\Models\LearningProgress;
 use App\Models\Level;
 use App\Models\SentenceClozeQuestion;
 use App\Models\User;
@@ -59,7 +60,10 @@ test('landing page displays unified header, hero cta, weekly pace hint, and mini
         ->assertSeeIn('@app-header', __('ui/common.nav.login'))
         ->assertSeeIn('@app-footer', __('ui/common.footer.github'))
         ->assertSee(__('ui/welcome.srs.pace_title'))
-        ->assertSee(__('ui/welcome.srs.pace_desc'))
+        ->assertSee(__('ui/welcome.srs.pace_desc', [
+            'total_days' => LearningProgress::totalCooldownDays(),
+            'stages' => LearningProgress::STAGE_MASTERED,
+        ]))
         ->click('a:has-text("'.__('ui/welcome.hero.start_learning').'")')
         ->assertPathIs('/levels')
         ->assertSee(__('ui/learning.levels.weekly_pace_title'))

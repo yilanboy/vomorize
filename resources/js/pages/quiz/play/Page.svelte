@@ -23,10 +23,12 @@
         session,
         questionCount,
         quizMode = 'standard',
+        canDisableListening = true,
     }: {
         session: CustomQuizSessionData;
         questionCount: number;
         quizMode?: QuizMode;
+        canDisableListening?: boolean;
     } = $props();
 
     let startTime = $state(Date.now());
@@ -36,8 +38,7 @@
     const quizSession = createQuizSession({
         getSource: () => session,
         fallbackTotalSteps: () => questionCount,
-        canDisableListening: () =>
-            quizMode !== 'sentence_cloze' && quizMode !== 'listening',
+        canDisableListening: () => canDisableListening,
         onComplete: handleQuizCompletion,
     });
 
@@ -78,9 +79,9 @@
 </script>
 
 <AppHead
-    title="{t(sessionBadgeKeys[quizMode])} ({t(
-        `custom_quiz.count_options.${questionCount}`,
-    )})"
+    title="{t(sessionBadgeKeys[quizMode])} ({t('custom_quiz.count_option', {
+        count: questionCount,
+    })})"
 />
 
 <QuizStepRunner

@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { Link, setLayoutProps } from '@inertiajs/svelte';
+    import { Link, page, setLayoutProps } from '@inertiajs/svelte';
     import ArrowRight from '@lucide/svelte/icons/arrow-right';
     import Brain from '@lucide/svelte/icons/brain';
     import CalendarClock from '@lucide/svelte/icons/calendar-clock';
@@ -17,38 +17,33 @@
     import { t } from '@/lib/i18n';
     import { index as levelsIndex, show as levelsShow } from '@/routes/levels';
     import type {
+        LevelItem,
         QuizOptionPayload,
         QuizQuestionPayload,
         SpellingQuestionPayload,
         VocabularyPayload,
-    } from '@/types/quiz';
-
-    interface LevelData {
-        id: number;
-        name: string;
-        description: string;
-        vocabularies_count?: number;
-        groups_count?: number;
-    }
+    } from '@/types';
 
     type WorkbenchMode = 'intro' | 'cloze' | 'spelling';
 
-    // Band 2: SRS Interactive Curve & 6 Stages
+    // Band 2: SRS Interactive Curve & Stages
     // Plot coordinate system: x in [56..660], y in [28..270] (0% -> y=270, 100% -> y=28)
     interface SrsStageNode {
         stage: number;
         cx: number;
         cy: number;
+        cooldownHours: number | null;
+        cooldownDays: number;
         dayLabel: string;
     }
 
-    const srsNodes: SrsStageNode[] = [
-        { stage: 1, cx: 120, cy: 43, dayLabel: '1d' },
-        { stage: 2, cx: 196, cy: 40, dayLabel: '2d' },
-        { stage: 3, cx: 288, cy: 38, dayLabel: '4d' },
-        { stage: 4, cx: 402, cy: 38, dayLabel: '8d' },
-        { stage: 5, cx: 526, cy: 35, dayLabel: '16d' },
-        { stage: 6, cx: 644, cy: 33, dayLabel: '31d+' },
+    const srsPlotCoords: readonly { cx: number; cy: number }[] = [
+        { cx: 120, cy: 43 },
+        { cx: 196, cy: 40 },
+        { cx: 288, cy: 38 },
+        { cx: 402, cy: 38 },
+        { cx: 526, cy: 35 },
+        { cx: 644, cy: 33 },
     ];
 
     // Sawtooth SRS retention curve: slight dip right before each scheduled review, then snapped back up
@@ -89,7 +84,7 @@
         cloze_question,
         spelling_question,
     }: {
-        levels?: LevelData[];
+        levels?: LevelItem[];
         vocabulary: VocabularyPayload;
         cloze_question: QuizQuestionPayload;
         spelling_question: SpellingQuestionPayload;
@@ -101,8 +96,42 @@
     let spellingKey = $state(0);
     let activeSrsStage = $state<number>(4);
 
+    const srsRules = $derived(page.props.srsRules);
+    const vocabularyPerGroup = $derived(page.props.vocabularyPerGroup);
+    const totalCooldownDays = $derived.by(() => {
+        const totalHours = Object.values(
+            srsRules.stage_cooldown_hours,
+        ).reduce<number>((sum, hours) => sum + (hours ?? 0), 0);
+
+        return Math.floor(totalHours / 24);
+    });
+    const srsNodes = $derived<SrsStageNode[]>(
+        Array.from({ length: srsRules.stage_mastered }, (_, index) => {
+            const stage = index + 1;
+            const coords =
+                srsPlotCoords[index] ?? srsPlotCoords[srsPlotCoords.length - 1];
+            const cooldownHours = srsRules.stage_cooldown_hours[stage] ?? null;
+            const cooldownDays =
+                cooldownHours !== null ? Math.floor(cooldownHours / 24) : 0;
+            const dayLabel =
+                stage >= srsRules.stage_mastered
+                    ? `${totalCooldownDays}d+`
+                    : `${cooldownDays}d`;
+
+            return {
+                stage,
+                cx: coords.cx,
+                cy: coords.cy,
+                cooldownHours,
+                cooldownDays,
+                dayLabel,
+            };
+        }),
+    );
+
     const activeSrsNode = $derived(
-        srsNodes.find((n) => n.stage === activeSrsStage) ?? srsNodes[3],
+        srsNodes.find((n) => n.stage === activeSrsStage) ??
+            srsNodes[Math.min(3, srsNodes.length - 1)],
     );
 
     const primaryCtaHref = $derived(
@@ -130,7 +159,7 @@
     }
 
     // Band 4: Level helper
-    function parseLevelInfo(item: LevelData) {
+    function parseLevelInfo(item: LevelItem) {
         if (item.description?.includes('：')) {
             const [title, ...rest] = item.description.split('：');
             return {
@@ -304,7 +333,9 @@
                     <p
                         class="text-muted-foreground mt-4 max-w-[54ch] text-base leading-relaxed"
                     >
-                        {t('welcome.srs.subtitle')}
+                        {t('welcome.srs.subtitle', {
+                            stages: srsRules.stage_mastered,
+                        })}
                     </p>
 
                     <!-- Clean Typographic Legend & Outcome Comparison -->
@@ -326,7 +357,9 @@
                             <p
                                 class="mt-1.5 text-sm font-medium text-emerald-700 tabular-nums dark:text-emerald-400"
                             >
-                                {t('welcome.srs.srs_summary')}
+                                {t('welcome.srs.srs_summary', {
+                                    stages: srsRules.stage_mastered,
+                                })}
                             </p>
                         </div>
 
@@ -382,6 +415,7 @@
                                     >
                                         {t(
                                             `welcome.srs.stages.${node.stage}.time`,
+                                            { days: node.cooldownDays },
                                         )}
                                     </span>
                                     <span
@@ -420,7 +454,9 @@
                         <svg
                             viewBox="0 0 680 315"
                             role="img"
-                            aria-label={t('welcome.srs.chart_aria')}
+                            aria-label={t('welcome.srs.chart_aria', {
+                                stages: srsRules.stage_mastered,
+                            })}
                             class="h-auto w-full overflow-visible select-none"
                         >
                             <!-- Horizontal Reference Gridlines -->
@@ -616,6 +652,15 @@
                                 >
                                     {t(
                                         `welcome.srs.stages.${activeSrsStage}.desc`,
+                                        {
+                                            hours:
+                                                activeSrsNode.cooldownHours ??
+                                                0,
+                                            days: activeSrsNode.cooldownDays,
+                                            total_days: totalCooldownDays,
+                                            score: srsRules.pass_threshold_mastered,
+                                            stage: srsRules.stage_mastered,
+                                        },
                                     )}
                                 </p>
                             </div>
@@ -655,7 +700,10 @@
                                 <p
                                     class="text-sm leading-relaxed text-blue-900/80 dark:text-blue-200/80"
                                 >
-                                    {t('welcome.srs.pace_desc')}
+                                    {t('welcome.srs.pace_desc', {
+                                        total_days: totalCooldownDays,
+                                        stages: srsRules.stage_mastered,
+                                    })}
                                 </p>
                             </div>
                         </div>
@@ -706,7 +754,15 @@
                                     <p
                                         class="text-muted-foreground max-w-[58ch] text-base leading-relaxed"
                                     >
-                                        {t(row.descKey)}
+                                        {t(
+                                            row.descKey,
+                                            row.descKey ===
+                                                'welcome.features.srs_desc'
+                                                ? {
+                                                      stages: srsRules.stage_mastered,
+                                                  }
+                                                : {},
+                                        )}
                                     </p>
                                 </div>
                             </div>
@@ -732,7 +788,9 @@
                 <p
                     class="text-muted-foreground mt-4 max-w-[54ch] text-base leading-relaxed"
                 >
-                    {t('welcome.levels.subtitle')}
+                    {t('welcome.levels.subtitle', {
+                        words: vocabularyPerGroup,
+                    })}
                 </p>
             </div>
 
@@ -740,7 +798,7 @@
                 <div
                     class="border-border divide-border mt-12 divide-y border-y"
                 >
-                    {#each levels.slice(0, 7) as level (level.id)}
+                    {#each levels as level (level.id)}
                         {@const parsed = parseLevelInfo(level)}
                         <Link
                             href={levelsShow.url(level.id)}
@@ -777,10 +835,10 @@
                                 >
                                     {t('welcome.levels.words_count', {
                                         count: (
-                                            level.vocabularies_count ?? 1000
+                                            level.vocabularies_count ?? 0
                                         ).toLocaleString(),
                                     })} · {t('welcome.levels.groups_count', {
-                                        count: level.groups_count ?? 100,
+                                        count: level.groups_count ?? 0,
                                     })}
                                 </span>
 
@@ -835,7 +893,7 @@
             <h2
                 class="text-3xl leading-tight font-extrabold tracking-tight text-white sm:text-4xl"
             >
-                {t('welcome.cta.title')}
+                {t('welcome.cta.title', { words: vocabularyPerGroup })}
             </h2>
             <p
                 class="mx-auto mt-4 max-w-[48ch] text-base leading-relaxed text-blue-50/90"

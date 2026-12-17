@@ -1,6 +1,6 @@
 <script lang="ts">
     import { onMount } from 'svelte';
-    import { router } from '@inertiajs/svelte';
+    import { page, router } from '@inertiajs/svelte';
     import { show as showGroup } from '@/actions/App/Http/Controllers/GroupController';
     import { show as introGroup } from '@/actions/App/Http/Controllers/GroupIntroController';
     import { show as quizGroup } from '@/actions/App/Http/Controllers/GroupQuizController';
@@ -16,16 +16,12 @@
         type QuizSessionResult,
     } from '@/lib/quizSession.svelte';
     import { getPassThreshold } from '@/lib/srsProgress';
-    import type { GroupProgressSummary } from '@/types';
-    import type { NextReadyGroupItem, Stage1SessionData } from '@/types/quiz';
-
-    interface GroupData {
-        id: number;
-        sequence: number;
-        level_id: number;
-        level_name: string;
-        vocabularies_count: number;
-    }
+    import type {
+        GroupDetail,
+        GroupProgressSummary,
+        NextReadyGroupItem,
+        Stage1SessionData,
+    } from '@/types';
 
     let {
         group,
@@ -33,7 +29,7 @@
         progress = null,
         nextReadyGroup = null,
     }: {
-        group: GroupData;
+        group: GroupDetail;
         session: Stage1SessionData;
         progress?: GroupProgressSummary | null;
         nextReadyGroup?: NextReadyGroupItem | null;
@@ -49,14 +45,21 @@
 
     const quizSession = createQuizSession({
         getSource: () => session,
-        fallbackTotalSteps: 20,
+        fallbackTotalSteps: () => page.props.vocabularyPerGroup * 2,
         onComplete: handleQuizCompletion,
     });
 
+    const srsRules = $derived(page.props.srsRules);
     const activeStage = $derived((progress ?? localProgress)?.stage ?? 1);
-    const activeIsMasteredRetake = $derived(activeStage >= 6);
-    const activeTargetStage = $derived(Math.min(6, activeStage + 1));
-    const passThreshold = $derived(getPassThreshold(completedTargetStage));
+    const activeIsMasteredRetake = $derived(
+        activeStage >= srsRules.stage_mastered,
+    );
+    const activeTargetStage = $derived(
+        Math.min(srsRules.stage_mastered, activeStage + 1),
+    );
+    const passThreshold = $derived(
+        getPassThreshold(completedTargetStage, srsRules),
+    );
     const isPassed = $derived(
         completedIsMasteredRetake || quizSession.finalScore >= passThreshold,
     );
@@ -145,7 +148,7 @@
             void learningProgressDb
                 .getGroupSummary(group.id)
                 .then((resolved) => {
-                    if (resolved.stage < 1) {
+                    if (resolved.stage <= srsRules.stage_unstarted) {
                         runner?.navigateWithoutGuard(introGroup.url(group.id), {
                             replace: true,
                         });
@@ -192,6 +195,7 @@
         {#snippet summary()}
             <QuizResultSummary
                 score={quizSession.finalScore}
+                totalCount={quizSession.quizStepCount}
                 passed={isPassed}
                 groupId={group.id}
                 levelId={group.level_id}

@@ -43,4 +43,12 @@ enum QuizMode: string
     {
         return self::Standard;
     }
+
+    public function allowsDisablingListening(): bool
+    {
+        return match ($this) {
+            self::Standard, self::Spelling => true,
+            self::Listening, self::SentenceCloze => false,
+        };
+    }
 }

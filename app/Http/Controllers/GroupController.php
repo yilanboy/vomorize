@@ -10,6 +10,7 @@ use App\Actions\GetGroupVocabularies;
 use App\Http\Resources\GroupResource;
 use App\Http\Resources\VocabularyResource;
 use App\Models\Group;
+use App\Models\LearningProgress;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -33,7 +34,7 @@ class GroupController extends Controller
 
         if ($user instanceof User) {
             $progress = $getGroupProgress->handle($group, $user);
-            if ($progress['stage'] < 1) {
+            if ($progress['stage'] <= LearningProgress::STAGE_UNSTARTED) {
                 return redirect()->route('groups.intro', $group);
             }
         }

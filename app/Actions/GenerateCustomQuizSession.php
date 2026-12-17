@@ -8,6 +8,7 @@ use App\Enums\QuizMode;
 use App\Enums\QuizType;
 use App\Models\SentenceClozeQuestion;
 use App\Models\Vocabulary;
+use App\Services\CloudflareCdnService;
 use Illuminate\Support\Collection;
 use LogicException;
 
@@ -86,8 +87,6 @@ readonly class GenerateCustomQuizSession
         int $questionCount,
         QuizMode $mode = QuizMode::Standard,
     ): array {
-        $cdnUrl = rtrim((string) (config('filesystems.disks.r2.url') ?: 'https://assets.vomorize.com'), '/');
-
         $allVocabularies = $this->loadVocabularyPool($availableGroupIds, $mode);
         $vocabulariesByGroup = $allVocabularies->groupBy('group_id');
         $selectedTargets = $this->selectTargetVocabularies($allVocabularies, $questionCount, $mode);
@@ -101,8 +100,7 @@ readonly class GenerateCustomQuizSession
 
         return [
             'steps' => $steps,
-            'correct_audio_url' => "{$cdnUrl}/quiz/correct.mp3",
-            'wrong_audio_url' => "{$cdnUrl}/quiz/wrong.mp3",
+            ...CloudflareCdnService::quizAudioUrls(),
             'question_count' => count($steps),
         ];
     }

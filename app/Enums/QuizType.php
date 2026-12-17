@@ -6,6 +6,8 @@ namespace App\Enums;
 
 enum QuizType: string
 {
+    public const int DISTRACTOR_COUNT = 3;
+
     case WordToDefinition = 'word_to_definition';
     case DefinitionToWord = 'definition_to_word';
     case AudioToDefinition = 'audio_to_definition';

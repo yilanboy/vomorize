@@ -7,15 +7,7 @@
     import { t } from '@/lib/i18n';
     import { learningProgressDb } from '@/lib/learningProgressDb';
     import { show as showLevel } from '@/routes/levels';
-    import type { LevelProgressSummaryItem } from '@/types';
-
-    interface LevelItem {
-        id: number;
-        name: string;
-        description: string;
-        vocabularies_count: number;
-        groups_count: number;
-    }
+    import type { LevelItem, LevelProgressSummaryItem } from '@/types';
 
     let {
         levels = [],
@@ -159,9 +151,9 @@
                         <span>
                             {t('learning.levels.stats', {
                                 words: (
-                                    level.vocabularies_count ?? 1000
+                                    level.vocabularies_count ?? 0
                                 ).toLocaleString(),
-                                groups: level.groups_count ?? 100,
+                                groups: level.groups_count ?? 0,
                             })}
                         </span>
 

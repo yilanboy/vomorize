@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests;
 
+use App\Models\LearningProgress;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -25,10 +26,15 @@ class SyncLearningProgressRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'local_progress' => ['required', 'array', 'min:1', 'max:700'],
-            'local_progress.*.group_id' => ['required', 'integer', 'exists:groups,id'],
+            'local_progress' => ['required', 'array', 'min:1'],
+            'local_progress.*.group_id' => ['required', 'integer', 'distinct', 'exists:groups,id'],
             'local_progress.*.level_id' => ['nullable', 'integer'],
-            'local_progress.*.stage' => ['required', 'integer', 'min:0', 'max:6'],
+            'local_progress.*.stage' => [
+                'required',
+                'integer',
+                'min:'.LearningProgress::STAGE_UNSTARTED,
+                'max:'.LearningProgress::STAGE_MASTERED,
+            ],
             'local_progress.*.last_score' => ['required', 'integer', 'min:0', 'max:100'],
             'local_progress.*.last_reviewed_at' => ['required', 'date'],
             'local_progress.*.next_review_at' => ['nullable', 'date'],

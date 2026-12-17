@@ -29,7 +29,7 @@ class QuizController extends Controller
         if ($user instanceof User) {
             $passedGroupCount = LearningProgress::query()
                 ->where('user_id', $user->id)
-                ->where('stage', '>=', 1)
+                ->where('stage', '>', LearningProgress::STAGE_UNSTARTED)
                 ->count();
 
             $unlockedWordCount = $passedGroupCount * Group::VOCABULARY_PER_GROUP;

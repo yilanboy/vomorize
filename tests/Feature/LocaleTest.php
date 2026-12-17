@@ -2,8 +2,10 @@
 
 declare(strict_types=1);
 
+use App\Enums\Locale;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Models\Group;
+use App\Models\LearningProgress;
 use App\Models\Level;
 use App\Models\SentenceClozeQuestion;
 use App\Models\Vocabulary;
@@ -184,6 +186,9 @@ test('translations are shared via inertia shareOnce on initial visit', function 
             ->where('translations.common.nav.levels', '單字等級')
             ->where('translations.common.nav.custom_quiz', '自訂測驗')
             ->where('translations.common.theme.system', '跟隨系統')
-            ->where('vocabularyPerGroup', 10);
+            ->where('vocabularyPerGroup', Group::VOCABULARY_PER_GROUP)
+            ->where('supportedLocales', Locale::values())
+            ->where('defaultLocale', Locale::default()->value)
+            ->where('srsRules', LearningProgress::srsRules());
     });
 });

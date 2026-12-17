@@ -1,6 +1,6 @@
 <script lang="ts">
     import { onMount } from 'svelte';
-    import { router } from '@inertiajs/svelte';
+    import { page, router } from '@inertiajs/svelte';
     import { show as quizGroup } from '@/actions/App/Http/Controllers/GroupQuizController';
     import { store as saveProgress } from '@/actions/App/Http/Controllers/GroupProgressController';
     import AppHead from '@/components/AppHead.svelte';
@@ -13,16 +13,13 @@
         createQuizSession,
         type QuizSessionResult,
     } from '@/lib/quizSession.svelte';
-    import type { GroupProgressSummary } from '@/types';
-    import type { NextReadyGroupItem, Stage1SessionData } from '@/types/quiz';
-
-    interface GroupData {
-        id: number;
-        sequence: number;
-        level_id: number;
-        level_name: string;
-        vocabularies_count: number;
-    }
+    import { getPassThreshold } from '@/lib/srsProgress';
+    import type {
+        GroupDetail,
+        GroupProgressSummary,
+        NextReadyGroupItem,
+        Stage1SessionData,
+    } from '@/types';
 
     let {
         group,
@@ -30,7 +27,7 @@
         progress = null,
         nextReadyGroup = null,
     }: {
-        group: GroupData;
+        group: GroupDetail;
         session: Stage1SessionData;
         progress?: GroupProgressSummary | null;
         nextReadyGroup?: NextReadyGroupItem | null;
@@ -43,11 +40,14 @@
 
     const quizSession = createQuizSession({
         getSource: () => session,
-        fallbackTotalSteps: 30,
+        fallbackTotalSteps: () => page.props.vocabularyPerGroup * 3,
         onComplete: handleQuizCompletion,
     });
 
-    const isPassed = $derived(quizSession.finalScore >= 80);
+    const srsRules = $derived(page.props.srsRules);
+    const isPassed = $derived(
+        quizSession.finalScore >= getPassThreshold(1, srsRules),
+    );
     const resolvedNextReadyGroup = $derived(
         progress !== null ? nextReadyGroup : localNextReadyGroup,
     );
@@ -127,10 +127,10 @@
     }
 
     onMount(() => {
-        // Guest check: if stage >= 1 in local IndexedDB, redirect to groups.show
+        // Guest check: if stage > unstarted in local IndexedDB, redirect to groups.show
         if (!progress) {
             void learningProgressDb.getGroupSummary(group.id).then((local) => {
-                if (local.stage >= 1) {
+                if (local.stage > srsRules.stage_unstarted) {
                     runner?.navigateWithoutGuard(`/groups/${group.id}`, {
                         replace: true,
                     });
@@ -162,6 +162,7 @@
         {#snippet summary()}
             <QuizResultSummary
                 score={quizSession.finalScore}
+                totalCount={quizSession.quizStepCount}
                 passed={isPassed}
                 groupId={group.id}
                 levelId={group.level_id}

@@ -15,6 +15,8 @@ use Inertia\Response;
 
 final class HomeController extends Controller
 {
+    public const int FEATURED_LEVELS_LIMIT = 7;
+
     /**
      * Display the welcome page with vocabulary levels and an interactive sample vocabulary.
      */
@@ -26,7 +28,7 @@ final class HomeController extends Controller
             ->with('translation')
             ->withCount(['vocabularies', 'groups'])
             ->orderBy('id', 'asc')
-            ->limit(7)
+            ->limit(self::FEATURED_LEVELS_LIMIT)
             ->get(['id']);
 
         $vocabulary = Vocabulary::query()

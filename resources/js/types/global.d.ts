@@ -1,6 +1,7 @@
 import type { learningProgressDb } from '@/lib/learningProgressDb';
-import type { SupportedLocale } from '@/lib/locale';
 import type { Auth } from '@/types/auth';
+import type { SrsRules } from '@/types/learning';
+import type { SupportedLocale } from '@/types/ui';
 
 declare global {
     interface Window {
@@ -32,7 +33,10 @@ declare module '@inertiajs/core' {
             auth: Auth;
             sidebarOpen: boolean;
             locale: SupportedLocale;
+            supportedLocales: readonly SupportedLocale[];
+            defaultLocale: SupportedLocale;
             vocabularyPerGroup: number;
+            srsRules: SrsRules;
             [key: string]: unknown;
         };
     }

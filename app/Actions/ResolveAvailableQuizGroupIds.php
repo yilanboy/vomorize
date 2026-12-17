@@ -22,7 +22,7 @@ readonly class ResolveAvailableQuizGroupIds
             /** @var array<int, int> $availableGroupIds */
             $availableGroupIds = LearningProgress::query()
                 ->where('user_id', $user->id)
-                ->where('stage', '>=', 1)
+                ->where('stage', '>', LearningProgress::STAGE_UNSTARTED)
                 ->pluck('group_id')
                 ->map(fn ($id): int => (int) $id)
                 ->values()

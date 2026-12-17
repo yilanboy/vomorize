@@ -1,6 +1,6 @@
 <script lang="ts">
     import { onMount } from 'svelte';
-    import { Link, router, setLayoutProps } from '@inertiajs/svelte';
+    import { Link, page, router, setLayoutProps } from '@inertiajs/svelte';
     import ArrowRight from '@lucide/svelte/icons/arrow-right';
     import ChevronLeft from '@lucide/svelte/icons/chevron-left';
     import ChevronRight from '@lucide/svelte/icons/chevron-right';
@@ -14,37 +14,20 @@
     import { t } from '@/lib/i18n';
     import { learningProgressDb } from '@/lib/learningProgressDb';
     import { index as levelsIndex, show as showLevel } from '@/routes/levels';
-    import type { BreadcrumbItem, GroupProgressSummary } from '@/types';
-
-    interface GroupData {
-        id: number;
-        sequence: number;
-        level_id: number;
-        level_name: string;
-        vocabularies_count: number;
-        prev_group_id?: number | null;
-        next_group_id?: number | null;
-    }
-
-    interface VocabularyData {
-        id: number;
-        word: string;
-        part_of_speech: string;
-        pronunciation: string;
-        definition: string;
-        example_sentence: string;
-        example_translation: string;
-        word_audio_url: string;
-        sentence_audio_url: string;
-    }
+    import type {
+        BreadcrumbItem,
+        GroupDetail,
+        GroupProgressSummary,
+        VocabularyPayload,
+    } from '@/types';
 
     let {
         group,
         vocabularies = [],
         progress = null,
     }: {
-        group: GroupData;
-        vocabularies?: VocabularyData[];
+        group: GroupDetail;
+        vocabularies?: VocabularyPayload[];
         progress?: GroupProgressSummary | null;
     } = $props();
 
@@ -52,11 +35,18 @@
     // svelte-ignore state_referenced_locally
     let cooldownSeconds = $state(progress?.cooldown_remaining_seconds ?? 0);
 
+    const srsRules = $derived(page.props.srsRules);
+    const stageNumbers = $derived(
+        Array.from(
+            { length: srsRules.stage_mastered },
+            (_, index) => index + 1,
+        ),
+    );
     const currentProgress = $derived(
         progress ??
             localProgress ?? {
                 status: 'not_started',
-                stage: 0,
+                stage: srsRules.stage_unstarted,
                 next_review_at: null,
                 cooldown_remaining_seconds: null,
             },
@@ -167,7 +157,7 @@
                         return;
                     }
 
-                    if (resolved.stage < 1) {
+                    if (resolved.stage <= srsRules.stage_unstarted) {
                         router.visit(introGroup.url(group.id), {
                             replace: true,
                         });
@@ -254,18 +244,21 @@
             </nav>
         </div>
 
-        <!-- Second Row: 6-Stage SRS Progress Track -->
-        {#if currentProgress.stage > 0}
+        <!-- Second Row: SRS Progress Track -->
+        {#if currentProgress.stage > srsRules.stage_unstarted}
             <div
                 class="mt-3 flex flex-wrap items-center gap-3"
-                title={currentProgress.stage >= 6
-                    ? t('learning.group.stage_completed')
+                title={currentProgress.stage >= srsRules.stage_mastered
+                    ? t('learning.group.stage_completed', {
+                          total: srsRules.stage_mastered,
+                      })
                     : t('learning.group.stage_indicator', {
                           stage: currentProgress.stage,
+                          total: srsRules.stage_mastered,
                       })}
             >
                 <div class="flex items-center gap-1.5">
-                    {#each [1, 2, 3, 4, 5, 6] as step (step)}
+                    {#each stageNumbers as step (step)}
                         <span
                             class={{
                                 'h-2 w-6 rounded-full transition-colors': true,
@@ -282,10 +275,13 @@
                     {/each}
                 </div>
                 <span class="text-muted-foreground text-sm font-medium">
-                    {currentProgress.stage >= 6
-                        ? t('learning.group.stage_completed')
+                    {currentProgress.stage >= srsRules.stage_mastered
+                        ? t('learning.group.stage_completed', {
+                              total: srsRules.stage_mastered,
+                          })
                         : t('learning.group.stage_indicator', {
                               stage: currentProgress.stage,
+                              total: srsRules.stage_mastered,
                           })}
                 </span>
             </div>

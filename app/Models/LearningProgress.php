@@ -31,6 +31,10 @@ class LearningProgress extends Model
 
     public const int STAGE_UNSTARTED = 0;
 
+    public const int PASS_THRESHOLD_DEFAULT = 80;
+
+    public const int PASS_THRESHOLD_MASTERED = 90;
+
     /**
      * Cooldown hours after passing each stage (Stage 1..5). Stage 6 is mastered (no cooldown).
      *
@@ -71,6 +75,65 @@ class LearningProgress extends Model
         'last_reviewed_at',
         'next_review_at',
     ];
+
+    public static function passThresholdForStage(int $targetStage): int
+    {
+        return $targetStage >= self::STAGE_MASTERED
+            ? self::PASS_THRESHOLD_MASTERED
+            : self::PASS_THRESHOLD_DEFAULT;
+    }
+
+    public static function cooldownHoursForResult(int $targetStage, bool $isPassed): ?int
+    {
+        return $isPassed
+            ? (self::STAGE_COOLDOWN_HOURS[$targetStage] ?? null)
+            : (self::STAGE_FAILURE_COOLDOWN_HOURS[$targetStage] ?? null);
+    }
+
+    public static function totalCooldownDays(): int
+    {
+        $totalHours = array_sum(array_filter(
+            self::STAGE_COOLDOWN_HOURS,
+            static fn (?int $hours): bool => $hours !== null,
+        ));
+
+        return intdiv($totalHours, 24);
+    }
+
+    /**
+     * @return array{
+     *     stage_unstarted: int,
+     *     stage_mastered: int,
+     *     pass_threshold_default: int,
+     *     pass_threshold_mastered: int,
+     *     stage_cooldown_hours: array<int, int|null>,
+     *     stage_failure_cooldown_hours: array<int, int|null>,
+     * }
+     */
+    public static function srsRules(): array
+    {
+        return [
+            'stage_unstarted' => self::STAGE_UNSTARTED,
+            'stage_mastered' => self::STAGE_MASTERED,
+            'pass_threshold_default' => self::PASS_THRESHOLD_DEFAULT,
+            'pass_threshold_mastered' => self::PASS_THRESHOLD_MASTERED,
+            'stage_cooldown_hours' => self::STAGE_COOLDOWN_HOURS,
+            'stage_failure_cooldown_hours' => self::STAGE_FAILURE_COOLDOWN_HOURS,
+        ];
+    }
+
+    public function isLastAttemptFailed(): bool
+    {
+        $masteredRetryHours = self::STAGE_FAILURE_COOLDOWN_HOURS[self::STAGE_MASTERED];
+        $isMasteredRetryWindow = $this->next_review_at === null
+            || $this->last_reviewed_at->diffInHours($this->next_review_at, false) <= $masteredRetryHours;
+
+        $isMasteredFailed = $this->stage === (self::STAGE_MASTERED - 1)
+            && $this->last_score < self::PASS_THRESHOLD_MASTERED
+            && $isMasteredRetryWindow;
+
+        return $this->last_score < self::PASS_THRESHOLD_DEFAULT || $isMasteredFailed;
+    }
 
     protected function casts(): array
     {

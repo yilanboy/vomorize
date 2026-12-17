@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Http\Middleware;
 
+use App\Enums\Locale;
 use App\Http\Resources\UserResource;
 use App\Models\Group;
+use App\Models\LearningProgress;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -83,9 +85,12 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::shareOnce($request),
             'locale' => Inertia::once(fn (): string => $locale)->as("locale:{$locale}"),
+            'supportedLocales' => Inertia::once(fn (): array => Locale::values()),
+            'defaultLocale' => Inertia::once(fn (): string => Locale::default()->value),
             'translations' => Inertia::once(fn (): array => $this->loadUiTranslations())
                 ->as("translations:{$locale}"),
             'vocabularyPerGroup' => fn (): int => Group::VOCABULARY_PER_GROUP,
+            'srsRules' => fn (): array => LearningProgress::srsRules(),
         ];
     }
 

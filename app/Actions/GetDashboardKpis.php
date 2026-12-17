@@ -46,9 +46,9 @@ readonly class GetDashboardKpis
         foreach ($userProgress as $progress) {
             $stage = $progress->stage;
 
-            if ($stage >= 6) {
+            if ($stage >= LearningProgress::STAGE_MASTERED) {
                 $masteredGroupsCount++;
-            } elseif ($stage >= 1) {
+            } elseif ($stage > LearningProgress::STAGE_UNSTARTED) {
                 $learningGroupsCount++;
             }
         }

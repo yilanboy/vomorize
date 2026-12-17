@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { Link } from '@inertiajs/svelte';
+    import { Link, page } from '@inertiajs/svelte';
     import ArrowRight from '@lucide/svelte/icons/arrow-right';
     import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
     import { t } from '@/lib/i18n';
@@ -10,6 +10,8 @@
     }: {
         dueReviews?: DueReviewItem[];
     } = $props();
+
+    const srsRules = $derived(page.props.srsRules);
 </script>
 
 <div
@@ -70,7 +72,7 @@
                                     { score: review.last_score },
                                 )}
                             </span>
-                        {:else if review.target_stage >= 6}
+                        {:else if review.target_stage >= srsRules.stage_mastered}
                             <span
                                 class="text-muted-foreground"
                                 aria-hidden="true">·</span

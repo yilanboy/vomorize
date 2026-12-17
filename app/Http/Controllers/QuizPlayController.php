@@ -36,7 +36,7 @@ class QuizPlayController extends Controller
         $questionCount = (int) $config['question_count'];
         $quizMode = QuizMode::tryFrom((string) ($config['quiz_mode'] ?? '')) ?? QuizMode::defaultMode();
         /** @var array<int, int> $passedGroupIds */
-        $passedGroupIds = array_map('intval', (array) ($config['passed_group_ids'] ?? []));
+        $passedGroupIds = array_map(intval(...), (array) ($config['passed_group_ids'] ?? []));
 
         $availableGroupIds = $ensureSufficientQuizVocabulary->handle(
             $questionCount,
@@ -52,6 +52,7 @@ class QuizPlayController extends Controller
             'session' => $session,
             'questionCount' => $questionCount,
             'quizMode' => $quizMode->value,
+            'canDisableListening' => $quizMode->allowsDisablingListening(),
         ]);
     }
 }

@@ -11,6 +11,7 @@ use App\Actions\GetNextReadyReviewGroup;
 use App\Http\Resources\GroupResource;
 use App\Http\Resources\VocabularyResource;
 use App\Models\Group;
+use App\Models\LearningProgress;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -35,7 +36,7 @@ class GroupIntroController extends Controller
 
         if ($user instanceof User && ! $request->session()->get('quiz_completed')) {
             $progress = $getGroupProgress->handle($group, $user);
-            if ($progress['stage'] >= 1) {
+            if ($progress['stage'] > LearningProgress::STAGE_UNSTARTED) {
                 return redirect()->route('groups.show', $group);
             }
         }

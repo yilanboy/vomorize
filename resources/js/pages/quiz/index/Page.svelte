@@ -176,7 +176,9 @@
                 <p
                     class="text-muted-foreground mt-3 text-sm leading-relaxed sm:text-base"
                 >
-                    {t('custom_quiz.empty_state.description')}
+                    {t('custom_quiz.empty_state.description', {
+                        words: vocabularyPerGroup,
+                    })}
                 </p>
 
                 <div class="mt-8 flex flex-col items-center gap-3.5">
@@ -270,7 +272,7 @@
                                 'text-muted-foreground': !isAvailable,
                             }}
                         >
-                            {t(`custom_quiz.count_options.${count}`)}
+                            {t('custom_quiz.count_option', { count })}
                         </span>
 
                         {#if !isAvailable}

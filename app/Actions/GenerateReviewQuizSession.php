@@ -7,48 +7,39 @@ namespace App\Actions;
 use App\Enums\QuizType;
 use App\Models\Group;
 use App\Models\Vocabulary;
-use Illuminate\Support\Collection;
+use App\Services\CloudflareCdnService;
 
 /**
- * @phpstan-type QuizOptionPayload array{
- *     id: int,
- *     text: string,
- *     part_of_speech: string,
- *     word: string,
- *     definition: string,
- * }
- * @phpstan-type QuizQuestionPayload array{
- *     quiz_type: string,
- *     stem: string,
- *     audio_url: string,
- *     options: array<int, QuizOptionPayload>,
- *     correct_option_id: int,
- * }
+ * @phpstan-import-type StandardQuizQuestionPayload from BuildStandardQuizQuestion
+ *
  * @phpstan-type RawQuizStep array{
  *     kind: 'quiz',
  *     vocabulary: Vocabulary,
- *     quiz: QuizQuestionPayload,
- *     fallback_quiz: QuizQuestionPayload|null,
+ *     quiz: StandardQuizQuestionPayload,
+ *     fallback_quiz: StandardQuizQuestionPayload|null,
  * }
  * @phpstan-type SessionStep array{
  *     id: string,
  *     step_index: int,
  *     kind: 'quiz',
  *     vocabulary: Vocabulary,
- *     quiz: QuizQuestionPayload,
- *     fallback_quiz: QuizQuestionPayload|null,
+ *     quiz: StandardQuizQuestionPayload,
+ *     fallback_quiz: StandardQuizQuestionPayload|null,
  * }
  */
 readonly class GenerateReviewQuizSession
 {
+    private const int MIN_SEPARATION = 3;
+
     public function __construct(
         private GetGroupVocabularies $getGroupVocabularies,
+        private BuildStandardQuizQuestion $buildStandardQuizQuestion,
     ) {}
 
     /**
-     * Generate the 20-step Stage 2~6 review quiz session.
-     * Each of the 10 group vocabularies is tested twice with 2 distinct quiz types,
-     * and the two occurrences of the same word are guaranteed to be separated by at least 3 other questions.
+     * Generate the Stage 2~6 review quiz session.
+     * Each group vocabulary is tested twice with 2 distinct quiz types,
+     * and the two occurrences of the same word are separated by at least MIN_SEPARATION other questions.
      *
      * @return array{
      *     steps: array<int, SessionStep>,
@@ -59,13 +50,11 @@ readonly class GenerateReviewQuizSession
     public function handle(Group $group): array
     {
         $vocabularies = $this->getGroupVocabularies->handle($group);
-        $cdnUrl = rtrim((string) (config('filesystems.disks.r2.url') ?: 'https://assets.vomorize.com'), '/');
 
         if ($vocabularies->count() < Group::VOCABULARY_PER_GROUP) {
             return [
                 'steps' => [],
-                'correct_audio_url' => "{$cdnUrl}/quiz/correct.mp3",
-                'wrong_audio_url' => "{$cdnUrl}/quiz/wrong.mp3",
+                ...CloudflareCdnService::quizAudioUrls(),
             ];
         }
 
@@ -81,16 +70,16 @@ readonly class GenerateReviewQuizSession
             $selectedTypes = collect($cases)->shuffle()->take(2)->values()->all();
             $remainingType = collect($cases)->first(fn (QuizType $t): bool => ! in_array($t, $selectedTypes, true));
 
-            $round1Quiz = $this->buildQuizQuestion($vocab, $vocabularies, $selectedTypes[0]);
+            $round1Quiz = $this->buildStandardQuizQuestion->buildForType($vocab, $vocabularies, $selectedTypes[0]);
             $round1Fallback =
                 $selectedTypes[0] === QuizType::AudioToDefinition && $remainingType instanceof QuizType
-                    ? $this->buildQuizQuestion($vocab, $vocabularies, $remainingType)
+                    ? $this->buildStandardQuizQuestion->buildForType($vocab, $vocabularies, $remainingType)
                     : null;
 
-            $round2Quiz = $this->buildQuizQuestion($vocab, $vocabularies, $selectedTypes[1]);
+            $round2Quiz = $this->buildStandardQuizQuestion->buildForType($vocab, $vocabularies, $selectedTypes[1]);
             $round2Fallback =
                 $selectedTypes[1] === QuizType::AudioToDefinition && $remainingType instanceof QuizType
-                    ? $this->buildQuizQuestion($vocab, $vocabularies, $remainingType)
+                    ? $this->buildStandardQuizQuestion->buildForType($vocab, $vocabularies, $remainingType)
                     : null;
 
             $round1Raw[] = [
@@ -111,11 +100,11 @@ readonly class GenerateReviewQuizSession
         /** @var array<int, RawQuizStep> $firstHalf */
         $firstHalf = collect($round1Raw)->shuffle()->values()->all();
 
-        $tailVocabIds = [
-            $firstHalf[7]['vocabulary']->id,
-            $firstHalf[8]['vocabulary']->id,
-            $firstHalf[9]['vocabulary']->id,
-        ];
+        $guardCount = min(self::MIN_SEPARATION, intdiv(count($firstHalf), 2));
+        $tailVocabIds = array_map(
+            static fn (array $step): int => $step['vocabulary']->id,
+            array_slice($firstHalf, -$guardCount),
+        );
 
         $safeForPrefix = collect($round2Raw)
             ->filter(fn (array $step): bool => ! in_array($step['vocabulary']->id, $tailVocabIds, true))
@@ -127,11 +116,11 @@ readonly class GenerateReviewQuizSession
             ->values();
 
         /** @var array<int, RawQuizStep> $secondHalfPrefix */
-        $secondHalfPrefix = $safeForPrefix->take(3)->values()->all();
+        $secondHalfPrefix = $safeForPrefix->take($guardCount)->values()->all();
 
         /** @var array<int, RawQuizStep> $secondHalfSuffix */
         $secondHalfSuffix = $safeForPrefix
-            ->slice(3)
+            ->slice($guardCount)
             ->concat($delayedForSuffix)
             ->shuffle()
             ->values()
@@ -156,48 +145,7 @@ readonly class GenerateReviewQuizSession
 
         return [
             'steps' => $steps,
-            'correct_audio_url' => "{$cdnUrl}/quiz/correct.mp3",
-            'wrong_audio_url' => "{$cdnUrl}/quiz/wrong.mp3",
-        ];
-    }
-
-    /**
-     * @param  Collection<int, Vocabulary>  $allVocabularies
-     * @return QuizQuestionPayload
-     */
-    private function buildQuizQuestion(Vocabulary $target, Collection $allVocabularies, QuizType $type): array
-    {
-        $distractors = $allVocabularies
-            ->filter(fn (Vocabulary $v): bool => $v->id !== $target->id)
-            ->shuffle()
-            ->take(3)
-            ->values();
-
-        $options = $distractors
-            ->prepend($target)
-            ->shuffle()
-            ->values()
-            ->map(fn (Vocabulary $v): array => [
-                'id' => $v->id,
-                'text' => $type === QuizType::DefinitionToWord ? $v->word : $v->definition,
-                'part_of_speech' => $v->part_of_speech,
-                'word' => $v->word,
-                'definition' => $v->definition,
-            ])
-            ->all();
-
-        $stem = match ($type) {
-            QuizType::WordToDefinition => $target->word,
-            QuizType::DefinitionToWord, QuizType::Spelling => $target->definition,
-            QuizType::AudioToDefinition, QuizType::SentenceCloze => '',
-        };
-
-        return [
-            'quiz_type' => $type->value,
-            'stem' => $stem,
-            'audio_url' => $target->word_audio_url,
-            'options' => $options,
-            'correct_option_id' => $target->id,
+            ...CloudflareCdnService::quizAudioUrls(),
         ];
     }
 }

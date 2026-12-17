@@ -33,7 +33,7 @@ readonly class BuildSentenceClozeQuestion
         $options = collect($cloze->distractors)
             ->filter(static fn (array $d): bool => $d['vocabulary_id'] !== $vocabulary->id)
             ->shuffle()
-            ->take(3)
+            ->take(QuizType::DISTRACTOR_COUNT)
             ->map(static fn (array $d): array => [
                 'id' => $d['vocabulary_id'],
                 'text' => $d['word'],

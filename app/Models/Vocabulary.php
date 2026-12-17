@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Services\CloudflareCdnService;
 use Database\Factories\VocabularyFactory;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -106,7 +107,7 @@ class Vocabulary extends Model
 
     private function audioUrl(string $filename): string
     {
-        $cdnUrl = rtrim((string) (config('filesystems.disks.r2.url') ?: 'https://assets.vomorize.com'), '/');
+        $cdnUrl = CloudflareCdnService::assetsBaseUrl();
 
         return "{$cdnUrl}/vocabulary/{$this->id}/{$filename}";
     }

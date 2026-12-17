@@ -94,7 +94,7 @@ describe('stage 1 intro and quiz', function () {
 
         $page
             ->assertSee('100 / 100')
-            ->assertSee(__('ui/quiz.result.all_correct'))
+            ->assertSee(__('ui/quiz.result.all_correct', ['count' => Group::VOCABULARY_PER_GROUP * 2]))
             ->assertSee(__('ui/quiz.result.btn_back_level'))
             ->assertDontSee(__('ui/quiz.result.btn_dashboard'))
             ->assertPresent('[data-progress-saved="true"]');
@@ -111,7 +111,10 @@ describe('stage 1 intro and quiz', function () {
             ->click(__('ui/quiz.result.btn_done'))
             ->assertPathIs("/groups/{$group->id}")
             ->assertSee(__('ui/learning.status.cooldown'))
-            ->assertSee(__('ui/learning.group.stage_indicator', ['stage' => 1]))
+            ->assertSee(__('ui/learning.group.stage_indicator', [
+                'stage' => 1,
+                'total' => LearningProgress::STAGE_MASTERED,
+            ]))
             ->assertNoSmoke();
     });
 
@@ -126,7 +129,7 @@ describe('stage 1 intro and quiz', function () {
 
         $page
             ->assertSee('100 / 100')
-            ->assertSee(__('ui/quiz.result.all_correct'))
+            ->assertSee(__('ui/quiz.result.all_correct', ['count' => Group::VOCABULARY_PER_GROUP * 2]))
             ->assertSee(__('ui/quiz.result.btn_dashboard'))
             ->assertDontSee(__('ui/quiz.result.btn_back_level'))
             ->assertPresent('[data-progress-saved="true"]');
@@ -159,7 +162,7 @@ describe('stage 1 intro and quiz', function () {
             $page
                 ->assertSee('70 / 100')
                 ->assertSee(__('ui/quiz.result.title_failed'))
-                ->assertSee(__('ui/quiz.result.failed_notice'))
+                ->assertSee(__('ui/quiz.result.failed_notice', ['threshold' => LearningProgress::PASS_THRESHOLD_DEFAULT]))
                 ->assertSee('本次錯誤單字回顧')
                 ->assertSee('01')
                 ->assertPresent('section[aria-label]')
@@ -190,7 +193,7 @@ describe('stage 2+ review quiz', function () {
 
         $page
             ->assertSee('100 / 100')
-            ->assertSee(__('ui/quiz.result.all_correct'))
+            ->assertSee(__('ui/quiz.result.all_correct', ['count' => Group::VOCABULARY_PER_GROUP * 2]))
             ->assertSee(__('ui/quiz.result.btn_dashboard'))
             ->assertPresent('[data-progress-saved="true"]');
 
@@ -292,7 +295,7 @@ describe('guest indexeddb progress and login sync', function () {
 
             $page
                 ->assertSee('100 / 100')
-                ->assertSee(__('ui/quiz.result.all_correct'))
+                ->assertSee(__('ui/quiz.result.all_correct', ['count' => Group::VOCABULARY_PER_GROUP * 2]))
                 ->assertSee(__('ui/quiz.result.btn_back_level'))
                 ->assertPresent('[data-progress-saved="true"]');
 

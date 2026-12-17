@@ -8,18 +8,12 @@ return [
     'unlocked_stat' => '已解鎖題庫：:words 個單字（共 :groups 個群組）',
     'empty_state' => [
         'title' => '尚未解鎖自訂測驗',
-        'description' => '自訂測驗會從您已通過第一階段（Stage 1）測驗的單字中隨機出題。只要先完成任意 1 個群組（10 個單字），即可開啟自訂測驗。',
+        'description' => '自訂測驗會從您已通過第一階段（Stage 1）測驗的單字中隨機出題。只要先完成任意 1 個群組（:words 個單字），即可開啟自訂測驗。',
         'action' => '前往單字等級開始學習',
         'guest_hint' => '免註冊即可體驗 · 學習進度自動安全保存於本機',
     ],
     'select_count_label' => '選擇測驗題數',
-    'count_options' => [
-        10 => '10 題',
-        20 => '20 題',
-        30 => '30 題',
-        50 => '50 題',
-        100 => '100 題',
-    ],
+    'count_option' => ':count 題',
     'requires_unlock' => '還差 :diff 題解鎖',
     'select_mode_label' => '測驗題型模式',
     'modes' => [

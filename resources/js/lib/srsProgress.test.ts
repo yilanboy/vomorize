@@ -1,15 +1,43 @@
-import { describe, expect, it } from 'vite-plus/test';
+import { beforeEach, describe, expect, it } from 'vite-plus/test';
 import {
-    STAGE_COOLDOWN_HOURS,
-    STAGE_FAILURE_COOLDOWN_HOURS,
     calculateNextQuizProgress,
     computeLevelProgressData,
     computeLevelsProgressMap,
+    configureSrsRules,
     determineLocalGroupStatus,
     findNextReadyReviewGroup,
     getPassThreshold,
+    getStageCooldownHours,
+    getStageFailureCooldownHours,
 } from '@/lib/srsProgress';
-import type { LocalLearningProgress } from '@/types/learning';
+import type { LocalLearningProgress, SrsRules } from '@/types/learning';
+
+const TEST_SRS_RULES: SrsRules = {
+    stage_unstarted: 0,
+    stage_mastered: 6,
+    pass_threshold_default: 80,
+    pass_threshold_mastered: 90,
+    stage_cooldown_hours: {
+        1: 24,
+        2: 48,
+        3: 96,
+        4: 192,
+        5: 384,
+        6: null,
+    },
+    stage_failure_cooldown_hours: {
+        1: null,
+        2: 24,
+        3: 24,
+        4: 48,
+        5: 48,
+        6: 96,
+    },
+};
+
+beforeEach(() => {
+    configureSrsRules(TEST_SRS_RULES);
+});
 
 const NOW = new Date('2026-11-19T12:00:00.000Z');
 
@@ -450,14 +478,14 @@ describe('SRS historical bug regression property tests', () => {
     });
 
     it('e03c25e (ALL-29): enforces 31-day pass intervals, stepped failure cooldowns, and exact thresholds', () => {
-        const passHours = [1, 2, 3, 4, 5].map((s) => STAGE_COOLDOWN_HOURS[s]!);
+        const passHours = [1, 2, 3, 4, 5].map((s) => getStageCooldownHours(s)!);
         expect(passHours.reduce((a, b) => a + b, 0)).toBe(744);
         for (let i = 1; i < passHours.length; i++) {
             expect(passHours[i]).toBeGreaterThan(passHours[i - 1]);
         }
         for (let target = 2; target <= 5; target++) {
-            expect(STAGE_FAILURE_COOLDOWN_HOURS[target]!).toBeLessThan(
-                STAGE_COOLDOWN_HOURS[target]!,
+            expect(getStageFailureCooldownHours(target)!).toBeLessThan(
+                getStageCooldownHours(target)!,
             );
         }
 
@@ -482,8 +510,8 @@ describe('SRS historical bug regression property tests', () => {
 
             expect(next.stage).toBe(passed ? target : currentStage);
             const expectedHours = passed
-                ? (STAGE_COOLDOWN_HOURS[next.stage] ?? null)
-                : (STAGE_FAILURE_COOLDOWN_HOURS[target] ?? null);
+                ? getStageCooldownHours(next.stage)
+                : getStageFailureCooldownHours(target);
 
             if (expectedHours === null) {
                 expect(next.next_review_at).toBeNull();
@@ -797,5 +825,59 @@ describe('findNextReadyReviewGroup', () => {
         ];
 
         expect(findNextReadyReviewGroup(records, 1, NOW)).toBeNull();
+    });
+});
+
+describe('backend-injected SRS rules compliance', () => {
+    it('throws when SRS rules have not been initialized', () => {
+        configureSrsRules(null);
+        expect(() => getPassThreshold(1)).toThrow(
+            'SRS rules have not been initialized from backend props.',
+        );
+    });
+
+    it('dynamically honors custom backend rules across thresholds, cooldowns, and mastered stage', () => {
+        const customRules: SrsRules = {
+            stage_unstarted: 0,
+            stage_mastered: 4,
+            pass_threshold_default: 75,
+            pass_threshold_mastered: 95,
+            stage_cooldown_hours: {
+                1: 12,
+                2: 24,
+                3: 48,
+                4: null,
+            },
+            stage_failure_cooldown_hours: {
+                1: null,
+                2: 6,
+                3: 12,
+                4: 24,
+            },
+        };
+
+        expect(getPassThreshold(1, customRules)).toBe(75);
+        expect(getPassThreshold(4, customRules)).toBe(95);
+
+        const progressed = calculateNextQuizProgress(
+            makeRecord({ stage: 1 }),
+            { groupId: 1, levelId: 1, score: 75, now: NOW },
+            customRules,
+        );
+        expect(progressed.stage).toBe(2);
+        expect(Date.parse(progressed.next_review_at!)).toBe(
+            NOW.getTime() + 24 * 3_600_000,
+        );
+
+        const mastered = calculateNextQuizProgress(
+            makeRecord({ stage: 3 }),
+            { groupId: 1, levelId: 1, score: 95, now: NOW },
+            customRules,
+        );
+        expect(mastered.stage).toBe(4);
+        expect(mastered.next_review_at).toBeNull();
+        expect(
+            determineLocalGroupStatus(mastered, NOW, customRules).status,
+        ).toBe('completed');
     });
 });

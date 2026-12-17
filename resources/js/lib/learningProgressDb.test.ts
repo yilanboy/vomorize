@@ -10,9 +10,40 @@ import {
     calculateNextQuizProgress,
     computeLevelProgressData,
     computeLevelsProgressMap,
+    configureSrsRules,
     determineLocalGroupStatus,
 } from '@/lib/srsProgress';
-import type { LocalLearningProgress } from '@/types/learning';
+import type { LocalLearningProgress, SrsRules } from '@/types/learning';
+
+const TEST_SRS_RULES: SrsRules = {
+    stage_unstarted: 0,
+    stage_mastered: 6,
+    pass_threshold_default: 80,
+    pass_threshold_mastered: 90,
+    stage_cooldown_hours: {
+        1: 24,
+        2: 48,
+        3: 96,
+        4: 192,
+        5: 384,
+        6: null,
+    },
+    stage_failure_cooldown_hours: {
+        1: null,
+        2: 24,
+        3: 24,
+        4: 48,
+        5: 48,
+        6: 96,
+    },
+};
+
+async function loadLearningProgressDb() {
+    const { configureSrsRules: configureFreshRules } =
+        await import('@/lib/srsProgress');
+    configureFreshRules(TEST_SRS_RULES);
+    return import('@/lib/learningProgressDb');
+}
 
 const NOW = new Date('2026-11-19T12:00:00.000Z');
 
@@ -334,6 +365,7 @@ function createMockIndexedDb() {
 describe('learningProgressDb deep-module summary APIs, cache, concurrency, faults, and 100x speedup', () => {
     beforeEach(() => {
         vi.resetModules();
+        configureSrsRules(TEST_SRS_RULES);
     });
 
     afterEach(() => {
@@ -345,7 +377,7 @@ describe('learningProgressDb deep-module summary APIs, cache, concurrency, fault
     it('provides high-level summary and passed-group APIs directly from cache', async () => {
         const mock = createMockIndexedDb();
         vi.stubGlobal('window', { indexedDB: mock.indexedDB });
-        const { learningProgressDb } = await import('@/lib/learningProgressDb');
+        const { learningProgressDb } = await loadLearningProgressDb();
 
         expect(await learningProgressDb.getGroupSummary(1, NOW)).toEqual({
             status: 'not_started',
@@ -416,7 +448,7 @@ describe('learningProgressDb deep-module summary APIs, cache, concurrency, fault
     it('79f4bd3: waits for transaction.oncomplete durability, skips empty saveMany, and rolls back aborts', async () => {
         const mock = createMockIndexedDb();
         vi.stubGlobal('window', { indexedDB: mock.indexedDB });
-        const { learningProgressDb } = await import('@/lib/learningProgressDb');
+        const { learningProgressDb } = await loadLearningProgressDb();
 
         expect(await learningProgressDb.saveMany([])).toBe(0);
         expect(mock.metrics.totalTxCount).toBe(0);
@@ -452,8 +484,7 @@ describe('learningProgressDb deep-module summary APIs, cache, concurrency, fault
             vi.resetModules();
             const mock = createMockIndexedDb();
             vi.stubGlobal('window', { indexedDB: mock.indexedDB });
-            const { learningProgressDb } =
-                await import('@/lib/learningProgressDb');
+            const { learningProgressDb } = await loadLearningProgressDb();
 
             const rand = createRng(seed * 4099);
             if (rand() < 0.5) {
@@ -515,8 +546,7 @@ describe('learningProgressDb deep-module summary APIs, cache, concurrency, fault
             vi.resetModules();
             const mock = createMockIndexedDb();
             vi.stubGlobal('window', { indexedDB: mock.indexedDB });
-            const { learningProgressDb } =
-                await import('@/lib/learningProgressDb');
+            const { learningProgressDb } = await loadLearningProgressDb();
 
             const rand = createRng(seed * 12347);
             const ref = new Map<number, LocalLearningProgress>();
@@ -708,7 +738,7 @@ describe('learningProgressDb deep-module summary APIs, cache, concurrency, fault
 
     it('degrades gracefully when window or indexedDB is unavailable', async () => {
         vi.stubGlobal('window', {});
-        const { learningProgressDb } = await import('@/lib/learningProgressDb');
+        const { learningProgressDb } = await loadLearningProgressDb();
 
         expect(await learningProgressDb.getGroupSummary(1, NOW)).toEqual({
             status: 'not_started',
@@ -744,7 +774,7 @@ describe('learningProgressDb deep-module summary APIs, cache, concurrency, fault
     it('delivers >= 100x warm-read speedup with 0 IndexedDB transactions', async () => {
         const mock = createMockIndexedDb();
         vi.stubGlobal('window', { indexedDB: mock.indexedDB });
-        const { learningProgressDb } = await import('@/lib/learningProgressDb');
+        const { learningProgressDb } = await loadLearningProgressDb();
 
         const seedRecords: LocalLearningProgress[] = [];
         for (let i = 1; i <= 600; i++) {

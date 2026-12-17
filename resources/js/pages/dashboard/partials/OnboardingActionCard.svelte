@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { Link } from '@inertiajs/svelte';
+    import { Link, page } from '@inertiajs/svelte';
     import ArrowRight from '@lucide/svelte/icons/arrow-right';
     import { t } from '@/lib/i18n';
     import { index as levelsIndex } from '@/routes/levels';
@@ -11,6 +11,8 @@
         recommendedNextGroup?: RecommendedGroupItem | null;
     } = $props();
 
+    const vocabularyPerGroup = $derived(page.props.vocabularyPerGroup);
+    const srsRules = $derived(page.props.srsRules);
     const startUrl = $derived(
         recommendedNextGroup?.start_url ?? levelsIndex.url(),
     );
@@ -24,7 +26,10 @@
     </h2>
 
     <p class="text-muted-foreground mt-2 max-w-[65ch] text-sm leading-relaxed">
-        {t('dashboard.onboarding.desc')}
+        {t('dashboard.onboarding.desc', {
+            words: vocabularyPerGroup,
+            stages: srsRules.stage_mastered,
+        })}
     </p>
 
     <div class="mt-6 flex flex-wrap items-center gap-4">
@@ -77,7 +82,9 @@
                 </h3>
             </div>
             <p class="text-muted-foreground text-sm leading-relaxed">
-                {t('dashboard.onboarding.step_2_desc')}
+                {t('dashboard.onboarding.step_2_desc', {
+                    score: srsRules.pass_threshold_default,
+                })}
             </p>
         </div>
 

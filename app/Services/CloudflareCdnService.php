@@ -10,7 +10,30 @@ use RuntimeException;
 
 readonly class CloudflareCdnService
 {
+    public const string DEFAULT_ASSETS_URL = 'https://assets.vomorize.com';
+
     private const int MAX_PREFIXES_PER_REQUEST = 100;
+
+    public static function assetsBaseUrl(): string
+    {
+        return rtrim((string) (config('filesystems.disks.r2.url') ?: self::DEFAULT_ASSETS_URL), '/');
+    }
+
+    /**
+     * @return array{
+     *     correct_audio_url: string,
+     *     wrong_audio_url: string,
+     * }
+     */
+    public static function quizAudioUrls(): array
+    {
+        $cdnUrl = self::assetsBaseUrl();
+
+        return [
+            'correct_audio_url' => "{$cdnUrl}/quiz/correct.mp3",
+            'wrong_audio_url' => "{$cdnUrl}/quiz/wrong.mp3",
+        ];
+    }
 
     /**
      * Purge Cloudflare CDN cache by URL prefixes.
