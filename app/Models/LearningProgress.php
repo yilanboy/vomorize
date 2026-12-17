@@ -98,8 +98,8 @@ class LearningProgress extends Model
     public static function cooldownHoursForResult(int $targetStage, bool $isPassed): ?int
     {
         return $isPassed
-            ? (self::STAGE_COOLDOWN_HOURS[$targetStage] ?? null)
-            : (self::STAGE_FAILURE_COOLDOWN_HOURS[$targetStage] ?? null);
+            ? self::STAGE_COOLDOWN_HOURS[$targetStage] ?? null
+            : self::STAGE_FAILURE_COOLDOWN_HOURS[$targetStage] ?? null;
     }
 
     public static function totalCooldownDays(): int
@@ -145,12 +145,15 @@ class LearningProgress extends Model
         }
 
         $masteredRetryHours = self::STAGE_FAILURE_COOLDOWN_HOURS[self::STAGE_MASTERED];
-        $isMasteredRetryWindow = $nextReviewAt === null
-            || $lastReviewedAt->diffInSeconds($nextReviewAt) <= ($masteredRetryHours * 3600) + 60;
+        $isMasteredRetryWindow =
+            $nextReviewAt === null
+            || $lastReviewedAt->diffInSeconds($nextReviewAt) <= (($masteredRetryHours * 3600) + 60);
 
-        if ($stage === (self::STAGE_MASTERED - 1)
+        if (
+            $stage === (self::STAGE_MASTERED - 1)
             && $lastScore < self::PASS_THRESHOLD_MASTERED
-            && $isMasteredRetryWindow) {
+            && $isMasteredRetryWindow
+        ) {
             return false;
         }
 
@@ -166,7 +169,8 @@ class LearningProgress extends Model
     {
         $now ??= now();
 
-        return $this->stage > self::STAGE_UNSTARTED
+        return
+            $this->stage > self::STAGE_UNSTARTED
             && $this->stage < self::STAGE_MASTERED
             && $this->next_review_at !== null
             && $this->next_review_at->isAfter($now);
@@ -178,19 +182,15 @@ class LearningProgress extends Model
      * @param  Builder<LearningProgress>  $query
      */
     #[Scope]
-    protected function readyForReview(Builder $query, CarbonInterface $now, bool $includeUnstarted = false): void
+    protected function readyForReview(Builder $query, CarbonInterface $now): void
     {
-        if ($includeUnstarted) {
-            $query->where('stage', '<', self::STAGE_MASTERED);
-        } else {
-            $query->where('stage', '>', self::STAGE_UNSTARTED)
-                ->where('stage', '<', self::STAGE_MASTERED);
-        }
-
-        $query->where(function (Builder $subQuery) use ($now): void {
-            $subQuery->whereNull('next_review_at')
-                ->orWhere('next_review_at', '<=', $now);
-        });
+        $query
+            ->where('stage', '>', self::STAGE_UNSTARTED)
+            ->where('stage', '<', self::STAGE_MASTERED)
+            ->where(static function (Builder $subQuery) use ($now): void {
+                $subQuery->whereNull('next_review_at')
+                    ->orWhere('next_review_at', '<=', $now);
+            });
     }
 
     /**
@@ -201,7 +201,8 @@ class LearningProgress extends Model
     #[Scope]
     protected function orderByReviewPriority(Builder $query): void
     {
-        $query->orderBy('last_passed')
+        $query
+            ->orderBy('last_passed')
             ->orderByRaw('CASE WHEN next_review_at IS NULL THEN 0 ELSE 1 END')
             ->oldest('next_review_at')
             ->orderBy('group_id');

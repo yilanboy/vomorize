@@ -26,7 +26,8 @@ readonly class GetNextReadyReviewGroup
     {
         $now ??= now();
 
-        $baseQuery = $user->learningProgress()
+        $baseQuery = $user
+            ->learningProgress()
             ->where('group_id', '!=', $excludeGroup->id)
             ->readyForReview($now);
 
