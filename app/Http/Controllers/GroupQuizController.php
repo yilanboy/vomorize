@@ -16,7 +16,7 @@ use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
-class GroupQuizController extends Controller
+final class GroupQuizController extends Controller
 {
     /**
      * Display the stage 2~6 vocabulary review quiz session.
@@ -43,8 +43,8 @@ class GroupQuizController extends Controller
         }
 
         return Inertia::render('groups/quiz/Page', [
-            'group' => fn (): GroupResource => GroupResource::make($getGroupDetail->handle($group)['group']),
-            'session' => fn (): QuizSessionData => $generateReviewQuizSession->handle($group),
+            'group' => static fn (): GroupResource => GroupResource::make($getGroupDetail->handle($group)),
+            'session' => static fn (): QuizSessionData => $generateReviewQuizSession->handle($group),
             'progress' => $progress,
         ]);
     }
