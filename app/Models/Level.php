@@ -34,10 +34,10 @@ class Level extends Model
     /**
      * @return HasOne<LevelTranslation, $this>
      */
-    public function translation(?string $locale = null): HasOne
+    public function translation(): HasOne
     {
         return $this->hasOne(LevelTranslation::class)
-            ->where('locale', $locale ?? app()->getLocale());
+            ->where('locale', app()->getLocale());
     }
 
     /**

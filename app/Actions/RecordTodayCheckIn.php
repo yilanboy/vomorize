@@ -16,7 +16,7 @@ readonly class RecordTodayCheckIn
     /**
      * Record daily study check-in and update consecutive streaks.
      */
-    public function handle(User $user, ?CarbonInterface $now = null, string $timezone = 'UTC'): void
+    public function handle(User $user, string $timezone = 'UTC', ?CarbonInterface $now = null): void
     {
         $nowUtc = ($now ?? now())->toImmutable()->utc();
         $tz = $this->normalizeTimeZone->handle($timezone);

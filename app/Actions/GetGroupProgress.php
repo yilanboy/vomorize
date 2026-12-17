@@ -22,7 +22,11 @@ readonly class GetGroupProgress
     {
         /** @var LearningProgress|null $progress */
         $progress = $user->learningProgress()->where('group_id', $group->id)->first();
+        ['status' => $status, 'cooldown_remaining_seconds' => $cooldownRemainingSeconds] = $this->determineGroupStatus->handle(
+            $progress,
+            now(),
+        );
 
-        return GroupProgressData::fromModel($progress, $this->determineGroupStatus, now());
+        return GroupProgressData::fromModel($progress, $status, $cooldownRemainingSeconds);
     }
 }

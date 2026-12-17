@@ -39,10 +39,14 @@ class GroupProgressController extends Controller
         $learningProgress = $saveGroupQuizProgress->handle($user, $group, $score, $now);
 
         if ($learningProgress->wasRecentlyCreated || $learningProgress->wasChanged()) {
-            $recordTodayCheckIn->handle($user, $now, $timezone);
+            $recordTodayCheckIn->handle($user, $timezone, $now);
         }
 
-        $progress = GroupProgressData::fromModel($learningProgress, $determineGroupStatus, $now);
+        ['status' => $status, 'cooldown_remaining_seconds' => $cooldownRemainingSeconds] = $determineGroupStatus->handle(
+            $learningProgress,
+            $now,
+        );
+        $progress = GroupProgressData::fromModel($learningProgress, $status, $cooldownRemainingSeconds);
         $nextReadyGroup = $getNextReadyReviewGroup->handle($user, $group, $now);
 
         return response()->json([

@@ -63,10 +63,10 @@ class Vocabulary extends Model
     /**
      * @return HasOne<VocabularyTranslation, $this>
      */
-    public function translation(?string $locale = null): HasOne
+    public function translation(): HasOne
     {
         return $this->hasOne(VocabularyTranslation::class)
-            ->where('locale', $locale ?? app()->getLocale());
+            ->where('locale', app()->getLocale());
     }
 
     /**

@@ -4,10 +4,8 @@ declare(strict_types=1);
 
 namespace App\Data;
 
-use App\Actions\DetermineGroupStatus;
 use App\Enums\GroupStatus;
 use App\Models\LearningProgress;
-use Carbon\CarbonInterface;
 use Illuminate\Contracts\Support\Arrayable;
 use JsonSerializable;
 
@@ -25,16 +23,14 @@ readonly class GroupProgressData implements Arrayable, JsonSerializable
 
     public static function fromModel(
         ?LearningProgress $progress,
-        DetermineGroupStatus $determineGroupStatus,
-        ?CarbonInterface $now = null,
+        GroupStatus $status,
+        ?int $cooldownRemainingSeconds,
     ): self {
-        $statusResult = $determineGroupStatus->handle($progress, $now);
-
         return new self(
-            status: $statusResult['status'],
+            status: $status,
             stage: $progress->stage ?? 0,
             nextReviewAt: $progress?->next_review_at?->toIso8601String(),
-            cooldownRemainingSeconds: $statusResult['cooldown_remaining_seconds'],
+            cooldownRemainingSeconds: $cooldownRemainingSeconds,
         );
     }
 

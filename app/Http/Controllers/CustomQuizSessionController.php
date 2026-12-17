@@ -62,7 +62,7 @@ class CustomQuizSessionController extends Controller
         /** @var User $user */
         $user = $request->user();
         $timezone = $normalizeTimeZone->handle($request->cookie('timezone'));
-        $recordTodayCheckIn->handle($user, now(), $timezone);
+        $recordTodayCheckIn->handle($user, $timezone, now());
 
         return response()->noContent();
     }

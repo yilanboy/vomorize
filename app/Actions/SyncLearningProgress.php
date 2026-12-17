@@ -7,7 +7,6 @@ namespace App\Actions;
 use App\Models\Group;
 use App\Models\LearningProgress;
 use App\Models\User;
-use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -33,9 +32,8 @@ readonly class SyncLearningProgress
         User $user,
         array $localProgress,
         string $timezone = 'UTC',
-        ?CarbonInterface $now = null,
     ): int {
-        return DB::transaction(function () use ($user, $localProgress, $timezone, $now): int {
+        return DB::transaction(function () use ($user, $localProgress, $timezone): int {
             $groupIds = array_column($localProgress, 'group_id');
 
             /** @var array<int, int> $groupLevels */
@@ -53,7 +51,7 @@ readonly class SyncLearningProgress
             $syncedCount = 0;
             $hasStudiedToday = false;
             $tz = $this->normalizeTimeZone->handle($timezone);
-            $nowUtc = ($now ?? now())->toImmutable()->utc();
+            $nowUtc = now()->toImmutable()->utc();
             $todayDate = $nowUtc->setTimezone($tz)->toDateString();
             $maxAllowedReviewedAt = $nowUtc->addMinutes(5);
 
@@ -121,7 +119,7 @@ readonly class SyncLearningProgress
             }
 
             if ($hasStudiedToday) {
-                $this->recordTodayCheckIn->handle($user, $nowUtc, $tz);
+                $this->recordTodayCheckIn->handle($user, $tz, $nowUtc);
             }
 
             return $syncedCount;

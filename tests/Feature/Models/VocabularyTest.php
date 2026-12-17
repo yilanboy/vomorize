@@ -6,7 +6,7 @@ use App\Models\Vocabulary;
 use App\Models\VocabularyTranslation;
 use Illuminate\Support\Facades\Config;
 
-test('vocabulary translation relation returns the translation matching active or specified locale', function () {
+test('vocabulary translation relation returns the translation matching active locale', function () {
     $vocabulary = Vocabulary::factory()
         ->withTranslation('zh_TW', '綿羊', '綿羊正在吃草。')
         ->withTranslation('ja', '羊', '羊が草を食べている。')
@@ -15,8 +15,12 @@ test('vocabulary translation relation returns the translation matching active or
     app()->setLocale('ja');
 
     $activeTranslation = $vocabulary->translation;
-    $zhTwTranslation = $vocabulary->translation('zh_TW')->first();
-    $missingTranslation = $vocabulary->translation('en_US')->first();
+
+    app()->setLocale('zh_TW');
+    $zhTwTranslation = $vocabulary->translation()->first();
+
+    app()->setLocale('en_US');
+    $missingTranslation = $vocabulary->translation()->first();
 
     expect($activeTranslation)
         ->toBeInstanceOf(VocabularyTranslation::class)

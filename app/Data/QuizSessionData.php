@@ -26,7 +26,7 @@ readonly class QuizSessionData implements Arrayable, JsonSerializable
         public ?int $questionCount = null,
     ) {}
 
-    public static function empty(?int $questionCount = null): self
+    public static function empty(): self
     {
         $audioUrls = CloudflareCdnService::quizAudioUrls();
 
@@ -35,7 +35,6 @@ readonly class QuizSessionData implements Arrayable, JsonSerializable
             steps: [],
             correctAudioUrl: $audioUrls['correct_audio_url'],
             wrongAudioUrl: $audioUrls['wrong_audio_url'],
-            questionCount: $questionCount,
         );
     }
 

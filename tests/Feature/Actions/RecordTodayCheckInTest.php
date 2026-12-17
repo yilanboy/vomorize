@@ -114,8 +114,8 @@ test('studying across local midnight increments streak in user timezone while ke
     $checkInAt = Carbon::parse('2026-10-25 16:30:00', 'UTC');
     $action = app(RecordTodayCheckIn::class);
 
-    $action->handle($userTaipei, $checkInAt, 'Asia/Taipei');
-    $action->handle($userUtc, $checkInAt, 'UTC');
+    $action->handle($userTaipei, 'Asia/Taipei', $checkInAt);
+    $action->handle($userUtc, 'UTC', $checkInAt);
 
     $userTaipei->refresh();
     $userUtc->refresh();
@@ -142,7 +142,7 @@ test('explicit now parameter controls day comparison independently of global tes
     ]);
 
     $action = app(RecordTodayCheckIn::class);
-    $action->handle($user, Carbon::parse('2026-10-25 08:00:00', 'UTC'));
+    $action->handle($user, 'UTC', Carbon::parse('2026-10-25 08:00:00', 'UTC'));
 
     $user->refresh();
     expect($user->current_streak)
@@ -159,7 +159,7 @@ test('invalid timezone falls back to UTC', function () {
     ]);
 
     $action = app(RecordTodayCheckIn::class);
-    $action->handle($user, Carbon::parse('2026-10-25 16:30:00', 'UTC'), 'Invalid/Timezone');
+    $action->handle($user, 'Invalid/Timezone', Carbon::parse('2026-10-25 16:30:00', 'UTC'));
 
     $user->refresh();
     expect($user->current_streak)->toBe(3);
@@ -175,7 +175,7 @@ test('increments streak across midnight DST spring-forward and accepts legacy IA
         'last_studied_date' => Carbon::parse('2026-03-07 15:00:00', 'UTC'),
     ]);
 
-    $action->handle($dstUser, Carbon::parse('2026-03-08 15:00:00', 'UTC'), 'America/Havana');
+    $action->handle($dstUser, 'America/Havana', Carbon::parse('2026-03-08 15:00:00', 'UTC'));
 
     // Asia/Chongqing is a legacy IANA alias for UTC+8
     $aliasUser = User::factory()->create([
@@ -184,7 +184,7 @@ test('increments streak across midnight DST spring-forward and accepts legacy IA
         'last_studied_date' => Carbon::parse('2026-10-25 15:30:00', 'UTC'),
     ]);
 
-    $action->handle($aliasUser, Carbon::parse('2026-10-25 16:30:00', 'UTC'), 'Asia/Chongqing');
+    $action->handle($aliasUser, 'Asia/Chongqing', Carbon::parse('2026-10-25 16:30:00', 'UTC'));
 
     $dstUser->refresh();
     $aliasUser->refresh();
@@ -222,7 +222,7 @@ test('satisfies local calendar day check-in transition invariants across randomi
             'last_studied_date' => $lastStudiedUtc,
         ]);
 
-        $action->handle($user, $nowUtc, $timezone);
+        $action->handle($user, $timezone, $nowUtc);
         $user->refresh();
 
         $localLastDate = $lastStudiedUtc->copy()->setTimezone($timezone)->toDateString();

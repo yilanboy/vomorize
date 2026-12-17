@@ -6,7 +6,7 @@ use App\Models\Group;
 use App\Models\Level;
 use App\Models\LevelTranslation;
 
-test('level translation relation returns the translation matching active or specified locale', function () {
+test('level translation relation returns the translation matching active locale', function () {
     $level = Level::factory()
         ->withTranslation('zh_TW', '基礎入門', '繁中描述')
         ->withTranslation('ja', '基礎入門 (JA)', '日本語説明')
@@ -15,8 +15,12 @@ test('level translation relation returns the translation matching active or spec
     app()->setLocale('ja');
 
     $activeTranslation = $level->translation;
-    $zhTwTranslation = $level->translation('zh_TW')->first();
-    $missingTranslation = $level->translation('en_US')->first();
+
+    app()->setLocale('zh_TW');
+    $zhTwTranslation = $level->translation()->first();
+
+    app()->setLocale('en_US');
+    $missingTranslation = $level->translation()->first();
 
     expect($activeTranslation)
         ->toBeInstanceOf(LevelTranslation::class)

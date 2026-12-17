@@ -112,9 +112,9 @@ class SentenceClozeQuestion extends Model
     /**
      * @return HasOne<SentenceClozeQuestionTranslation, $this>
      */
-    public function translation(?string $locale = null): HasOne
+    public function translation(): HasOne
     {
         return $this->hasOne(SentenceClozeQuestionTranslation::class)
-            ->where('locale', $locale ?? app()->getLocale());
+            ->where('locale', app()->getLocale());
     }
 }
