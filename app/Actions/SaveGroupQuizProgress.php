@@ -12,6 +12,10 @@ use Illuminate\Support\Facades\DB;
 
 readonly class SaveGroupQuizProgress
 {
+    public function __construct(
+        private ResolveQuizStageTransition $resolveQuizStageTransition,
+    ) {}
+
     public function handle(User $user, Group $group, int $score, ?CarbonInterface $now = null): LearningProgress
     {
         $now ??= now();
@@ -40,16 +44,11 @@ readonly class SaveGroupQuizProgress
                 return $existing;
             }
 
-            $targetStage = min(LearningProgress::STAGE_MASTERED, $currentStage + 1);
-            $passThreshold = LearningProgress::passThresholdForStage($targetStage);
-            $isPassed = $score >= $passThreshold;
-
-            $newStage = $isPassed ? $targetStage : $currentStage;
-            $cooldownHours = LearningProgress::cooldownHoursForResult($targetStage, $isPassed);
-
-            $nextReviewAt = $cooldownHours !== null
-                ? $now->copy()->addHours($cooldownHours)
-                : null;
+            [
+                'stage' => $newStage,
+                'is_passed' => $isPassed,
+                'next_review_at' => $nextReviewAt,
+            ] = $this->resolveQuizStageTransition->handle($currentStage, $score, $now);
 
             return LearningProgress::query()->updateOrCreate(
                 [

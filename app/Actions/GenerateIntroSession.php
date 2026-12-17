@@ -37,6 +37,18 @@ readonly class GenerateIntroSession
             $pairsByWordIndex[$index] = $this->buildDistinctQuizQuestionPair->handle($vocab, $vocabularies);
         }
 
+        $rawSteps = $this->buildInterleavedSteps($vocabularies, $pairsByWordIndex);
+
+        return QuizSessionData::fromSteps($vocabulariesById, $rawSteps);
+    }
+
+    /**
+     * @param  array<int, VocabularyData>  $vocabularies
+     * @param  array<int, array{0: QuizStepData, 1: QuizStepData}>  $pairsByWordIndex
+     * @return array<int, QuizStepData>
+     */
+    private function buildInterleavedSteps(array $vocabularies, array $pairsByWordIndex): array
+    {
         /** @var array<int, QuizStepData> $rawSteps */
         $rawSteps = [];
         $wordPairs = array_chunk(range(0, count($vocabularies) - 1), 2);
@@ -46,34 +58,48 @@ readonly class GenerateIntroSession
                 $rawSteps[] = QuizStepData::intro($vocabularies[$wordIndex]->id);
             }
 
-            /** @var array<int, QuizStepData> $roundQuizzes */
-            $roundQuizzes = [];
-
-            foreach ($wordPair as $wordIndex) {
-                $roundQuizzes[] = $pairsByWordIndex[$wordIndex][0];
-            }
-
-            if ($pairIndex > 0) {
-                foreach ($wordPairs[$pairIndex - 1] as $prevWordIndex) {
-                    $roundQuizzes[] = $pairsByWordIndex[$prevWordIndex][1];
-                }
-            }
-
-            /** @var array<int, QuizStepData> $shuffledRound */
-            $shuffledRound = collect($roundQuizzes)->shuffle()->all();
-            array_push($rawSteps, ...$shuffledRound);
+            $roundQuizzes = $this->buildRoundQuizzes($wordPairs, $pairIndex, $pairsByWordIndex);
+            array_push($rawSteps, ...$this->shuffleSteps($roundQuizzes));
         }
 
-        /** @var array<int, QuizStepData> $finalQuizzes */
-        $finalQuizzes = [];
-        foreach ($wordPairs[array_key_last($wordPairs)] as $wordIndex) {
-            $finalQuizzes[] = $pairsByWordIndex[$wordIndex][1];
+        $lastPair = $wordPairs[array_key_last($wordPairs)];
+        $finalQuizzes = array_map(
+            static fn (int $wordIndex): QuizStepData => $pairsByWordIndex[$wordIndex][1],
+            $lastPair,
+        );
+        array_push($rawSteps, ...$this->shuffleSteps($finalQuizzes));
+
+        return $rawSteps;
+    }
+
+    /**
+     * @param  array<int, array<int, int>>  $wordPairs
+     * @param  array<int, array{0: QuizStepData, 1: QuizStepData}>  $pairsByWordIndex
+     * @return array<int, QuizStepData>
+     */
+    private function buildRoundQuizzes(array $wordPairs, int $pairIndex, array $pairsByWordIndex): array
+    {
+        $roundQuizzes = [];
+
+        foreach ($wordPairs[$pairIndex] as $wordIndex) {
+            $roundQuizzes[] = $pairsByWordIndex[$wordIndex][0];
         }
 
-        /** @var array<int, QuizStepData> $shuffledFinal */
-        $shuffledFinal = collect($finalQuizzes)->shuffle()->all();
-        array_push($rawSteps, ...$shuffledFinal);
+        if ($pairIndex > 0) {
+            foreach ($wordPairs[$pairIndex - 1] as $prevWordIndex) {
+                $roundQuizzes[] = $pairsByWordIndex[$prevWordIndex][1];
+            }
+        }
 
-        return QuizSessionData::fromSteps($vocabulariesById, $rawSteps);
+        return $roundQuizzes;
+    }
+
+    /**
+     * @param  array<int, QuizStepData>  $steps
+     * @return array<int, QuizStepData>
+     */
+    private function shuffleSteps(array $steps): array
+    {
+        return collect($steps)->shuffle()->all();
     }
 }

@@ -88,30 +88,6 @@ class LearningProgress extends Model
         'next_review_at',
     ];
 
-    public static function passThresholdForStage(int $targetStage): int
-    {
-        return $targetStage >= self::STAGE_MASTERED
-            ? self::PASS_THRESHOLD_MASTERED
-            : self::PASS_THRESHOLD_DEFAULT;
-    }
-
-    public static function cooldownHoursForResult(int $targetStage, bool $isPassed): ?int
-    {
-        return $isPassed
-            ? self::STAGE_COOLDOWN_HOURS[$targetStage] ?? null
-            : self::STAGE_FAILURE_COOLDOWN_HOURS[$targetStage] ?? null;
-    }
-
-    public static function totalCooldownDays(): int
-    {
-        $totalHours = array_sum(array_filter(
-            self::STAGE_COOLDOWN_HOURS,
-            static fn (?int $hours): bool => $hours !== null,
-        ));
-
-        return intdiv($totalHours, 24);
-    }
-
     /**
      * @return array{
      *     stage_unstarted: int,
@@ -134,30 +110,17 @@ class LearningProgress extends Model
         ];
     }
 
-    public static function inferLastPassed(
-        int $stage,
-        int $lastScore,
-        CarbonInterface $lastReviewedAt,
-        ?CarbonInterface $nextReviewAt,
-    ): bool {
-        if ($lastScore < self::PASS_THRESHOLD_DEFAULT) {
-            return false;
+    public function displayGroupTitle(): string
+    {
+        if ($this->group !== null) {
+            return $this->group->displayTitle();
         }
 
-        $masteredRetryHours = self::STAGE_FAILURE_COOLDOWN_HOURS[self::STAGE_MASTERED];
-        $isMasteredRetryWindow =
-            $nextReviewAt === null
-            || $lastReviewedAt->diffInSeconds($nextReviewAt) <= (($masteredRetryHours * 3600) + 60);
-
-        if (
-            $stage === (self::STAGE_MASTERED - 1)
-            && $lastScore < self::PASS_THRESHOLD_MASTERED
-            && $isMasteredRetryWindow
-        ) {
-            return false;
-        }
-
-        return true;
+        return (string) __('ui/learning.group.title', [
+            'level_name' => (string) __('ui/learning.levels.level_badge', ['id' => $this->level_id]),
+            'level_id' => $this->level_id,
+            'sequence' => $this->group_id,
+        ]);
     }
 
     public function isLastAttemptFailed(): bool

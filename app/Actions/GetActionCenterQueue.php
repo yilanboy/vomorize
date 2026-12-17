@@ -4,161 +4,131 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
-use App\Models\Group;
 use App\Models\LearningProgress;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Collection;
 
+/**
+ * @phpstan-import-type RecommendedNextGroup from GetRecommendedNextGroup
+ *
+ * @phpstan-type DueReviewItem array{
+ *     group_id: int,
+ *     level_id: int,
+ *     group_title: string,
+ *     stage: int,
+ *     target_stage: int,
+ *     badge_text: string,
+ *     badge_variant: string,
+ *     last_score: int|null,
+ *     is_failed: bool,
+ *     review_url: string,
+ * }
+ */
 readonly class GetActionCenterQueue
 {
+    public function __construct(
+        private GetRecommendedNextGroup $getRecommendedNextGroup,
+    ) {}
+
     /**
      * @param  Collection<int, LearningProgress>  $userProgress
      * @return array{
-     *     due_reviews: array<int, array{
-     *         group_id: int,
-     *         level_id: int,
-     *         group_title: string,
-     *         stage: int,
-     *         target_stage: int,
-     *         badge_text: string,
-     *         badge_variant: string,
-     *         last_score: int|null,
-     *         is_failed: bool,
-     *         review_url: string,
-     *     }>,
-     *     recommended_next_group: array{
-     *         group_id: int,
-     *         level_id: int,
-     *         group_sequence: int,
-     *         group_title: string,
-     *         start_url: string,
-     *     }|null,
+     *     due_reviews: array<int, DueReviewItem>,
+     *     recommended_next_group: RecommendedNextGroup|null,
      * }
      */
     public function handle(Collection $userProgress, CarbonInterface $now): array
     {
+        return [
+            'due_reviews' => $this->buildDueReviews($userProgress, $now),
+            'recommended_next_group' => $this->getRecommendedNextGroup->handle($userProgress),
+        ];
+    }
+
+    /**
+     * @param  Collection<int, LearningProgress>  $userProgress
+     * @return array<int, DueReviewItem>
+     */
+    private function buildDueReviews(Collection $userProgress, CarbonInterface $now): array
+    {
         $dueReviews = [];
 
         foreach ($userProgress as $progress) {
+            if (! $this->isDueForReview($progress, $now)) {
+                continue;
+            }
+
             $stage = $progress->stage;
-
-            if ($stage >= LearningProgress::STAGE_MASTERED) {
-                continue;
-            }
-
-            $isCooldownElapsed = $progress->next_review_at === null || $progress->next_review_at->lte($now);
-
-            if (! $isCooldownElapsed) {
-                continue;
-            }
-
-            $isFailed = $progress->isLastAttemptFailed();
-
-            $levelId = $progress->level_id;
-            $groupTitle = $progress->group !== null
-                ? $progress->group->displayTitle()
-                : (string) __('ui/learning.group.title', [
-                    'level_name' => (string) __('ui/learning.levels.level_badge', ['id' => $levelId]),
-                    'level_id' => $levelId,
-                    'sequence' => $progress->group_id,
-                ]);
-
             $targetStage = min(LearningProgress::STAGE_MASTERED, $stage + 1);
-
-            if ($isFailed) {
-                $badgeText = (string) __('ui/dashboard.action_center.badge_retake', ['stage' => $targetStage]);
-                $badgeVariant = 'warning';
-            } elseif ($targetStage >= LearningProgress::STAGE_MASTERED) {
-                $badgeText = (string) __('ui/dashboard.action_center.badge_final', ['stage' => LearningProgress::STAGE_MASTERED]);
-                $badgeVariant = 'success';
-            } else {
-                $badgeText = (string) __('ui/dashboard.action_center.badge_challenge', ['stage' => $targetStage]);
-                $badgeVariant = 'primary';
-            }
-
-            $reviewUrl = $stage === LearningProgress::STAGE_UNSTARTED
-                ? route('groups.intro', ['group' => $progress->group_id], false)
-                : route('groups.quiz', ['group' => $progress->group_id], false);
+            $badge = $this->resolveDueReviewBadge($progress, $targetStage);
 
             $dueReviews[] = [
                 'group_id' => $progress->group_id,
-                'level_id' => $levelId,
-                'group_title' => $groupTitle,
+                'level_id' => $progress->level_id,
+                'group_title' => $progress->displayGroupTitle(),
                 'stage' => $stage,
                 'target_stage' => $targetStage,
-                'badge_text' => $badgeText,
-                'badge_variant' => $badgeVariant,
+                'badge_text' => $badge['text'],
+                'badge_variant' => $badge['variant'],
                 'last_score' => $progress->last_score,
-                'is_failed' => $isFailed,
-                'review_url' => $reviewUrl,
+                'is_failed' => $progress->isLastAttemptFailed(),
+                'review_url' => $stage === LearningProgress::STAGE_UNSTARTED
+                    ? route('groups.intro', ['group' => $progress->group_id], false)
+                    : route('groups.quiz', ['group' => $progress->group_id], false),
                 'next_review_at' => $progress->next_review_at,
             ];
         }
 
-        // Sort due reviews: failed first, then next_review_at asc (null treated as earliest), then group_id asc
-        usort($dueReviews, function ($a, $b) {
-            if ($a['is_failed'] !== $b['is_failed']) {
-                return $a['is_failed'] ? -1 : 1;
-            }
+        usort($dueReviews, static fn (array $a, array $b): int => [
+            ! $a['is_failed'],
+            $a['next_review_at']->timestamp ?? 0,
+            $a['group_id'],
+        ] <=> [
+            ! $b['is_failed'],
+            $b['next_review_at']->timestamp ?? 0,
+            $b['group_id'],
+        ]);
 
-            $aTime = $a['next_review_at'] !== null ? $a['next_review_at']->timestamp : 0;
-            $bTime = $b['next_review_at'] !== null ? $b['next_review_at']->timestamp : 0;
-
-            if ($aTime !== $bTime) {
-                return $aTime <=> $bTime;
-            }
-
-            return $a['group_id'] <=> $b['group_id'];
-        });
-
-        // Strip helper key from dueReviews
-        $cleanDueReviews = array_map(function ($item) {
+        return array_map(static function (array $item): array {
             unset($item['next_review_at']);
 
             return $item;
         }, $dueReviews);
+    }
 
-        // Find next unstarted group (anchor to the user's most recently active level without falling back to lower levels)
-        $startedGroupIds = $userProgress->pluck('group_id')->all();
-        $activeLevelId = null;
-
-        if ($userProgress->isNotEmpty()) {
-            $latestProgress = $userProgress
-                ->sortByDesc(fn (LearningProgress $progress): array => [
-                    $progress->last_reviewed_at->timestamp,
-                    $progress->id,
-                ])
-                ->first();
-
-            if ($latestProgress instanceof LearningProgress) {
-                $activeLevelId = $latestProgress->level_id;
-            }
+    private function isDueForReview(LearningProgress $progress, CarbonInterface $now): bool
+    {
+        if ($progress->stage >= LearningProgress::STAGE_MASTERED) {
+            return false;
         }
 
-        /** @var Group|null $nextGroup */
-        $nextGroup = Group::query()
-            ->with('level.translation')
-            ->when($activeLevelId !== null, fn ($query) => $query->where('level_id', '>=', $activeLevelId))
-            ->when(! empty($startedGroupIds), fn ($query) => $query->whereNotIn('id', $startedGroupIds))
-            ->orderBy('level_id')
-            ->orderBy('sequence')
-            ->first();
+        return $progress->next_review_at === null || $progress->next_review_at->lte($now);
+    }
 
-        $recommendedNextGroup = null;
+    /**
+     * @return array{text: string, variant: string}
+     */
+    private function resolveDueReviewBadge(LearningProgress $progress, int $targetStage): array
+    {
+        if ($progress->isLastAttemptFailed()) {
+            return [
+                'text' => (string) __('ui/dashboard.action_center.badge_retake', ['stage' => $targetStage]),
+                'variant' => 'warning',
+            ];
+        }
 
-        if ($nextGroup !== null) {
-            $recommendedNextGroup = [
-                'group_id' => $nextGroup->id,
-                'level_id' => $nextGroup->level_id,
-                'group_sequence' => $nextGroup->sequence,
-                'group_title' => $nextGroup->displayTitle(),
-                'start_url' => route('groups.intro', ['group' => $nextGroup->id], false),
+        if ($targetStage >= LearningProgress::STAGE_MASTERED) {
+            return [
+                'text' => (string) __('ui/dashboard.action_center.badge_final', [
+                    'stage' => LearningProgress::STAGE_MASTERED,
+                ]),
+                'variant' => 'success',
             ];
         }
 
         return [
-            'due_reviews' => $cleanDueReviews,
-            'recommended_next_group' => $recommendedNextGroup,
+            'text' => (string) __('ui/dashboard.action_center.badge_challenge', ['stage' => $targetStage]),
+            'variant' => 'primary',
         ];
     }
 }

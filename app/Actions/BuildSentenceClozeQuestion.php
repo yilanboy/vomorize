@@ -4,30 +4,24 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
-use App\Data\QuizQuestionData;
+use App\Data\MultipleChoiceQuestionData;
+use App\Data\SentenceClozeQuestionData;
 use App\Enums\QuizType;
 use App\Models\SentenceClozeQuestion;
 use App\Models\Vocabulary;
 
 /**
- * @phpstan-import-type SentenceSegmentArray from QuizQuestionData
- * @phpstan-import-type QuizOptionArray from QuizQuestionData
+ * @phpstan-import-type SentenceSegmentArray from SentenceClozeQuestionData
+ * @phpstan-import-type QuizOptionArray from MultipleChoiceQuestionData
  */
 readonly class BuildSentenceClozeQuestion
 {
     /**
      * Build sentence cloze question using curated distractors stored on the cloze record.
      */
-    public function handle(Vocabulary $vocabulary, ?SentenceClozeQuestion $cloze = null): ?QuizQuestionData
+    public function handle(Vocabulary $vocabulary, ?SentenceClozeQuestion $cloze = null): ?SentenceClozeQuestionData
     {
-        if ($cloze === null) {
-            $vocabulary->loadMissing('sentenceClozeQuestions.translation');
-            $cloze = $vocabulary->sentenceClozeQuestions->isNotEmpty()
-                ? $vocabulary->sentenceClozeQuestions->random()
-                : null;
-        } else {
-            $cloze->loadMissing('translation');
-        }
+        $cloze = $this->resolveCloze($vocabulary, $cloze);
 
         if (! $cloze instanceof SentenceClozeQuestion) {
             return null;
@@ -52,13 +46,28 @@ readonly class BuildSentenceClozeQuestion
 
         $segments = $this->parseSentenceSegments($cloze->sentence, $cloze->blank_word);
 
-        return QuizQuestionData::sentenceCloze(
+        return new SentenceClozeQuestionData(
             stem: $cloze->sentence,
             options: $options,
             correctOptionId: $vocabulary->id,
             sentenceSegments: $segments,
             sentenceTranslation: $cloze->translation?->translation,
         );
+    }
+
+    private function resolveCloze(Vocabulary $vocabulary, ?SentenceClozeQuestion $cloze): ?SentenceClozeQuestion
+    {
+        if ($cloze instanceof SentenceClozeQuestion) {
+            $cloze->loadMissing('translation');
+
+            return $cloze;
+        }
+
+        $vocabulary->loadMissing('sentenceClozeQuestions.translation');
+
+        return $vocabulary->sentenceClozeQuestions->isNotEmpty()
+            ? $vocabulary->sentenceClozeQuestions->random()
+            : null;
     }
 
     /**

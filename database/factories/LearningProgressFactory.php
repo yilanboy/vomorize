@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Factories;
 
+use App\Actions\InferLastPassed;
 use App\Models\Group;
 use App\Models\LearningProgress;
 use App\Models\Level;
@@ -40,7 +41,7 @@ class LearningProgressFactory extends Factory
                     default => Carbon::parse((string) $attributes['next_review_at']),
                 };
 
-                return LearningProgress::inferLastPassed(
+                return (new InferLastPassed)->handle(
                     (int) $attributes['stage'],
                     (int) $attributes['last_score'],
                     $lastReviewedAt,

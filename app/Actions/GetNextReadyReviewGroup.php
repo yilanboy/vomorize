@@ -47,17 +47,9 @@ readonly class GetNextReadyReviewGroup
             return null;
         }
 
-        $groupTitle = $first->group !== null
-            ? $first->group->displayTitle()
-            : (string) __('ui/learning.group.title', [
-                'level_name' => (string) __('ui/learning.levels.level_badge', ['id' => $first->level_id]),
-                'level_id' => $first->level_id,
-                'sequence' => $first->group_id,
-            ]);
-
         return [
             'group_id' => $first->group_id,
-            'group_title' => $groupTitle,
+            'group_title' => $first->displayGroupTitle(),
             'target_stage' => min(LearningProgress::STAGE_MASTERED, $first->stage + 1),
             'review_url' => route('groups.quiz', ['group' => $first->group_id], false),
             'remaining_count' => $remainingCount,

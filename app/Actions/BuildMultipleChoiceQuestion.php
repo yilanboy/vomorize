@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
-use App\Data\QuizQuestionData;
+use App\Data\MultipleChoiceQuestionData;
 use App\Data\VocabularyData;
 use App\Enums\QuizType;
 
 /**
- * @phpstan-import-type QuizOptionArray from QuizQuestionData
+ * @phpstan-import-type QuizOptionArray from MultipleChoiceQuestionData
  */
 readonly class BuildMultipleChoiceQuestion
 {
@@ -18,7 +18,7 @@ readonly class BuildMultipleChoiceQuestion
      *
      * @param  array<int, VocabularyData>  $groupPool
      */
-    public function handle(VocabularyData $target, array $groupPool, QuizType $type): QuizQuestionData
+    public function handle(VocabularyData $target, array $groupPool, QuizType $type): MultipleChoiceQuestionData
     {
         $distractors = collect($groupPool)
             ->filter(static fn (VocabularyData $vocab): bool => $vocab->id !== $target->id)
@@ -43,7 +43,7 @@ readonly class BuildMultipleChoiceQuestion
             QuizType::AudioToDefinition, QuizType::SentenceCloze => '',
         };
 
-        return QuizQuestionData::multipleChoice(
+        return new MultipleChoiceQuestionData(
             quizType: $type,
             stem: $stem,
             audioUrl: $target->wordAudioUrl,

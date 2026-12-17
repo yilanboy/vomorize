@@ -61,7 +61,13 @@ test('landing page displays unified header, hero cta, weekly pace hint, and mini
         ->assertSeeIn('@app-footer', __('ui/common.footer.github'))
         ->assertSee(__('ui/welcome.srs.pace_title'))
         ->assertSee(__('ui/welcome.srs.pace_desc', [
-            'total_days' => LearningProgress::totalCooldownDays(),
+            'total_days' => intdiv(
+                array_sum(array_filter(
+                    LearningProgress::STAGE_COOLDOWN_HOURS,
+                    static fn (?int $hours): bool => $hours !== null,
+                )),
+                24,
+            ),
             'stages' => LearningProgress::STAGE_MASTERED,
         ]))
         ->click('a:has-text("'.__('ui/welcome.hero.start_learning').'")')

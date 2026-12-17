@@ -17,8 +17,8 @@ readonly class QuizStepData implements Arrayable, JsonSerializable
         public int $stepIndex,
         public string $kind,
         public int $vocabularyId,
-        public ?QuizQuestionData $quiz = null,
-        public ?QuizQuestionData $fallbackQuiz = null,
+        public MultipleChoiceQuestionData|SentenceClozeQuestionData|SpellingQuestionData|null $quiz = null,
+        public ?MultipleChoiceQuestionData $fallbackQuiz = null,
     ) {}
 
     public static function intro(int $vocabularyId): self
@@ -33,8 +33,8 @@ readonly class QuizStepData implements Arrayable, JsonSerializable
 
     public static function quiz(
         int $vocabularyId,
-        QuizQuestionData $quiz,
-        ?QuizQuestionData $fallbackQuiz = null,
+        MultipleChoiceQuestionData|SentenceClozeQuestionData|SpellingQuestionData $quiz,
+        ?MultipleChoiceQuestionData $fallbackQuiz = null,
     ): self {
         return new self(
             id: '',

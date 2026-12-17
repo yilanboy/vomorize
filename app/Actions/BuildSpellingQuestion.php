@@ -4,31 +4,24 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
-use App\Data\QuizQuestionData;
+use App\Data\SpellingQuestionData;
 use App\Data\VocabularyData;
 use App\Models\Vocabulary;
 
 /**
- * @phpstan-import-type SpellingSlotArray from QuizQuestionData
- * @phpstan-import-type SpellingTileArray from QuizQuestionData
+ * @phpstan-import-type SpellingSlotArray from SpellingQuestionData
+ * @phpstan-import-type SpellingTileArray from SpellingQuestionData
  */
 readonly class BuildSpellingQuestion
 {
     /**
      * Build spelling question with ladder blanking and A-Z sorted tiles.
      */
-    public function handle(Vocabulary|VocabularyData $vocabulary): QuizQuestionData
+    public function handle(Vocabulary|VocabularyData $vocabulary): SpellingQuestionData
     {
-        if ($vocabulary instanceof Vocabulary) {
-            $vocabulary->loadMissing('translation');
-            $word = $vocabulary->word;
-            $definition = $vocabulary->definition;
-            $wordAudioUrl = $vocabulary->word_audio_url;
-        } else {
-            $word = $vocabulary->word;
-            $definition = $vocabulary->definition;
-            $wordAudioUrl = $vocabulary->wordAudioUrl;
-        }
+        ['word' => $word, 'definition' => $definition, 'audio_url' => $wordAudioUrl] = $this->extractWordContext(
+            $vocabulary,
+        );
 
         $targetWord = strtolower($word);
         $rawChars = str_split($targetWord);
@@ -36,13 +29,35 @@ readonly class BuildSpellingQuestion
         $chosenIndices = $this->selectBlankIndices(count($rawChars), $alphaIndices);
         ['slots' => $slots, 'tiles' => $tiles] = $this->buildSlotsAndTiles($rawChars, $chosenIndices);
 
-        return QuizQuestionData::spelling(
+        return new SpellingQuestionData(
             stem: $definition,
             audioUrl: $wordAudioUrl,
             targetWord: $targetWord,
             slots: $slots,
             tiles: $tiles,
         );
+    }
+
+    /**
+     * @return array{word: string, definition: string, audio_url: string}
+     */
+    private function extractWordContext(Vocabulary|VocabularyData $vocabulary): array
+    {
+        if ($vocabulary instanceof Vocabulary) {
+            $vocabulary->loadMissing('translation');
+
+            return [
+                'word' => $vocabulary->word,
+                'definition' => $vocabulary->definition,
+                'audio_url' => $vocabulary->word_audio_url,
+            ];
+        }
+
+        return [
+            'word' => $vocabulary->word,
+            'definition' => $vocabulary->definition,
+            'audio_url' => $vocabulary->wordAudioUrl,
+        ];
     }
 
     /**
