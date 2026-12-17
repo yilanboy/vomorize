@@ -7,7 +7,7 @@ use App\Models\Group;
 use App\Models\Level;
 use App\Models\Vocabulary;
 
-test('generates exactly 20 quiz steps with zero intro steps for a 10-vocabulary group', function () {
+test('generates exactly 20 quiz steps with zero intro steps and normalized vocabularies map for a 10-vocabulary group', function () {
     $level = Level::factory()->create();
     $group = Group::factory()->create(['level_id' => $level->id]);
 
@@ -17,9 +17,10 @@ test('generates exactly 20 quiz steps with zero intro steps for a 10-vocabulary 
     ]);
 
     $action = app(GenerateReviewQuizSession::class);
-    $result = $action->handle($group);
+    $result = $action->handle($group)->toArray();
 
-    expect($result)->toHaveKeys(['steps', 'correct_audio_url', 'wrong_audio_url'])
+    expect($result)->toHaveKeys(['vocabularies', 'steps', 'correct_audio_url', 'wrong_audio_url'])
+        ->and($result['vocabularies'])->toHaveCount(10)
         ->and($result['steps'])->toHaveCount(20)
         ->and(collect($result['steps'])->where('kind', 'intro'))->toHaveCount(0)
         ->and(collect($result['steps'])->where('kind', 'quiz'))->toHaveCount(20);
@@ -35,12 +36,12 @@ test('every vocabulary is tested twice with different question types and spaced 
     ]);
 
     $action = app(GenerateReviewQuizSession::class);
-    $result = $action->handle($group);
+    $result = $action->handle($group)->toArray();
 
     $steps = collect($result['steps']);
     expect($steps)->toHaveCount(20);
 
-    $groupedByVocab = $steps->groupBy('vocabulary.id');
+    $groupedByVocab = $steps->groupBy('vocabulary_id');
     expect($groupedByVocab)->toHaveCount(10);
 
     foreach ($groupedByVocab as $vocabId => $wordQuizzes) {
@@ -67,7 +68,7 @@ test('every vocabulary is tested twice with different question types and spaced 
     }
 });
 
-test('each review quiz question has 4 options with counterpart fields and distractors from the same group', function () {
+test('each review quiz question has 4 slim options and distractors from the same group', function () {
     $level = Level::factory()->create();
     $group = Group::factory()->create(['level_id' => $level->id]);
 
@@ -78,11 +79,11 @@ test('each review quiz question has 4 options with counterpart fields and distra
     $allVocabIds = $vocabs->pluck('id')->all();
 
     $action = app(GenerateReviewQuizSession::class);
-    $result = $action->handle($group);
+    $result = $action->handle($group)->toArray();
 
     foreach ($result['steps'] as $quizStep) {
         $quiz = $quizStep['quiz'];
-        $targetId = $quizStep['vocabulary']['id'];
+        $targetId = $quizStep['vocabulary_id'];
 
         expect($quiz['correct_option_id'])->toBe($targetId)
             ->and($quiz['options'])->toHaveCount(4);
@@ -96,7 +97,7 @@ test('each review quiz question has 4 options with counterpart fields and distra
         }
 
         foreach ($quiz['options'] as $option) {
-            expect($option)->toHaveKeys(['id', 'text', 'part_of_speech', 'word', 'definition'])
+            expect(array_keys($option))->toBe(['id', 'text'])
                 ->and($option['text'])->not->toBeEmpty();
         }
     }

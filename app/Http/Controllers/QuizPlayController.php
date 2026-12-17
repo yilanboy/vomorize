@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use App\Actions\EnsureSufficientQuizVocabulary;
-use App\Actions\GenerateCustomQuizSession;
+use App\Actions\GenerateListeningQuizSession;
+use App\Actions\GenerateSentenceClozeQuizSession;
+use App\Actions\GenerateSpellingQuizSession;
+use App\Actions\GenerateStandardQuizSession;
 use App\Enums\QuizMode;
-use App\Http\Resources\VocabularyResource;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -19,11 +20,8 @@ class QuizPlayController extends Controller
     /**
      * Display the custom quiz room using session configuration.
      */
-    public function show(
-        Request $request,
-        EnsureSufficientQuizVocabulary $ensureSufficientQuizVocabulary,
-        GenerateCustomQuizSession $generateCustomQuizSession,
-    ): Response|RedirectResponse {
+    public function show(Request $request): Response|RedirectResponse
+    {
         /** @var array{question_count?: int, quiz_mode?: string, passed_group_ids?: array<int, int>}|null $config */
         $config = $request->session()->get('custom_quiz_config');
 
@@ -38,15 +36,12 @@ class QuizPlayController extends Controller
         /** @var array<int, int> $passedGroupIds */
         $passedGroupIds = array_map(intval(...), (array) ($config['passed_group_ids'] ?? []));
 
-        $availableGroupIds = $ensureSufficientQuizVocabulary->handle(
-            $questionCount,
-            $quizMode,
-            $user,
-            $passedGroupIds,
-        );
-
-        $session = $generateCustomQuizSession->handle($availableGroupIds, $questionCount, $quizMode);
-        $session['steps'] = VocabularyResource::mapSessionSteps($session['steps']);
+        $session = match ($quizMode) {
+            QuizMode::Standard => app(GenerateStandardQuizSession::class)->handle($questionCount, $user, $passedGroupIds),
+            QuizMode::Listening => app(GenerateListeningQuizSession::class)->handle($questionCount, $user, $passedGroupIds),
+            QuizMode::SentenceCloze => app(GenerateSentenceClozeQuizSession::class)->handle($questionCount, $user, $passedGroupIds),
+            QuizMode::Spelling => app(GenerateSpellingQuizSession::class)->handle($questionCount, $user, $passedGroupIds),
+        };
 
         return Inertia::render('quiz/play/Page', [
             'session' => $session,

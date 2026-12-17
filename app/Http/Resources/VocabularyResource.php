@@ -33,21 +33,4 @@ class VocabularyResource extends JsonResource
             'sentence_audio_url' => $this->sentence_audio_url,
         ];
     }
-
-    /**
-     * Wrap each session step's vocabulary model with VocabularyResource.
-     *
-     * @param  array<int, array<string, mixed>>  $steps
-     * @return array<int, array<string, mixed>>
-     */
-    public static function mapSessionSteps(array $steps): array
-    {
-        return array_map(
-            static fn (array $step): array => [
-                ...$step,
-                'vocabulary' => self::make($step['vocabulary']),
-            ],
-            $steps,
-        );
-    }
 }

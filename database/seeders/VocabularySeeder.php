@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
+use App\Actions\ForgetGroupVocabulariesCache;
 use App\Enums\Locale;
 use App\Models\Group;
 use App\Models\Level;
@@ -20,9 +21,10 @@ class VocabularySeeder extends Seeder
     public function run(): void
     {
         $timestamp = now()->toDateTimeString();
+        $forgetGroupVocabulariesCache = app(ForgetGroupVocabulariesCache::class);
 
         for ($levelId = 1; $levelId <= 7; $levelId++) {
-            $expectedVocabularyIds = $this->seedLevelBase($levelId, $timestamp);
+            $expectedVocabularyIds = $this->seedLevelBase($levelId, $timestamp, $forgetGroupVocabulariesCache);
             $this->seedLevelTranslations($levelId, $expectedVocabularyIds, $timestamp);
             gc_collect_cycles();
         }
@@ -31,8 +33,11 @@ class VocabularySeeder extends Seeder
     /**
      * @return list<int>
      */
-    private function seedLevelBase(int $levelId, string $timestamp): array
-    {
+    private function seedLevelBase(
+        int $levelId,
+        string $timestamp,
+        ForgetGroupVocabulariesCache $forgetGroupVocabulariesCache,
+    ): array {
         $baseFile = database_path("data/level_{$levelId}_vocabulary.php");
 
         if (! file_exists($baseFile)) {
@@ -85,6 +90,8 @@ class VocabularySeeder extends Seeder
                     update: ['level_id', 'group_id', 'word', 'part_of_speech', 'pronunciation', 'example_sentence', 'updated_at'],
                 );
             }
+
+            $forgetGroupVocabulariesCache->handle($group->id);
         }
 
         return $expectedVocabularyIds;

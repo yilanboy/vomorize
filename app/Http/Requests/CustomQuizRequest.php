@@ -4,12 +4,13 @@ declare(strict_types=1);
 
 namespace App\Http\Requests;
 
-use App\Actions\GenerateCustomQuizSession;
 use App\Enums\QuizMode;
+use App\Models\Group;
 use App\Models\User;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator;
 
 class CustomQuizRequest extends FormRequest
 {
@@ -34,10 +35,56 @@ class CustomQuizRequest extends FormRequest
         $isGuest = ! ($this->user() instanceof User);
 
         return [
-            'question_count' => ['required', 'integer', Rule::in(GenerateCustomQuizSession::QUESTION_COUNT_OPTIONS)],
+            'question_count' => ['required', 'integer', Rule::in(QuizMode::QUESTION_COUNT_OPTIONS)],
             'quiz_mode' => ['sometimes', 'string', Rule::in(QuizMode::availableValues())],
             'passed_group_ids' => [$isGuest ? 'required' : 'sometimes', 'array'],
-            'passed_group_ids.*' => ['integer', 'exists:groups,id'],
+            'passed_group_ids.*' => ['integer'],
+        ];
+    }
+
+    /**
+     * Validate all passed group IDs in a single query instead of per-item exists checks.
+     *
+     * @return array<int, callable(Validator): void>
+     */
+    public function after(): array
+    {
+        return [
+            function (Validator $validator): void {
+                $passedGroupIds = $this->input('passed_group_ids');
+                if (! is_array($passedGroupIds) || $passedGroupIds === []) {
+                    return;
+                }
+
+                $integerIdsByIndex = [];
+                foreach ($passedGroupIds as $index => $rawId) {
+                    $parsed = filter_var($rawId, FILTER_VALIDATE_INT);
+                    if ($parsed !== false) {
+                        $integerIdsByIndex[$index] = (int) $parsed;
+                    }
+                }
+
+                if ($integerIdsByIndex === []) {
+                    return;
+                }
+
+                $existingIds = Group::query()
+                    ->whereIn('id', array_values(array_unique($integerIdsByIndex)))
+                    ->pluck('id')
+                    ->map(static fn (mixed $id): int => (int) $id)
+                    ->flip()
+                    ->all();
+
+                foreach ($integerIdsByIndex as $index => $groupId) {
+                    if (! isset($existingIds[$groupId])) {
+                        $attribute = "passed_group_ids.{$index}";
+                        $validator->errors()->add(
+                            $attribute,
+                            __('validation.exists', ['attribute' => $attribute]),
+                        );
+                    }
+                }
+            },
         ];
     }
 }

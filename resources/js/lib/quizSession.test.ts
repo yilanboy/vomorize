@@ -75,6 +75,12 @@ function makeSpellingQuiz(vocabId: number): SpellingQuestionPayload {
     };
 }
 
+function makeVocabMap(
+    vocabs: VocabularyPayload[],
+): Record<number, VocabularyPayload> {
+    return Object.fromEntries(vocabs.map((vocab) => [vocab.id, vocab]));
+}
+
 function makeStep(
     index: number,
     kind: 'intro' | 'quiz',
@@ -86,7 +92,7 @@ function makeStep(
         id: `step-${index + 1}-${kind}-${vocab.id}`,
         step_index: index + 1,
         kind,
-        vocabulary: vocab,
+        vocabulary_id: vocab.id,
         quiz,
         fallback_quiz: fallbackQuiz,
     };
@@ -95,9 +101,11 @@ function makeStep(
 describe('createQuizSession invariants & bug regressions', () => {
     it('computes Stage 1 score using actual quiz step count rather than a hardcoded denominator', () => {
         // 7-word group -> 7 intro + 14 quiz steps (21 total)
+        const vocabs: VocabularyPayload[] = [];
         const steps: SessionStep<SessionQuizPayload>[] = [];
         for (let i = 1; i <= 7; i++) {
             const vocab = makeVocabulary(i);
+            vocabs.push(vocab);
             steps.push(makeStep(steps.length, 'intro', vocab));
             steps.push(
                 makeStep(
@@ -117,7 +125,10 @@ describe('createQuizSession invariants & bug regressions', () => {
             );
         }
 
-        const source: QuizSessionSource = { steps };
+        const source: QuizSessionSource = {
+            vocabularies: makeVocabMap(vocabs),
+            steps,
+        };
         const onComplete = vi.fn();
         const session = createQuizSession({
             getSource: () => source,
@@ -159,6 +170,7 @@ describe('createQuizSession invariants & bug regressions', () => {
         const fallbackQuiz2 = makeChoiceQuiz(2, 'word_to_definition', 5);
 
         const source: QuizSessionSource = {
+            vocabularies: makeVocabMap([vocab1, vocab2]),
             steps: [
                 makeStep(0, 'quiz', vocab1, audioQuiz1, fallbackQuiz1),
                 makeStep(1, 'quiz', vocab2, audioQuiz2, fallbackQuiz2),
@@ -197,6 +209,7 @@ describe('createQuizSession invariants & bug regressions', () => {
         const fallbackQuiz = makeChoiceQuiz(1, 'word_to_definition', 5);
 
         const source: QuizSessionSource = {
+            vocabularies: makeVocabMap([vocab]),
             steps: [makeStep(0, 'quiz', vocab, audioQuiz, fallbackQuiz)],
         };
 
@@ -215,6 +228,7 @@ describe('createQuizSession invariants & bug regressions', () => {
         const vocab1 = makeVocabulary(1);
         const vocab2 = makeVocabulary(2);
         const source: QuizSessionSource = {
+            vocabularies: makeVocabMap([vocab1, vocab2]),
             steps: [makeStep(0, 'intro', vocab1), makeStep(1, 'intro', vocab2)],
         };
 
@@ -253,6 +267,7 @@ describe('createQuizSession invariants & bug regressions', () => {
         const vocab3 = makeVocabulary(3);
 
         const source: QuizSessionSource = {
+            vocabularies: makeVocabMap([vocab1, vocab2, vocab3]),
             correct_audio_url: 'https://example.com/sfx/correct.mp3',
             wrong_audio_url: 'https://example.com/sfx/wrong.mp3',
             steps: [
@@ -285,6 +300,33 @@ describe('createQuizSession invariants & bug regressions', () => {
         expect(lookahead).toEqual([
             'https://example.com/vocabulary/3/word.mp3',
         ]);
+    });
+
+    it('resolves currentVocabulary from normalized dictionary and deduplicates mistakes by vocabulary_id', () => {
+        const vocab1 = makeVocabulary(1);
+        const quiz1 = makeChoiceQuiz(1, 'word_to_definition', 0);
+        const quiz2 = makeChoiceQuiz(1, 'definition_to_word', 5);
+        const source: QuizSessionSource = {
+            vocabularies: makeVocabMap([vocab1]),
+            steps: [
+                makeStep(0, 'quiz', vocab1, quiz1),
+                makeStep(1, 'quiz', vocab1, quiz2),
+            ],
+        };
+
+        const session = createQuizSession({
+            getSource: () => source,
+            playSfx: vi.fn(),
+            stopAudio: vi.fn(),
+        });
+
+        expect(session.currentVocabulary).toEqual(vocab1);
+        session.selectOption(quiz1.options[1]); // wrong
+        expect(session.advance()).toBe(true);
+        expect(session.currentVocabulary).toEqual(vocab1);
+        session.selectOption(quiz2.options[1]); // wrong again for same vocabulary_id
+        expect(session.mistakes).toHaveLength(1);
+        expect(session.mistakes[0].id).toBe(vocab1.id);
     });
 });
 
@@ -367,6 +409,7 @@ describe('createQuizSession property tests (randomized sessions & operations)', 
 
             const canDisableListening = rand() > 0.25;
             const source: QuizSessionSource = {
+                vocabularies: makeVocabMap(vocabs),
                 steps,
                 correct_audio_url: 'https://example.com/sfx/correct.mp3',
                 wrong_audio_url: 'https://example.com/sfx/wrong.mp3',
@@ -418,7 +461,7 @@ describe('createQuizSession property tests (randomized sessions & operations)', 
                                 expectedCorrect += 1;
                             } else {
                                 expectedMistakeIds.add(
-                                    session.currentStep.vocabulary.id,
+                                    session.currentStep.vocabulary_id,
                                 );
                             }
                         }
@@ -439,7 +482,7 @@ describe('createQuizSession property tests (randomized sessions & operations)', 
                             if (isCorrect) {
                                 expectedCorrect += 1;
                             } else {
-                                expectedMistakeIds.add(step.vocabulary.id);
+                                expectedMistakeIds.add(step.vocabulary_id);
                             }
                         }
                     }

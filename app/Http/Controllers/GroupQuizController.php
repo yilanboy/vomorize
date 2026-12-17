@@ -7,8 +7,8 @@ namespace App\Http\Controllers;
 use App\Actions\GenerateReviewQuizSession;
 use App\Actions\GetGroupDetail;
 use App\Actions\GetGroupProgress;
+use App\Data\QuizSessionData;
 use App\Http\Resources\GroupResource;
-use App\Http\Resources\VocabularyResource;
 use App\Models\Group;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
@@ -44,12 +44,7 @@ class GroupQuizController extends Controller
 
         return Inertia::render('groups/quiz/Page', [
             'group' => fn (): GroupResource => GroupResource::make($getGroupDetail->handle($group)['group']),
-            'session' => function () use ($generateReviewQuizSession, $group): array {
-                $session = $generateReviewQuizSession->handle($group);
-                $session['steps'] = VocabularyResource::mapSessionSteps($session['steps']);
-
-                return $session;
-            },
+            'session' => fn (): QuizSessionData => $generateReviewQuizSession->handle($group),
             'progress' => $progress,
         ]);
     }

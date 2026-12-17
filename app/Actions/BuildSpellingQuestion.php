@@ -4,39 +4,45 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
-use App\Enums\QuizType;
+use App\Data\QuizQuestionData;
+use App\Data\VocabularyData;
 use App\Models\Vocabulary;
 
 /**
- * @phpstan-import-type SpellingSlotPayload from GenerateCustomQuizSession
- * @phpstan-import-type SpellingTilePayload from GenerateCustomQuizSession
- * @phpstan-import-type SpellingQuestionPayload from GenerateCustomQuizSession
+ * @phpstan-import-type SpellingSlotArray from QuizQuestionData
+ * @phpstan-import-type SpellingTileArray from QuizQuestionData
  */
 readonly class BuildSpellingQuestion
 {
     /**
      * Build spelling question with ladder blanking and A-Z sorted tiles.
-     *
-     * @return SpellingQuestionPayload
      */
-    public function handle(Vocabulary $vocabulary): array
+    public function handle(Vocabulary|VocabularyData $vocabulary): QuizQuestionData
     {
-        $vocabulary->loadMissing('translation');
+        if ($vocabulary instanceof Vocabulary) {
+            $vocabulary->loadMissing('translation');
+            $word = $vocabulary->word;
+            $definition = $vocabulary->definition;
+            $wordAudioUrl = $vocabulary->word_audio_url;
+        } else {
+            $word = $vocabulary->word;
+            $definition = $vocabulary->definition;
+            $wordAudioUrl = $vocabulary->wordAudioUrl;
+        }
 
-        $targetWord = strtolower($vocabulary->word);
+        $targetWord = strtolower($word);
         $rawChars = str_split($targetWord);
         $alphaIndices = array_keys(array_filter($rawChars, static fn (string $char): bool => ctype_alpha($char)));
         $chosenIndices = $this->selectBlankIndices(count($rawChars), $alphaIndices);
         ['slots' => $slots, 'tiles' => $tiles] = $this->buildSlotsAndTiles($rawChars, $chosenIndices);
 
-        return [
-            'quiz_type' => QuizType::Spelling->value,
-            'stem' => $vocabulary->definition,
-            'audio_url' => $vocabulary->word_audio_url,
-            'target_word' => $targetWord,
-            'slots' => $slots,
-            'tiles' => $tiles,
-        ];
+        return QuizQuestionData::spelling(
+            stem: $definition,
+            audioUrl: $wordAudioUrl,
+            targetWord: $targetWord,
+            slots: $slots,
+            tiles: $tiles,
+        );
     }
 
     /**
@@ -111,15 +117,15 @@ readonly class BuildSpellingQuestion
      * @param  array<int, string>  $rawChars
      * @param  array<int, int>  $chosenIndices
      * @return array{
-     *     slots: array<int, SpellingSlotPayload>,
-     *     tiles: array<int, SpellingTilePayload>,
+     *     slots: array<int, SpellingSlotArray>,
+     *     tiles: array<int, SpellingTileArray>,
      * }
      */
     private function buildSlotsAndTiles(array $rawChars, array $chosenIndices): array
     {
-        /** @var array<int, SpellingSlotPayload> $slots */
+        /** @var array<int, SpellingSlotArray> $slots */
         $slots = [];
-        /** @var array<int, SpellingTilePayload> $tiles */
+        /** @var array<int, SpellingTileArray> $tiles */
         $tiles = [];
 
         foreach ($rawChars as $idx => $char) {

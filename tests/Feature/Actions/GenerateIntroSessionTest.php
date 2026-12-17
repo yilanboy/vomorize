@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-use App\Actions\GenerateStage1Session;
+use App\Actions\GenerateIntroSession;
 use App\Models\Group;
 use App\Models\Level;
 use App\Models\Vocabulary;
 
-test('generates exactly 30 steps with 10 intros and 20 quizzes for a 10-vocabulary group', function () {
+test('generates exactly 30 steps with 10 intros, 20 quizzes, and normalized vocabularies map for a 10-vocabulary group', function () {
     $level = Level::factory()->create();
     $group = Group::factory()->create(['level_id' => $level->id]);
 
@@ -16,10 +16,11 @@ test('generates exactly 30 steps with 10 intros and 20 quizzes for a 10-vocabula
         'group_id' => $group->id,
     ]);
 
-    $action = app(GenerateStage1Session::class);
-    $result = $action->handle($group);
+    $action = app(GenerateIntroSession::class);
+    $result = $action->handle($group)->toArray();
 
-    expect($result)->toHaveKeys(['steps', 'correct_audio_url', 'wrong_audio_url'])
+    expect($result)->toHaveKeys(['vocabularies', 'steps', 'correct_audio_url', 'wrong_audio_url'])
+        ->and($result['vocabularies'])->toHaveCount(10)
         ->and($result['steps'])->toHaveCount(30)
         ->and(collect($result['steps'])->where('kind', 'intro'))->toHaveCount(10)
         ->and(collect($result['steps'])->where('kind', 'quiz'))->toHaveCount(20);
@@ -34,22 +35,22 @@ test('every vocabulary is introduced once in ascending id order and tested twice
         'group_id' => $group->id,
     ])->sortBy('id')->values();
 
-    $action = app(GenerateStage1Session::class);
-    $result = $action->handle($group);
+    $action = app(GenerateIntroSession::class);
+    $result = $action->handle($group)->toArray();
 
     $intros = collect($result['steps'])->where('kind', 'intro')->values();
     expect($intros)->toHaveCount(10);
 
     // Intros must follow vocabulary ID order
     foreach ($vocabs as $index => $vocab) {
-        expect($intros[$index]['vocabulary']['id'])->toBe($vocab->id);
+        expect($intros[$index]['vocabulary_id'])->toBe($vocab->id);
     }
 
     // Quizzes: each vocabulary must be tested exactly twice, with distinct quiz types
     $quizzes = collect($result['steps'])->where('kind', 'quiz')->values();
     expect($quizzes)->toHaveCount(20);
 
-    $groupedByVocab = $quizzes->groupBy('vocabulary.id');
+    $groupedByVocab = $quizzes->groupBy('vocabulary_id');
     expect($groupedByVocab)->toHaveCount(10);
 
     foreach ($groupedByVocab as $vocabId => $wordQuizzes) {
@@ -72,7 +73,7 @@ test('every vocabulary is introduced once in ascending id order and tested twice
     }
 });
 
-test('each quiz question has 4 options with counterpart fields and distractors from the same group', function () {
+test('each quiz question has 4 slim options and distractors from the same group', function () {
     $level = Level::factory()->create();
     $group = Group::factory()->create(['level_id' => $level->id]);
 
@@ -82,14 +83,14 @@ test('each quiz question has 4 options with counterpart fields and distractors f
     ]);
     $allVocabIds = $vocabs->pluck('id')->all();
 
-    $action = app(GenerateStage1Session::class);
-    $result = $action->handle($group);
+    $action = app(GenerateIntroSession::class);
+    $result = $action->handle($group)->toArray();
 
     $quizzes = collect($result['steps'])->where('kind', 'quiz')->values();
 
     foreach ($quizzes as $quizStep) {
         $quiz = $quizStep['quiz'];
-        $targetId = $quizStep['vocabulary']['id'];
+        $targetId = $quizStep['vocabulary_id'];
 
         expect($quiz['correct_option_id'])->toBe($targetId)
             ->and($quiz['options'])->toHaveCount(4);
@@ -98,14 +99,12 @@ test('each quiz question has 4 options with counterpart fields and distractors f
         expect($optionIds)->toContain($targetId)
             ->and(count(array_unique($optionIds)))->toBe(4);
 
-        // Every option ID must be from the same group's vocabularies
         foreach ($optionIds as $optId) {
             expect($allVocabIds)->toContain($optId);
         }
 
-        // Counterpart fields check
         foreach ($quiz['options'] as $option) {
-            expect($option)->toHaveKeys(['id', 'text', 'part_of_speech', 'word', 'definition'])
+            expect(array_keys($option))->toBe(['id', 'text'])
                 ->and($option['text'])->not->toBeEmpty();
         }
     }

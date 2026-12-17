@@ -7,8 +7,8 @@ namespace App\Actions;
 use App\Enums\QuizMode;
 use App\Exceptions\InsufficientQuizVocabularyException;
 use App\Models\Group;
+use App\Models\SentenceClozeQuestion;
 use App\Models\User;
-use App\Models\Vocabulary;
 
 readonly class EnsureSufficientQuizVocabulary
 {
@@ -42,10 +42,10 @@ readonly class EnsureSufficientQuizVocabulary
         }
 
         if ($quizMode === QuizMode::SentenceCloze) {
-            $availableClozeCount = Vocabulary::query()
+            $availableClozeCount = SentenceClozeQuestion::query()
                 ->whereIn('group_id', $availableGroupIds)
-                ->whereHas('sentenceClozeQuestion')
-                ->count();
+                ->distinct()
+                ->count('vocabulary_id');
 
             if ($availableClozeCount < $questionCount) {
                 throw InsufficientQuizVocabularyException::forSentenceCloze($questionCount);

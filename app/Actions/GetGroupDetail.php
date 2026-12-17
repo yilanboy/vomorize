@@ -9,7 +9,7 @@ use App\Models\Group;
 readonly class GetGroupDetail
 {
     /**
-     * Load the group's level relation, vocabulary count, and optional adjacent group IDs.
+     * Load the group's level relation, optional vocabulary count, and optional adjacent group IDs.
      *
      * @return array{
      *     group: Group,
@@ -17,10 +17,13 @@ readonly class GetGroupDetail
      *     next_group_id: int|null,
      * }
      */
-    public function handle(Group $group, bool $includeAdjacent = false): array
+    public function handle(Group $group, bool $includeAdjacent = false, bool $includeVocabularyCount = false): array
     {
         $group->loadMissing('level.translation');
-        $group->loadCount('vocabularies');
+
+        if ($includeVocabularyCount) {
+            $group->loadCount('vocabularies');
+        }
 
         $prevGroupId = null;
         $nextGroupId = null;

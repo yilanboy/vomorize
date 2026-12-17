@@ -8,7 +8,6 @@ use App\Actions\GetGroupDetail;
 use App\Actions\GetGroupProgress;
 use App\Actions\GetGroupVocabularies;
 use App\Http\Resources\GroupResource;
-use App\Http\Resources\VocabularyResource;
 use App\Models\Group;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
@@ -37,11 +36,13 @@ class GroupController extends Controller
         }
 
         $detail = $getGroupDetail->handle($group, includeAdjacent: true);
+        $vocabularies = $getGroupVocabularies->handle($group);
+        $detail['group']->setAttribute('vocabularies_count', count($vocabularies));
 
         return Inertia::render('groups/show/Page', [
             'group' => GroupResource::make($detail['group'])
                 ->withAdjacentGroups($detail['prev_group_id'], $detail['next_group_id']),
-            'vocabularies' => VocabularyResource::collection($getGroupVocabularies->handle($group)),
+            'vocabularies' => $vocabularies,
             'progress' => $progress,
         ]);
     }

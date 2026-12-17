@@ -11,6 +11,11 @@ enum QuizMode: string
     case SentenceCloze = 'sentence_cloze';
     case Spelling = 'spelling';
 
+    /** @var array<int, int> */
+    public const array QUESTION_COUNT_OPTIONS = [10, 20, 30, 50, 100];
+
+    public const int DEFAULT_QUESTION_COUNT = 10;
+
     /**
      * Modes currently enabled for custom quizzes.
      *

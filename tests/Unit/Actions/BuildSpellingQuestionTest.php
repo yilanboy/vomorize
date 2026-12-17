@@ -30,7 +30,7 @@ function makeSpellingVocabulary(string $word, int $id = 1): Vocabulary
 
 test('applies ladder blank count, anchor preservation, and A-Z sorted tiles by word length', function (string $word, int $expectedBlanks, array $expectedAnchors) {
     $action = new BuildSpellingQuestion;
-    $result = $action->handle(makeSpellingVocabulary($word));
+    $result = $action->handle(makeSpellingVocabulary($word))->toArray();
 
     expect($result['quiz_type'])->toBe(QuizType::Spelling->value)
         ->and($result['target_word'])->toBe(strtolower($word))
@@ -67,7 +67,7 @@ test('applies ladder blank count, anchor preservation, and A-Z sorted tiles by w
 
 test('never blanks hyphens or spaces in compound words and phrases', function (string $word, int $separatorIndex, string $separatorChar) {
     $action = new BuildSpellingQuestion;
-    $result = $action->handle(makeSpellingVocabulary($word));
+    $result = $action->handle(makeSpellingVocabulary($word))->toArray();
 
     expect($result['target_word'])->toBe(strtolower($word))
         ->and($result['slots'][$separatorIndex])->toBe([

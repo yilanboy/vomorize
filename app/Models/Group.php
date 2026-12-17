@@ -46,6 +46,11 @@ class Group extends Model
         return $this->hasMany(LearningProgress::class);
     }
 
+    public static function vocabulariesCacheKey(int $groupId, string $locale): string
+    {
+        return "group_vocabularies:v1:{$groupId}:{$locale}";
+    }
+
     /**
      * Format the localized display title for this group.
      */

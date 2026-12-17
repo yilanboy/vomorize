@@ -36,11 +36,16 @@ class CustomQuizSessionController extends Controller
             $passedGroupIds,
         );
 
-        $request->session()->put('custom_quiz_config', [
+        $config = [
             'question_count' => $questionCount,
             'quiz_mode' => $quizMode->value,
-            'passed_group_ids' => $availableGroupIds,
-        ]);
+        ];
+
+        if (! ($user instanceof User)) {
+            $config['passed_group_ids'] = $availableGroupIds;
+        }
+
+        $request->session()->put('custom_quiz_config', $config);
 
         return to_route('quiz.play');
     }

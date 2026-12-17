@@ -6,12 +6,16 @@ namespace App\Models;
 
 use App\Services\CloudflareCdnService;
 use Database\Factories\VocabularyFactory;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Query\JoinClause;
 
 /**
  * @property int $id
@@ -25,7 +29,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * @property-read string $example_translation
  * @property-read string $word_audio_url
  * @property-read string $sentence_audio_url
- * @property-read SentenceClozeQuestion|null $sentenceClozeQuestion
+ * @property-read Collection<int, SentenceClozeQuestion> $sentenceClozeQuestions
  */
 class Vocabulary extends Model
 {
@@ -113,6 +117,34 @@ class Vocabulary extends Model
     }
 
     /**
+     * Scope vocabularies belonging to groups unlocked by the user or guest.
+     *
+     * @param  Builder<Vocabulary>  $query
+     * @param  array<int, int>  $guestGroupIds
+     */
+    #[Scope]
+    protected function unlockedFor(Builder $query, ?User $user, array $guestGroupIds = []): void
+    {
+        if ($user instanceof User) {
+            $query->join('learning_progress as lp', static function (JoinClause $join) use ($user): void {
+                $join->on('lp.group_id', '=', 'vocabularies.group_id')
+                    ->where('lp.user_id', '=', $user->id)
+                    ->where('lp.stage', '>', LearningProgress::STAGE_UNSTARTED);
+            });
+
+            return;
+        }
+
+        if ($guestGroupIds === []) {
+            $query->whereRaw('1 = 0');
+
+            return;
+        }
+
+        $query->whereIn('vocabularies.group_id', $guestGroupIds);
+    }
+
+    /**
      * @return BelongsTo<Level, $this>
      */
     public function level(): BelongsTo
@@ -129,10 +161,10 @@ class Vocabulary extends Model
     }
 
     /**
-     * @return HasOne<SentenceClozeQuestion, $this>
+     * @return HasMany<SentenceClozeQuestion, $this>
      */
-    public function sentenceClozeQuestion(): HasOne
+    public function sentenceClozeQuestions(): HasMany
     {
-        return $this->hasOne(SentenceClozeQuestion::class);
+        return $this->hasMany(SentenceClozeQuestion::class);
     }
 }

@@ -154,13 +154,14 @@
 
 {#if session.completed}
     {@render summary()}
-{:else if session.currentStep}
+{:else if session.currentStep && session.currentVocabulary}
     {@const step = session.currentStep}
+    {@const vocabulary = session.currentVocabulary}
     {@const activeQuiz = session.activeQuiz}
     {#key `${session.retryGeneration}-${step.id}-${activeQuiz?.quiz_type ?? 'intro'}`}
         {#if step.kind === 'intro'}
             <VocabularyIntroCard
-                vocabulary={step.vocabulary}
+                {vocabulary}
                 autoPlay={!session.listeningDisabled}
                 onAutoPlayComplete={() =>
                     session.markIntroAutoPlayComplete(step.id)}
@@ -169,7 +170,7 @@
             {#if activeQuiz.quiz_type === 'word_to_definition'}
                 <WordToDefinitionCard
                     question={activeQuiz as QuizQuestionPayload}
-                    vocabulary={step.vocabulary}
+                    {vocabulary}
                     selectedOptionId={session.selectedOptionId}
                     onSelect={session.selectOption}
                     disabled={session.hasAnswered}
@@ -177,7 +178,7 @@
             {:else if activeQuiz.quiz_type === 'definition_to_word'}
                 <DefinitionToWordCard
                     question={activeQuiz as QuizQuestionPayload}
-                    vocabulary={step.vocabulary}
+                    {vocabulary}
                     selectedOptionId={session.selectedOptionId}
                     onSelect={session.selectOption}
                     disabled={session.hasAnswered}
@@ -185,7 +186,7 @@
             {:else if activeQuiz.quiz_type === 'audio_to_definition'}
                 <AudioToDefinitionCard
                     question={activeQuiz as QuizQuestionPayload}
-                    vocabulary={step.vocabulary}
+                    {vocabulary}
                     selectedOptionId={session.selectedOptionId}
                     autoPlay={!session.listeningDisabled}
                     onSelect={session.selectOption}
@@ -194,7 +195,7 @@
             {:else if activeQuiz.quiz_type === 'sentence_cloze'}
                 <SentenceClozeCard
                     question={activeQuiz as QuizQuestionPayload}
-                    vocabulary={step.vocabulary}
+                    {vocabulary}
                     selectedOptionId={session.selectedOptionId}
                     onSelect={session.selectOption}
                     disabled={session.hasAnswered}
@@ -202,7 +203,7 @@
             {:else if activeQuiz.quiz_type === 'spelling'}
                 <SpellingCard
                     question={activeQuiz as SpellingQuestionPayload}
-                    vocabulary={step.vocabulary}
+                    {vocabulary}
                     autoPlay={!session.listeningDisabled}
                     onResult={session.submitSpellingResult}
                     disabled={session.hasAnswered}

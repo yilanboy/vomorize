@@ -5,6 +5,7 @@ import type {
     QuizQuestionPayload,
     SessionStep,
     SpellingQuestionPayload,
+    VocabularyPayload,
 } from '@/types/quiz';
 
 export type SessionQuizPayload = QuizQuestionPayload | SpellingQuestionPayload;
@@ -12,6 +13,7 @@ export type SessionQuizPayload = QuizQuestionPayload | SpellingQuestionPayload;
 export interface QuizSessionSource<
     TQuiz extends SessionQuizPayload = SessionQuizPayload,
 > {
+    vocabularies: Record<number, VocabularyPayload>;
     steps: SessionStep<TQuiz>[];
     correct_audio_url?: string;
     wrong_audio_url?: string;
@@ -51,6 +53,7 @@ export interface QuizSessionController<
     readonly totalSteps: number;
     readonly quizStepCount: number;
     readonly currentStep: SessionStep<TQuiz> | null;
+    readonly currentVocabulary: VocabularyPayload | null;
     readonly activeQuiz: TQuiz | QuizQuestionPayload | null;
     readonly hasAnswered: boolean;
     readonly isIntroStep: boolean;
@@ -108,7 +111,10 @@ export function collectPreloadUrls<TQuiz extends SessionQuizPayload>(
     const to = Math.min(source.steps.length, from + Math.max(0, windowSize));
 
     for (let index = from; index < to; index++) {
-        const wordAudioUrl = source.steps[index]?.vocabulary?.word_audio_url;
+        const step = source.steps[index];
+        const wordAudioUrl = step
+            ? source.vocabularies[step.vocabulary_id]?.word_audio_url
+            : undefined;
         if (wordAudioUrl) {
             urls.add(wordAudioUrl);
         }
@@ -135,6 +141,7 @@ export function createQuizSession<
     let finalScore = $state(0);
     let retryGeneration = $state(0);
 
+    const vocabularies = $derived(options.getSource()?.vocabularies ?? {});
     const steps = $derived(options.getSource()?.steps ?? []);
     const totalSteps = $derived.by(() => {
         if (steps.length > 0) {
@@ -149,6 +156,9 @@ export function createQuizSession<
         steps.filter((step) => step.kind === 'quiz').length,
     );
     const currentStep = $derived(steps[currentIndex] ?? null);
+    const currentVocabulary = $derived(
+        currentStep ? (vocabularies[currentStep.vocabulary_id] ?? null) : null,
+    );
     const hasAnswered = $derived(selectedOptionId !== null || spellingAnswered);
     const shouldUseFallback = $derived(
         answeredWithFallback !== null
@@ -164,7 +174,7 @@ export function createQuizSession<
     const isIntroAutoPlayPending = $derived(
         isIntroStep &&
             !listeningDisabled &&
-            Boolean(currentStep?.vocabulary?.word_audio_url) &&
+            Boolean(currentVocabulary?.word_audio_url) &&
             unlockedIntroStepId !== currentStep?.id,
     );
     const canAdvance = $derived(
@@ -215,8 +225,8 @@ export function createQuizSession<
             playSfx(source.wrong_audio_url, 'sfx-wrong');
         }
 
-        const target = currentStep.vocabulary;
-        if (!mistakes.some((mistake) => mistake.id === target.id)) {
+        const target = currentVocabulary;
+        if (target && !mistakes.some((mistake) => mistake.id === target.id)) {
             mistakes = [...mistakes, target];
         }
     }
@@ -350,6 +360,9 @@ export function createQuizSession<
         },
         get currentStep() {
             return currentStep;
+        },
+        get currentVocabulary() {
+            return currentVocabulary;
         },
         get activeQuiz() {
             return activeQuiz;

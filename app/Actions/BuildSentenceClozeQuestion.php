@@ -4,32 +4,36 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
+use App\Data\QuizQuestionData;
 use App\Enums\QuizType;
 use App\Models\SentenceClozeQuestion;
 use App\Models\Vocabulary;
 
 /**
- * @phpstan-import-type SentenceSegmentPayload from GenerateCustomQuizSession
- * @phpstan-import-type QuizOptionPayload from GenerateCustomQuizSession
- * @phpstan-import-type QuizQuestionPayload from GenerateCustomQuizSession
+ * @phpstan-import-type SentenceSegmentArray from QuizQuestionData
+ * @phpstan-import-type QuizOptionArray from QuizQuestionData
  */
 readonly class BuildSentenceClozeQuestion
 {
     /**
      * Build sentence cloze question using curated distractors stored on the cloze record.
-     *
-     * @return QuizQuestionPayload|null
      */
-    public function handle(Vocabulary $vocabulary): ?array
+    public function handle(Vocabulary $vocabulary, ?SentenceClozeQuestion $cloze = null): ?QuizQuestionData
     {
-        $vocabulary->loadMissing('sentenceClozeQuestion');
+        if ($cloze === null) {
+            $vocabulary->loadMissing('sentenceClozeQuestions.translation');
+            $cloze = $vocabulary->sentenceClozeQuestions->isNotEmpty()
+                ? $vocabulary->sentenceClozeQuestions->random()
+                : null;
+        } else {
+            $cloze->loadMissing('translation');
+        }
 
-        $cloze = $vocabulary->sentenceClozeQuestion;
         if (! $cloze instanceof SentenceClozeQuestion) {
             return null;
         }
 
-        /** @var array<int, QuizOptionPayload> $options */
+        /** @var array<int, QuizOptionArray> $options */
         $options = collect($cloze->distractors)
             ->filter(static fn (array $d): bool => $d['vocabulary_id'] !== $vocabulary->id)
             ->shuffle()
@@ -48,18 +52,17 @@ readonly class BuildSentenceClozeQuestion
 
         $segments = $this->parseSentenceSegments($cloze->sentence, $cloze->blank_word);
 
-        return [
-            'quiz_type' => QuizType::SentenceCloze->value,
-            'stem' => $cloze->sentence,
-            'audio_url' => '',
-            'options' => $options,
-            'correct_option_id' => $vocabulary->id,
-            'sentence_segments' => $segments,
-        ];
+        return QuizQuestionData::sentenceCloze(
+            stem: $cloze->sentence,
+            options: $options,
+            correctOptionId: $vocabulary->id,
+            sentenceSegments: $segments,
+            sentenceTranslation: $cloze->translation?->translation,
+        );
     }
 
     /**
-     * @return array<int, SentenceSegmentPayload>
+     * @return array<int, SentenceSegmentArray>
      */
     private function parseSentenceSegments(string $sentence, string $blankWord): array
     {
@@ -68,7 +71,7 @@ readonly class BuildSentenceClozeQuestion
             return [];
         }
 
-        /** @var array<int, SentenceSegmentPayload> $segments */
+        /** @var array<int, SentenceSegmentArray> $segments */
         $segments = [];
         foreach ($parts as $part) {
             $segments[] = $part === '{{blank}}'

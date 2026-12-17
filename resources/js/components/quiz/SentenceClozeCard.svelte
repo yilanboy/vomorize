@@ -97,7 +97,8 @@
                 <p
                     class="text-foreground/90 line-clamp-2 text-sm leading-snug font-medium"
                 >
-                    {vocabulary.example_translation}
+                    {question.sentence_translation ||
+                        vocabulary.example_translation}
                 </p>
             </div>
         </div>

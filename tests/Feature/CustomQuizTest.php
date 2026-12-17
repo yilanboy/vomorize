@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Actions\GenerateCustomQuizSession;
 use App\Enums\QuizMode;
 use App\Enums\QuizType;
 use App\Models\Group;
@@ -12,6 +11,7 @@ use App\Models\SentenceClozeQuestion;
 use App\Models\User;
 use App\Models\Vocabulary;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 use Inertia\Testing\AssertableInertia as Assert;
 
 test('guest accessing custom quiz setup page receives null counts', function () {
@@ -22,8 +22,8 @@ test('guest accessing custom quiz setup page receives null counts', function () 
         ->component('quiz/index/Page')
         ->where('passedGroupCount', null)
         ->where('unlockedWordCount', null)
-        ->where('questionCountOptions', GenerateCustomQuizSession::QUESTION_COUNT_OPTIONS)
-        ->where('defaultQuestionCount', GenerateCustomQuizSession::DEFAULT_QUESTION_COUNT)
+        ->where('questionCountOptions', QuizMode::QUESTION_COUNT_OPTIONS)
+        ->where('defaultQuestionCount', QuizMode::DEFAULT_QUESTION_COUNT)
         ->where('availableQuizModes', QuizMode::availableValues())
         ->where('defaultQuizMode', QuizMode::defaultMode()->value));
 });
@@ -159,8 +159,10 @@ test('member can start custom quiz and receives session with same-group distract
             ->has('session.wrong_audio_url'),
     );
 
-    // Verify properties of steps
-    $steps = $response->viewData('page')['props']['session']['steps'];
+    // Verify properties of steps and normalized vocabularies dictionary
+    $session = $response->viewData('page')['props']['session'];
+    $steps = $session['steps'];
+    $vocabularies = $session['vocabularies'];
     expect($steps)->toHaveCount(10);
 
     $testedWordIds = [];
@@ -168,13 +170,14 @@ test('member can start custom quiz and receives session with same-group distract
         $quiz = $step['quiz'];
         expect($quiz['options'])->toHaveCount(4);
 
-        $targetWordId = $step['vocabulary']['id'];
-        expect($testedWordIds)->not->toContain($targetWordId);
+        $targetWordId = $step['vocabulary_id'];
+        expect($testedWordIds)->not->toContain($targetWordId)
+            ->and($vocabularies)->toHaveKey($targetWordId);
         $testedWordIds[] = $targetWordId;
         expect($quiz['correct_option_id'])->toBe($targetWordId);
 
         // Verify distractors come from the same group
-        $targetGroupId = $step['vocabulary']['group_id'];
+        $targetGroupId = $vocabularies[$targetWordId]['group_id'];
         $distractorVocabularies = Vocabulary::whereIn('id', array_column($quiz['options'], 'id'))->get();
         expect($distractorVocabularies)->toHaveCount(4);
         foreach ($distractorVocabularies as $distractor) {
@@ -344,14 +347,16 @@ test('member can start custom quiz in listening mode with only audio_to_definiti
             ->has('session.steps', 10),
     );
 
-    $steps = $response->viewData('page')['props']['session']['steps'];
+    $session = $response->viewData('page')['props']['session'];
+    $steps = $session['steps'];
+    $vocabularies = $session['vocabularies'];
     expect($steps)->toHaveCount(10);
 
     $testedWordIds = [];
     foreach ($steps as $step) {
         $quiz = $step['quiz'];
-        $targetWordId = $step['vocabulary']['id'];
-        $targetGroupId = $step['vocabulary']['group_id'];
+        $targetWordId = $step['vocabulary_id'];
+        $targetGroupId = $vocabularies[$targetWordId]['group_id'];
 
         expect($testedWordIds)->not->toContain($targetWordId);
         $testedWordIds[] = $targetWordId;
@@ -506,14 +511,16 @@ test(
                 ->has('session.steps', 10),
         );
 
-        $steps = $response->viewData('page')['props']['session']['steps'];
+        $session = $response->viewData('page')['props']['session'];
+        $steps = $session['steps'];
+        $sessionVocabularies = $session['vocabularies'];
         expect($steps)->toHaveCount(10);
 
         $vocabById = $vocabularies->keyBy('id');
 
         foreach ($steps as $step) {
             $quiz = $step['quiz'];
-            $targetVocab = $step['vocabulary'];
+            $targetVocab = $sessionVocabularies[$step['vocabulary_id']];
 
             expect($quiz['quiz_type'])
                 ->toBe('sentence_cloze')
@@ -610,7 +617,7 @@ test('custom quiz generates exact step count for each supported question count o
 
     $groupIds = $groups->pluck('id')->toArray();
 
-    foreach (GenerateCustomQuizSession::QUESTION_COUNT_OPTIONS as $count) {
+    foreach (QuizMode::QUESTION_COUNT_OPTIONS as $count) {
         $this
             ->actingAs($user)
             ->session([
@@ -725,4 +732,25 @@ test('quiz play redirects to setup when sentence_cloze questions are missing for
         ])
         ->get(route('quiz.play'))
         ->assertRedirect(route('quiz.index'));
+});
+
+test('guest custom quiz validation verifies multiple passed_group_ids in a single groups query', function () {
+    $level = Level::factory()->create();
+    $groups = Group::factory()->count(5)->create(['level_id' => $level->id]);
+
+    DB::flushQueryLog();
+    DB::enableQueryLog();
+
+    $this->post(route('quiz.start'), [
+        'question_count' => 10,
+        'passed_group_ids' => $groups->pluck('id')->all(),
+    ])->assertRedirect(route('quiz.play'));
+
+    $groupTableQueries = collect(DB::getQueryLog())
+        ->filter(fn (array $entry): bool => str_contains($entry['query'], '"groups"') || str_contains($entry['query'], '`groups`'))
+        ->count();
+
+    DB::disableQueryLog();
+
+    expect($groupTableQueries)->toBeLessThanOrEqual(2);
 });

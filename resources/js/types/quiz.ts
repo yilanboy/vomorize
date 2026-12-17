@@ -2,6 +2,7 @@ import type { GroupProgressSummary } from './learning';
 
 export interface VocabularyPayload {
     id: number;
+    group_id?: number;
     word: string;
     part_of_speech: string;
     pronunciation: string;
@@ -15,9 +16,6 @@ export interface VocabularyPayload {
 export interface QuizOptionPayload {
     id: number;
     text: string;
-    part_of_speech?: string;
-    word?: string;
-    definition?: string;
 }
 
 export type QuizType =
@@ -41,6 +39,7 @@ export interface QuizQuestionPayload {
     options: QuizOptionPayload[];
     correct_option_id: number;
     sentence_segments?: SentenceSegment[];
+    sentence_translation?: string | null;
 }
 
 export interface SpellingSlot {
@@ -68,18 +67,20 @@ export interface SessionStep<
     id: string;
     step_index: number;
     kind: 'intro' | 'quiz';
-    vocabulary: VocabularyPayload;
+    vocabulary_id: number;
     quiz: TQuiz | null;
     fallback_quiz?: QuizQuestionPayload | null;
 }
 
 export interface Stage1SessionData {
+    vocabularies: Record<number, VocabularyPayload>;
     steps: SessionStep<QuizQuestionPayload>[];
     correct_audio_url: string;
     wrong_audio_url: string;
 }
 
 export interface CustomQuizSessionData {
+    vocabularies: Record<number, VocabularyPayload>;
     steps: SessionStep<QuizQuestionPayload | SpellingQuestionPayload>[];
     correct_audio_url: string;
     wrong_audio_url: string;

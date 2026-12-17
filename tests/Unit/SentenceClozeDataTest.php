@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Enums\Locale;
+
 test('all 7000 vocabularies have valid single-blank sentence cloze data with same-group distractors', function () {
     $vocabById = [];
     $groupIdsByVocabId = [];
@@ -60,6 +62,26 @@ test('all 7000 vocabularies have valid single-blank sentence cloze data with sam
 
             $seenIds[] = $dId;
             $seenWords[] = strtolower($dWord);
+        }
+    }
+
+    $overrideFile = dirname(__DIR__, 2).'/database/data/sentence_cloze_translations.php';
+    expect(file_exists($overrideFile))->toBeTrue();
+
+    /** @var array<int, array<string, string>> $overrides */
+    $overrides = require $overrideFile;
+
+    foreach ($vocabById as $vocabId => $vocab) {
+        $cloze = $clozeEntries[$vocabId];
+        $reconstructed = str_replace('{{blank}}', $cloze['blank_word'], $cloze['sentence']);
+
+        if ($reconstructed !== $vocab['example_sentence']) {
+            expect($overrides)->toHaveKey($vocabId);
+
+            foreach (Locale::values() as $locale) {
+                expect($overrides[$vocabId])->toHaveKey($locale)
+                    ->and(trim($overrides[$vocabId][$locale]))->not->toBeEmpty();
+            }
         }
     }
 });

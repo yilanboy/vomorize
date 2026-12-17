@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use App\Actions\GenerateStage1Session;
+use App\Actions\GenerateIntroSession;
 use App\Actions\GetGroupDetail;
 use App\Actions\GetGroupProgress;
+use App\Data\QuizSessionData;
 use App\Http\Resources\GroupResource;
-use App\Http\Resources\VocabularyResource;
 use App\Models\Group;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
@@ -25,7 +25,7 @@ class GroupIntroController extends Controller
         Request $request,
         Group $group,
         GetGroupDetail $getGroupDetail,
-        GenerateStage1Session $generateStage1Session,
+        GenerateIntroSession $generateIntroSession,
         GetGroupProgress $getGroupProgress,
     ): Response|RedirectResponse {
         /** @var User|null $user */
@@ -38,12 +38,7 @@ class GroupIntroController extends Controller
 
         return Inertia::render('groups/intro/Page', [
             'group' => fn (): GroupResource => GroupResource::make($getGroupDetail->handle($group)['group']),
-            'session' => function () use ($generateStage1Session, $group): array {
-                $session = $generateStage1Session->handle($group);
-                $session['steps'] = VocabularyResource::mapSessionSteps($session['steps']);
-
-                return $session;
-            },
+            'session' => fn (): QuizSessionData => $generateIntroSession->handle($group),
             'progress' => $progress,
         ]);
     }
