@@ -43,10 +43,10 @@ class GroupResource extends JsonResource
             'id' => $this->id,
             'sequence' => $this->sequence,
             'level_id' => $this->whenHas('level_id'),
-            'level_name' => $this->whenLoaded('level', fn (Level $level): string => $level->name),
+            'level_name' => $this->whenLoaded('level', static fn (Level $level): string => $level->name),
             'vocabularies_count' => $this->whenCounted(
                 'vocabularies',
-                fn (mixed $count): int => (int) $count,
+                static fn (mixed $count): int => (int) $count,
                 Group::VOCABULARY_PER_GROUP,
             ),
             'prev_group_id' => $this->when($this->withAdjacentGroups, $this->prevGroupId),
