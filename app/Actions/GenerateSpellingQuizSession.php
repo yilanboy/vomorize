@@ -71,7 +71,7 @@ readonly class GenerateSpellingQuizSession
             $vocabulariesById[$target->id] = $vocabData;
             $rawSteps[] = QuizStepData::quiz(
                 vocabularyId: $target->id,
-                quiz: $this->buildSpellingQuestion->handle($vocabData),
+                quiz: $this->buildSpellingQuestion->handle($vocabData->word),
             );
         }
 

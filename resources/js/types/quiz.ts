@@ -42,23 +42,10 @@ export interface QuizQuestionPayload {
     sentence_translation?: string | null;
 }
 
-export interface SpellingSlot {
-    is_blank: boolean;
-    char: string;
-}
-
-export interface SpellingTile {
-    slot_index: number;
-    char: string;
-}
-
 export interface SpellingQuestionPayload {
     quiz_type: 'spelling';
-    stem: string;
-    audio_url: string;
-    target_word: string;
-    slots: SpellingSlot[];
-    tiles: SpellingTile[];
+    blank_start: number;
+    blank_length: number;
 }
 
 export interface SessionStep<

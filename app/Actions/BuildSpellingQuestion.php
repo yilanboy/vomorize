@@ -5,166 +5,110 @@ declare(strict_types=1);
 namespace App\Actions;
 
 use App\Data\SpellingQuestionData;
-use App\Data\VocabularyData;
-use App\Models\Vocabulary;
 
-/**
- * @phpstan-import-type SpellingSlotArray from SpellingQuestionData
- * @phpstan-import-type SpellingTileArray from SpellingQuestionData
- */
 readonly class BuildSpellingQuestion
 {
     /**
-     * Build spelling question with ladder blanking and A-Z sorted tiles.
+     * Build spelling question with a single contiguous blank range preserving anchors.
      */
-    public function handle(Vocabulary|VocabularyData $vocabulary): SpellingQuestionData
+    public function handle(string $word): SpellingQuestionData
     {
-        ['word' => $word, 'definition' => $definition, 'audio_url' => $wordAudioUrl] = $this->extractWordContext(
-            $vocabulary,
-        );
+        $chars = mb_str_split(mb_strtolower($word, 'UTF-8'), 1, 'UTF-8');
+        $alphaIndices = array_keys(array_filter($chars, static fn (string $char): bool => ctype_alpha($char)));
 
-        $targetWord = strtolower($word);
-        $rawChars = str_split($targetWord);
-        $alphaIndices = array_keys(array_filter($rawChars, static fn (string $char): bool => ctype_alpha($char)));
-        $chosenIndices = $this->selectBlankIndices(count($rawChars), $alphaIndices);
-        ['slots' => $slots, 'tiles' => $tiles] = $this->buildSlotsAndTiles($rawChars, $chosenIndices);
-
-        return new SpellingQuestionData(
-            stem: $definition,
-            audioUrl: $wordAudioUrl,
-            targetWord: $targetWord,
-            slots: $slots,
-            tiles: $tiles,
-        );
-    }
-
-    /**
-     * @return array{word: string, definition: string, audio_url: string}
-     */
-    private function extractWordContext(Vocabulary|VocabularyData $vocabulary): array
-    {
-        if ($vocabulary instanceof Vocabulary) {
-            $vocabulary->loadMissing('translation');
-
-            return [
-                'word' => $vocabulary->word,
-                'definition' => $vocabulary->definition,
-                'audio_url' => $vocabulary->word_audio_url,
-            ];
+        if ($alphaIndices === []) {
+            return new SpellingQuestionData(blankStart: 0, blankLength: 0);
         }
 
-        return [
-            'word' => $vocabulary->word,
-            'definition' => $vocabulary->definition,
-            'audio_url' => $vocabulary->wordAudioUrl,
-        ];
+        $candidateIndices = $this->candidateIndices($alphaIndices);
+        $runs = $this->groupContiguousRuns($candidateIndices);
+
+        if ($runs === []) {
+            return new SpellingQuestionData(blankStart: 0, blankLength: 0);
+        }
+
+        $maxRunLength = max(array_map(count(...), $runs));
+        $blankLength = min($this->targetBlankCount(count($alphaIndices)), $maxRunLength);
+
+        $startOffsets = [];
+        foreach ($runs as $run) {
+            $limit = count($run) - $blankLength;
+            for ($offset = 0; $offset <= $limit; $offset++) {
+                $startOffsets[] = $run[$offset];
+            }
+        }
+
+        if ($startOffsets === []) {
+            return new SpellingQuestionData(blankStart: 0, blankLength: 0);
+        }
+
+        return new SpellingQuestionData(
+            blankStart: $startOffsets[random_int(0, count($startOffsets) - 1)],
+            blankLength: $blankLength,
+        );
     }
 
     /**
-     * Determine target blank count K based on word length and alphabetic character count.
+     * Determine target blank count K based on alphabetic character count.
      */
-    private function determineTargetBlankCount(int $wordLength, int $alphaCount): int
+    private function targetBlankCount(int $alphaCount): int
     {
         return match (true) {
-            $wordLength <= 2 => $alphaCount,
-            $wordLength === 3 => max(1, min(2, $alphaCount - 1)),
-            $wordLength <= 5 => min(3, max(1, $alphaCount - 1)),
-            $wordLength <= 8 => min(4, max(1, $alphaCount - 2)),
-            default => min(5, max(1, $alphaCount - 2)),
+            $alphaCount <= 2 => $alphaCount,
+            $alphaCount === 3 => 2,
+            $alphaCount <= 5 => 3,
+            $alphaCount <= 8 => 4,
+            default => 5,
         };
     }
 
     /**
-     * Select character indices to blank while preserving anchor letters where applicable.
+     * Exclude anchor letters: keep first for 3-5 letters, keep first & last for >= 6 letters.
      *
      * @param  array<int, int>  $alphaIndices
      * @return array<int, int>
      */
-    private function selectBlankIndices(int $wordLength, array $alphaIndices): array
+    private function candidateIndices(array $alphaIndices): array
     {
         $alphaCount = count($alphaIndices);
-        $targetK = $this->determineTargetBlankCount($wordLength, $alphaCount);
-        $anchorIndices = $this->resolveAnchorIndices($wordLength, $alphaIndices);
-        $candidateIndices = array_values(array_diff($alphaIndices, $anchorIndices));
 
-        if (count($candidateIndices) < $targetK && $alphaCount > 1) {
-            $candidateIndices = array_slice($alphaIndices, 1);
+        if ($alphaCount <= 2) {
+            return $alphaIndices;
         }
 
-        $k = min($targetK, count($candidateIndices));
-        if ($k <= 0 && $alphaCount > 0) {
-            $k = 1;
-            $candidateIndices = $alphaIndices;
+        if ($alphaCount <= 5) {
+            return array_slice($alphaIndices, 1);
         }
 
-        return collect($candidateIndices)
-            ->shuffle()
-            ->take($k)
-            ->values()
-            ->all();
+        return array_slice($alphaIndices, 1, -1);
     }
 
     /**
-     * Anchor indices: keep first letter for length > 2, and also last letter for length >= 6.
+     * Group sorted character indices into maximal contiguous runs without crossing separators.
      *
-     * @param  array<int, int>  $alphaIndices
-     * @return array<int, int>
+     * @param  array<int, int>  $indices
+     * @return list<non-empty-list<int>>
      */
-    private function resolveAnchorIndices(int $wordLength, array $alphaIndices): array
+    private function groupContiguousRuns(array $indices): array
     {
-        $alphaCount = count($alphaIndices);
-        $anchorIndices = [];
+        $runs = [];
+        $currentRun = [];
 
-        if ($wordLength > 2 && $alphaCount > 1) {
-            $anchorIndices[] = $alphaIndices[0];
-        }
+        foreach ($indices as $index) {
+            if ($currentRun === [] || $index === $currentRun[array_key_last($currentRun)] + 1) {
+                $currentRun[] = $index;
 
-        if ($wordLength >= 6 && $alphaCount > 3) {
-            $anchorIndices[] = $alphaIndices[$alphaCount - 1];
-        }
-
-        return $anchorIndices;
-    }
-
-    /**
-     * Build slot descriptors and A-Z sorted tile payloads for chosen blank indices.
-     *
-     * @param  array<int, string>  $rawChars
-     * @param  array<int, int>  $chosenIndices
-     * @return array{
-     *     slots: array<int, SpellingSlotArray>,
-     *     tiles: array<int, SpellingTileArray>,
-     * }
-     */
-    private function buildSlotsAndTiles(array $rawChars, array $chosenIndices): array
-    {
-        /** @var array<int, SpellingSlotArray> $slots */
-        $slots = [];
-        /** @var array<int, SpellingTileArray> $tiles */
-        $tiles = [];
-
-        foreach ($rawChars as $idx => $char) {
-            $isBlank = in_array($idx, $chosenIndices, true);
-            $slots[] = [
-                'is_blank' => $isBlank,
-                'char' => $char,
-            ];
-
-            if (! $isBlank) {
                 continue;
             }
 
-            $tiles[] = [
-                'slot_index' => $idx,
-                'char' => $char,
-            ];
+            $runs[] = $currentRun;
+            $currentRun = [$index];
         }
 
-        usort($tiles, static fn (array $a, array $b): int => strcmp($a['char'], $b['char']));
+        if ($currentRun !== []) {
+            $runs[] = $currentRun;
+        }
 
-        return [
-            'slots' => $slots,
-            'tiles' => $tiles,
-        ];
+        return $runs;
     }
 }

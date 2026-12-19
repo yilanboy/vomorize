@@ -383,7 +383,7 @@ test('member can start custom quiz in listening mode with only audio_to_definiti
     }
 });
 
-test('member can start custom quiz in spelling mode with valid slots and sorted tiles', function () {
+test('member can start custom quiz in spelling mode with valid contiguous blank range', function () {
     $user = User::factory()->create();
     $level = Level::factory()->create();
     $group = Group::factory()->create(['level_id' => $level->id]);
@@ -420,36 +420,25 @@ test('member can start custom quiz in spelling mode with valid slots and sorted 
             ->has('session.steps', 10),
     );
 
-    $steps = $response->viewData('page')['props']['session']['steps'];
+    $session = $response->viewData('page')['props']['session'];
+    $steps = $session['steps'];
+    $vocabularies = $session['vocabularies'];
     expect($steps)->toHaveCount(10);
 
     foreach ($steps as $step) {
         $quiz = $step['quiz'];
-        expect($quiz['quiz_type'])
-            ->toBe('spelling')
-            ->and($quiz)
-            ->toHaveKeys(['stem', 'audio_url', 'target_word', 'slots', 'tiles'])
-            ->and($step['fallback_quiz'])
-            ->toBeNull();
+        expect($quiz)->toHaveKeys(['quiz_type', 'blank_start', 'blank_length'])
+            ->and($quiz['quiz_type'])->toBe('spelling')
+            ->and($step['fallback_quiz'])->toBeNull();
 
-        $slots = $quiz['slots'];
-        $tiles = $quiz['tiles'];
+        $chars = mb_str_split(mb_strtolower($vocabularies[$step['vocabulary_id']]['word'], 'UTF-8'), 1, 'UTF-8');
 
-        $blankSlots = array_filter($slots, fn (array $s): bool => $s['is_blank'] === true);
+        expect($quiz['blank_length'])->toBeGreaterThan(0)
+            ->and($quiz['blank_start'])->toBeGreaterThanOrEqual(0)
+            ->and($quiz['blank_start'] + $quiz['blank_length'])->toBeLessThanOrEqual(count($chars));
 
-        // Tiles count must match blank slots count exactly
-        expect(count($tiles))->toBe(count($blankSlots));
-
-        // Tiles must be sorted alphabetically A-Z
-        $tileChars = array_column($tiles, 'char');
-        $sortedChars = $tileChars;
-        sort($sortedChars);
-        expect($tileChars)->toBe($sortedChars);
-
-        // Tiles must correspond to blank slots
-        foreach ($tiles as $tile) {
-            $slotIndex = $tile['slot_index'];
-            expect($slots[$slotIndex]['is_blank'])->toBeTrue()->and($slots[$slotIndex]['char'])->toBe($tile['char']);
+        for ($offset = 0; $offset < $quiz['blank_length']; $offset++) {
+            expect(ctype_alpha($chars[$quiz['blank_start'] + $offset]))->toBeTrue();
         }
     }
 });

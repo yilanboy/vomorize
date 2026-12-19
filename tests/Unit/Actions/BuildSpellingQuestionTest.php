@@ -4,81 +4,74 @@ declare(strict_types=1);
 
 use App\Actions\BuildSpellingQuestion;
 use App\Enums\QuizType;
-use App\Models\Vocabulary;
-use App\Models\VocabularyTranslation;
-use Tests\TestCase;
 
-uses(TestCase::class);
+test('applies ladder blank count, anchor preservation, and contiguous bounds by word length', function (
+    string $word,
+    int $expectedBlanks,
+    int $minStart,
+    int $maxEndExclusive,
+) {
+    $action = new BuildSpellingQuestion;
+    $chars = mb_str_split(mb_strtolower($word, 'UTF-8'), 1, 'UTF-8');
 
-function makeSpellingVocabulary(string $word, int $id = 1): Vocabulary
-{
-    $vocabulary = new Vocabulary([
-        'word' => $word,
-        'part_of_speech' => 'n.',
-        'pronunciation' => '/test/',
-        'example_sentence' => "Example {$word}.",
+    for ($i = 0; $i < 20; $i++) {
+        $result = $action->handle($word)->toArray();
+
+        expect($result['quiz_type'])->toBe(QuizType::Spelling->value)
+            ->and($result['blank_length'])->toBe($expectedBlanks)
+            ->and($result['blank_start'])->toBeGreaterThanOrEqual($minStart)
+            ->and($result['blank_start'] + $result['blank_length'])->toBeLessThanOrEqual($maxEndExclusive);
+
+        for ($offset = 0; $offset < $result['blank_length']; $offset++) {
+            expect(ctype_alpha($chars[$result['blank_start'] + $offset]))->toBeTrue();
+        }
+    }
+})->with([
+    'length 1 (all blanked, no anchor)' => ['I', 1, 0, 1],
+    'length 2 (all blanked, no anchor)' => ['go', 2, 0, 2],
+    'length 3 (2 blanked, first anchor kept)' => ['cat', 2, 1, 3],
+    'length 4 (3 blanked, first anchor kept)' => ['book', 3, 1, 4],
+    'length 5 (3 blanked, first anchor kept)' => ['apple', 3, 1, 5],
+    'length 6 (4 blanked, first and last anchors kept)' => ['planet', 4, 1, 5],
+    'length 7 (4 blanked, first and last anchors kept)' => ['picture', 4, 1, 6],
+    'length 8 (4 blanked, first and last anchors kept)' => ['computer', 4, 1, 7],
+    'length 9 (5 blanked capped, first and last anchors kept)' => ['beautiful', 5, 1, 8],
+]);
+
+test('keeps blanks strictly contiguous within one alphabetic segment without crossing separators or accents', function (
+    string $word,
+    int $expectedBlanks,
+) {
+    $action = new BuildSpellingQuestion;
+    $chars = mb_str_split(mb_strtolower($word, 'UTF-8'), 1, 'UTF-8');
+
+    for ($i = 0; $i < 20; $i++) {
+        $result = $action->handle($word)->toArray();
+
+        expect($result['blank_length'])->toBe($expectedBlanks)
+            ->and($result['blank_start'])->toBeGreaterThanOrEqual(0)
+            ->and($result['blank_start'] + $result['blank_length'])->toBeLessThanOrEqual(count($chars));
+
+        for ($offset = 0; $offset < $result['blank_length']; $offset++) {
+            expect(ctype_alpha($chars[$result['blank_start'] + $offset]))->toBeTrue();
+        }
+    }
+})->with([
+    'hyphenated capped to longest run (Ice-Cream)' => ['Ice-Cream', 4],
+    'spaced capped to longest run (Well Known)' => ['Well Known', 4],
+    'hyphenated full K inside first run (check-in)' => ['check-in', 4],
+    'multi-hyphen capped to longest run (tug-of-war)' => ['tug-of-war', 2],
+    'apostrophe (o\'clock)' => ["o'clock", 4],
+    'abbreviated with periods (a.m.)' => ['a.m.', 1],
+    'accented word (fiancé)' => ['fiancé', 3],
+]);
+
+test('returns zero-length blank range when word has no alphabetic characters', function () {
+    $result = (new BuildSpellingQuestion)->handle('---')->toArray();
+
+    expect($result)->toBe([
+        'quiz_type' => QuizType::Spelling->value,
+        'blank_start' => 0,
+        'blank_length' => 0,
     ]);
-    $vocabulary->id = $id;
-    $vocabulary->setRelation('translation', new VocabularyTranslation([
-        'locale' => 'zh_TW',
-        'definition' => '釋義',
-        'example_translation' => '例句翻譯',
-    ]));
-
-    return $vocabulary;
-}
-
-test('applies ladder blank count, anchor preservation, and A-Z sorted tiles by word length', function (string $word, int $expectedBlanks, array $expectedAnchors) {
-    $action = new BuildSpellingQuestion;
-    $result = $action->handle(makeSpellingVocabulary($word))->toArray();
-
-    expect($result['quiz_type'])->toBe(QuizType::Spelling->value)
-        ->and($result['target_word'])->toBe(strtolower($word))
-        ->and($result['stem'])->toBe('釋義');
-
-    $slots = $result['slots'];
-    $tiles = $result['tiles'];
-
-    $blankSlots = array_filter($slots, static fn (array $slot): bool => $slot['is_blank'] === true);
-    expect($blankSlots)->toHaveCount($expectedBlanks)
-        ->and($tiles)->toHaveCount($expectedBlanks);
-
-    foreach ($expectedAnchors as $anchorIndex) {
-        expect($slots[$anchorIndex]['is_blank'])->toBeFalse();
-    }
-
-    $tileChars = array_column($tiles, 'char');
-    $sortedChars = $tileChars;
-    sort($sortedChars);
-    expect($tileChars)->toBe($sortedChars);
-
-    foreach ($tiles as $tile) {
-        $slotIndex = $tile['slot_index'];
-        expect($slots[$slotIndex]['is_blank'])->toBeTrue()
-            ->and($slots[$slotIndex]['char'])->toBe($tile['char']);
-    }
-})->with([
-    'length 2 (all blanked, no anchor)' => ['go', 2, []],
-    'length 3 (2 blanked, first anchor kept)' => ['cat', 2, [0]],
-    'length 5 (3 blanked, first anchor kept)' => ['apple', 3, [0]],
-    'length 6 (4 blanked, first and last anchors kept)' => ['planet', 4, [0, 5]],
-    'length 9 (5 blanked capped, first and last anchors kept)' => ['beautiful', 5, [0, 8]],
-]);
-
-test('never blanks hyphens or spaces in compound words and phrases', function (string $word, int $separatorIndex, string $separatorChar) {
-    $action = new BuildSpellingQuestion;
-    $result = $action->handle(makeSpellingVocabulary($word))->toArray();
-
-    expect($result['target_word'])->toBe(strtolower($word))
-        ->and($result['slots'][$separatorIndex])->toBe([
-            'is_blank' => false,
-            'char' => $separatorChar,
-        ]);
-
-    foreach ($result['tiles'] as $tile) {
-        expect(ctype_alpha($tile['char']))->toBeTrue();
-    }
-})->with([
-    'hyphenated' => ['Ice-Cream', 3, '-'],
-    'spaced' => ['Well Known', 4, ' '],
-]);
+});

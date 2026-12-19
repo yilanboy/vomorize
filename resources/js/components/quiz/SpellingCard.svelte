@@ -9,7 +9,6 @@
     import { t } from '@/lib/i18n';
     import type {
         SpellingQuestionPayload,
-        SpellingTile,
         VocabularyPayload,
     } from '@/types/quiz';
 
@@ -33,26 +32,38 @@
 
     const usedSlotIndices = $derived(new Set(Object.values(filledSlots)));
 
-    const blankSlots = $derived(
-        question.slots
-            .map((slot, index) => ({ ...slot, index }))
-            .filter((slot) => slot.is_blank),
+    const targetWord = $derived(vocabulary.word.toLowerCase());
+
+    const slots = $derived(
+        Array.from(targetWord, (char, index) => ({
+            index,
+            char,
+            isBlank:
+                index >= question.blank_start &&
+                index < question.blank_start + question.blank_length,
+        })),
+    );
+
+    const blankSlots = $derived(slots.filter((slot) => slot.isBlank));
+
+    const tiles = $derived(
+        [...blankSlots].sort((a, b) =>
+            a.char < b.char ? -1 : a.char > b.char ? 1 : 0,
+        ),
     );
 
     const nextEmptyBlankSlot = $derived(
         blankSlots.find((slot) => filledSlots[slot.index] === undefined),
     );
 
-    const audioUrl = $derived(
-        question.audio_url || vocabulary.word_audio_url || '',
-    );
+    const audioUrl = $derived(vocabulary.word_audio_url || '');
 
     const isAudioPlaying = $derived(
         audioPlayer.isPlaying(`quiz-word-${vocabulary.id}`),
     );
 
     const slotDensity = $derived.by(() => {
-        const count = question.slots.length;
+        const count = slots.length;
         if (count <= 7) {
             return {
                 gap: 'gap-1.5 sm:gap-2',
@@ -83,8 +94,8 @@
         }
     }
 
-    function handleTileClick(tile: SpellingTile): void {
-        if (disabled || isAnswered || usedSlotIndices.has(tile.slot_index)) {
+    function handleTileClick(tileIndex: number): void {
+        if (disabled || isAnswered || usedSlotIndices.has(tileIndex)) {
             return;
         }
 
@@ -95,7 +106,7 @@
 
         filledSlots = {
             ...filledSlots,
-            [targetSlot.index]: tile.slot_index,
+            [targetSlot.index]: tileIndex,
         };
 
         if (Object.keys(filledSlots).length === blankSlots.length) {
@@ -146,11 +157,11 @@
         }
 
         const correct = blankSlots.every((slot) => {
-            const assignedTileSlotIndex = filledSlots[slot.index];
-            const tile = question.tiles.find(
-                (t) => t.slot_index === assignedTileSlotIndex,
+            const assignedTileIndex = filledSlots[slot.index];
+            return (
+                assignedTileIndex !== undefined &&
+                slots[assignedTileIndex]?.char === slot.char
             );
-            return tile && tile.char === slot.char;
         });
 
         isAnswered = true;
@@ -195,7 +206,7 @@
                 <h2
                     class="text-foreground text-2xl font-extrabold tracking-tight sm:text-3xl"
                 >
-                    {question.stem}
+                    {vocabulary.definition}
                 </h2>
 
                 {#if vocabulary.pronunciation}
@@ -235,22 +246,20 @@
                 [slotDensity.gap]: true,
             }}
         >
-            {#each question.slots as slot, index (index)}
-                {@const assignedTileIndex = filledSlots[index]}
-                {@const assignedTile =
+            {#each slots as slot (slot.index)}
+                {@const assignedTileIndex = filledSlots[slot.index]}
+                {@const assignedChar =
                     assignedTileIndex !== undefined
-                        ? question.tiles.find(
-                              (t) => t.slot_index === assignedTileIndex,
-                          )
+                        ? (slots[assignedTileIndex]?.char ?? null)
                         : null}
                 {@const isSlotCorrect =
-                    assignedTile != null && assignedTile.char === slot.char}
+                    assignedChar !== null && assignedChar === slot.char}
                 {@const isTargetCursor =
                     !isAnswered &&
-                    !assignedTile &&
-                    nextEmptyBlankSlot?.index === index}
+                    assignedChar === null &&
+                    nextEmptyBlankSlot?.index === slot.index}
 
-                {#if !slot.is_blank}
+                {#if !slot.isBlank}
                     <!-- Static hint or separator slot (Anchor) -->
                     <div
                         class={{
@@ -271,11 +280,13 @@
                             'focus-visible:outline-primary/70 flex shrink-0 items-center justify-center border-b-2 font-mono font-bold transition-all duration-150 select-none focus-visible:outline-2 focus-visible:outline-offset-4': true,
                             [slotDensity.size]: true,
                             'border-zinc-400/70 dark:border-zinc-600':
-                                !assignedTile && !isAnswered && !isTargetCursor,
+                                assignedChar === null &&
+                                !isAnswered &&
+                                !isTargetCursor,
                             'border-primary dark:border-blue-400':
                                 isTargetCursor,
                             'border-primary/70 text-primary hover:border-destructive hover:text-destructive cursor-pointer active:scale-95 dark:border-blue-400/70 dark:text-blue-400':
-                                assignedTile && !isAnswered,
+                                assignedChar !== null && !isAnswered,
                             'border-transparent text-emerald-600 dark:text-emerald-400':
                                 isAnswered && isCorrect,
                             'border-emerald-600/60 text-emerald-600 dark:border-emerald-400/60 dark:text-emerald-400':
@@ -283,14 +294,16 @@
                             'border-red-600 text-red-600 dark:border-red-400 dark:text-red-400':
                                 isAnswered && !isCorrect && !isSlotCorrect,
                         }}
-                        onclick={() => handleSlotClick(index)}
-                        disabled={isAnswered || disabled || !assignedTile}
-                        title={assignedTile && !isAnswered
+                        onclick={() => handleSlotClick(slot.index)}
+                        disabled={isAnswered ||
+                            disabled ||
+                            assignedChar === null}
+                        title={assignedChar !== null && !isAnswered
                             ? t('quiz.spelling.touch_hint')
                             : undefined}
                     >
-                        {#if assignedTile}
-                            {assignedTile.char}
+                        {#if assignedChar !== null}
+                            {assignedChar}
                         {:else if isTargetCursor}
                             <span
                                 class="bg-primary/80 h-5 w-0.5 animate-pulse rounded-full sm:h-6 dark:bg-blue-400/80"
@@ -327,7 +340,7 @@
                     <span
                         class="font-mono text-base font-extrabold tracking-wider text-red-700 sm:text-lg dark:text-red-300"
                     >
-                        {question.target_word}
+                        {targetWord}
                     </span>
                 </div>
             {/if}
@@ -338,13 +351,13 @@
     <div class="space-y-4 pt-2">
         <!-- Letter Tiles Pool (Tactile Keycaps) -->
         <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-            {#each question.tiles as tile (tile.slot_index)}
-                {@const isUsed = usedSlotIndices.has(tile.slot_index)}
+            {#each tiles as tile (tile.index)}
+                {@const isUsed = usedSlotIndices.has(tile.index)}
                 <TactileTile
-                    data-test="tile-{tile.slot_index}"
+                    data-test="tile-{tile.index}"
                     depressed={isUsed || isAnswered}
                     class="size-12.5 shrink-0 font-mono text-xl font-extrabold sm:size-13.5 sm:text-2xl"
-                    onclick={() => handleTileClick(tile)}
+                    onclick={() => handleTileClick(tile.index)}
                     disabled={isUsed || isAnswered || disabled}
                 >
                     {tile.char}

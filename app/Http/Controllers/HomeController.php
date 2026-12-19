@@ -50,7 +50,7 @@ final class HomeController extends Controller
             'levels' => LevelResource::collection($levels),
             'vocabulary' => VocabularyResource::make($vocabulary),
             'cloze_question' => $buildSentenceClozeQuestion->handle($vocabulary, $cloze),
-            'spelling_question' => $buildSpellingQuestion->handle($vocabulary),
+            'spelling_question' => $buildSpellingQuestion->handle($vocabulary->word),
         ]);
     }
 }

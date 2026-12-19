@@ -64,14 +64,11 @@ function makeChoiceQuiz(
     };
 }
 
-function makeSpellingQuiz(vocabId: number): SpellingQuestionPayload {
+function makeSpellingQuiz(): SpellingQuestionPayload {
     return {
         quiz_type: 'spelling',
-        stem: `definition-${vocabId}`,
-        audio_url: `https://example.com/vocabulary/${vocabId}/word.mp3`,
-        target_word: `word${vocabId}`,
-        slots: [{ is_blank: true, char: 'w' }],
-        tiles: [{ slot_index: 0, char: 'w' }],
+        blank_start: 0,
+        blank_length: 1,
     };
 }
 
@@ -396,12 +393,7 @@ describe('createQuizSession property tests (randomized sessions & operations)', 
                         );
                     } else {
                         steps.push(
-                            makeStep(
-                                i,
-                                'quiz',
-                                vocab,
-                                makeSpellingQuiz(vocab.id),
-                            ),
+                            makeStep(i, 'quiz', vocab, makeSpellingQuiz()),
                         );
                     }
                 }

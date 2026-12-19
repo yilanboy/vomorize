@@ -105,7 +105,8 @@ test('welcome page passes a random vocabulary with localized translation, cloze,
             ->has('cloze_question.options', 4)
             ->has('cloze_question.sentence_segments', 3)
             ->where('spelling_question.quiz_type', 'spelling')
-            ->has('spelling_question.target_word'),
+            ->has('spelling_question.blank_start')
+            ->has('spelling_question.blank_length'),
     );
 });
 
@@ -133,5 +134,5 @@ test('welcome page builds cloze question from stored distractors even without pe
         ->where('cloze_question.correct_option_id', $vocabulary->id)
         ->has('cloze_question.options', 4)
         ->where('spelling_question.quiz_type', 'spelling')
-        ->where('spelling_question.target_word', strtolower($vocabulary->word)));
+        ->where('spelling_question.blank_length', fn (int $length): bool => $length > 0));
 });
