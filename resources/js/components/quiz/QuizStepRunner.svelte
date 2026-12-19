@@ -18,10 +18,6 @@
         type QuizSessionSource,
         type SessionQuizPayload,
     } from '@/lib/quizSession.svelte';
-    import type {
-        QuizQuestionPayload,
-        SpellingQuestionPayload,
-    } from '@/types/quiz';
 
     export interface LeaveDialogCopy {
         title?: string;
@@ -169,7 +165,7 @@
         {:else if step.kind === 'quiz' && activeQuiz}
             {#if activeQuiz.quiz_type === 'word_to_definition'}
                 <WordToDefinitionCard
-                    question={activeQuiz as QuizQuestionPayload}
+                    question={activeQuiz}
                     {vocabulary}
                     selectedOptionId={session.selectedOptionId}
                     onSelect={session.selectOption}
@@ -177,7 +173,7 @@
                 />
             {:else if activeQuiz.quiz_type === 'definition_to_word'}
                 <DefinitionToWordCard
-                    question={activeQuiz as QuizQuestionPayload}
+                    question={activeQuiz}
                     {vocabulary}
                     selectedOptionId={session.selectedOptionId}
                     onSelect={session.selectOption}
@@ -185,7 +181,7 @@
                 />
             {:else if activeQuiz.quiz_type === 'audio_to_definition'}
                 <AudioToDefinitionCard
-                    question={activeQuiz as QuizQuestionPayload}
+                    question={activeQuiz}
                     {vocabulary}
                     selectedOptionId={session.selectedOptionId}
                     autoPlay={!session.listeningDisabled}
@@ -194,7 +190,7 @@
                 />
             {:else if activeQuiz.quiz_type === 'sentence_cloze'}
                 <SentenceClozeCard
-                    question={activeQuiz as QuizQuestionPayload}
+                    question={activeQuiz}
                     {vocabulary}
                     selectedOptionId={session.selectedOptionId}
                     onSelect={session.selectOption}
@@ -202,7 +198,7 @@
                 />
             {:else if activeQuiz.quiz_type === 'spelling'}
                 <SpellingCard
-                    question={activeQuiz as SpellingQuestionPayload}
+                    question={activeQuiz}
                     {vocabulary}
                     autoPlay={!session.listeningDisabled}
                     onResult={session.submitSpellingResult}

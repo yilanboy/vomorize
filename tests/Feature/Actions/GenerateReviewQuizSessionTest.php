@@ -38,26 +38,29 @@ test('every vocabulary is tested twice with different question types and spaced 
     $action = app(GenerateReviewQuizSession::class);
     $result = $action->handle($group)->toArray();
 
-    $steps = collect($result['steps']);
+    $steps = collect($result['steps'])->values();
     expect($steps)->toHaveCount(20);
 
-    $groupedByVocab = $steps->groupBy('vocabulary_id');
+    $groupedByVocab = $steps
+        ->map(static fn (array $step, int $position): array => ['step' => $step, 'position' => $position])
+        ->groupBy('step.vocabulary_id');
     expect($groupedByVocab)->toHaveCount(10);
 
-    foreach ($groupedByVocab as $vocabId => $wordQuizzes) {
-        expect($wordQuizzes)->toHaveCount(2);
+    foreach ($groupedByVocab as $vocabId => $wordEntries) {
+        expect($wordEntries)->toHaveCount(2);
 
-        $first = $wordQuizzes[0];
-        $second = $wordQuizzes[1];
+        $first = $wordEntries[0];
+        $second = $wordEntries[1];
 
-        expect($first['quiz']['quiz_type'])->not->toBe($second['quiz']['quiz_type'])
-            ->and(abs($second['step_index'] - $first['step_index']))->toBeGreaterThanOrEqual(4);
+        expect($first['step']['quiz']['quiz_type'])->not->toBe($second['step']['quiz']['quiz_type'])
+            ->and(abs($second['position'] - $first['position']))->toBeGreaterThanOrEqual(4);
 
-        foreach ($wordQuizzes as $wq) {
+        foreach ($wordEntries as $entry) {
+            $wq = $entry['step'];
             if ($wq['quiz']['quiz_type'] === 'audio_to_definition') {
-                $otherType = $wq['quiz']['quiz_type'] === $first['quiz']['quiz_type']
-                    ? $second['quiz']['quiz_type']
-                    : $first['quiz']['quiz_type'];
+                $otherType = $wq['quiz']['quiz_type'] === $first['step']['quiz']['quiz_type']
+                    ? $second['step']['quiz']['quiz_type']
+                    : $first['step']['quiz']['quiz_type'];
                 expect($wq['fallback_quiz'])->not->toBeNull()
                     ->and($wq['fallback_quiz']['quiz_type'])->not->toBe('audio_to_definition')
                     ->and($wq['fallback_quiz']['quiz_type'])->not->toBe($otherType);
@@ -85,7 +88,7 @@ test('each review quiz question has 4 slim options and distractors from the same
         $quiz = $quizStep['quiz'];
         $targetId = $quizStep['vocabulary_id'];
 
-        expect($quiz['correct_option_id'])->toBe($targetId)
+        expect(array_keys($quiz))->toBe(['quiz_type', 'options'])
             ->and($quiz['options'])->toHaveCount(4);
 
         $optionIds = collect($quiz['options'])->pluck('id')->all();

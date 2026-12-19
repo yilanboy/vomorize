@@ -3,8 +3,7 @@
     import { t } from '@/lib/i18n';
     import type {
         QuizOptionPayload,
-        QuizQuestionPayload,
-        SentenceSegment,
+        SentenceClozeQuestionPayload,
         VocabularyPayload,
     } from '@/types/quiz';
 
@@ -15,7 +14,7 @@
         onSelect,
         disabled = false,
     }: {
-        question: QuizQuestionPayload;
+        question: SentenceClozeQuestionPayload;
         vocabulary: VocabularyPayload;
         selectedOptionId?: number | null;
         onSelect: (option: QuizOptionPayload) => void;
@@ -23,11 +22,6 @@
     } = $props();
 
     const isAnswered = $derived(selectedOptionId !== null);
-    const segments = $derived<SentenceSegment[]>(
-        question.sentence_segments && question.sentence_segments.length > 0
-            ? question.sentence_segments
-            : [{ type: 'text', text: question.stem }],
-    );
 </script>
 
 <div
@@ -63,7 +57,7 @@
                 class="text-foreground text-lg leading-relaxed font-semibold tracking-tight sm:text-xl"
                 data-test="sentence-cloze-stem"
             >
-                {#each segments as segment, idx (`${idx}-${segment.type}`)}
+                {#each question.sentence_segments as segment, idx (`${idx}-${segment.type}`)}
                     {#if segment.type === 'blank'}
                         <span
                             data-test="sentence-cloze-blank"
@@ -87,15 +81,14 @@
             <div
                 data-test="sentence-cloze-reveal"
                 class={{
-                    'border-border/60 bg-muted/40 flex min-h-14 flex-col justify-center rounded-xl border px-3.5 py-2 transition-opacity duration-150': true,
+                    'flex min-h-14 flex-col justify-center transition-opacity duration-150': true,
                     'visible opacity-100': isAnswered,
-                    'invisible border-transparent bg-transparent opacity-0 select-none':
-                        !isAnswered,
+                    'invisible opacity-0 select-none': !isAnswered,
                 }}
                 aria-hidden={!isAnswered}
             >
                 <p
-                    class="text-foreground/90 line-clamp-2 text-sm leading-snug font-medium"
+                    class="text-muted-foreground line-clamp-2 text-base leading-snug"
                 >
                     {question.sentence_translation ||
                         vocabulary.example_translation}
@@ -108,8 +101,7 @@
     <div class="mt-auto">
         <QuizOptions
             options={question.options}
-            correctOptionId={question.correct_option_id}
-            quizType={question.quiz_type}
+            correctOptionId={vocabulary.id}
             {selectedOptionId}
             {onSelect}
             {disabled}

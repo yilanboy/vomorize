@@ -9,37 +9,36 @@ use Illuminate\Contracts\Support\Arrayable;
 use JsonSerializable;
 
 /**
+ * @phpstan-type ClozeOptionArray array{id: int, text: string}
  * @phpstan-type SentenceSegmentArray array{type: 'text'|'blank', text: string}
- *
- * @phpstan-import-type QuizOptionArray from MultipleChoiceQuestionData
  *
  * @implements Arrayable<string, mixed>
  */
 readonly class SentenceClozeQuestionData implements Arrayable, JsonSerializable
 {
     /**
-     * @param  array<int, QuizOptionArray>  $options
+     * @param  array<int, ClozeOptionArray>  $options
      * @param  array<int, SentenceSegmentArray>  $sentenceSegments
      */
     public function __construct(
-        public string $stem,
         public array $options,
-        public int $correctOptionId,
         public array $sentenceSegments,
         public ?string $sentenceTranslation = null,
     ) {}
 
     /**
-     * @return array<string, mixed>
+     * @return array{
+     *     quiz_type: string,
+     *     options: array<int, ClozeOptionArray>,
+     *     sentence_segments: array<int, SentenceSegmentArray>,
+     *     sentence_translation?: string,
+     * }
      */
     public function toArray(): array
     {
         $payload = [
             'quiz_type' => QuizType::SentenceCloze->value,
-            'stem' => $this->stem,
-            'audio_url' => '',
             'options' => $this->options,
-            'correct_option_id' => $this->correctOptionId,
             'sentence_segments' => $this->sentenceSegments,
         ];
 
@@ -51,7 +50,12 @@ readonly class SentenceClozeQuestionData implements Arrayable, JsonSerializable
     }
 
     /**
-     * @return array<string, mixed>
+     * @return array{
+     *     quiz_type: string,
+     *     options: array<int, ClozeOptionArray>,
+     *     sentence_segments: array<int, SentenceSegmentArray>,
+     *     sentence_translation?: string,
+     * }
      */
     public function jsonSerialize(): array
     {

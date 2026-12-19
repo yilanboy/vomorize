@@ -4,8 +4,8 @@
     import { audioPlayer } from '@/lib/audioPlayer.svelte';
     import { t } from '@/lib/i18n';
     import type {
+        MultipleChoiceQuestionPayload,
         QuizOptionPayload,
-        QuizQuestionPayload,
         VocabularyPayload,
     } from '@/types/quiz';
 
@@ -16,7 +16,7 @@
         onSelect,
         disabled = false,
     }: {
-        question: QuizQuestionPayload;
+        question: MultipleChoiceQuestionPayload;
         vocabulary: VocabularyPayload;
         selectedOptionId?: number | null;
         onSelect: (option: QuizOptionPayload) => void;
@@ -113,8 +113,7 @@
     <div class="mt-auto">
         <QuizOptions
             options={question.options}
-            correctOptionId={question.correct_option_id}
-            quizType={question.quiz_type}
+            correctOptionId={vocabulary.id}
             {selectedOptionId}
             {onSelect}
             {disabled}

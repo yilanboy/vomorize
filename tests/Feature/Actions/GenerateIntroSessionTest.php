@@ -92,7 +92,7 @@ test('each quiz question has 4 slim options and distractors from the same group'
         $quiz = $quizStep['quiz'];
         $targetId = $quizStep['vocabulary_id'];
 
-        expect($quiz['correct_option_id'])->toBe($targetId)
+        expect(array_keys($quiz))->toBe(['quiz_type', 'options'])
             ->and($quiz['options'])->toHaveCount(4);
 
         $optionIds = collect($quiz['options'])->pluck('id')->all();

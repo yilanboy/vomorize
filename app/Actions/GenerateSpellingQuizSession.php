@@ -75,6 +75,6 @@ readonly class GenerateSpellingQuizSession
             );
         }
 
-        return QuizSessionData::fromSteps($vocabulariesById, $rawSteps, 'custom-quiz', count($rawSteps));
+        return QuizSessionData::fromSteps($vocabulariesById, $rawSteps, 'custom-quiz');
     }
 }

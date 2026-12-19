@@ -1,14 +1,14 @@
 import { audioPlayer } from '@/lib/audioPlayer.svelte';
 import type {
     MistakeReviewItem,
+    MultipleChoiceQuestionPayload,
     QuizOptionPayload,
-    QuizQuestionPayload,
+    SessionQuizPayload,
     SessionStep,
-    SpellingQuestionPayload,
     VocabularyPayload,
 } from '@/types/quiz';
 
-export type SessionQuizPayload = QuizQuestionPayload | SpellingQuestionPayload;
+export type { SessionQuizPayload };
 
 export interface QuizSessionSource<
     TQuiz extends SessionQuizPayload = SessionQuizPayload,
@@ -54,7 +54,7 @@ export interface QuizSessionController<
     readonly quizStepCount: number;
     readonly currentStep: SessionStep<TQuiz> | null;
     readonly currentVocabulary: VocabularyPayload | null;
-    readonly activeQuiz: TQuiz | QuizQuestionPayload | null;
+    readonly activeQuiz: TQuiz | MultipleChoiceQuestionPayload | null;
     readonly hasAnswered: boolean;
     readonly isIntroStep: boolean;
     readonly isIntroAutoPlayPending: boolean;
@@ -238,7 +238,7 @@ export function createQuizSession<
             !currentStep ||
             currentStep.kind !== 'quiz' ||
             !activeQuiz ||
-            !('correct_option_id' in activeQuiz)
+            !('options' in activeQuiz)
         ) {
             return;
         }
@@ -246,7 +246,7 @@ export function createQuizSession<
         answeredWithFallback =
             listeningDisabled && Boolean(currentStep.fallback_quiz);
         selectedOptionId = option.id;
-        recordAnswer(option.id === activeQuiz.correct_option_id);
+        recordAnswer(option.id === currentStep.vocabulary_id);
     }
 
     function submitSpellingResult(isCorrect: boolean): void {

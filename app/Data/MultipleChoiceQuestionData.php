@@ -20,28 +20,22 @@ readonly class MultipleChoiceQuestionData implements Arrayable, JsonSerializable
      */
     public function __construct(
         public QuizType $quizType,
-        public string $stem,
-        public string $audioUrl,
         public array $options,
-        public int $correctOptionId,
     ) {}
 
     /**
-     * @return array<string, mixed>
+     * @return array{quiz_type: string, options: array<int, QuizOptionArray>}
      */
     public function toArray(): array
     {
         return [
             'quiz_type' => $this->quizType->value,
-            'stem' => $this->stem,
-            'audio_url' => $this->audioUrl,
             'options' => $this->options,
-            'correct_option_id' => $this->correctOptionId,
         ];
     }
 
     /**
-     * @return array<string, mixed>
+     * @return array{quiz_type: string, options: array<int, QuizOptionArray>}
      */
     public function jsonSerialize(): array
     {

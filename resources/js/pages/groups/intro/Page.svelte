@@ -17,9 +17,10 @@
     import type {
         GroupDetail,
         GroupProgressSummary,
+        MultipleChoiceQuestionPayload,
         NextReadyGroupItem,
+        QuizSessionData,
         SaveGroupProgressResponse,
-        Stage1SessionData,
     } from '@/types';
 
     let {
@@ -28,7 +29,7 @@
         progress = null,
     }: {
         group: GroupDetail;
-        session: Stage1SessionData;
+        session: QuizSessionData<MultipleChoiceQuestionPayload>;
         progress?: GroupProgressSummary | null;
     } = $props();
 

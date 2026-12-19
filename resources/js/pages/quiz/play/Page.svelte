@@ -10,7 +10,7 @@
     import QuizStepRunner from '@/components/quiz/QuizStepRunner.svelte';
     import { t } from '@/lib/i18n';
     import { createQuizSession } from '@/lib/quizSession.svelte';
-    import type { CustomQuizSessionData, QuizMode } from '@/types/quiz';
+    import type { QuizMode, QuizSessionData } from '@/types/quiz';
 
     const sessionBadgeKeys: Record<QuizMode, string> = {
         standard: 'custom_quiz.top_bar.session_badge',
@@ -25,7 +25,7 @@
         quizMode = 'standard',
         canDisableListening = true,
     }: {
-        session: CustomQuizSessionData;
+        session: QuizSessionData;
         questionCount: number;
         quizMode?: QuizMode;
         canDisableListening?: boolean;

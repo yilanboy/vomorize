@@ -81,6 +81,6 @@ readonly class GenerateSentenceClozeQuizSession
             );
         }
 
-        return QuizSessionData::fromSteps($vocabulariesById, $rawSteps, 'custom-quiz', count($rawSteps));
+        return QuizSessionData::fromSteps($vocabulariesById, $rawSteps, 'custom-quiz');
     }
 }

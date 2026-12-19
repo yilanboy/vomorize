@@ -6,7 +6,9 @@ import {
     type SessionQuizPayload,
 } from '@/lib/quizSession.svelte';
 import type {
-    QuizQuestionPayload,
+    MultipleChoiceQuestionPayload,
+    MultipleChoiceQuizType,
+    SentenceClozeQuestionPayload,
     SessionStep,
     SpellingQuestionPayload,
     VocabularyPayload,
@@ -41,25 +43,37 @@ function makeVocabulary(id: number, withAudio = true): VocabularyPayload {
 
 function makeChoiceQuiz(
     vocabId: number,
-    quizType:
-        | 'word_to_definition'
-        | 'definition_to_word'
-        | 'audio_to_definition'
-        | 'sentence_cloze',
+    quizType: MultipleChoiceQuizType,
     optionOffset = 0,
-): QuizQuestionPayload {
-    const correctId = vocabId * 10 + optionOffset;
+): MultipleChoiceQuestionPayload {
+    const wrongBase = vocabId * 100 + optionOffset;
 
     return {
         quiz_type: quizType,
-        stem: `stem-${vocabId}`,
-        audio_url: `https://example.com/vocabulary/${vocabId}/word.mp3`,
-        correct_option_id: correctId,
         options: [
-            { id: correctId, text: `correct-${vocabId}` },
-            { id: correctId + 1, text: `wrong-a-${vocabId}` },
-            { id: correctId + 2, text: `wrong-b-${vocabId}` },
-            { id: correctId + 3, text: `wrong-c-${vocabId}` },
+            { id: vocabId, text: `correct-${vocabId}` },
+            { id: wrongBase + 1, text: `wrong-a-${vocabId}` },
+            { id: wrongBase + 2, text: `wrong-b-${vocabId}` },
+            { id: wrongBase + 3, text: `wrong-c-${vocabId}` },
+        ],
+    };
+}
+
+function makeSentenceClozeQuiz(vocabId: number): SentenceClozeQuestionPayload {
+    const wrongBase = vocabId * 100;
+
+    return {
+        quiz_type: 'sentence_cloze',
+        sentence_segments: [
+            { type: 'text', text: 'Example ' },
+            { type: 'blank', text: `word-${vocabId}` },
+            { type: 'text', text: '.' },
+        ],
+        options: [
+            { id: vocabId, text: `word-${vocabId}` },
+            { id: wrongBase + 1, text: `wrong-a-${vocabId}` },
+            { id: wrongBase + 2, text: `wrong-b-${vocabId}` },
+            { id: wrongBase + 3, text: `wrong-c-${vocabId}` },
         ],
     };
 }
@@ -83,11 +97,10 @@ function makeStep(
     kind: 'intro' | 'quiz',
     vocab: VocabularyPayload,
     quiz: SessionQuizPayload | null = null,
-    fallbackQuiz: QuizQuestionPayload | null = null,
+    fallbackQuiz: MultipleChoiceQuestionPayload | null = null,
 ): SessionStep<SessionQuizPayload> {
     return {
         id: `step-${index + 1}-${kind}-${vocab.id}`,
-        step_index: index + 1,
         kind,
         vocabulary_id: vocab.id,
         quiz,
@@ -141,8 +154,10 @@ describe('createQuizSession invariants & bug regressions', () => {
                 session.markIntroAutoPlayComplete(step.id);
                 expect(session.canAdvance).toBe(true);
             } else {
-                const quiz = session.activeQuiz as QuizQuestionPayload;
-                session.selectOption(quiz.options[0]); // always correct
+                const quiz = session.activeQuiz;
+                if (quiz && 'options' in quiz) {
+                    session.selectOption(quiz.options[0]); // always correct
+                }
             }
             expect(session.advance()).toBe(true);
         }
@@ -183,12 +198,12 @@ describe('createQuizSession invariants & bug regressions', () => {
         // Answer step 1 as audio_to_definition first
         expect(session.activeQuiz?.quiz_type).toBe('audio_to_definition');
         session.selectOption(audioQuiz1.options[0]);
-        expect(session.selectedOptionId).toBe(audioQuiz1.correct_option_id);
+        expect(session.selectedOptionId).toBe(vocab1.id);
 
         // Disable listening BEFORE advancing -> step 1 must NOT swap to fallback_quiz
         session.disableListening();
         expect(session.activeQuiz?.quiz_type).toBe('audio_to_definition');
-        expect(session.selectedOptionId).toBe(audioQuiz1.correct_option_id);
+        expect(session.selectedOptionId).toBe(vocab1.id);
 
         // Advance to step 2 -> step 2 IS unanswered so it uses fallback_quiz
         expect(session.advance()).toBe(true);
@@ -388,7 +403,7 @@ describe('createQuizSession property tests (randomized sessions & operations)', 
                                 i,
                                 'quiz',
                                 vocab,
-                                makeChoiceQuiz(vocab.id, 'sentence_cloze'),
+                                makeSentenceClozeQuiz(vocab.id),
                             ),
                         );
                     } else {

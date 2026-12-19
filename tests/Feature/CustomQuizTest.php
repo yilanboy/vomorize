@@ -172,9 +172,9 @@ test('member can start custom quiz and receives session with same-group distract
 
         $targetWordId = $step['vocabulary_id'];
         expect($testedWordIds)->not->toContain($targetWordId)
-            ->and($vocabularies)->toHaveKey($targetWordId);
-        $testedWordIds[] = $targetWordId;
-        expect($quiz['correct_option_id'])->toBe($targetWordId);
+            ->and($vocabularies)->toHaveKey($targetWordId)
+            ->and(array_keys($quiz))->toBe(['quiz_type', 'options'])
+            ->and(array_column($quiz['options'], 'id'))->toContain($targetWordId);
 
         // Verify distractors come from the same group
         $targetGroupId = $vocabularies[$targetWordId]['group_id'];
@@ -360,10 +360,10 @@ test('member can start custom quiz in listening mode with only audio_to_definiti
         expect($testedWordIds)->not->toContain($targetWordId);
         $testedWordIds[] = $targetWordId;
 
-        expect($quiz['quiz_type'])->toBe(QuizType::AudioToDefinition->value)
-            ->and($quiz['stem'])->toBe('')
-            ->and($quiz['audio_url'])->not->toBeEmpty()
-            ->and($quiz['correct_option_id'])->toBe($targetWordId)
+        expect(array_keys($quiz))->toBe(['quiz_type', 'options'])
+            ->and($quiz['quiz_type'])->toBe(QuizType::AudioToDefinition->value)
+            ->and($vocabularies[$targetWordId]['word_audio_url'])->not->toBeEmpty()
+            ->and(array_column($quiz['options'], 'id'))->toContain($targetWordId)
             ->and($step['fallback_quiz'])->toBeNull()
             ->and($quiz['options'])->toHaveCount(4);
 
@@ -512,13 +512,16 @@ test(
 
             expect($quiz['quiz_type'])
                 ->toBe('sentence_cloze')
-                ->and($quiz['correct_option_id'])
-                ->toBe($targetVocab['id'])
-                ->and($quiz['audio_url'])
-                ->toBe('')
                 ->and($quiz)
-                ->not->toHaveKey('sentence_translation')->and($targetVocab['example_translation'])
-                ->not->toBeEmpty()->and($quiz['options'])->toHaveCount(4)->and($step['fallback_quiz'])->toBeNull();
+                ->not->toHaveKeys(['stem', 'audio_url', 'correct_option_id', 'sentence_translation'])
+                ->and(array_column($quiz['options'], 'id'))
+                ->toContain($targetVocab['id'])
+                ->and($targetVocab['example_translation'])
+                ->not->toBeEmpty()
+                ->and($quiz['options'])
+                ->toHaveCount(4)
+                ->and($step['fallback_quiz'])
+                ->toBeNull();
 
             $blankSegments = array_values(
                 array_filter(

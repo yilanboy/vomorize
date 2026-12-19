@@ -2,8 +2,8 @@
     import QuizOptions from '@/components/quiz/QuizOptions.svelte';
     import { t } from '@/lib/i18n';
     import type {
+        MultipleChoiceQuestionPayload,
         QuizOptionPayload,
-        QuizQuestionPayload,
         VocabularyPayload,
     } from '@/types/quiz';
 
@@ -14,7 +14,7 @@
         onSelect,
         disabled = false,
     }: {
-        question: QuizQuestionPayload;
+        question: MultipleChoiceQuestionPayload;
         vocabulary: VocabularyPayload;
         selectedOptionId?: number | null;
         onSelect: (option: QuizOptionPayload) => void;
@@ -48,7 +48,7 @@
                 <h2
                     class="text-foreground line-clamp-2 text-2xl font-extrabold tracking-tight sm:text-3xl"
                 >
-                    {question.stem}
+                    {vocabulary.definition}
                 </h2>
             </div>
 
@@ -88,8 +88,7 @@
     <div class="mt-auto">
         <QuizOptions
             options={question.options}
-            correctOptionId={question.correct_option_id}
-            quizType={question.quiz_type}
+            correctOptionId={vocabulary.id}
             {selectedOptionId}
             {onSelect}
             {disabled}

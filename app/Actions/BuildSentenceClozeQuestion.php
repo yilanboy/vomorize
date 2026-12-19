@@ -4,15 +4,14 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
-use App\Data\MultipleChoiceQuestionData;
 use App\Data\SentenceClozeQuestionData;
 use App\Enums\QuizType;
 use App\Models\SentenceClozeQuestion;
 use App\Models\Vocabulary;
 
 /**
+ * @phpstan-import-type ClozeOptionArray from SentenceClozeQuestionData
  * @phpstan-import-type SentenceSegmentArray from SentenceClozeQuestionData
- * @phpstan-import-type QuizOptionArray from MultipleChoiceQuestionData
  */
 readonly class BuildSentenceClozeQuestion
 {
@@ -27,7 +26,7 @@ readonly class BuildSentenceClozeQuestion
             return null;
         }
 
-        /** @var array<int, QuizOptionArray> $options */
+        /** @var array<int, ClozeOptionArray> $options */
         $options = collect($cloze->distractors)
             ->filter(static fn (array $d): bool => $d['vocabulary_id'] !== $vocabulary->id)
             ->shuffle()
@@ -44,13 +43,9 @@ readonly class BuildSentenceClozeQuestion
             ->values()
             ->all();
 
-        $segments = $this->parseSentenceSegments($cloze->sentence, $cloze->blank_word);
-
         return new SentenceClozeQuestionData(
-            stem: $cloze->sentence,
             options: $options,
-            correctOptionId: $vocabulary->id,
-            sentenceSegments: $segments,
+            sentenceSegments: $this->parseSentenceSegments($cloze->sentence, $cloze->blank_word),
             sentenceTranslation: $cloze->translation?->translation,
         );
     }

@@ -23,7 +23,6 @@ readonly class QuizSessionData implements Arrayable, JsonSerializable
         public array $steps,
         public string $correctAudioUrl,
         public string $wrongAudioUrl,
-        public ?int $questionCount = null,
     ) {}
 
     public static function empty(): self
@@ -46,12 +45,11 @@ readonly class QuizSessionData implements Arrayable, JsonSerializable
         array $vocabulariesById,
         array $rawSteps,
         ?string $idSegmentOverride = null,
-        ?int $questionCount = null,
     ): self {
         $steps = [];
         foreach (array_values($rawSteps) as $index => $step) {
-            $stepIndex = $index + 1;
-            $steps[] = $step->withPosition($stepIndex, $idSegmentOverride ?? $step->kind);
+            $position = $index + 1;
+            $steps[] = $step->withPosition($position, $idSegmentOverride ?? $step->kind);
         }
 
         $audioUrls = CloudflareCdnService::quizAudioUrls();
@@ -61,7 +59,6 @@ readonly class QuizSessionData implements Arrayable, JsonSerializable
             steps: $steps,
             correctAudioUrl: $audioUrls['correct_audio_url'],
             wrongAudioUrl: $audioUrls['wrong_audio_url'],
-            questionCount: $questionCount,
         );
     }
 
@@ -77,7 +74,7 @@ readonly class QuizSessionData implements Arrayable, JsonSerializable
                 $this->vocabularies,
             );
 
-        $payload = [
+        return [
             'vocabularies' => $vocabulariesPayload,
             'steps' => array_map(
                 static fn (QuizStepData $step): array => $step->toArray(),
@@ -86,12 +83,6 @@ readonly class QuizSessionData implements Arrayable, JsonSerializable
             'correct_audio_url' => $this->correctAudioUrl,
             'wrong_audio_url' => $this->wrongAudioUrl,
         ];
-
-        if ($this->questionCount !== null) {
-            $payload['question_count'] = $this->questionCount;
-        }
-
-        return $payload;
     }
 
     /**

@@ -37,18 +37,9 @@ readonly class BuildMultipleChoiceQuestion
             ])
             ->all();
 
-        $stem = match ($type) {
-            QuizType::WordToDefinition => $target->word,
-            QuizType::DefinitionToWord, QuizType::Spelling => $target->definition,
-            QuizType::AudioToDefinition, QuizType::SentenceCloze => '',
-        };
-
         return new MultipleChoiceQuestionData(
             quizType: $type,
-            stem: $stem,
-            audioUrl: $target->wordAudioUrl,
             options: $options,
-            correctOptionId: $target->id,
         );
     }
 }

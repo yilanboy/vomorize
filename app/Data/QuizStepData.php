@@ -14,7 +14,6 @@ readonly class QuizStepData implements Arrayable, JsonSerializable
 {
     public function __construct(
         public string $id,
-        public int $stepIndex,
         public string $kind,
         public int $vocabularyId,
         public MultipleChoiceQuestionData|SentenceClozeQuestionData|SpellingQuestionData|null $quiz = null,
@@ -25,7 +24,6 @@ readonly class QuizStepData implements Arrayable, JsonSerializable
     {
         return new self(
             id: '',
-            stepIndex: 0,
             kind: 'intro',
             vocabularyId: $vocabularyId,
         );
@@ -38,7 +36,6 @@ readonly class QuizStepData implements Arrayable, JsonSerializable
     ): self {
         return new self(
             id: '',
-            stepIndex: 0,
             kind: 'quiz',
             vocabularyId: $vocabularyId,
             quiz: $quiz,
@@ -46,11 +43,10 @@ readonly class QuizStepData implements Arrayable, JsonSerializable
         );
     }
 
-    public function withPosition(int $stepIndex, string $idSegment): self
+    public function withPosition(int $position, string $idSegment): self
     {
         return new self(
-            id: "step-{$stepIndex}-{$idSegment}-{$this->vocabularyId}",
-            stepIndex: $stepIndex,
+            id: "step-{$position}-{$idSegment}-{$this->vocabularyId}",
             kind: $this->kind,
             vocabularyId: $this->vocabularyId,
             quiz: $this->quiz,
@@ -61,7 +57,6 @@ readonly class QuizStepData implements Arrayable, JsonSerializable
     /**
      * @return array{
      *     id: string,
-     *     step_index: int,
      *     kind: string,
      *     vocabulary_id: int,
      *     quiz: array<string, mixed>|null,
@@ -72,7 +67,6 @@ readonly class QuizStepData implements Arrayable, JsonSerializable
     {
         return [
             'id' => $this->id,
-            'step_index' => $this->stepIndex,
             'kind' => $this->kind,
             'vocabulary_id' => $this->vocabularyId,
             'quiz' => $this->quiz?->toArray(),
@@ -83,7 +77,6 @@ readonly class QuizStepData implements Arrayable, JsonSerializable
     /**
      * @return array{
      *     id: string,
-     *     step_index: int,
      *     kind: string,
      *     vocabulary_id: int,
      *     quiz: array<string, mixed>|null,

@@ -131,8 +131,10 @@ test('welcome page builds cloze question from stored distractors even without pe
         ->component('Page')
         ->where('vocabulary.id', $vocabulary->id)
         ->where('cloze_question.quiz_type', 'sentence_cloze')
-        ->where('cloze_question.correct_option_id', $vocabulary->id)
         ->has('cloze_question.options', 4)
         ->where('spelling_question.quiz_type', 'spelling')
         ->where('spelling_question.blank_length', fn (int $length): bool => $length > 0));
+
+    $clozeOptions = $response->viewData('page')['props']['cloze_question']['options'];
+    expect(array_column($clozeOptions, 'id'))->toContain($vocabulary->id);
 });

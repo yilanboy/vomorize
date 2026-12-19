@@ -1,19 +1,17 @@
 <script lang="ts">
     import CheckCircle2 from '@lucide/svelte/icons/check-circle-2';
     import XCircle from '@lucide/svelte/icons/x-circle';
-    import type { QuizOptionPayload, QuizType } from '@/types/quiz';
+    import type { QuizOptionPayload } from '@/types/quiz';
 
     let {
         options = [],
         correctOptionId,
-        quizType = 'word_to_definition',
         selectedOptionId = null,
         onSelect,
         disabled = false,
     }: {
         options: QuizOptionPayload[];
         correctOptionId: number;
-        quizType?: QuizType;
         selectedOptionId?: number | null;
         onSelect: (option: QuizOptionPayload) => void;
         disabled?: boolean;

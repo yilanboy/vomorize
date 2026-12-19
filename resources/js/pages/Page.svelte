@@ -19,7 +19,7 @@
     import type {
         LevelItem,
         QuizOptionPayload,
-        QuizQuestionPayload,
+        SentenceClozeQuestionPayload,
         SpellingQuestionPayload,
         VocabularyPayload,
     } from '@/types';
@@ -86,7 +86,7 @@
     }: {
         levels?: LevelItem[];
         vocabulary: VocabularyPayload;
-        cloze_question: QuizQuestionPayload;
+        cloze_question: SentenceClozeQuestionPayload;
         spelling_question: SpellingQuestionPayload;
     } = $props();
 

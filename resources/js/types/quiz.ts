@@ -18,12 +18,10 @@ export interface QuizOptionPayload {
     text: string;
 }
 
-export type QuizType =
+export type MultipleChoiceQuizType =
     | 'word_to_definition'
     | 'definition_to_word'
-    | 'audio_to_definition'
-    | 'sentence_cloze'
-    | 'spelling';
+    | 'audio_to_definition';
 
 export type QuizMode = 'standard' | 'listening' | 'sentence_cloze' | 'spelling';
 
@@ -32,13 +30,15 @@ export interface SentenceSegment {
     text: string;
 }
 
-export interface QuizQuestionPayload {
-    quiz_type: QuizType;
-    stem: string;
-    audio_url: string;
+export interface MultipleChoiceQuestionPayload {
+    quiz_type: MultipleChoiceQuizType;
     options: QuizOptionPayload[];
-    correct_option_id: number;
-    sentence_segments?: SentenceSegment[];
+}
+
+export interface SentenceClozeQuestionPayload {
+    quiz_type: 'sentence_cloze';
+    options: QuizOptionPayload[];
+    sentence_segments: SentenceSegment[];
     sentence_translation?: string | null;
 }
 
@@ -48,30 +48,24 @@ export interface SpellingQuestionPayload {
     blank_length: number;
 }
 
-export interface SessionStep<
-    TQuiz = QuizQuestionPayload | SpellingQuestionPayload,
-> {
+export type SessionQuizPayload =
+    | MultipleChoiceQuestionPayload
+    | SentenceClozeQuestionPayload
+    | SpellingQuestionPayload;
+
+export interface SessionStep<TQuiz = SessionQuizPayload> {
     id: string;
-    step_index: number;
     kind: 'intro' | 'quiz';
     vocabulary_id: number;
     quiz: TQuiz | null;
-    fallback_quiz?: QuizQuestionPayload | null;
+    fallback_quiz?: MultipleChoiceQuestionPayload | null;
 }
 
-export interface Stage1SessionData {
+export interface QuizSessionData<TQuiz = SessionQuizPayload> {
     vocabularies: Record<number, VocabularyPayload>;
-    steps: SessionStep<QuizQuestionPayload>[];
+    steps: SessionStep<TQuiz>[];
     correct_audio_url: string;
     wrong_audio_url: string;
-}
-
-export interface CustomQuizSessionData {
-    vocabularies: Record<number, VocabularyPayload>;
-    steps: SessionStep<QuizQuestionPayload | SpellingQuestionPayload>[];
-    correct_audio_url: string;
-    wrong_audio_url: string;
-    question_count: number;
 }
 
 export type MistakeReviewItem = VocabularyPayload;

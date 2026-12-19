@@ -96,7 +96,7 @@ test('filters out self id from distractors and returns 4 unique options includin
     $result = $action->handle($vocabulary)?->toArray();
 
     expect($result)->not->toBeNull()
-        ->and($result['correct_option_id'])->toBe(10)
+        ->and($result)->not->toHaveKeys(['stem', 'audio_url', 'correct_option_id'])
         ->and($result['options'])->toHaveCount(4);
 
     $optionIds = array_column($result['options'], 'id');
@@ -151,7 +151,11 @@ test('includes sentence_translation when cloze question has an override translat
     for ($i = 0; $i < 25; $i++) {
         $result = $action->handle($vocabulary)?->toArray();
         expect($result)->not->toBeNull();
-        $seenSentences[$result['stem']] = $result['sentence_translation'] ?? null;
+        $sentence = implode('', array_map(
+            static fn (array $seg): string => $seg['type'] === 'blank' ? '{{blank}}' : $seg['text'],
+            $result['sentence_segments'],
+        ));
+        $seenSentences[$sentence] = $result['sentence_translation'] ?? null;
     }
 
     expect(array_keys($seenSentences))->toContain('We grow a small {{blank}} in the garden.')
