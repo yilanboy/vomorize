@@ -24,6 +24,7 @@
         timeSpentSeconds,
         passed,
         groupId: _groupId,
+        groupTitle = null,
         levelId,
         stage = 1,
         isMasteredRetake = false,
@@ -42,6 +43,7 @@
         timeSpentSeconds?: number;
         passed?: boolean;
         groupId?: number;
+        groupTitle?: string | null;
         levelId?: number;
         stage?: number;
         isMasteredRetake?: boolean;
@@ -180,6 +182,12 @@
             ? t('quiz.result.btn_retry')
             : t('quiz.result.btn_retry_stage', { stage });
     });
+
+    const doneButtonLabel = $derived(
+        groupTitle
+            ? t('quiz.result.btn_done_group', { group: groupTitle })
+            : t('quiz.result.btn_done'),
+    );
 
     const allCorrectMessage = $derived(
         mode === 'custom'
@@ -376,10 +384,10 @@
 
             <button
                 type="button"
-                class="hover:bg-muted text-foreground border-border/80 flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-xl border text-sm font-semibold transition-colors"
+                class="hover:bg-muted text-foreground border-border/80 flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-xl border px-4 text-center text-sm font-semibold transition-colors"
                 onclick={onDone}
             >
-                {t('quiz.result.btn_done')}
+                {doneButtonLabel}
             </button>
         {:else}
             {#if nextReadyGroup && onNextReadyGroup}
@@ -410,18 +418,18 @@
 
                 <button
                     type="button"
-                    class="hover:bg-muted text-foreground border-border/80 flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-xl border text-sm font-semibold transition-colors"
+                    class="hover:bg-muted text-foreground border-border/80 flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-xl border px-4 text-center text-sm font-semibold transition-colors"
                     onclick={onDone}
                 >
-                    {t('quiz.result.btn_done')}
+                    {doneButtonLabel}
                 </button>
             {:else}
                 <button
                     type="button"
-                    class="bg-primary hover:bg-primary/90 text-primary-foreground flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl text-base font-semibold shadow-sm transition-all active:scale-[0.99]"
+                    class="bg-primary hover:bg-primary/90 text-primary-foreground flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-4 text-center text-base font-semibold shadow-sm transition-all active:scale-[0.99]"
                     onclick={onDone}
                 >
-                    {t('quiz.result.btn_done')}
+                    {doneButtonLabel}
                 </button>
             {/if}
 

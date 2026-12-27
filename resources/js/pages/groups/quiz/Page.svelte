@@ -77,6 +77,12 @@
     const resolvedNextReadyGroup = $derived(
         isAuthenticated ? savedNextReadyGroup : localNextReadyGroup,
     );
+    const groupTitle = $derived(
+        t('learning.group.title', {
+            level_name: group.level_name,
+            sequence: group.sequence,
+        }),
+    );
 
     async function handleQuizCompletion(
         result: QuizSessionResult,
@@ -211,6 +217,7 @@
                 totalCount={quizSession.quizStepCount}
                 passed={isPassed}
                 groupId={group.id}
+                {groupTitle}
                 levelId={group.level_id}
                 stage={completedTargetStage}
                 isMasteredRetake={completedIsMasteredRetake}

@@ -108,7 +108,7 @@ describe('stage 1 intro and quiz', function () {
         $this->assertDatabaseCount('learning_progress', 0);
 
         $page
-            ->click(__('ui/quiz.result.btn_done'))
+            ->click(__('ui/quiz.result.btn_done_group', ['group' => $group->loadMissing('level')->displayTitle()]))
             ->assertPathIs("/groups/{$group->id}")
             ->assertSee(__('ui/learning.status.cooldown'))
             ->assertSee(__('ui/learning.group.stage_indicator', [
